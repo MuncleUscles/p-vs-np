@@ -60431,7 +60431,7 @@
     "verifier": "0x9686A4F167600c764C4af3c0c58536f9B7fB8F90",
     "signature": "0x38a2e790f234940c58a6577620e953710ef82606fbbff9508569c0c7d5a557dc174b4d3c079b1242adcbbdb631db67c9f5b8cfc5b1bd151f3877fe5e16bfa57f1b"
   },
-  "updatedAt": "2026-11-29T12:13:31.949Z",
+  "updatedAt": "2026-11-29T12:13:35.839Z",
   "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46259933885",
   "record": {
     "adjudication_finished_round": 0,
@@ -60552,5 +60552,23 @@
     "routing_revision": 0,
     "source_digest": "65997dc6dbd38b6519f4553b97ff6ddd73df1aef74f6b323246524bc3ca03bb8",
     "status": "settled"
-  }
+  },
+  "points": {
+    "impact_points": "0",
+    "initial_points": "300",
+    "mode": "contribution points on this Intelligent Contract",
+    "note_points": "0",
+    "points": "300",
+    "problem": "p-vs-np",
+    "returned_points": "60",
+    "total_award_budgets": "2100",
+    "total_awarded": "2040",
+    "total_impact_points": "0",
+    "total_initial_points": "2040",
+    "total_note_points": "300",
+    "total_reserved_points": "60",
+    "total_returned_points": "300",
+    "transferable": false
+  },
+  "completedAt": "2026-11-29T12:13:35.839Z"
 }
