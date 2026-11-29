@@ -1,0 +1,51 @@
+{
+  "id": "pr-60-20dcb8f0ee40-4cd3401f9b87",
+  "mode": "live-github-studio",
+  "contract": "0x3A8Be4AA97375e4E38E1b351722aE45454DE611e",
+  "chainId": 61999,
+  "repository": "MuncleUscles/p-vs-np",
+  "pr": 60,
+  "head": "20dcb8f0ee40a8a0322071d5279339fef3e7de62",
+  "base": "a5553868e9059dc8c7cdcc226b211b24bb686913",
+  "claim": {
+    "claim": {
+      "version": 4,
+      "domain": "https://muncleuscles.github.io",
+      "chainId": 61999,
+      "problem": "p-vs-np",
+      "repository": "MuncleUscles/p-vs-np",
+      "pr": 60,
+      "head": "20dcb8f0ee40a8a0322071d5279339fef3e7de62",
+      "base": "a5553868e9059dc8c7cdcc226b211b24bb686913",
+      "branch": "research",
+      "contract": "0x3A8Be4AA97375e4E38E1b351722aE45454DE611e",
+      "policy": "e75a2e10e8fc196c8ea6ddaf2c2c6808f13025a0bcd9e87a9b2d13889f5e0755",
+      "submission_path": "research/submissions/selector-literal-bound.json",
+      "submission_hash": "c9a552a3ef802d0566b17594a6acce90f3950197a8ef47623df3bce8531596b7",
+      "wallet": "0x28bC8ef61cFd8b480CAB910be9340A1CF997Ab06",
+      "nonce": "6f821003e5d9d93a2f13ed4db1164657",
+      "expires": 1795953483583,
+      "protocol_commit": "93c7d3fce28163b281a33fcdfeab00aed06c46f4"
+    },
+    "signature": "0xf471b99c9515504375174271524beacb91b333d59dc5b85b9964df49c5f1ef5d2207bfd17d56df5f055b572ed06c5637ac4226b8e233c32fd55fce2f96ee4a0e1b"
+  },
+  "commentId": 7255386331,
+  "commentCreatedAt": "2026-11-29T11:50:27Z",
+  "transactions": {},
+  "startedAt": "2026-11-29T11:55:44.829Z",
+  "status": "invalid",
+  "walletIntake": {
+    "contract": "0x6A95Cf564efc95c77981976bC274F826e7b8B2CB",
+    "wallet": "0x28bC8ef61cFd8b480CAB910be9340A1CF997Ab06",
+    "claimDigest": "4cd3401f9b87f7422f0b2cf5f8e961424bb38b2de5406fd1d89160b9e8e41676",
+    "pr": 60,
+    "commentId": 7255386331,
+    "submitted": true,
+    "retries": []
+  },
+  "blockedConsensus": false,
+  "error": "Proof verifier rejected: Isolated verifier rejected: Compiler/exporter rejected source: Isolated stage rejected input: /input/Candidate.lean:9:0: error: invalid 'import' command, it must be used in the beginning of the file\n\n",
+  "temporaryFailure": false,
+  "updatedAt": "2026-11-29T11:55:51.863Z",
+  "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46259216710"
+}
