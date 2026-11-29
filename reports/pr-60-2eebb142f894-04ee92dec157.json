@@ -55924,6 +55924,15 @@
           "outcome": "accepted"
         }
       }
+    },
+    "merge": {
+      "intent": {
+        "address": "0x3a8be4aa97375e4e38e1b351722ae45454de611e",
+        "sender": "0x06bab7179c48f0dcd1afc93c48d3d22c5a6377f2",
+        "method": "confirm_merge",
+        "argsSha256": "2eb35df004fafc29b08d1b8f6a5775e06d2884fdb8c010b4c1e89da75e5743c1",
+        "independent": false
+      }
     }
   },
   "startedAt": "2026-11-29T12:02:41.721Z",
@@ -56120,7 +56129,7 @@
     "verifier": "0x9686A4F167600c764C4af3c0c58536f9B7fB8F90",
     "signature": "0x38a2e790f234940c58a6577620e953710ef82606fbbff9508569c0c7d5a557dc174b4d3c079b1242adcbbdb631db67c9f5b8cfc5b1bd151f3877fe5e16bfa57f1b"
   },
-  "updatedAt": "2026-11-29T12:11:32.097Z",
+  "updatedAt": "2026-11-29T12:11:41.190Z",
   "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46259933885",
   "record": {
     "adjudication_finished_round": 0,
