@@ -68782,7 +68782,7 @@
     }
   },
   "startedAt": "2026-11-29T15:04:39.413Z",
-  "status": "submitted",
+  "status": "provisional",
   "walletIntake": {
     "contract": "0x6A95Cf564efc95c77981976bC274F826e7b8B2CB",
     "wallet": "0x28bC8ef61cFd8b480CAB910be9340A1CF997Ab06",
@@ -68993,15 +68993,15 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-11-29T15:09:28.934Z",
+  "updatedAt": "2026-11-29T15:09:33.808Z",
   "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46276101596",
   "record": {
-    "adjudication_finished_round": -1,
-    "adjudication_started_round": -1,
+    "adjudication_finished_round": 0,
+    "adjudication_started_round": 0,
     "challenge_reviews": [],
     "challenges": [],
     "credited_points": "0",
-    "deadline": 0,
+    "deadline": 1795965154,
     "digest": "65fbf979fa345ee90652576a330a4e557fedd4ab8b3a9cc947678696427661a4",
     "evidence": {
       "artifact_hash": "37b7525e35b00ad3a2d2fcc3eb0d09083e22c32d946bfba9102df27b805e0e14",
@@ -69057,8 +69057,20 @@
       "worker_commit": "93c7d3fce28163b281a33fcdfeab00aed06c46f4"
     },
     "round": 0,
-    "status": "submitted",
-    "verdict": null
+    "status": "provisional",
+    "verdict": {
+      "accept": true,
+      "award": "800",
+      "evidence_refs": [
+        "pr-61-00180c6d631b-4fdb7b254ada",
+        "pr-46-10e59ea1b1c0-f145d5cf6a1d",
+        "pr-60-2eebb142f894-04ee92dec157"
+      ],
+      "novelty": 3,
+      "reason": "The submission provides a fully verified formal Lean proof establishing the rigidity of the minimum-literal selector CNF representation. Building directly on the clause bounds and literal bounds from PR #46 and PR #60, it classifies the equality case, proving that any representing family of clauses meeting the 2*m*n literal lower bound consists precisely of the m*n binary resolvents (up to clause and literal permutation). The proof is complete, clean, and rigorously verified by the kernel.",
+      "reusability": 3,
+      "significance": 2
+    }
   },
   "reviewLinkHash": "0x18675c250f278e751035c54d76beee2a025db8098ac5b575e816f9689ff73467"
 }
