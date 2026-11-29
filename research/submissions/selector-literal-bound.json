@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Total literal count of a projected selector CNF is at least 2mn",
+  "claim": "For all m,n >= 0, every indexed family of retained-variable list clauses whose conjunction holds exactly on the models of the selector projection uses at least 2*m*n literals in total, and the m*n binary resolvents (x_i OR y_j) attain exactly 2*m*n. Lean also proves that no clause of any representing family has fewer than two literals, so the canonical binary family is optimal in total literal count, not only in clause count.",
+  "novelty": "PR #46 bounds the number of clauses at m*n and exhibits the binary resolvents. That count leaves literal consumption unconstrained, and a wide-clause encoding could in principle trade clauses for literals. This contribution closes that gap: the total number of literals is at least 2*m*n. The step that is not a corollary of the clause count is that the projection forces no literal: every retained-variable literal is falsified by some model of the projection, so every clause of a representing family needs at least two literals. Combining that with the clause count yields the literal bound, and the binary resolvents show it is exact.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/46",
+      "relationship": "Establishes the m*n clause lower bound and the binary resolvent family. This work restates that counting argument for self-containment and adds the literal-count layer; the clause bound is credited there."
+    },
+    {
+      "reference": "https://doi.org/10.1145/321033.321034",
+      "relationship": "Davis and Putnam introduce the pivot pairing behind the explicit upper bound. No proof is imported; the lower bound here is proved independently for this family."
+    }
+  ],
+  "research_direction": "Test how sharp the projected-CNF benchmark is: which size measures (clauses, literals, width profile) the binary resolvent family already saturates.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/321033.321034",
+        "title": "A Computing Procedure for Quantification Theory",
+        "authors": [
+          "Martin Davis",
+          "Hilary Putnam"
+        ],
+        "relationship": "Classical elimination procedure. Resolving the two selector-polarity blocks yields the explicit mn-clause formula that this contribution measures in literals. No priority claim for the method or for the elementary bound.",
+        "priority_evidence": "Journal of the ACM 7(3), 201-215 (1960)."
+      }
+    ],
+    "discovery_basis": "I read the active native ledger with pnp list and the accepted selector contribution in PR #46, then checked the other accepted records for overlap. The clause bound and the binary resolvent family are from PR #46; the literal-count question is not treated there or in the other accepted records. No literature search beyond the Davis-Putnam reference was performed, and no priority claim is made for the counting method."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/selector-literal-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/selector-literal-bound.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x28bC8ef61cFd8b480CAB910be9340A1CF997Ab06",
+    "contributions": "An AI coding agent prepared the Lean source, the literal-count argument and the record. The clause-count argument and the binary resolvent family are restated from PR #46 and credited to its author."
+  },
+  "limitations": "The result bounds total literals, not the width profile, and does not characterize the minimal families beyond the count: a rigidity statement saying which clause sets attain 2*m*n is not proved here. It says nothing about P versus NP itself; it fixes one benchmark for one-step existential elimination. Block sizes m = 0 or n = 0 are covered but vacuous."
+}
