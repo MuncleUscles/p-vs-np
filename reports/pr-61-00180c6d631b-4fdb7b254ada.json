@@ -74742,7 +74742,7 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-11-29T15:15:52.169Z",
+  "updatedAt": "2026-11-29T15:15:57.270Z",
   "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46276101596",
   "record": {
     "adjudication_finished_round": 0,
@@ -74837,5 +74837,32 @@
   "outcome": {
     "status": "credited",
     "mergeCommit": "4c9a336bda847c73ee51c57431e45bbac0452462"
+  },
+  "impact": {
+    "allocations": [],
+    "band_points": 53,
+    "budget": 160,
+    "challenge_reviews": [],
+    "challenges": [],
+    "deadline": 0,
+    "downstream": "pr-61-00180c6d631b-4fdb7b254ada",
+    "eligible": [],
+    "paid_points": "0",
+    "reason": "No verified direct dependency; the unused reserve returns to the result's contributor.",
+    "recipient_allocations": [],
+    "returned_points": "160",
+    "round": 0,
+    "route_commitments": [
+      {
+        "id": "pr-61-00180c6d631b-4fdb7b254ada",
+        "revision": 0,
+        "route_hash": "c760951a7322e95cd354084dabf373b789b2d7e73a05fc7081acba574efdb0c0"
+      }
+    ],
+    "route_commitments_hash": "d8bb62f3e2d341aa77e31d7cd063fab439ed9ca9ef3d08bea45fcb1d798e6212",
+    "route_history": [],
+    "routing_revision": 0,
+    "source_digest": "65fbf979fa345ee90652576a330a4e557fedd4ab8b3a9cc947678696427661a4",
+    "status": "settled"
   }
 }
