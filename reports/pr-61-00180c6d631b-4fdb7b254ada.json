@@ -31,7 +31,17 @@
   },
   "commentId": 7257679248,
   "commentCreatedAt": "2026-11-29T14:55:17Z",
-  "transactions": {},
+  "transactions": {
+    "register": {
+      "intent": {
+        "address": "0x3a8be4aa97375e4e38e1b351722ae45454de611e",
+        "sender": "0x9686a4f167600c764c4af3c0c58536f9b7fb8f90",
+        "method": "register",
+        "argsSha256": "38014c5a924fbfb96c97cc75f04f0fb3f1735ee50a69c334c26936039992c76c",
+        "independent": false
+      }
+    }
+  },
   "startedAt": "2026-11-29T15:04:39.413Z",
   "status": "verifying",
   "walletIntake": {
@@ -244,6 +254,6 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-11-29T15:05:35.474Z",
+  "updatedAt": "2026-11-29T15:05:45.471Z",
   "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46276101596"
 }
