@@ -54561,7 +54561,7 @@
     }
   },
   "startedAt": "2026-11-29T12:02:41.721Z",
-  "status": "submitted",
+  "status": "provisional",
   "walletIntake": {
     "contract": "0x6A95Cf564efc95c77981976bC274F826e7b8B2CB",
     "wallet": "0x28bC8ef61cFd8b480CAB910be9340A1CF997Ab06",
@@ -54754,15 +54754,15 @@
     "verifier": "0x9686A4F167600c764C4af3c0c58536f9B7fB8F90",
     "signature": "0x38a2e790f234940c58a6577620e953710ef82606fbbff9508569c0c7d5a557dc174b4d3c079b1242adcbbdb631db67c9f5b8cfc5b1bd151f3877fe5e16bfa57f1b"
   },
-  "updatedAt": "2026-11-29T12:07:12.263Z",
+  "updatedAt": "2026-11-29T12:07:16.660Z",
   "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46259933885",
   "record": {
-    "adjudication_finished_round": -1,
-    "adjudication_started_round": -1,
+    "adjudication_finished_round": 0,
+    "adjudication_started_round": 0,
     "challenge_reviews": [],
     "challenges": [],
     "credited_points": "0",
-    "deadline": 0,
+    "deadline": 1795954207,
     "digest": "65997dc6dbd38b6519f4553b97ff6ddd73df1aef74f6b323246524bc3ca03bb8",
     "evidence": {
       "artifact_hash": "d866de1e0fd66d4bd574fa64a0f3df0bcc20d35e396efacf19e7cd937b1ec014",
@@ -54818,8 +54818,19 @@
       "worker_commit": "93c7d3fce28163b281a33fcdfeab00aed06c46f4"
     },
     "round": 0,
-    "status": "submitted",
-    "verdict": null
+    "status": "provisional",
+    "verdict": {
+      "accept": true,
+      "award": "300",
+      "evidence_refs": [
+        "pr-60-2eebb142f894-04ee92dec157",
+        "pr-46-10e59ea1b1c0-f145d5cf6a1d"
+      ],
+      "novelty": 1,
+      "reason": "Accepted as a verified formal extension of the credited selector-projection benchmark in PR #46. The prior clause-count lower bound m*n and the binary resolvent family are credited to PR #46 and are restated here; that portion is not new discovery. The independent marginal contribution is the literal-count statement: every representing indexed list-CNF over the retained variables has each clause length at least 2, because the two canonical models falsify every retained literal while satisfying the projection, so total literals are at least 2*m*n, and the m*n binary clauses attain it. This is a modest but useful sharpening of the benchmark, not a resolution of P versus NP and not a major general theorem. The work is incremental, honest in attribution, and reusable for further formal size-measure comparisons, but the mathematical step is simple and close to the prior clause bound, so minimal bands are appropriate.",
+      "reusability": 1,
+      "significance": 1
+    }
   },
   "reviewLinkHash": "0xc76041abc604bbaef2fee629a4bf2a5aba5c36a7ae8d013fe9a9aa7055ca188d"
 }
