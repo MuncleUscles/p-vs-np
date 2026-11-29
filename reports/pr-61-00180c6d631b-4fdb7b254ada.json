@@ -70394,7 +70394,7 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-11-29T15:13:41.668Z",
+  "updatedAt": "2026-11-29T15:13:48.566Z",
   "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46276101596",
   "record": {
     "adjudication_finished_round": 0,
@@ -70473,5 +70473,10 @@
       "significance": 2
     }
   },
-  "reviewLinkHash": "0x18675c250f278e751035c54d76beee2a025db8098ac5b575e816f9689ff73467"
+  "reviewLinkHash": "0x18675c250f278e751035c54d76beee2a025db8098ac5b575e816f9689ff73467",
+  "finalizedCheck": {
+    "id": 141391064185,
+    "head": "00180c6d631b1c75fee021320f2e5dbc0798d6a4",
+    "receiptHash": "0xab4e470b53f2a5664aa58826e244893f548e25498c6bf19bd292b8fc6d623bfa"
+  }
 }
