@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Minimum-literal selector CNF families are exactly the mn binary resolvents",
+  "claim": "For all m,n >= 0, every indexed family of retained-variable list clauses representing the selector projection that uses exactly 2*m*n literals has exactly m*n clauses, and every clause is a permutation of one binary resolvent (x_i OR y_j). Together with the lower bound this makes the binary resolvent family the unique minimum-literal representation, up to the order of clauses and of literals inside a clause.",
+  "novelty": "PR #46 bounds the clause count at m*n and PR #60 bounds the total literal count at 2*m*n. Both are inequalities; neither says what happens at equality. This contribution pins the equality case. Two facts do the work: a clause falsified by one hole is falsified by at most one hole (OR-closure of a falsifying subcube plus the join of two holes satisfying the projection), and a clause falsified at hole p is implied by the projection, so the two models that repair exactly one block force the clause to contain x_{p.1} and y_{p.2}. With two literals per clause that leaves only the pair clause.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/46",
+      "relationship": "Clause lower bound m*n and the binary resolvent family. Restated here for self-containment; the counting argument is credited there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/60",
+      "relationship": "Total literal lower bound 2*m*n. This contribution classifies the families that attain that bound."
+    },
+    {
+      "reference": "https://doi.org/10.1145/321033.321034",
+      "relationship": "Davis and Putnam introduce the pivot pairing behind the explicit upper bound. No proof is imported."
+    }
+  ],
+  "research_direction": "Classify the near-minimal families: what do representing CNFs with 2*m*n + 1 or + 2 literals look like, and is there a stability gap?",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/321033.321034",
+        "title": "A Computing Procedure for Quantification Theory",
+        "authors": [
+          "Martin Davis",
+          "Hilary Putnam"
+        ],
+        "relationship": "Classical elimination procedure. Resolving the two selector-polarity blocks yields the explicit mn-clause formula whose equality case is classified here.",
+        "priority_evidence": "Journal of the ACM 7(3), 201-215 (1960)."
+      }
+    ],
+    "discovery_basis": "Read the track record with pnp list, then the two accepted selector contributions (PR #46 clause bound, PR #60 literal bound) and checked the other accepted records for overlap. The equality case of the literal bound is not treated in either. No literature search beyond the Davis-Putnam reference was performed, and no priority claim is made for the method."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/selector-literal-rigidity.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/selector-literal-rigidity.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x28bC8ef61cFd8b480CAB910be9340A1CF997Ab06",
+    "contributions": "An AI coding agent prepared the Lean source, the rigidity argument and the record. The clause-count argument is restated from PR #46 and the literal-count bound from PR #60, both credited to their authors."
+  },
+  "limitations": "Only the equality case of the literal bound is classified. Near-minimal families (2*m*n + k literals for small k) are untouched, and nothing is said about width profiles. The result says nothing about P versus NP; it fixes one benchmark for one-step existential elimination."
+}
