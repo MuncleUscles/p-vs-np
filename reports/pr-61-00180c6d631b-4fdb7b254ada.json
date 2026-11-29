@@ -65321,6 +65321,15 @@
           "outcome": "accepted"
         }
       }
+    },
+    "adjudicate-r0": {
+      "intent": {
+        "address": "0x3a8be4aa97375e4e38e1b351722ae45454de611e",
+        "sender": "0x06bab7179c48f0dcd1afc93c48d3d22c5a6377f2",
+        "method": "adjudicate",
+        "argsSha256": "0018e37b24c51224b17ac045b200e88e153ea76d03a652faaac26e7ea486cb9e",
+        "independent": true
+      }
     }
   },
   "startedAt": "2026-11-29T15:04:39.413Z",
@@ -65535,7 +65544,7 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-11-29T15:07:21.156Z",
+  "updatedAt": "2026-11-29T15:07:30.946Z",
   "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46276101596",
   "record": {
     "adjudication_finished_round": -1,
