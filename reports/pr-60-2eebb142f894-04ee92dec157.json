@@ -60431,7 +60431,7 @@
     "verifier": "0x9686A4F167600c764C4af3c0c58536f9B7fB8F90",
     "signature": "0x38a2e790f234940c58a6577620e953710ef82606fbbff9508569c0c7d5a557dc174b4d3c079b1242adcbbdb631db67c9f5b8cfc5b1bd151f3877fe5e16bfa57f1b"
   },
-  "updatedAt": "2026-11-29T12:13:27.776Z",
+  "updatedAt": "2026-11-29T12:13:31.949Z",
   "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46259933885",
   "record": {
     "adjudication_finished_round": 0,
@@ -60439,7 +60439,7 @@
     "award_budget": "300",
     "challenge_reviews": [],
     "challenges": [],
-    "credited_points": "240",
+    "credited_points": "300",
     "deadline": 1795954207,
     "digest": "65997dc6dbd38b6519f4553b97ff6ddd73df1aef74f6b323246524bc3ca03bb8",
     "evidence": {
@@ -60498,8 +60498,8 @@
     "impact_reserve": "60",
     "initial_paid": "240",
     "merge_commit": "4ac1a23c39d8ca0088e6f2889771d6768809ebca",
-    "reserve_returned": "0",
-    "reserve_settled": false,
+    "reserve_returned": "60",
+    "reserve_settled": true,
     "round": 0,
     "status": "credited",
     "verdict": {
