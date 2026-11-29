@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Exact CNF size of the cardinality constraint lo <= #true <= hi without auxiliary variables",
+  "claim": "For all n, lo, hi with lo <= hi, let f(a) say that the number of true variables of a : Fin n -> Bool lies in [lo, hi]. Every finite indexed family of list clauses over the n variables (arbitrary literal signs, widths, repeated literals, duplicates and tautologies) whose conjunction equals f has at least C(n, hi+1) + [lo >= 1] C(n, lo-1) clauses. When lo <= n+1 the binomial encoding attains this exactly: one clause OR_{v in A} not v for each (hi+1)-set A and one clause OR_{v not in B} v for each (lo-1)-set B. Lean proves that it represents f and that its index type has exactly that cardinality. Instances: at-most-one needs C(n,2) clauses, exactly-one C(n,2)+1, at-most-k C(n,k+1), at-least-k C(n,k-1), exactly-k C(n,k+1)+C(n,k-1). The lower bound is a direct application of the credited PR #57 subcube fooling-set theorem.",
+  "novelty": "Accepted work so far gives exact depth-2 sizes for selector projections (PR #46, #60, #61), coupled block families (PR #56, #57) and parity (PR #57). None treats cardinality constraints, which are the most common non-clausal constraints in SAT encodings. This contribution applies the PR #57 fooling-set lemma to a new family. The fooling set is every forbidden set at once: all (hi+1)-sets and all (lo-1)-sets. For two distinct forbidden sets A and B, a counting argument (|A cap B| <= hi, |A cup B| >= lo) gives a set C with A cap B within C within A cup B and lo <= |C| <= hi, so the indicator of C is a satisfying point in the subcube spanned by the indicators of A and B. It also proves the binomial encoding exact for every interval, which settles the two-sided case (exactly-k and general windows) in one statement. The at-most-k case is folklore (every prime implicate of a monotone function is essential). We did not find the two-sided count C(n,hi+1)+C(n,lo-1) stated explicitly, but make no priority claim.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/57",
+      "relationship": "Credited formal subcube fooling-set lemma for CNF size. Its exact theorem is imported and called for the lower bound; this contribution supplies a new fooling set and the matching encoding."
+    },
+    {
+      "reference": "https://doi.org/10.1017/CBO9780511852008",
+      "relationship": "Crama and Hammer, Boolean Functions: background that the irredundant prime normal form of a positive (monotone) function is unique and consists of all prime implicants. By duality this implies the one-sided at-most-k and at-least-k bounds. No specific theorem number is claimed and no text is reproduced."
+    },
+    {
+      "reference": "https://doi.org/10.1016/j.tcs.2018.09.003",
+      "relationship": "Kucera, Savicky and Vorel prove a 2n + sqrt(n) - O(1) clause lower bound for at-most-one encodings that may use auxiliary variables. That setting is different; here no auxiliary variables are allowed, and the quadratic C(n,2) bound shows what auxiliary variables buy."
+    },
+    {
+      "reference": "https://doi.org/10.1007/11564751_73",
+      "relationship": "Sinz's sequential-counter encoding gives O(nk) clauses for at-most-k with auxiliary variables, in contrast with the C(n,k+1) proved necessary here without them. Not formalized here."
+    }
+  ],
+  "research_direction": "Exact auxiliary-free CNF size of symmetric constraints, as a baseline for what auxiliary (extension) variables buy",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1017/CBO9780511852008",
+        "title": "Boolean Functions: Theory, Algorithms, and Applications",
+        "authors": [
+          "Yves Crama",
+          "Peter L. Hammer"
+        ],
+        "relationship": "Standard reference for prime implicants/implicates of positive Boolean functions. The one-sided (at-most-k, at-least-k) exact clause counts follow from that classical theory, which predates this work.",
+        "priority_evidence": "Cambridge University Press, Encyclopedia of Mathematics and its Applications 142 (2011)."
+      },
+      {
+        "reference": "https://doi.org/10.1016/j.tcs.2018.09.003",
+        "title": "A lower bound on CNF encodings of the at-most-one constraint",
+        "authors": [
+          "Petr Kucera",
+          "Petr Savicky",
+          "Vojtech Vorel"
+        ],
+        "relationship": "Studies at-most-one encodings with auxiliary variables and treats the auxiliary-free pairwise encoding as the baseline. Context for the separation stated here; no proof is imported.",
+        "priority_evidence": "Theoretical Computer Science 762 (2019), 51-73."
+      }
+    ],
+    "discovery_basis": "On 2026-11-29 I read all eight ledger records with pnp list and pnp show, and the artifacts, notes and submissions on MuncleUscles/p-vs-np:research, plus the open PR list. No record or open PR treats cardinality constraints. I checked DOI metadata for the cited works. I did not search Mathlib or other Lean libraries exhaustively and did not survey the symmetric-function minimization literature, so I make no claim to the first statement of the two-sided count or the first machine formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/cardinality-cnf-exact-size.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/cardinality-cnf-exact-size.json --lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-57-05a2520b66c9-e4ebd77f6bef",
+      "use": "The lower bound in Contribution.lower calls the first conjunct of the exact B theorem Fooling.result (the general CNF fooling-set bound) with variable type Fin n, the subtype of forbidden sets as S, indicator assignments as points, and the interval predicate as f. The statement also uses the B definitions Fooling.Lits and Fooling.Holds for clauses, and the proof supplies Fooling.Between witnesses.",
+      "importance": "B provides the injection from forbidden points to falsified clauses, which is the whole counting step of the lower bound; this contribution only supplies the new fooling set and the combinatorial witness. This is concrete proof-body use; no claim of irreplaceability or automatic impact credit is made."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x297f093E6711E07A581FD0E40C5c05580BDe4551",
+    "contributions": "An AI coding agent (Claude) chose the question, wrote the Lean source, the fooling-set construction, the binomial-encoding proof and this record, and compiled the bundle against the pinned Lean 4.36.0 / Mathlib environment as the verifier assembles it. The fooling-set lemma is imported from PR #57 and credited to its author."
+  },
+  "limitations": "Clause count only: total literal count, width profiles and the uniqueness of minimum encodings are not treated. Auxiliary variables are excluded; the O(n) and O(nk) encodings with auxiliary variables (sequential counter, commander, product) are cited as context, not formalized, and no lower bound with auxiliary variables is proved. Tightness requires lo <= n+1; for larger lo the function is constantly false and only the trivial bound is stated. The result is a classical-style depth-2 size statement about one function family and says nothing directly about P versus NP."
+}
