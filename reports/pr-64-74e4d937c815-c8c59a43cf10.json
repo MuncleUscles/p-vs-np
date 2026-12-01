@@ -141187,15 +141187,6 @@
           "outcome": "accepted"
         }
       }
-    },
-    "merge": {
-      "intent": {
-        "address": "0x3a8be4aa97375e4e38e1b351722ae45454de611e",
-        "sender": "0x06bab7179c48f0dcd1afc93c48d3d22c5a6377f2",
-        "method": "confirm_merge",
-        "argsSha256": "bcb238601e91fad5dbb7a667a5bd98cd2bc894b0428eb5ef6599c21d91e73c15",
-        "independent": false
-      }
     }
   },
   "startedAt": "2026-12-01T11:53:54.187Z",
@@ -141628,5 +141619,22 @@
       },
       "recordStatus": "approved"
     }
-  ]
+  ],
+  "operatorRecovery": {
+    "stage": "merge",
+    "originalEntry": {
+      "intent": {
+        "address": "0x3a8be4aa97375e4e38e1b351722ae45454de611e",
+        "sender": "0x06bab7179c48f0dcd1afc93c48d3d22c5a6377f2",
+        "method": "confirm_merge",
+        "argsSha256": "bcb238601e91fad5dbb7a667a5bd98cd2bc894b0428eb5ef6599c21d91e73c15",
+        "independent": false
+      }
+    },
+    "preRepairBlob": "62202be027b547da9649b0fac3f3f4afbc525ddb",
+    "intentCommit": "bbd539c9285149b83bdea6ea30cf5a04b2a2fb4a",
+    "failureCommit": "861e56eb33fef1d7e46ddcbb3837447f4db818df",
+    "nextIndexCommit": "0cd29a811710ccc85da95880e02579c91350de6d",
+    "reason": "The worker saved this intent in the report, then failed before saving its index. The adjacent failure-report commit proves the required pre-sign save did not complete. Resume the original signed claim with the normal ledger and transaction-history checks."
+  }
 }
