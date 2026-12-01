@@ -141468,9 +141468,9 @@
     "signature": "0x7fb03c9f10e94ddfb94141f60ab340d993c25855907a16d957f559a8b223aacc64209b044486330c0e865c03bf933635e577e6024ca6fd21ff1c98f7b12679631c"
   },
   "blockedConsensus": false,
-  "error": "fetch failed",
+  "error": "Ambiguous broadcast for journal stage merge. No matching call is visible yet.",
   "temporaryFailure": true,
-  "updatedAt": "2026-12-01T12:06:34.353Z",
+  "updatedAt": "2026-12-01T12:06:48.809Z",
   "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46640191303",
   "record": {
     "adjudication_finished_round": 0,
@@ -141579,6 +141579,17 @@
       "at": "2026-12-01T12:04:48.472Z",
       "finalizedCheck": {
         "id": 142625065525,
+        "head": "74e4d937c815892299963de6d49249c089a51ec6",
+        "receiptHash": "0x5f0a0559d2363857c12ef357cf193e9a8d6f39c38ac0de20b68f3fc2f447a5e7"
+      },
+      "recordStatus": "approved"
+    },
+    {
+      "stage": "post-finalization",
+      "message": "Ambiguous broadcast for journal stage merge. No matching call is visible yet.",
+      "at": "2026-12-01T12:06:48.809Z",
+      "finalizedCheck": {
+        "id": 142626273582,
         "head": "74e4d937c815892299963de6d49249c089a51ec6",
         "receiptHash": "0x5f0a0559d2363857c12ef357cf193e9a8d6f39c38ac0de20b68f3fc2f447a5e7"
       },
