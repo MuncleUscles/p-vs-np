@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Parity: every retained-variable CNF has (n+1)·2^n literals, while a width-3 Tseitin chain with 4n+3 clauses projects exactly onto it",
+  "claim": "Let par be pr-57's parity of n+1 Boolean variables and t a target bit. ParityTseitin.result proves: (1) there is a list-CNF over the n+1 retained variables x_j and n+1 auxiliary variables u_j (type Var n) with exactly 4n+3 clauses, each of width at most 3, whose existential projection onto x is exactly par x = t; the witness is the explicit Tseitin chain tseitin n t (unit u_0 = t, the two binaries u_n <-> x_n, and for each j < n the four width-3 clauses of u_j = x_j xor u_{j+1}), and the projection proof identifies u_j with the suffix parity x_j xor ... xor x_n; (2) every list-CNF over the retained variables alone (any finite index type, signs, duplicates, tautologies) pointwise equivalent to par x = t has at least 2^n clauses (pr-57's parity_cnf, used in the proof), total literal count at least (n+1)·2^n, and every non-tautological clause of it has width at least n+1 (mentions every variable); (3) pr-57's canonical CNF of 2^n excluded points attains (n+1)·2^n literals exactly. So the minimum retained-variable literal count of parity is exactly (n+1)·2^n, versus 4n+3 clauses (12n+5 literal occurrences) once n+1 auxiliary variables are allowed.",
+  "novelty": "pr-57 proves the 2^n clause bound for parity and its tightness, but gives no width or literal-count statement and no auxiliary-variable encoding. Our pending coupled-selector submission (PR #64) and note pr-56 treat the OR-of-ANDs block function, not parity. This bundle adds the full-width lemma for non-tautological implicates of parity (handling tautologies explicitly), the exact (n+1)·2^n literal minimum, and a formal Tseitin chain with an exact existential-projection proof, giving the parity instance of the auxiliary-versus-retained separation studied on this track. The Tseitin encoding and the full-width property of parity implicates are classical; no discovery priority is claimed for them.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-57-05a2520b66c9-e4ebd77f6bef (subcube fooling sets; parity_cnf, parity_cnf_tight), by @instasamer",
+      "relationship": "Imported formal dependency: the third conjunct of Fooling.result gives the 2^n clause count (applied to the non-tautological subfamily in literal_lb) and the canonical CNF; Lits, Holds, par, par_flip, pt and exclude are its definitions."
+    },
+    {
+      "reference": "Accepted nonformal note pr-56-1e4ef3479f67-76f2f0f1595c (auxiliary-variable projections vs retained-variable CNFs), by @Amarudinn",
+      "relationship": "Framework of the separation (existential projection vs pointwise-equivalent retained CNF); not a formal dependency."
+    },
+    {
+      "reference": "G. S. Tseitin, On the complexity of derivation in propositional calculus (1968)",
+      "relationship": "Classical source of the auxiliary-variable (Tseitin) encoding of XOR chains; re-done here in the track's list-CNF semantics."
+    },
+    {
+      "reference": "S. Jukna, Boolean Function Complexity (Springer, 2012): every CNF for parity needs 2^(n-1) clauses of full width",
+      "relationship": "Classical statement of the full-width/literal-count fact formalized in part (2)."
+    },
+    {
+      "reference": "Lean 4 core Std.Sat (AIG to CNF Tseitin transform, toCNF_equisat)",
+      "relationship": "Independent verified Tseitin transform for AIGs, cited as prior art; not imported or copied."
+    }
+  ],
+  "research_direction": "Exact formal CNF size measures and auxiliary-variable separations for explicit families.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/57",
+        "title": "Subcube fooling sets for CNF and DNF size, with tight parity and block-family instances",
+        "authors": [
+          "instasamer (pr-57)"
+        ],
+        "relationship": "Supplies the parity clause lower bound and canonical CNF used here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/56",
+        "title": "Exact exponential separation between auxiliary-variable projections and retained-variable CNFs",
+        "authors": [
+          "Amarudinn (pr-56)"
+        ],
+        "relationship": "Supplies the separation framework: existential projection versus pointwise-equivalent retained-variable CNF.",
+        "priority_evidence": "Credited note on the P vs NP ledger."
+      }
+    ],
+    "discovery_basis": "On 2026-12-01 the P vs NP ledger (pnp list), all PRs on MuncleUscles/p-vs-np (open #58, #62, #63), and public Lean work (Lean core Std.Sat, joshua.plus proof complexity) were read. No credited or open contribution gives the parity literal count, the full-width lemma, or a formal parity Tseitin projection in this track's semantics."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parity-tseitin-literal-separation.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/parity-tseitin-literal-separation.json --lean (dependency pr-57 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-57-05a2520b66c9-e4ebd77f6bef",
+      "use": "Fooling.result.2.2.1 (parity_cnf) is applied in literal_lb to the non-tautological subfamily of an arbitrary parity CNF and restated in result; Fooling.result.2.2.1 (parity_cnf_tight) supplies the canonical CNF whose literal count is computed.",
+      "importance": "Essential: the 2^n clause count and the canonical CNF are pr-57's, not re-proved."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. Parity definitions, the clause bound and the canonical CNF are pr-57's (@instasamer). The separation framework is from note pr-56 (@Amarudinn). The Tseitin encoding is classical (Tseitin 1968). No third-party code was copied. Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "Compares list-CNF sizes under pointwise equivalence (retained side) and exact existential projection (auxiliary side). The auxiliary encoding uses 4n+3 clauses for simplicity (a unit and a 2-clause equivalence that could be folded away); it is not claimed optimal, and no lower bound for auxiliary-variable encodings is proved. No resolution or proof-system lower bound and no P-versus-NP consequence. Tautological clauses are allowed in the lower bound but carry no width guarantee."
+}
