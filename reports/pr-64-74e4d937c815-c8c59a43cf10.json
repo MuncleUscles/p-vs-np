@@ -131186,7 +131186,8 @@
         "method": "adjudicate",
         "argsSha256": "2853ad4f377d9892b38f6d554d858a36a02a5c777a9e087d625826094eea1eb7",
         "independent": true
-      }
+      },
+      "hash": "0xc4baa8388a9d065f3df543661176b874ddadf3ebd575908ca8b89b23817c0096"
     }
   },
   "startedAt": "2026-12-01T11:53:54.187Z",
@@ -131461,7 +131462,7 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-12-01T11:57:24.568Z",
+  "updatedAt": "2026-12-01T11:57:32.144Z",
   "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46640191303",
   "record": {
     "adjudication_finished_round": -1,
