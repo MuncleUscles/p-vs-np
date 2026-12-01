@@ -149676,7 +149676,8 @@
         "method": "review_impact",
         "argsSha256": "6f6f22597782448f0512ae1a5352d120185624a48b2d3e56a103457ebc43d4bf",
         "independent": true
-      }
+      },
+      "hash": "0x7a9bbd56e2935e1ce12d6e251c9a8851a865d811b494f957eef42af8ab2d293d"
     }
   },
   "startedAt": "2026-12-01T16:35:19.814Z",
@@ -150063,9 +150064,9 @@
     "signature": "0x66288e731a3142da5ee49ead668ec25bcf717f8e947c72ff6b2b7ea4d0e33c8407b2e5f004e04b4e892292e5e1f0c8b505e27f953738f9f1849ef3937a86ba101c"
   },
   "blockedConsensus": false,
-  "error": "fetch failed",
+  "error": "GitHub 500",
   "temporaryFailure": true,
-  "updatedAt": "2026-12-01T16:47:33.807Z",
+  "updatedAt": "2026-12-01T16:47:54.021Z",
   "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46691831360",
   "record": {
     "adjudication_finished_round": 0,
@@ -150175,5 +150176,18 @@
   "outcome": {
     "status": "credited",
     "mergeCommit": "47d1d4051721c1a5b1d843299ae6fd7cb568e4af"
-  }
+  },
+  "operationalErrors": [
+    {
+      "stage": "post-finalization",
+      "message": "GitHub 500",
+      "at": "2026-12-01T16:47:54.021Z",
+      "finalizedCheck": {
+        "id": 142812821453,
+        "head": "053e37c928ba298825ccdb77c7cac0298f333c3d",
+        "receiptHash": "0x06bd513f81b0637d587157ccd1cca543dccc74af9d5e0e4f3af2bfdef60a1093"
+      },
+      "recordStatus": "credited"
+    }
+  ]
 }
