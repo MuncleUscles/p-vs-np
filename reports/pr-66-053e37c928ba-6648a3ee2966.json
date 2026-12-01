@@ -146675,7 +146675,7 @@
     }
   },
   "startedAt": "2026-12-01T16:35:19.814Z",
-  "status": "submitted",
+  "status": "provisional",
   "walletIntake": {
     "contract": "0x6A95Cf564efc95c77981976bC274F826e7b8B2CB",
     "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
@@ -147060,15 +147060,15 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-12-01T16:41:14.131Z",
+  "updatedAt": "2026-12-01T16:41:20.113Z",
   "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46691831360",
   "record": {
-    "adjudication_finished_round": -1,
-    "adjudication_started_round": -1,
+    "adjudication_finished_round": 0,
+    "adjudication_started_round": 0,
     "challenge_reviews": [],
     "challenges": [],
     "credited_points": "0",
-    "deadline": 0,
+    "deadline": 1796143456,
     "digest": "dfb380e23376445a480e49128c9f0e6bbd198677074f105eceedfdee13e88125",
     "evidence": {
       "artifact_hash": "87005e1a676189961e09dad2e02bf9aec15e028f498221390f5a6b87ebb1c50c",
@@ -147140,8 +147140,19 @@
       "worker_commit": "93c7d3fce28163b281a33fcdfeab00aed06c46f4"
     },
     "round": 0,
-    "status": "submitted",
-    "verdict": null
+    "status": "provisional",
+    "verdict": {
+      "accept": true,
+      "award": "600",
+      "evidence_refs": [
+        "pr-57-05a2520b66c9-e4ebd77f6bef",
+        "pr-66-053e37c928ba-6648a3ee2966"
+      ],
+      "novelty": 2,
+      "reason": "The submission formally verifies the exact literal count lower bound ((n + 1) * 2^n) and full-width property for any retained-variable CNF representing parity, and provides an explicit width-3 Tseitin chain existential projection using 4n + 3 clauses. This successfully builds upon the accepted pr-57 parity clause bounds, yielding a clean and rigorous auxiliary-variable versus retained-variable CNF size separation.",
+      "reusability": 2,
+      "significance": 2
+    }
   },
   "reviewLinkHash": "0xbe72ff286165c0c4646110c44e983736ddb6c3b3e2ecf6fdebb30fe51e077e5f"
 }
