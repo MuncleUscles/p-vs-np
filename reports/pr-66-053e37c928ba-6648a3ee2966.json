@@ -148046,7 +148046,8 @@
         "method": "confirm_merge",
         "argsSha256": "e7a48821bc78a1b73fd8669d31f536c205ca04d4f1dc52a92c051a0c35c4d7d8",
         "independent": false
-      }
+      },
+      "hash": "0x6e6baa1baa38e54f5260504a14cabfd455b485b9819e5759f7f82db8cd6e8f35"
     }
   },
   "startedAt": "2026-12-01T16:35:19.814Z",
@@ -148435,7 +148436,7 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-12-01T16:46:21.385Z",
+  "updatedAt": "2026-12-01T16:46:29.486Z",
   "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46691831360",
   "record": {
     "adjudication_finished_round": 0,
