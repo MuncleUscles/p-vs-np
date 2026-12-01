@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Exact projection and width-3 Tseitin compression of the coupled-selector CNF, with exponential separation from retained-variable size",
+  "claim": "Let k ≥ 0 and m : Fin k → Nat be block sizes, with retained variables x_{r,i} (the type BVar m of credited pr-57) and k auxiliary selectors z_r. Let Phi be the (1 + ∑ m_r)-clause list-CNF consisting of the coupling clause (z_1 ∨ … ∨ z_k) and the binaries (¬z_r ∨ x_{r,i}). (1) Existentially eliminating the selectors from Phi yields exactly F(x) = OR_r AND_i x_{r,i} (empty AND is true). (2) For k ≥ 2, splitting the coupling clause with k−2 Tseitin variables as in credited note pr-56 produces a width-≤3 list-CNF with exactly (k−1) + ∑ m_r clauses that has the same existential projection. (3) Any list-CNF over the retained variables alone that is pointwise equivalent to F has at least ∏ m_r clauses; this is not re-proved, but obtained by applying the fourth conjunct of credited Fooling.result (pr-57, blocks_cnf). In particular, when every m_r = 2 and k ≥ 2, the Tseitin encoding has 3k−1 clauses while every retained-variable CNF needs at least 2^k clauses.",
+  "novelty": "Credited note pr-56 argued these projection and compression facts informally and left them unformalized. Credited pr-57 already formalizes the retained-variable product lower bound (blocks_cnf) and must not be restated as a new discovery; it is used here as a formal dependency. The marginal formal work is the exact projection of Phi, the explicit width-3 Tseitin family of size (k−1)+∑ m_r, and the resulting size comparison. No P-versus-NP claim is made.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-57-05a2520b66c9-e4ebd77f6bef (subcube fooling sets, including blocks_cnf)",
+      "relationship": "Imported formal dependency. The fourth conjunct of Fooling.result supplies the ∏ m_r retained-variable lower bound, which is applied, not re-proved."
+    },
+    {
+      "reference": "Accepted nonformal note pr-56-1e4ef3479f67-76f2f0f1595c (coupled-selector CNF separation)",
+      "relationship": "Informal source of the projection and Tseitin-compression arguments formalized here. Not a formal dependency (notes are ineligible for proof reuse)."
+    },
+    {
+      "reference": "Accepted track contribution pr-46-10e59ea1b1c0-f145d5cf6a1d (single-selector mn clause bound)",
+      "relationship": "Historical starting point flagged in pr-56. Not imported: the k=2 retained bound already follows from pr-57, and the new work is the auxiliary encoding, not a restatement of the mn bound."
+    },
+    {
+      "reference": "Tseitin (1968/1983); Cook–Reckhow (1979)",
+      "relationship": "Classical extension-variable compression. No discovery credit is claimed for Tseitin encodings in general, only for the formal integration with this track's list-CNF semantics and the credited block-family bound."
+    }
+  ],
+  "research_direction": "Reusable list-CNF projection and auxiliary-variable compression bounds, as formal infrastructure for later proof-complexity work.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/blob/research/research/notes/coupled-selector-cnf-separation.md",
+        "title": "Exact Exponential Separation Between Auxiliary-Variable Projections and Retained-Variable CNFs for Coupled Selector Families",
+        "authors": [
+          "pr-56 track contributors"
+        ],
+        "relationship": "Claims 1 and 3 of this credited note are the informal statements formalized here. Claim 2 is already formal in pr-57 and is reused, not re-proved.",
+        "priority_evidence": "Credited on the P vs NP ledger as a nonformal note (pr-56-1e4ef3479f67-76f2f0f1595c)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/57",
+        "title": "Subcube fooling sets for CNF and DNF size, with tight parity and block-family instances",
+        "authors": [
+          "pr-57 track contributors"
+        ],
+        "relationship": "Formal dependency supplying the retained-variable product bound.",
+        "priority_evidence": "Credited formal result pr-57-05a2520b66c9-e4ebd77f6bef, bundle 79f832c3f46eb5a079838a4e42401817d8cea8a4352788d09789d80b8d1d4b7e."
+      }
+    ],
+    "discovery_basis": "On 2026-11-30 the public P vs NP ledger, open PRs, and research-branch notes were read in full. pr-56 is a credited note whose projection and Tseitin claims were still unformalized; pr-57 already contains the product lower bound. Open PRs #58, #62 and #63 concern different statements and were not used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/coupled-selector-projection-compression.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/coupled-selector-projection-compression.json --lean (pinned Lean 4.36.0 / Mathlib fc4f59e; formal dependency pr-57 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-57-05a2520b66c9-e4ebd77f6bef",
+      "use": "The fourth conjunct of Fooling.result (blocks_cnf) is applied in retained_lb and two_pow_lb to obtain the ∏ m_r (and 2^k) retained-variable lower bounds that complete the size comparison.",
+      "importance": "Essential: the separation's lower bound is pr-57's, not a new proof."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot, acting for the signing wallet. The informal arguments being formalized are those of credited note pr-56; the retained-variable lower bound is credited to pr-57. No third-party source was copied. Official isolated pnp check --lean status is recorded after the check in this draft directory."
+  },
+  "limitations": "This formalizes exact existential projection and a width-≤3 auxiliary encoding, and compares clause counts under pointwise Boolean equivalence. It does not prove a general resolution or Extended Resolution lower bound, and it makes no P-versus-NP claim. The product lower bound over retained variables is pr-57's, not a new theorem. For k ≥ 2 the constructed Tseitin CNF has (k−1)+∑ m_r clauses (hence 3k−1 when every m_r = 2). Credited note pr-56 states the same (k−1)+M construction but its comparison bullet writes 3k−2 and 7k−6 literal occurrences when m_r = 2; those two numerals are off by one clause / three literals relative to the construction, and this formalization follows the construction. The encoding is for list-CNF; allowing non-CNF representations changes the question."
+}
