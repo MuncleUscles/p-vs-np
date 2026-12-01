@@ -141190,7 +141190,7 @@
     }
   },
   "startedAt": "2026-12-01T11:53:54.187Z",
-  "status": "provisional",
+  "status": "approved",
   "walletIntake": {
     "contract": "0x6A95Cf564efc95c77981976bC274F826e7b8B2CB",
     "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
@@ -141461,7 +141461,7 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-12-01T12:03:44.361Z",
+  "updatedAt": "2026-12-01T12:03:51.748Z",
   "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46640191303",
   "record": {
     "adjudication_finished_round": 0,
@@ -141541,7 +141541,7 @@
       "worker_commit": "93c7d3fce28163b281a33fcdfeab00aed06c46f4"
     },
     "round": 0,
-    "status": "provisional",
+    "status": "approved",
     "verdict": {
       "accept": true,
       "award": "300",
