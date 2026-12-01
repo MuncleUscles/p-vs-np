@@ -44,9 +44,9 @@
       ],
       "report": "reports/pr-64-74e4d937c815-c8c59a43cf10.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46678633017",
-      "updatedAt": "2026-12-01T15:38:11.046Z",
+      "updatedAt": "2026-12-01T15:38:18.853Z",
       "commentId": 7310204068,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-63-e83485b548bb-fdd4ba67b870",
