@@ -11,7 +11,7 @@ Use Node 22.22+, Python 3.12 or newer, and Git. CI uses Python 3.12; local forma
 ```sh
 git clone --branch main https://github.com/MuncleUscles/p-vs-np.git pnp-config
 git clone --no-checkout https://github.com/MuncleUscles/pnp.fun.git open-math-tools
-git -C open-math-tools checkout 93c7d3fce28163b281a33fcdfeab00aed06c46f4
+git -C open-math-tools checkout 5bbf418abc6343d2d5e199da8e0fdc97f1d46a81
 npm --prefix open-math-tools ci --ignore-scripts
 export OPEN_MATH_VERIFIER_DIR="$(pwd)/open-math-tools"
 export OPEN_MATH_PROBLEM_DIR="$(pwd)/pnp-config"
@@ -147,7 +147,7 @@ Read `docs/OPEN-RESEARCH-REVIEW.md` in the pinned protocol checkout for the revi
 
 The federation pilot starts a fresh Studio test ledger at zero; previous test points are not migrated. Research files and earlier receipts remain in Git history. Registration of outside work earns zero points. Native attribution cases can redistribute an accepted result’s fixed author pool among its declared source contributors, retain unclaimed outside-author credit, and approve separate routes for future impact. Corrections do not mint an additional budget. The dashboard ranks current attributed points by numeric GitHub account, with verified on-chain usernames. Historical original-award counters are separate.
 
-For exact source evidence, wallet claims, allocation challenges and pilot limits, read [the federation guide](https://github.com/MuncleUscles/pnp.fun/blob/93c7d3fce28163b281a33fcdfeab00aed06c46f4/docs/RESEARCH-FEDERATION.md). Source admission is currently a reviewed main-only operator workflow; contributors can request native attribution and author claims with their own keys. Attribution cases currently require upstream URLs already declared by the target; newly discovered omitted sources are not yet supported. No source registry entry, upstream CI badge or local fixture is a native acceptance or a claim that P vs NP is solved.
+For exact source evidence, wallet claims, allocation challenges and pilot limits, read [the federation guide](https://github.com/MuncleUscles/pnp.fun/blob/5bbf418abc6343d2d5e199da8e0fdc97f1d46a81/docs/RESEARCH-FEDERATION.md). Source admission is currently a reviewed main-only operator workflow; contributors can request native attribution and author claims with their own keys. Attribution cases currently require upstream URLs already declared by the target; newly discovered omitted sources are not yet supported. No source registry entry, upstream CI badge or local fixture is a native acceptance or a claim that P vs NP is solved.
 
 ## Sending your own Studio transactions
 
