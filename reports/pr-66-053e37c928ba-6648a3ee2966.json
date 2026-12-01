@@ -213283,7 +213283,7 @@
   "blockedConsensus": false,
   "error": "GitHub 500",
   "temporaryFailure": true,
-  "updatedAt": "2026-12-01T16:53:50.722Z",
+  "updatedAt": "2026-12-01T16:53:58.038Z",
   "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46691831360",
   "record": {
     "adjudication_finished_round": 0,
@@ -213291,7 +213291,7 @@
     "award_budget": "600",
     "challenge_reviews": [],
     "challenges": [],
-    "credited_points": "480",
+    "credited_points": "560",
     "deadline": 1796143456,
     "digest": "dfb380e23376445a480e49128c9f0e6bbd198677074f105eceedfdee13e88125",
     "evidence": {
@@ -213366,8 +213366,8 @@
     "impact_reserve": "120",
     "initial_paid": "480",
     "merge_commit": "47d1d4051721c1a5b1d843299ae6fd7cb568e4af",
-    "reserve_returned": "0",
-    "reserve_settled": false,
+    "reserve_returned": "80",
+    "reserve_settled": true,
     "round": 0,
     "status": "credited",
     "verdict": {
@@ -213498,9 +213498,17 @@
       "pr-66-053e37c928ba-6648a3ee2966",
       "pr-57-05a2520b66c9-e4ebd77f6bef"
     ],
-    "paid_points": "0",
+    "paid_points": "40",
     "reason": "Award one band, paying 40 points from the existing 120-point reserve. The reused lower bound and canonical witness support a genuine extension, but the downstream full-width argument and Tseitin projection are separately proved. No evidence establishes artificial splitting or circular attribution; repeated uses of the same artifact are counted once, and unused portions receive no credit. Return the remaining 80 reserve points to the downstream contributor; the 480-point upfront payout and fixed 600-point total remain unchanged, with no recursive propagation.",
-    "returned_points": "0",
+    "recipient_allocations": [
+      {
+        "id": "pr-57-05a2520b66c9-e4ebd77f6bef",
+        "points": "40",
+        "subject": "contributor",
+        "wallet": "0x10Ed833630413e6cC0000D3C5573C9a9C57B5b7e"
+      }
+    ],
+    "returned_points": "80",
     "round": 0,
     "route_commitments": [
       {
@@ -213518,6 +213526,6 @@
     "route_history": [],
     "routing_revision": 0,
     "source_digest": "dfb380e23376445a480e49128c9f0e6bbd198677074f105eceedfdee13e88125",
-    "status": "provisional"
+    "status": "settled"
   }
 }
