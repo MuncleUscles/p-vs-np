@@ -141470,7 +141470,7 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-12-01T12:04:43.373Z",
+  "updatedAt": "2026-12-01T12:04:48.472Z",
   "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46640191303",
   "record": {
     "adjudication_finished_round": 0,
@@ -141571,5 +141571,18 @@
     "head": "74e4d937c815892299963de6d49249c089a51ec6",
     "receiptHash": "0x5f0a0559d2363857c12ef357cf193e9a8d6f39c38ac0de20b68f3fc2f447a5e7"
   },
-  "mergeCommit": "339a43ad312ccdeb66899c4aca7f445b3d4b3b57"
+  "mergeCommit": "339a43ad312ccdeb66899c4aca7f445b3d4b3b57",
+  "operationalErrors": [
+    {
+      "stage": "post-finalization",
+      "message": "fetch failed",
+      "at": "2026-12-01T12:04:48.472Z",
+      "finalizedCheck": {
+        "id": 142625065525,
+        "head": "74e4d937c815892299963de6d49249c089a51ec6",
+        "receiptHash": "0x5f0a0559d2363857c12ef357cf193e9a8d6f39c38ac0de20b68f3fc2f447a5e7"
+      },
+      "recordStatus": "approved"
+    }
+  ]
 }
