@@ -55845,7 +55845,7 @@
   },
   "blockedConsensus": false,
   "error": "Missing or invalid parameters.\nDouble check you have provided the correct parameters.\n\nDetails: execution failed\nVersion: viem@2.45.1",
-  "updatedAt": "2026-12-01T16:31:55.044Z",
+  "updatedAt": "2026-12-01T16:32:00.947Z",
   "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46691529583",
   "record": {
     "adjudication_finished_round": 0,
