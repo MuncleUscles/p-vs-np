@@ -15,15 +15,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact projection and width-3 Tseitin compression of the coupled-selector CNF, with exponential separation from retained-variable size",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "240",
+      "awardBudget": "300",
+      "initialPaid": "240",
+      "impactReserve": "60",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-57-05a2520b66c9-e4ebd77f6bef"
       ],
       "report": "reports/pr-64-74e4d937c815-c8c59a43cf10.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46678633017",
-      "updatedAt": "2026-12-01T15:28:50.448Z",
+      "updatedAt": "2026-12-01T15:28:57.311Z",
       "commentId": 7310204068,
       "needsResume": true
     },
