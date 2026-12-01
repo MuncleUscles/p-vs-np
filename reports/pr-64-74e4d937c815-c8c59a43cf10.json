@@ -139824,7 +139824,7 @@
     }
   },
   "startedAt": "2026-12-01T11:53:54.187Z",
-  "status": "submitted",
+  "status": "provisional",
   "walletIntake": {
     "contract": "0x6A95Cf564efc95c77981976bC274F826e7b8B2CB",
     "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
@@ -140095,15 +140095,15 @@
   "blockedConsensus": false,
   "error": "fetch failed",
   "temporaryFailure": true,
-  "updatedAt": "2026-12-01T12:00:37.464Z",
+  "updatedAt": "2026-12-01T12:00:44.356Z",
   "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46640191303",
   "record": {
-    "adjudication_finished_round": -1,
-    "adjudication_started_round": -1,
+    "adjudication_finished_round": 0,
+    "adjudication_started_round": 0,
     "challenge_reviews": [],
     "challenges": [],
     "credited_points": "0",
-    "deadline": 0,
+    "deadline": 1796126550,
     "digest": "f7be9be155298c8607f8ddd8ca75008b476653e17ef1a34463a16ddc6c15ec98",
     "evidence": {
       "artifact_hash": "95654646d99a16ae1eaed944ea498ee178ffca319d31dfa081739e38a76e7a95",
@@ -140175,8 +140175,20 @@
       "worker_commit": "93c7d3fce28163b281a33fcdfeab00aed06c46f4"
     },
     "round": 0,
-    "status": "submitted",
-    "verdict": null
+    "status": "provisional",
+    "verdict": {
+      "accept": true,
+      "award": "300",
+      "evidence_refs": [
+        "pr-64-74e4d937c815-c8c59a43cf10",
+        "pr-57-05a2520b66c9-e4ebd77f6bef",
+        "pr-56-1e4ef3479f67-76f2f0f1595c"
+      ],
+      "novelty": 1,
+      "reason": "This is a verified formalization of claims that the credited note pr-56 had argued only informally. The marginal work is small and the claim overstates what the formal statement proves.\n\nWhat the formal statement actually proves:\n(a) For every k and block sizes m, the existential projection of Phi (the coupling clause plus the binaries ¬z_r ∨ x_{r,i}) onto the retained variables is exactly F = OR_r AND_i x_{r,i}. This is a genuine, modest, reusable lemma in the list-CNF semantics, and it is the main new contribution.\n(b) The index type TseitinIdx has cardinality (k-1)+Σ m_r, and 3k-1 when every m_r = 2. This is only a count of an index type. The statement does not connect it to the clause list or to projection equivalence.\n(c) The retained-variable lower bounds Π m_r and 2^k. These are direct applications of the fourth conjunct of pr-57's Fooling.result. The proof does use it in the body, but the discovery belongs to pr-57. This earns only integration credit.\n\nWhere the claim outruns the evidence:\nThe submission's claim (2) says the width-≤3 Tseitin splitting has the same existential projection. The exported theorem leaves out both the width bound and the Tseitin projection equivalence. The Lean source comment says so, citing a statement-size budget. The lemmas projection_tseitin_of and tseitin_width appear in the source but are not in the verified statement. Credit therefore covers only the stated theorem, not the compression-correctness claim. The 'exponential separation' is only a comparison of an index-type size against a lower bound. Together with the unexported correctness, this makes it weaker than advertised.\n\nOther points:\n- The disclosure of the pr-56 numeral discrepancy (3k-1 versus 3k-2) is honest and useful.\n- Tseitin encoding is classical and earns no discovery credit.\n- The work makes no P versus NP claim.\n- The dependency on pr-57 is declared and used in the proof body, with correct attribution.\n- Scores are kept at the minimum positive band.",
+      "reusability": 1,
+      "significance": 1
+    }
   },
   "reviewLinkHash": "0xc4baa8388a9d065f3df543661176b874ddadf3ebd575908ca8b89b23817c0096"
 }
