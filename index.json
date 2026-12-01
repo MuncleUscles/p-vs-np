@@ -22,13 +22,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-64-74e4d937c815-c8c59a43cf10",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-57-05a2520b66c9-e4ebd77f6bef",
+            "points": "20",
+            "reason": "The downstream proof directly applies the earlier artifact's fourth conjunct in retained_lb to obtain the product clause lower bound, then specializes it in two_pow_lb to obtain 2^k. This supplies the lower-bound side of the downstream size comparison without reproving it, constituting useful mathematical reuse rather than citation alone. The bound is classical and replaceable by a standard subcube argument, so this merits modest infrastructure impact, not discovery credit or a higher band."
+          }
+        ],
+        "reason": "Award one band (20 points) from the existing 60-point reserve; return the remaining 40 points to the downstream contributor, leaving the upfront payout unchanged. The reused lower bound supports a comparison alongside the downstream projection work, but its restatement and specialization do not constitute separate impacts. The evidence does not establish unusually strong impact or justify additional bands; no circular attribution or artificial splitting is demonstrated."
+      },
       "dependencies": [
         "pr-57-05a2520b66c9-e4ebd77f6bef"
       ],
       "report": "reports/pr-64-74e4d937c815-c8c59a43cf10.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46678633017",
-      "updatedAt": "2026-12-01T15:30:22.507Z",
+      "updatedAt": "2026-12-01T15:30:30.492Z",
       "commentId": 7310204068,
       "needsResume": true
     },
