@@ -1,0 +1,39 @@
+{
+  "network": "GenLayer Studio",
+  "chainId": 61999,
+  "address": "0x3A8Be4AA97375e4E38E1b351722aE45454DE611e",
+  "upgradeTransaction": "0xe723659e08c047958f86c34df68aa6d5a52a5455413513940a86ab95d96f9332",
+  "previousUpgradeTransaction": "0x97851d20464dec060c96db3e277b294589fad43274657a26a2b5a75e8b28fe40",
+  "previousSourceSha256": "a627fe9393a1e3bd5fd2f46f19d31ff95a23396ebeaddb75bfb911ce72429581",
+  "sourceSha256": "72ac6786257630b89a23fd35221bca2a0460d84db44870f312c3d7192c7ddef1",
+  "sourcePatch": "reserve-settlement-source.patch",
+  "workerRepository": "MuncleUscles/pnp.fun",
+  "workerCommit": "63563af24ed371e72182c292864ab801291e8b56",
+  "status": "finalized",
+  "verifiedAt": "2026-12-02T19:16:12.966Z",
+  "preUpgradeReadback": {
+    "sha256": "ab7197fb7796efd5418bf08af0f25fcfa0e42bc89ec9e5e6eecaa536c556596d",
+    "contributions": 15,
+    "wallets": 7,
+    "issuedPoints": "5560",
+    "reservedPoints": "140",
+    "awardBudgets": "5700"
+  },
+  "storageVerification": {
+    "method": "Compared the accepted and finalized storage maps in the archived pre-execution snapshots of the adjacent calls. The earlier settlement reverted. The later registration for PR 76 executed after the upgrade. Decoded the length-prefixed code slot and compared all other key/value entries byte for byte. Hashes use SHA-256 over sorted, compact JSON.",
+    "previousCall": "0xf0a9a6d4af1eafe988a7ce6ed28ece900fe324625c304452de997a360e694123",
+    "nextCall": "0xc67191b4ec115f415f2736879c796b814ecea304a13abce2d91efada98a41cee",
+    "codeSlotBase64": "4a4jQSeS32tqmPt8mDlwH7iwK2/H7QIoEPeDRklGhec=",
+    "contractBalance": 0,
+    "trees": {
+      "accepted": {
+        "preservedDataSlots": 396,
+        "sha256": "2582374024a69f5364ced2937f3486aae1fff24d827d5975f2a5985619161c62"
+      },
+      "finalized": {
+        "preservedDataSlots": 396,
+        "sha256": "2582374024a69f5364ced2937f3486aae1fff24d827d5975f2a5985619161c62"
+      }
+    }
+  }
+}
