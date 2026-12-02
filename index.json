@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Width 2: auxiliary variables never help (median closure), so parity needs width 3 and pr-66's Tseitin chain is width-optimal",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -24,7 +24,7 @@
       ],
       "report": "reports/pr-75-442ee2c0f0b9-dba6112175d0.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46939574150",
-      "updatedAt": "2026-12-02T18:37:30.686Z",
+      "updatedAt": "2026-12-02T18:37:36.594Z",
       "commentId": 7354485862,
       "needsResume": true
     },
