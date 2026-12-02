@@ -1,0 +1,77 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Resolution width lower bounds for Tseitin formulas from boundary expansion, with a k² bound on complete graphs",
+  "claim": "TseitinWidth.result proves five things over pr-57's list-CNF semantics (Lits, Holds). (1) Resolution with weakening, Res Ax w C (an inductive derivation from axioms Ax in which every derived clause has at most w literals; axioms may be wider), is sound: every derived clause holds under every assignment satisfying all axioms. (2) Graphs are given by injective incidence lists nb v : Fin (dg v + 1) → E with every edge on at most two lists; Ok says the pr-57 par of the incident edge values equals the charge χ v. The Tseitin CNF TAx (at each vertex, pr-57's canonical parity CNF exclude (pt (!χ v) s) renamed onto the incident edges) holds under α exactly when every vertex constraint holds; both directions apply pr-57's Fooling.result. (3) Ben-Sasson–Wigderson width bound, general form: for any axiom set in which every axiom is implied by a single vertex constraint (in particular TAx, every charge), if every nonempty vertex set of size < k has a boundary edge and every vertex set of size in [k, 2k) has more than w boundary edges, there is no refutation Res Ax w []. Proof: the invariant 'implied by the constraints of fewer than k vertices' survives each resolution step, because a minimum-size implying vertex set S of size in [k, 2k) would force every boundary edge of S into the clause (flipping a missing boundary edge repairs the single violated constraint of S, while the other endpoint lies outside S), contradicting width ≤ w; at the empty clause a minimum implying set has no boundary edge, so it is empty, which is impossible. (4) Complete graphs K_(m+2) on Fin (m+2) (vertex v meets the edges to v.succAbove i, axioms of width m + 1): for every charge, if 2 ≤ k, 2k ≤ m + 3 and w < k(m + 3 − 2k), there is no width-w refutation, via |boundary(S)| ≥ |S|·|S^c|. (5) In particular, for every k ≥ 1 and charge on K_(3k+2), whose Tseitin axioms have width 3k+1, every resolution refutation contains a derived clause with at least (k+1)² literals.",
+  "novelty": "First resolution lower bound on the P vs NP track. Credited work bounds CNF size (pr-56, pr-57, pr-60, pr-61) or gives Tseitin-style auxiliary-variable upper bounds (pr-64, pr-66); the only proof-system artifact in the repository (resolution-refutation-soundness, an earlier-pilot record not on the current ledger) proves soundness of a checker and no lower bound. This record proves the boundary-expansion width lower bound for Tseitin formulas in a stronger form than usually stated (any axioms each implied by one vertex constraint, axioms of unbounded width, weakening allowed, a [k, 2k) window instead of [n/3, 2n/3], charge arbitrary) and instantiates it on an explicit infinite family with width growing quadratically in the axiom width. The width bound and its proof idea are Ben-Sasson and Wigderson's (2001), and a sorry-free Lean development by J. Christl proves an odd-charge balanced-cut version; no discovery priority is claimed. The contribution is the track-native formalization in pr-57's CNF semantics with pr-57's parity CNF as the vertex axioms, the generalized hypotheses, and the explicit complete-graph family, which is the base for a size-width step in a follow-up.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-57-05a2520b66c9-e4ebd77f6bef (subcube fooling sets), by @instasamer",
+      "relationship": "Imported formal dependency: Lits, Holds, par, par_flip, exclude, pt are its definitions/lemmas; Fooling.result (canonical parity CNF ⇔ parity) is applied in both directions to show the Tseitin CNF is exactly the parity constraints."
+    },
+    {
+      "reference": "Accepted track contribution pr-66-053e37c928ba-6648a3ee2966 (parity Tseitin chain), by @acastellana",
+      "relationship": "Satisfiable width-3 Tseitin chain upper bound for parity; context only, not a dependency."
+    },
+    {
+      "reference": "E. Ben-Sasson, A. Wigderson, Short proofs are narrow — resolution made simple, J. ACM 48(2), 2001",
+      "relationship": "Width lower bound for Tseitin formulas via boundary expansion and the size–width relation; the width argument is re-proved here in generalized form."
+    },
+    {
+      "reference": "G. S. Tseitin, On the complexity of derivation in propositional calculus, 1968; A. Urquhart, Hard examples for resolution, J. ACM 1987",
+      "relationship": "Tseitin formulas and their resolution hardness."
+    },
+    {
+      "reference": "J. Christl, Lean proof complexity workbench, https://joshua.plus/lean/p/p-vs-np/",
+      "relationship": "Independent sorry-free Lean proofs of odd-charge Tseitin width ≥ balanced-cut boundary and BSW size–width; not imported or copied (external code cannot be imported); cited as prior formalization."
+    },
+    {
+      "reference": "MuncleUscles/p-vs-np research branch, research/submissions/resolution-refutation-soundness.json (earlier pilot)",
+      "relationship": "Earlier verified resolution checker with soundness; not on the current ledger and not a dependency; this record has its own derivation type with weakening and width."
+    }
+  ],
+  "research_direction": "Formal resolution lower bounds for Tseitin formulas: width now, size–width and explicit expanders next.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/57",
+        "title": "Subcube fooling sets for CNF and DNF size, with tight parity and block-family instances",
+        "authors": [
+          "instasamer (pr-57)"
+        ],
+        "relationship": "Supplies the CNF semantics, parity function and canonical parity CNF used as Tseitin axioms.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger."
+      },
+      {
+        "reference": "https://doi.org/10.1145/375827.375835",
+        "title": "Short proofs are narrow — resolution made simple",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Avi Wigderson"
+        ],
+        "relationship": "Source of the width lower bound technique.",
+        "priority_evidence": "Published in Journal of the ACM 48(2), 2001; standard reference for resolution width."
+      }
+    ],
+    "discovery_basis": "On 2026-12-01 (21:10 CET) the P vs NP ledger (11 records, protocol 5bbf418) and all PRs on MuncleUscles/p-vs-np (open #58, #62, #63) were read: none proves any proof-system lower bound. The external Christl workbench was read for prior formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tseitin-resolution-width.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/tseitin-resolution-width.json --lean (dependency pr-57 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-57-05a2520b66c9-e4ebd77f6bef",
+      "use": "Fooling.result's canonical parity CNF conjunct is applied in tax_iff and tax_local (both directions) to show each Tseitin axiom is implied by its vertex constraint and that the Tseitin CNF is exactly the parity constraints; par_flip drives the boundary-flip argument.",
+      "importance": "Essential: the vertex axioms are pr-57's parity CNF and the width bound's base case uses its theorem."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. CNF semantics and parity lemmas are pr-57's (@instasamer). The width argument is Ben-Sasson–Wigderson's (2001). No third-party code was copied. Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "A width bound, not a size bound: no size–width relation is proved here, so no resolution size lower bound follows yet. The complete graph has unbounded degree and exponentially many axiom clauses per vertex, so this is not a bounded-degree expander family. Unsatisfiability for odd total charge and the existence of refutations (completeness) are classical and not formalized; the bound holds for every charge. Width counts list length (duplicates included). No P-versus-NP consequence."
+}
