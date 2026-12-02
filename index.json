@@ -22,14 +22,36 @@
       "impactReserve": "180",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-84-2a6c916b850b-c7e4c08d5b43",
+        "status": "provisional",
+        "budget": 180,
+        "band_points": 60,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-71-72adb3fd5e4f-f59f75a4b7c1",
+            "points": "120",
+            "reason": "The downstream grid_width proof applies the earlier general boundary-expansion width theorem with k = (w+1)|X|, discharging its hypotheses using substantive row/column isoperimetry. This reuses the main resolution lower-bound argument rather than merely importing definitions; replacing it would require reconstructing that argument. The bounded-degree torus application is a meaningful extension, not a duplicate of the earlier complete-graph instance. Credit is for substantial reuse of the formal proof, not discovery of the classical mathematics."
+          },
+          {
+            "band": 1,
+            "id": "pr-57-05a2520b66c9-e4ebd77f6bef",
+            "points": "60",
+            "reason": "The downstream odd_unsat proof directly applies the canonical parity-CNF equivalence to extract vertex parity constraints from clause satisfaction, while par_succ supports the parity-sum argument in par_hom. This is useful mathematical infrastructure, but its elementary, standard semantics are readily replaceable. The award covers this direct use only, not the unused fooling-set lower bounds or recursive credit through the width theorem."
+          }
+        ],
+        "reason": "Three bands allocate 180 points from the existing reserve: 120 for substantive width-proof reuse and 60 for replaceable parity infrastructure. The awards reflect distinct mathematical roles, without counting shared definitions or inherited dependencies again. The evidence supports a genuine torus specialization and an odd-charge unsatisfiability argument, with no demonstrated artificial splitting or circular attribution. No discovery credit or unusually strong band3 impact is warranted. The fixed 900-point total and 720-point upfront payout remain unchanged; no reserve remains and no recursive propagation occurs."
+      },
       "dependencies": [
         "pr-71-72adb3fd5e4f-f59f75a4b7c1",
         "pr-57-05a2520b66c9-e4ebd77f6bef"
       ],
       "report": "reports/pr-84-2a6c916b850b-c7e4c08d5b43.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46994985054",
-      "updatedAt": "2026-12-02T23:45:57.633Z",
+      "updatedAt": "2026-12-02T23:46:03.858Z",
       "commentId": 7362048478,
       "needsResume": true
     },
