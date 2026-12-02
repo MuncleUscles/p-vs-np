@@ -15,13 +15,16 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Tseitin formulas on the n×n torus: resolution width ≥ ⌊n/3⌋ at axiom width 4, and odd total charge makes Tseitin CNFs unsatisfiable",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-71-72adb3fd5e4f-f59f75a4b7c1",
+        "pr-57-05a2520b66c9-e4ebd77f6bef"
+      ],
       "report": "reports/pr-84-2a6c916b850b-c7e4c08d5b43.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46994985054",
-      "updatedAt": "2026-12-02T23:34:27.119Z",
+      "updatedAt": "2026-12-02T23:34:31.985Z",
       "commentId": 7362048478,
       "needsResume": true
     },
