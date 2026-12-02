@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "pr-66's Tseitin chain is arc consistent: unit propagation derives every forced parity value and every conflict",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-76-75a463c410bd-6532b342a8f7.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46952361793",
-      "updatedAt": "2026-12-02T19:41:14.442Z",
+      "updatedAt": "2026-12-02T19:41:20.829Z",
       "commentId": 7355169998,
       "needsResume": true
     },
