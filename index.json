@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Resolution width lower bounds for Tseitin formulas from boundary expansion, with a k² bound on complete graphs",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-57-05a2520b66c9-e4ebd77f6bef"
+      ],
       "report": "reports/pr-71-72adb3fd5e4f-f59f75a4b7c1.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46926502143",
-      "updatedAt": "2026-12-02T16:37:24.898Z",
+      "updatedAt": "2026-12-02T16:37:30.411Z",
       "commentId": 7351673768,
       "needsResume": true
     },
