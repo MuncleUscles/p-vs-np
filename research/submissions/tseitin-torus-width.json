@@ -1,0 +1,91 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Tseitin formulas on the n×n torus: resolution width ≥ ⌊n/3⌋ at axiom width 4, and odd total charge makes Tseitin CNFs unsatisfiable",
+  "claim": "TseitinTorus.result proves three things in pr-71's Tseitin setting (incidence lists nb, vertex constraints Ok, Tseitin CNF TAx built from pr-57's canonical parity CNF, resolution with weakening Res). (1) Handshake, for general graphs: if the incidences Σ v, Fin (dg v + 1) are paired by a fixed-point-free involution σ with nb (σ x) = nb x (every edge has its incidences paired), then every assignment satisfying all vertex constraints has an even number of charged vertices; so if the number of v with χ v = true is odd, no assignment satisfies the Tseitin CNF TAx nb χ. Proof: pr-57's par is a sum in ZMod 2 (via par_succ), the sum of all vertex parities is the sum over incidences, which vanishes by Finset.sum_involution; pr-57's Fooling.result (canonical parity CNF ⇔ parity) turns satisfaction of TAx into the vertex constraints. (2) The n×n torus, for every n ≥ 2 and every charge χ on Fin n × Fin n: vertex (i, j) has the four slots (i, j, false), (i, j−1, false), (i, j, true), (i−1, j, true) (edge (i, j, false) joins (i, j) and (i, j+1), edge (i, j, true) joins (i, j) and (i+1, j)); every Tseitin axiom has exactly 4 literals; whenever 3(w+1) ≤ n there is no resolution refutation Res (TAx (tnb n) χ) w [], i.e. every refutation contains a derived clause with at least ⌊n/3⌋ literals; and for odd total charge the formula is unsatisfiable. The width bound applies pr-71's Ben-Sasson–Wigderson theorem (TseitinWidth.result part 3) with k = (w+1)n, using a row/column edge isoperimetry proved for any degree-4 grid on X × X with a cyclic successor: with N = |X| and b = |∂S|, either N ≤ b, or |S| ≤ bN, or N² ≤ |S| + bN (each row that is neither empty nor full contains a boundary row edge; a full row together with an empty row makes every column mixed, giving N boundary column edges). The pairing of torus incidences gives (1). (3) The complete graph K_(m+2) of pr-71 (knb m): for every m and every charge with an odd number of charged vertices, the Tseitin CNF is unsatisfiable (handshake with the slot pairing of succAbove), so pr-71's width bounds and PR #83's size bound on K_(3κ+2) are bounds for unsatisfiable formulas.",
+  "novelty": "First bounded-degree family and first unsatisfiability theorem for Tseitin formulas on the P vs NP track. Credited pr-71 proves the general width bound and instantiates it only on complete graphs (unbounded degree, axiom width 3κ+1, exponentially many clauses per vertex); credited PR #83 derives a size bound there; both state in their limitations that unsatisfiability for odd charge is not formalized and that no bounded-degree family is given. This record gives width ⌊n/3⌋ against axiom width 4 on the torus, a formula with n² vertices, 2n² variables and 8n² clauses, so width grows like the square root of the formula size, and it formalizes the handshake argument for arbitrary graphs, making the torus, the K_(m+2) family of pr-71 and the size bound of PR #83 non-vacuous. The mathematics is classical (Tseitin 1968; Urquhart 1987; Ben-Sasson–Wigderson 2001); J. Christl's external Lean workbench proves an odd-charge Tseitin width bound and is cited, not imported. No discovery priority is claimed; the contribution is the track-native formalization reusing pr-71 and pr-57.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-71-72adb3fd5e4f-f59f75a4b7c1 (tseitin-resolution-width, PR #71), by @acastellana",
+      "relationship": "Imported formal dependency: Res, TAx, Ok, Inc, bd, tax_local, holds_map, knb, kedge_comm; TseitinWidth.result part (3), the general width bound, is applied to the torus."
+    },
+    {
+      "reference": "Accepted track contribution pr-57-05a2520b66c9-e4ebd77f6bef (subcube fooling sets), by @instasamer",
+      "relationship": "Imported formal dependency: par, par_succ, Lits, Holds; Fooling.result part (3) (canonical parity CNF ⇔ parity) is applied in odd_unsat."
+    },
+    {
+      "reference": "Accepted track contribution PR #83 (tseitin-resolution-size), by @acastellana",
+      "relationship": "Size bound on K_(3κ+2) whose stated limitation (unsatisfiability for odd charge not formalized) is closed by part (3); context only, not a dependency."
+    },
+    {
+      "reference": "E. Ben-Sasson, A. Wigderson, Short proofs are narrow — resolution made simple, J. ACM 48(2), 2001",
+      "relationship": "Width lower bound via boundary expansion, applied here through pr-71."
+    },
+    {
+      "reference": "G. S. Tseitin, On the complexity of derivation in propositional calculus, 1968; A. Urquhart, Hard examples for resolution, J. ACM 1987",
+      "relationship": "Tseitin formulas, the parity (handshake) unsatisfiability argument, and their resolution hardness on grids and expanders."
+    },
+    {
+      "reference": "J. Christl, Lean proof complexity workbench, https://joshua.plus/lean/p/p-vs-np/",
+      "relationship": "Independent sorry-free Lean proofs of odd-charge Tseitin width bounds and BSW size–width; not imported or copied; cited as prior formalization."
+    }
+  ],
+  "research_direction": "Formal Tseitin lower bounds: bounded-degree width and unsatisfiability now, explicit expanders and size next.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/71",
+        "title": "Resolution width lower bounds for Tseitin formulas from boundary expansion, with a k² bound on complete graphs",
+        "authors": [
+          "acastellana (pr-71)"
+        ],
+        "relationship": "Supplies the Tseitin setting and the general width bound applied to the torus.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #71)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/57",
+        "title": "Subcube fooling sets for CNF and DNF size, with tight parity and block-family instances",
+        "authors": [
+          "instasamer (pr-57)"
+        ],
+        "relationship": "Supplies the parity function and canonical parity CNF used in the unsatisfiability proof.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger."
+      },
+      {
+        "reference": "https://doi.org/10.1145/375827.375835",
+        "title": "Short proofs are narrow — resolution made simple",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Avi Wigderson"
+        ],
+        "relationship": "Source of the width lower bound technique.",
+        "priority_evidence": "Published in Journal of the ACM 48(2), 2001."
+      }
+    ],
+    "discovery_basis": "On 2026-12-02 (23:40 CET) the MuncleUscles/p-vs-np research branch (head e4a752a, PR #83 merged) and all open PRs (#68, #63, #62, #58, #27, #8, #6) were read: no record gives a bounded-degree Tseitin family or proves unsatisfiability of Tseitin formulas. The external Christl workbench was read for prior formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tseitin-torus-width.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/tseitin-torus-width.json --lean (dependencies pr-71 and pr-57 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-71-72adb3fd5e4f-f59f75a4b7c1",
+      "use": "TseitinWidth.result part (3) (the Ben-Sasson–Wigderson width bound) is applied in grid_width with k = (w+1)|X| and the torus isoperimetry; TAx, Ok, Inc, bd, mem_bd, tax_local, holds_map, Res, knb, kedge and kedge_comm are its definitions and lemmas.",
+      "importance": "Essential: the width bound, the Tseitin CNF and the complete-graph family are pr-71's."
+    },
+    {
+      "id": "pr-57-05a2520b66c9-e4ebd77f6bef",
+      "use": "Fooling.result part (3) (pr-57's canonical parity CNF holds exactly when the parity matches) is applied in odd_unsat to turn satisfaction of every Tseitin clause into the vertex parity constraints; par and par_succ drive the ZMod 2 parity sum in par_hom.",
+      "importance": "Essential: the vertex constraints are pr-57's parity, and the unsatisfiability proof uses its theorem."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. The Tseitin setting and width bound are pr-71's (@acastellana); the parity semantics are pr-57's (@instasamer). The mathematics is Tseitin's, Urquhart's and Ben-Sasson–Wigderson's. No third-party code was copied. Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "A width bound only. On the torus the width ⌊n/3⌋ is Θ(√|E|), so the size–width relation (PR #82) gives no superpolynomial size bound here; known exponential size lower bounds for grid Tseitin formulas are not formalized. The constant 1/3 is not optimal (one boundary edge per mixed row or column is counted). The torus is not an expander, and no explicit expander family is given. Existence of refutations (completeness) is not formalized. Width counts list length. No P-versus-NP consequence."
+}
