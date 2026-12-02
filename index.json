@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Renamable Horn: auxiliary variables never help (meet closure), so parity has no Horn or dual-Horn encoding of any width",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-66-053e37c928ba-6648a3ee2966"
+      ],
       "report": "reports/pr-80-f6af60c06d34-23bd8302b776.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46962769604",
-      "updatedAt": "2026-12-02T20:30:19.040Z",
+      "updatedAt": "2026-12-02T20:30:25.124Z",
       "commentId": 7357659105,
       "needsResume": true
     },
