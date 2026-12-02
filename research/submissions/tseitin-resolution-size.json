@@ -1,0 +1,87 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "A 2^Ω(κ²) resolution size lower bound for Tseitin formulas on K_(3κ+2)",
+  "claim": "TseitinSize.result proves an explicit dag-like resolution size lower bound for the Tseitin CNF of an arbitrary charge on the complete graph K_(3κ+2). For every κ ≥ 2 and every charge χ : Fin (3κ+2) → Bool, let the axioms be pr-71's TAx on knb (3κ) (vertex parity constraints, axiom width w0 = 3κ+1) and let N = (3κ+2)² be the number of pair-variables Fin (3κ+2) × Fin (3κ+2). Set t = ⌊(κ² − κ − 1)/2⌋ (so w0 + 2t ≤ (κ+1)² − 1), j+1 = ⌈2N / (w0 + t + 1)⌉ and m = ⌊t / (j+1)⌋. Then every dag-like resolution-with-weakening refutation P of these axioms, in pr-82's RP calculus, satisfies |P| ≥ 2^m. The exponent is 2^Ω(κ²) (classically m ≈ κ²/72 with this N; the tight edge count N = (3κ+2)(3κ+1)/2 would give m ≈ κ²/36) and is already positive at κ = 10 (m = 1; κ=14 gives m=3; κ=20 gives m=6; κ=100 gives m=141). The proof applies pr-71's TseitinWidth.result (axiom width on K_(m+2), and no tree-like refutation of width (κ+1)² − 1 on K_(3κ+2)) and pr-82's SizeWidth.result (the Ben-Sasson–Wigderson 2^m form), after a short conversion between the two identical but distinct Res constants and a monotonicity argument shrinking the width bound to w0+2t. The formula has Θ(κ)·2^{Θ(κ)} clauses, so the bound is superpolynomial in formula size S (S^Ω(log S)) but not exponential in S, because K_n is not of bounded degree.",
+  "novelty": "First superpolynomial resolution size lower bound on the P vs NP track. Credited pr-71 is a width lower bound only; credited pr-82 is the classical size–width relation, which by itself bounds no specific formula. This record is the payoff of that pair: an explicit 2^Ω(κ²) size bound for the Tseitin CNF of every charge on the infinite family K_(3κ+2). The mathematics is Ben-Sasson and Wigderson's (2001) and is not claimed as new; J. Christl's external Lean workbench also derives size bounds from width and size–width, and is not imported. The contribution is the track-native combination, using pr-71's TAx/knb family and pr-82's RP size measure, with an exact Nat exponent m(κ) and a formal Res-calculus conversion. N is taken to be (3κ+2)² (all pairs) rather than the edge count C(3κ+2, 2), which only weakens the constant in the Ω(κ²) exponent.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-71-72adb3fd5e4f-f59f75a4b7c1 (tseitin-resolution-width, PR #71), by @acastellana",
+      "relationship": "Imported formal dependency: TAx, knb, and TseitinWidth.result are used. Part (4) gives axiom width m+1 on K_(m+2); part (5) gives no tree-like refutation of width (κ+1)² − 1 on K_(3κ+2). Both are applied in the selected statement."
+    },
+    {
+      "reference": "Accepted track contribution pr-82-d3b390b3dfec-5d011b694d46 (resolution-size-width, PR #82), by @acastellana",
+      "relationship": "Imported formal dependency: RP and SizeWidth.result part (3), the 2^m size–width form, are applied to the Tseitin axioms after converting pr-82's Res into pr-71's Res."
+    },
+    {
+      "reference": "E. Ben-Sasson, A. Wigderson, Short proofs are narrow — resolution made simple, J. ACM 48(2):149–169, 2001",
+      "relationship": "Source of the width bound, the size–width relation, and the resulting 2^Ω(t²/N) size lower bound; re-used here, not re-proved."
+    },
+    {
+      "reference": "G. S. Tseitin, On the complexity of derivation in propositional calculus, 1968; A. Urquhart, Hard examples for resolution, J. ACM 1987",
+      "relationship": "Tseitin formulas and their resolution hardness."
+    },
+    {
+      "reference": "J. Christl, Lean proof complexity workbench, https://joshua.plus/lean/p/p-vs-np/",
+      "relationship": "Independent sorry-free Lean development of Tseitin width and BSW size–width; not imported or copied; cited as prior formalization."
+    }
+  ],
+  "research_direction": "Explicit Tseitin resolution size bounds, next on bounded-degree expanders.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/71",
+        "title": "Resolution width lower bounds for Tseitin formulas from boundary expansion, with a k² bound on complete graphs",
+        "authors": [
+          "acastellana (pr-71)"
+        ],
+        "relationship": "Supplies the Tseitin axioms on K_(3κ+2) and the quadratic width lower bound.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #71)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/82",
+        "title": "Ben-Sasson–Wigderson size–width relation for dag-like resolution with weakening",
+        "authors": [
+          "acastellana (pr-82)"
+        ],
+        "relationship": "Supplies the size–width 2^m form applied to those axioms.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #82)."
+      },
+      {
+        "reference": "https://doi.org/10.1145/375827.375835",
+        "title": "Short proofs are narrow — resolution made simple",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Avi Wigderson"
+        ],
+        "relationship": "Source of the size–width combination used here.",
+        "priority_evidence": "Published in Journal of the ACM 48(2), 2001."
+      }
+    ],
+    "discovery_basis": "On 2026-12-02 (CET) the P vs NP ledger (protocol 5bbf418) was read after PR #71 (credited 520 settled) and PR #82 (credited 500 settled). No credited record states a resolution size lower bound for any explicit formula family. This capstone is the planned combination recorded in drafts/BUNDLES.md section B1 option C."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tseitin-resolution-size.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/tseitin-resolution-size.json --lean (dependencies pr-71 and pr-82 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-71-72adb3fd5e4f-f59f75a4b7c1",
+      "use": "TseitinWidth.result.2.2.2.1 (3κ) χ is applied for axiom width = 3κ+1, and TseitinWidth.result.2.2.2.2 κ χ is applied as ¬ Res of width (κ+1)² − 1; TAx and knb are the axiom family.",
+      "importance": "Essential: the width lower bound and the Tseitin axioms are pr-71's; without them there is no formula-specific size bound."
+    },
+    {
+      "id": "pr-82-d3b390b3dfec-5d011b694d46",
+      "use": "SizeWidth.result.2.2 (the 2^m form) is applied to a dag refutation RP of those axioms; SizeWidth.Res is converted into pr-71's Res so the width bound transfers.",
+      "importance": "Essential: the size–width relation and the dag size measure RP are pr-82's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. The width bound is pr-71's and the size–width relation is pr-82's (both @acastellana). The combination is Ben-Sasson–Wigderson's (2001). No third-party code was copied. Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "A classical corollary of two credited records, formalized; no new mathematics is claimed. The bound holds for every charge; Tseitin formulas are unsatisfiable, and refutations exist, only for odd total charge, which is not formalized here. N counts all pair-variables, including loops and both orientations, so the constant in the exponent is weaker than the classical edge-count form. For the smallest κ ≥ 2 the exponent m may be 0; it is already 1 at κ = 10. The complete graph has unbounded degree and exponentially many axiom clauses per vertex, so this is not a bounded-degree expander family and the bound is not exponential in formula size. Size is the cardinality of a clause set containing every clause of the dag refutation. No P-versus-NP consequence."
+}
