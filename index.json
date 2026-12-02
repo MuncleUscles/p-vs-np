@@ -3,6 +3,31 @@
   "repository": "MuncleUscles/p-vs-np",
   "entries": [
     {
+      "id": "pr-76-75a463c410bd-6532b342a8f7",
+      "contract": "0x3A8Be4AA97375e4E38E1b351722aE45454DE611e",
+      "chainId": 61999,
+      "repository": "MuncleUscles/p-vs-np",
+      "pr": 76,
+      "head": "75a463c410bdae064fea8eb952418f1e6be66874",
+      "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+      "policy": "e75a2e10e8fc196c8ea6ddaf2c2c6808f13025a0bcd9e87a9b2d13889f5e0755",
+      "protocolCommit": "5bbf418abc6343d2d5e199da8e0fdc97f1d46a81",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "pr-66's Tseitin chain is arc consistent: unit propagation derives every forced parity value and every conflict",
+      "status": "submitted",
+      "points": "0",
+      "impact": null,
+      "dependencies": [
+        "pr-66-053e37c928ba-6648a3ee2966"
+      ],
+      "report": "reports/pr-76-75a463c410bd-6532b342a8f7.json",
+      "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46952361793",
+      "updatedAt": "2026-12-02T19:34:46.693Z",
+      "commentId": 7355169998,
+      "needsResume": true
+    },
+    {
       "id": "pr-75-442ee2c0f0b9-dba6112175d0",
       "contract": "0x3A8Be4AA97375e4E38E1b351722aE45454DE611e",
       "chainId": 61999,
@@ -54,31 +79,6 @@
       "updatedAt": "2026-12-02T19:24:26.972Z",
       "commentId": 7354485862,
       "needsResume": false
-    },
-    {
-      "id": "pr-76-75a463c410bd-6532b342a8f7",
-      "contract": "0x3A8Be4AA97375e4E38E1b351722aE45454DE611e",
-      "chainId": 61999,
-      "repository": "MuncleUscles/p-vs-np",
-      "pr": 76,
-      "head": "75a463c410bdae064fea8eb952418f1e6be66874",
-      "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
-      "policy": "e75a2e10e8fc196c8ea6ddaf2c2c6808f13025a0bcd9e87a9b2d13889f5e0755",
-      "protocolCommit": "5bbf418abc6343d2d5e199da8e0fdc97f1d46a81",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "pr-66's Tseitin chain is arc consistent: unit propagation derives every forced parity value and every conflict",
-      "status": "submitted",
-      "points": "0",
-      "impact": null,
-      "dependencies": [
-        "pr-66-053e37c928ba-6648a3ee2966"
-      ],
-      "report": "reports/pr-76-75a463c410bd-6532b342a8f7.json",
-      "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46947162264",
-      "updatedAt": "2026-12-02T19:11:48.130Z",
-      "commentId": 7355169998,
-      "needsResume": true
     },
     {
       "id": "pr-73-82eca91abeb3-7c0d2823813c",
