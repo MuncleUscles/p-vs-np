@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "A 2^Ω(κ²) resolution size lower bound for Tseitin formulas on K_(3κ+2)",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -24,7 +24,7 @@
       ],
       "report": "reports/pr-83-66fb75eea6a9-4aee331c9461.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46977846295",
-      "updatedAt": "2026-12-02T22:00:34.274Z",
+      "updatedAt": "2026-12-02T22:00:39.955Z",
       "commentId": 7359745728,
       "needsResume": true
     },
