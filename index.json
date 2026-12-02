@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-71-72adb3fd5e4f-f59f75a4b7c1",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-57-05a2520b66c9-e4ebd77f6bef",
+            "points": "80",
+            "reason": "Substantive, non-routine reuse: pr-57's Lits and Holds definitions provide the downstream resolution and Tseitin-CNF semantics; Fooling.result is applied in both directions to prove the canonical parity CNF exactly characterizes each vertex constraint and that each axiom follows from one vertex constraint; par_flip is used in the boundary-flip argument. This reuse is integral to the width lower bound and complete-graph instantiation, rather than citation-only or routine infrastructure."
+          }
+        ],
+        "reason": "pr-57 is the sole eligible earlier artifact and is mathematically load-bearing in the downstream proof body. The reuse goes beyond merely importing definitions: its canonical parity characterization and parity-flip lemma support central equivalence and boundary arguments, so band2 is warranted. No band3 is justified because the reuse is replaceable by independently supplied equivalent infrastructure, and no further eligible artifact has substantive downstream use."
+      },
       "dependencies": [
         "pr-57-05a2520b66c9-e4ebd77f6bef"
       ],
       "report": "reports/pr-71-72adb3fd5e4f-f59f75a4b7c1.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46926502143",
-      "updatedAt": "2026-12-02T16:48:28.014Z",
+      "updatedAt": "2026-12-02T16:48:33.976Z",
       "commentId": 7351673768,
       "needsResume": true
     },
