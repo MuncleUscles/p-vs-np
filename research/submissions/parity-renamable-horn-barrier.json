@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Renamable Horn: auxiliary variables never help (meet closure), so parity has no Horn or dual-Horn encoding of any width",
+  "claim": "HB.result proves three things, for every sign pattern s (s = true everywhere: Horn clauses, at most one positive literal; s = false everywhere: dual-Horn clauses, at most one negative literal; mixed s: renamable-Horn clauses), where Hn s C says at most one literal l of C has sign s l.1, and mix s x y is the pointwise renamed meet (AND on coordinates with s = true, OR on coordinates with s = false). (1) Exact characterization with arbitrary auxiliary variables and unbounded width, for every m, s : Fin m → Bool and f : (Fin m → Bool) → Bool: if some list-CNF T over Fin m ⊕ W (any auxiliary type W, any signs sw on the auxiliary variables, any number of clauses of any width) whose clauses are all Hn (Sum.elim s sw) has existential projection {x | ∃ u, ∀ C ∈ T, Holds (Sum.elim x u) C} equal to {x | f x = true}, then f is closed under mix s (Cl s f); conversely every Cl s f function is cut out exactly by a retained-variable list-CNF all of whose clauses are Hn s (hcnf s f: for each non-point b, the clause of literals (i, !s i) over the coordinates where b agrees with s, plus one literal (j, s j) when every point of f above b in the s-order has value s j at a coordinate j where b differs from s). So for renamable-Horn encodings auxiliary variables never help: f has an s-Horn auxiliary encoding iff it is mix s-closed iff it has an s-Horn CNF over its own variables. The converse uses a folding induction: if no such j existed, combining with mix s one witness per coordinate would produce a point of f equal to b. (2) Hence for every n, t, auxiliary type W and every sign pattern s on Fin (n+3) ⊕ W, no renamable-Horn CNF (of any width and size) over Fin (n+3) ⊕ W projects exactly onto pr-57's par x = t: in coordinates flipped relative to s, mix s is the coordinatewise OR of the flip sets, and the one-flip points {i}, {j} (or the two-flip points {i,j}, {i,k}) have the wrong-parity join {i,j} (or {i,j,k}); parities are computed with pr-57's par_flip. (3) In credited pr-66's own encoding (variables Var (n+2), joint assignment asg): pr-66's width-3 Tseitin chain with 4(n+2)+3 clauses projects onto parity (pr-66's ParityTseitin.result.1, applied in the proof), but for every sign pattern on Var (n+2) no renamable-Horn list over the same variables does. So parity escapes Horn, dual-Horn and renamable-Horn encodings at every width even with auxiliary variables, although width 3 suffices for general CNFs.",
+  "novelty": "Credited P vs NP work bounds retained-variable CNFs (pr-56, pr-57, pr-60, pr-61, pr-64, pr-66) or gives auxiliary-variable upper bounds (pr-64, pr-66); pr-66 lists the absence of lower bounds against auxiliary encodings as a limitation. This record gives an exact, width-unbounded characterization of what renamable-Horn auxiliary encodings can express (exactly the functions closed under the renamed meet, which already have retained-variable renamable-Horn CNFs) and the corresponding barrier for parity, in pr-66's encoding as well. Unlike width bounds, it constrains encodings of any clause width and any number of auxiliary variables, and it covers Horn, dual-Horn and every renaming at once through one sign-pattern parameter. The underlying facts (Horn formulas are exactly the AND-closed relations, McKinsey 1943 / Horn 1951; polymorphisms survive existential projection, Jeavons–Cohen–Gyssens 1997; Schaefer 1978) are classical and no discovery priority is claimed for them; the contribution is their formalization in the track's list-CNF/projection semantics for arbitrary sign patterns, including the explicit implicate-construction converse, and the parity barrier stated against the credited pr-66 encoding.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-66-053e37c928ba-6648a3ee2966 (parity Tseitin chain and literal separation), by @acastellana",
+      "relationship": "Imported formal dependency: ParityTseitin.result.1 (width-3, 4n+3-clause Tseitin projection) is the general-CNF upper bound contrasted here; Var and asg are its definitions."
+    },
+    {
+      "reference": "Accepted track contribution pr-57-05a2520b66c9-e4ebd77f6bef (subcube fooling sets), by @instasamer",
+      "relationship": "Imported formal dependency: Lits, Holds and par are its definitions; par_flip computes the parities of the flipped points."
+    },
+    {
+      "reference": "Accepted nonformal note pr-56-1e4ef3479f67-76f2f0f1595c, by @Amarudinn",
+      "relationship": "Framework of auxiliary-variable projections vs retained-variable CNFs; not a formal dependency."
+    },
+    {
+      "reference": "Credited P vs NP contributions pr-75 (width-2 median barrier: auxiliary variables never help at width 2) and pr-76 (pr-66 Tseitin chain is arc consistent), by @acastellana",
+      "relationship": "Context only, not imported: pr-75 is the width-2 parallel (same polymorphism idea); this record is the width-unbounded renamable-Horn class barrier."
+    },
+    {
+      "reference": "J. C. C. McKinsey, The decision problem for some classes of sentences without quantifiers (J. Symbolic Logic 1943); A. Horn, On sentences which are true of direct unions of algebras (J. Symbolic Logic 1951)",
+      "relationship": "Classical fact that Horn-definable sets are exactly the intersection-closed ones; re-proved here in renamed form."
+    },
+    {
+      "reference": "T. J. Schaefer, The complexity of satisfiability problems (STOC 1978)",
+      "relationship": "Horn, dual-Horn, bijunctive and affine classes; the Horn/dual-Horn closure characterizations are re-proved here."
+    },
+    {
+      "reference": "P. Jeavons, D. Cohen, M. Gyssens, Closure properties of constraints (J. ACM 1997)",
+      "relationship": "Polymorphisms are preserved by existential projection (pp-definitions); the instance used here is re-proved."
+    },
+    {
+      "reference": "H. R. Lewis, Renaming a set of clauses as a Horn set (J. ACM 1978)",
+      "relationship": "Renamable Horn formulas; the sign-pattern parameter s is a renaming."
+    }
+  ],
+  "research_direction": "Exact formal CNF size measures and auxiliary-variable separations for explicit families.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/66",
+        "title": "Parity: every retained-variable CNF has (n+1)·2^n literals, while a width-3 Tseitin chain with 4n+3 clauses projects exactly onto it",
+        "authors": [
+          "acastellana (pr-66)"
+        ],
+        "relationship": "Supplies the width-3 general-CNF upper bound and the Var/asg encoding.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/57",
+        "title": "Subcube fooling sets for CNF and DNF size, with tight parity and block-family instances",
+        "authors": [
+          "instasamer (pr-57)"
+        ],
+        "relationship": "Supplies the CNF semantics and parity lemmas.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger."
+      }
+    ],
+    "discovery_basis": "On 2026-12-01 (20:15 CET) the P vs NP ledger (11 records) and all PRs on MuncleUscles/p-vs-np (open #58, #62, #63; #67 is an operator change) were read. None proves a lower bound against auxiliary-variable encodings of unbounded width. A separate pending draft by the same author (width-2 / median closure) handles the bijunctive class; this record covers the disjoint Horn/dual-Horn/renamable-Horn classes, which contain clauses of every width, and does not depend on it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parity-renamable-horn-barrier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/parity-renamable-horn-barrier.json --lean (dependency pr-66 fetched by exact bundle hash; pr-57 definitions reached through it)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-66-053e37c928ba-6648a3ee2966",
+      "use": "ParityTseitin.result.1 is applied at n+2 in result (part 3) as the width-3 general-CNF upper bound; Var and asg are the variables and joint assignment for which asg_mix and no_horn prove the renamable-Horn impossibility.",
+      "importance": "Essential: part 3 is a statement about pr-66's encoding and its upper bound is pr-66's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. CNF semantics and parity lemmas are pr-57's (@instasamer); the Tseitin chain is pr-66's. Meet-closure of Horn formulas is classical (McKinsey 1943, Horn 1951, Schaefer 1978). No third-party code was copied. Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "A class barrier, not a size bound: it says nothing about how many clauses or auxiliary variables a general width-3 encoding of parity needs, and gives no resolution or circuit lower bound and no P-versus-NP consequence. Parity of two variables is renamable Horn (x ≠ y), so the n+3 ≥ 3 hypothesis cannot be dropped to 2 (not formalized). The characterization is classical; the converse uses classical choice to form the clause list."
+}
