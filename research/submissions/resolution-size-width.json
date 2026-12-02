@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Ben-Sasson–Wigderson size–width relation for dag-like resolution with weakening",
+  "claim": "SizeWidth.result proves the Ben-Sasson–Wigderson size–width relation for an arbitrary CNF over any variable type with decidable equality, clauses being lists of literals (X × Bool). Calculi: Res Ax w C is tree-like resolution with weakening in which every derived clause has at most w literals (axioms enter freely); RP Ax P C is dag-like resolution with weakening in which every clause used, axiom or derived, lies in a finite clause set P, so a refutation RP Ax P [] has size at most |P|. Assume all clauses of P use variables from a finite set Vs with |Vs| ≤ N and every axiom has length at most W. (1) Width reduction: if f is the number of clauses of P with more than W distinct literals and f·(2N − W − 1)^d < (2N)^d, then Res Ax (W + d) [] (a refutation of width at most W + d exists). (2) Size–width relation: if there is no refutation of width W + d, every dag refutation inside P satisfies (2N)^d ≤ |P|·(2N − W − 1)^d, i.e. |P| ≥ (1 − (W+1)/(2N))^(−d). (3) Exponential form: with axioms of length at most w0, no refutation of width w0 + 2t, w0 + t + 1 < 2N, 2N ≤ (k+1)(w0+t+1) and m(k+1) ≤ t, every dag refutation has |P| ≥ 2^m; taking k ≈ 2N/(w0+t+1) this is size ≥ 2^Ω(t²/N) for w0 ≤ t, the BSW form size ≥ exp(Ω((w − w0)²/n)). Proof of (1), by induction on d and then on the number of live variables: by double counting over the 2|Vs| literals some literal (x, b) lies in at least a (W+1)/(2N) fraction of the fat clauses; restricting the dag refutation by x = b (delete clauses containing (x, b), delete x from the rest) leaves a dag refutation of the restricted axioms inside the image of P with at most a (1 − (W+1)/(2N)) fraction of the fat clauses, giving width W + d − 1 by induction on d; restricting by x = !b gives one fewer variable, width W + d by induction on variables; lifting the first refutation to a derivation of the unit clause (x, !b) of width W + d and cutting it against the second (unit cut) yields the width W + d refutation of the original axioms. Bernoulli's inequality (Mathlib's pow_add_mul_le_add_pow) converts (2) into the doubling form (3).",
+  "novelty": "First size lower-bound tool for a proof system on the P vs NP track. Credited work bounds CNF or circuit size (pr-56, pr-57, pr-60, pr-61), gives Tseitin-style encodings and barriers (pr-64, pr-66, pr-73, pr-75, pr-76, pr-80), and pr-71 (tseitin-resolution-width) proves the track's first proof-system lower bound, a resolution WIDTH bound for Tseitin formulas; no credited record bounds resolution SIZE or relates size to width. The theorem is Ben-Sasson and Wigderson's (2001) and is not claimed as new mathematics; J. Christl's external Lean workbench also proves a BSW size–width bound (not imported). The contribution is a self-contained, dependency-free track formalization for dag-like resolution with weakening, stated for arbitrary axioms, with the exact Nat inequality (2N)^d ≤ |P|(2N − W − 1)^d and the 2^m doubling form, ready to be combined with pr-71's width bound to give explicit resolution size lower bounds.",
+  "prior_art": [
+    {
+      "reference": "E. Ben-Sasson, A. Wigderson, Short proofs are narrow — resolution made simple, J. ACM 48(2):149–169, 2001",
+      "relationship": "Source theorem: size ≥ exp(Ω((w(F ⊢ ⊥) − w(F))²/n)) via restriction and fat-clause counting; re-proved here."
+    },
+    {
+      "reference": "P. Beame, T. Pitassi, Simplified and improved resolution lower bounds, FOCS 1996; R. Impagliazzo, P. Pudlák, J. Sgall (and Clegg–Edmonds–Impagliazzo, STOC 1996) on width-size tradeoffs",
+      "relationship": "Earlier restriction/fat-clause arguments that BSW unified."
+    },
+    {
+      "reference": "J. Christl, Lean proof complexity workbench, https://joshua.plus/lean/p/p-vs-np/",
+      "relationship": "Independent sorry-free Lean proof of a BSW size–width bound (dagSize ≥ exp(j²/(2|E|)) style); not imported or copied; cited as prior formalization."
+    },
+    {
+      "reference": "MuncleUscles/p-vs-np research branch, research/submissions/resolution-refutation-soundness.json (earlier pilot)",
+      "relationship": "Earlier verified resolution checker with soundness only; not on the current ledger and not a dependency."
+    },
+    {
+      "reference": "pr-71 tseitin-resolution-width (MuncleUscles/p-vs-np PR #71, credited)",
+      "relationship": "Credited Tseitin resolution width lower bound with an identical Res calculus; the intended combination target. Cited as context, not imported or declared, since this record does not use it."
+    }
+  ],
+  "research_direction": "Resolution size lower bounds: combine this size–width relation with credited pr-71's Tseitin width bound for explicit superpolynomial size bounds.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/375827.375835",
+        "title": "Short proofs are narrow — resolution made simple",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Avi Wigderson"
+        ],
+        "relationship": "Source of the size–width relation and its restriction proof, formalized here.",
+        "priority_evidence": "Published in Journal of the ACM 48(2), 2001 (conference version STOC 1999); the standard reference for the resolution size–width relation."
+      }
+    ],
+    "discovery_basis": "On 2026-12-01 (CET) the P vs NP ledger (protocol 5bbf418) and the MuncleUscles/p-vs-np PRs were read: no credited record proves a size–width relation. The external Christl workbench was read for prior formalization. Re-checked on 2026-12-02 (CET) against research 04eb327 (after #71, #73, #75, #76, #80 merged): pr-71 now gives a credited Tseitin width lower bound, but still no credited record bounds resolution size."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/resolution-size-width.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/resolution-size-width.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. The theorem and proof strategy are Ben-Sasson–Wigderson's (2001); Bernoulli's inequality is Mathlib's. No third-party code was copied. Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "A classical theorem, formalized; no new mathematics is claimed. By itself it proves no lower bound for any specific formula: it must be combined with a width lower bound such as credited pr-71, and the exponential form needs width gap t ≫ √N. The Res calculus here is a separate constant from pr-71's identical Res, so combining them needs a short conversion (planned as a follow-up record declaring pr-71 and this record). Size is measured as the cardinality of a clause set containing every clause of the dag refutation (an upper bound on proof length up to duplicates). Width counts list length for derived clauses and distinct literals for fat clauses; N bounds the number of variables occurring in P. No P-versus-NP consequence."
+}
