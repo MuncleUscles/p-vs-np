@@ -22,14 +22,36 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-75-442ee2c0f0b9-dba6112175d0",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-57-05a2520b66c9-e4ebd77f6bef",
+            "points": "26",
+            "reason": "The downstream parity obstruction uses the earlier parity-flip and successor lemmas to compute the parities of its one-, two-, and three-coordinate witnesses. This is useful proof infrastructure, not merely an import or citation, but is elementary and replaceable. The separately appended retained-variable clause bound repeats an existing result and warrants no additional impact credit."
+          },
+          {
+            "band": 1,
+            "id": "pr-66-053e37c928ba-6648a3ee2966",
+            "points": "26",
+            "reason": "The downstream proof applies the verified width-three projection theorem as the matching upper bound for its width-two impossibility result, establishing exact minimum width. It also proves majority compatibility for the earlier joint-assignment representation. This is meaningful integration, but the classical Tseitin construction is replaceable infrastructure rather than a discovery or an unusually strong dependency."
+          }
+        ],
+        "reason": "Award two bands total: 52 points from the existing 80-point reserve, returning 28 points to the downstream contributor while leaving the upfront payout unchanged. The substantive reuse supports modest infrastructure awards only. Repeated bounds, bundled conjuncts, and overlapping semantics receive no separate awards; the dependency chain creates neither recursive credit nor evidence of circular attribution. The evidence does not justify spending the third band."
+      },
       "dependencies": [
         "pr-57-05a2520b66c9-e4ebd77f6bef",
         "pr-66-053e37c928ba-6648a3ee2966"
       ],
       "report": "reports/pr-75-442ee2c0f0b9-dba6112175d0.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46939574150",
-      "updatedAt": "2026-12-02T18:41:54.989Z",
+      "updatedAt": "2026-12-02T18:42:01.986Z",
       "commentId": 7354485862,
       "needsResume": true
     },
