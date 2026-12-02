@@ -22,14 +22,36 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-83-66fb75eea6a9-4aee331c9461",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-71-72adb3fd5e4f-f59f75a4b7c1",
+            "points": "52",
+            "reason": "The downstream proof body uses pr-71 at two load-bearing points. TseitinWidth.result.2.2.2.1 gives the axiom width 3κ+1 for the TAx/knb family on K_(3κ+2). TseitinWidth.result.2.2.2.2 gives the no-refutation-of-width-(κ+1)²−1 bound, which is the only formula-specific input. The downstream statement is also phrased directly over pr-71's TAx and knb. Without pr-71 there would be no Tseitin-specific size bound, so reuse is essential and not citation-only. The mathematics is classical Ben-Sasson–Wigderson, so this earns infrastructure impact only, not discovery credit. It is capped at band 2 because the downstream is a straightforward integration."
+          },
+          {
+            "band": 1,
+            "id": "pr-82-d3b390b3dfec-5d011b694d46",
+            "points": "26",
+            "reason": "The downstream proof applies pr-82's SizeWidth.result.2.2 (the 2^m form) directly to a dag refutation in pr-82's RP calculus. The conclusion |P| ≥ 2^m therefore comes straight from this theorem. The dependency is real and verified in the proof body. It is, however, a generic, known size–width relation that is applied as a black box with side conditions discharged by arithmetic. It is replaceable known infrastructure, so band 1 is appropriate."
+          }
+        ],
+        "reason": "Both declared dependencies are verified as used in the proof body of TseitinSize.result. Neither use is artificial splitting, circular attribution or duplication. pr-71 supplies the formula-specific Tseitin axioms and width bound. pr-82 supplies the generic size–width engine. The downstream result is an integration of known Ben-Sasson–Wigderson mathematics and claims no new mathematics, and its own added work (calculus conversion, monotonicity, Nat arithmetic) is modest. Two bands are therefore allocated (2 to pr-71, 1 to pr-82), 3 bands in total. Nothing is awarded for any wallet or account arrangement. The remaining reserve is left unspent."
+      },
       "dependencies": [
         "pr-71-72adb3fd5e4f-f59f75a4b7c1",
         "pr-82-d3b390b3dfec-5d011b694d46"
       ],
       "report": "reports/pr-83-66fb75eea6a9-4aee331c9461.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46977846295",
-      "updatedAt": "2026-12-02T22:05:44.130Z",
+      "updatedAt": "2026-12-02T22:05:50.781Z",
       "commentId": 7359745728,
       "needsResume": true
     },
