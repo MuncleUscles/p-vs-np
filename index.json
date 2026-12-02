@@ -22,13 +22,29 @@
       "impactReserve": "140",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-76-75a463c410bd-6532b342a8f7",
+        "status": "provisional",
+        "budget": 140,
+        "band_points": 46,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-66-053e37c928ba-6648a3ee2966",
+            "points": "46",
+            "reason": "The downstream proof substantively reuses the explicit Tseitin chain: sp_cs and sp_last support its forward and backward propagation sweeps, adjust supplies parity completions in the conflict and generalized arc consistency arguments, and tseitin_proj constructs satisfying models. It also applies the earlier retained-variable lower bound in its final comparison. This is useful formal infrastructure with demonstrated mathematical use. However, the encoding, suffix-parity identities and lower bounds are classical and replaceable by standard constructions and proofs, so the evidence supports modest infrastructure impact without discovery credit. The multiple uses justify one combined award, not separate awards for each lemma or the repeated lower-bound statement."
+          }
+        ],
+        "reason": "Award one band, paying 46 points from the downstream result's existing 140-point reserve. The downstream propagation derivation and generalized arc consistency proof add mathematical content beyond the earlier encoding and size analysis; the supplied evidence does not establish artificial splitting or circular attribution. Restating the earlier lower bound earns no separate credit. The classical and replaceable nature of the reused infrastructure does not justify a higher band, and the remaining reserve need not be spent. Return 94 points to the downstream contributor, leaving the upfront payment of 560 unchanged and preserving the fixed total budget of 700. No recursive propagation is awarded. Identity and account arrangements have no bearing on this assessment."
+      },
       "dependencies": [
         "pr-66-053e37c928ba-6648a3ee2966"
       ],
       "report": "reports/pr-76-75a463c410bd-6532b342a8f7.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46952361793",
-      "updatedAt": "2026-12-02T19:45:00.968Z",
+      "updatedAt": "2026-12-02T19:45:08.591Z",
       "commentId": 7355169998,
       "needsResume": true
     },
