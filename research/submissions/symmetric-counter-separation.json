@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Symmetric functions: an O(n²) width-3 auxiliary-variable CNF for every one, versus C(n,k) retained clauses at each boundary layer k",
+  "claim": "SymSep.result proves four things about symmetric Boolean functions x ↦ g(wt x), where wt x is the number of true inputs among n and g : ℕ → Bool is an arbitrary value table. (1) Auxiliary side, for every n and every g: an explicit list-CNF over Fin n ⊕ (ℕ × ℕ) (a unary counter: bit (i, j) says the first i inputs contain exactly j − 1 trues; four width-3 multiplexer clauses per (i, j), unit clauses for the first row and the constant column, and one unit clause forbidding each final count j with g j = false) has at most (n+1)(4n+3) = 4n² + 7n + 3 clauses, every clause of width at most 3, and its existential projection onto the retained variables is exactly {x | g (wt x) = true}. (2) Retained side, boundary layers: if g k = false and a neighbouring layer is true (g (k−1) = true or g (k+1) = true), every finite indexed family of list clauses over the n retained variables whose conjunction equals g (wt x) = true has at least C(n, k) clauses. The C(n, k) indicators of k-sets are a subcube fooling set for credited pr-57's Fooling.result (cnf_bound): two distinct k-sets s, t span a subcube containing s minus a point of s \\ t (weight k−1) and s plus a point of t \\ s (weight k+1). (3) Middle-window corollary: if g takes different values at two layers s ≤ t with a ≤ s and t + a ≤ n, every retained-variable CNF has at least C(n, a) clauses. So any symmetric function that is non-constant on the middle layers [a, n − a] needs C(n, a) retained clauses, e.g. C(n, ⌊n/4⌋) ≥ 2^(n/4) for a = ⌊n/4⌋, while (1) gives it a quadratic width-3 auxiliary encoding. This covers majority and every threshold k ∈ [a, n−a], every MOD_m counting function with m ≤ n − 2a + 1, and every non-interval symmetric function with a value change in the middle. (4) For comparison, the parity case from credited pr-66 (ParityTseitin.result applied in the proof): its width-3 chain has 4n+3 clauses and every retained CNF has 2^n clauses.",
+  "novelty": "Credited pr-66 proves the auxiliary-versus-retained separation for parity only; pr-56, pr-57, pr-64 and pr-66 treat parity, selector and block families. This extends the separation from one function to every symmetric function: a single uniform O(n²) width-3 counter encoding for all value tables g, a retained lower bound C(n, k) at every boundary layer, and a dichotomy criterion (non-constancy on the middle window [a, n−a] forces C(n, a)). It does not touch open PR #62 (yeagdogg): #62 proves the exact retained clause count C(n, hi+1) + C(n, lo−1) for the interval functions lo ≤ wt x ≤ hi; our general bound gives only max(C(n, hi+1), C(n, lo−1)) there, and no exact count or tightness is claimed for any family. Counter and sorting-network encodings of cardinality constraints (Sinz 2005; Bailleux–Boufkhad 2003; Eén–Sörensson 2006) and fooling-set lower bounds are classical; no priority is claimed for them. The contribution is the formal statement and proof for all symmetric functions in the track's list-CNF/projection semantics, using pr-57's fooling-set theorem and pr-66's clause lemmas.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-66-053e37c928ba-6648a3ee2966 (parity Tseitin chain and literal separation), by @acastellana",
+      "relationship": "Imported formal dependency: ParityTseitin.result gives the parity comparison in part (4); its clause lemmas holds1, holds3 and all4 are used for the counter's unit and multiplexer clauses."
+    },
+    {
+      "reference": "Accepted track contribution pr-57-05a2520b66c9-e4ebd77f6bef (subcube fooling sets), by @instasamer",
+      "relationship": "Imported formal dependency: Fooling.result (cnf_bound) is applied to the boundary-layer fooling set in layer_lb; Lits, Holds and Between are its definitions."
+    },
+    {
+      "reference": "Open PR MuncleUscles/p-vs-np#62 (exact CNF size of lo ≤ #true ≤ hi), by @yeagdogg",
+      "relationship": "Not used and not re-proved. Its exact interval count is stronger than our general boundary bound on interval functions; we make no claim about exact counts."
+    },
+    {
+      "reference": "C. Sinz, Towards an optimal CNF encoding of Boolean cardinality constraints (CP 2005); O. Bailleux and Y. Boufkhad, Efficient CNF encoding of Boolean cardinality constraints (CP 2003)",
+      "relationship": "Classical counter encodings of cardinality constraints; the unary counter here is a two-sided variant for arbitrary symmetric functions."
+    },
+    {
+      "reference": "Accepted nonformal note pr-56-1e4ef3479f67-76f2f0f1595c, by @Amarudinn",
+      "relationship": "Framework of auxiliary-variable projections versus retained-variable CNFs; not a formal dependency."
+    },
+    {
+      "reference": "Accepted track contribution MuncleUscles/p-vs-np#71 (Tseitin resolution width from boundary expansion), by @acastellana",
+      "relationship": "Merged into the research base of this PR; not used and not a dependency. It concerns resolution width of Tseitin formulas, a different measure from the CNF-size/projection separation here."
+    }
+  ],
+  "research_direction": "Exact formal CNF size measures and auxiliary-variable separations for explicit families.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/66",
+        "title": "Parity: every retained-variable CNF has (n+1)·2^n literals, while a width-3 Tseitin chain with 4n+3 clauses projects exactly onto it",
+        "authors": [
+          "acastellana (pr-66)"
+        ],
+        "relationship": "The parity separation generalized here; supplies part (4) and clause lemmas.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/57",
+        "title": "Subcube fooling sets for CNF and DNF size, with tight parity and block-family instances",
+        "authors": [
+          "instasamer (pr-57)"
+        ],
+        "relationship": "Supplies the CNF semantics and the fooling-set theorem.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger."
+      }
+    ],
+    "discovery_basis": "On 2026-12-02 the P vs NP research tip (2637ad9, after credited PR #70 and PR #71 merged) and open PRs on MuncleUscles/p-vs-np (#58, #62, #63, #68, #72) were re-read. This claim does not use PR #71 (Tseitin resolution-width bounds). None of those records or open PRs treats symmetric functions in general or gives an auxiliary-variable encoding beyond parity and the selector family; #62 is the retained exact count for intervals only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/symmetric-counter-separation.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/symmetric-counter-separation.json --lean (dependencies pr-57 and pr-66 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-57-05a2520b66c9-e4ebd77f6bef",
+      "use": "Fooling.result.1 (cnf_bound) is applied in layer_lb to the C(n,k) weight-k indicators, with fool_pair supplying the fooled pairs; Lits, Holds and Between are the statement's semantics.",
+      "importance": "Essential: the whole retained-side lower bound is an application of pr-57's theorem."
+    },
+    {
+      "id": "pr-66-053e37c928ba-6648a3ee2966",
+      "use": "ParityTseitin.result.1 and result.2.1 are applied in parity_side (part 4); holds1, holds3 and all4 decode the counter's unit and multiplexer clauses in of_mux, to_mux, inv and complete_gen.",
+      "importance": "Supporting: supplies the parity comparison and the clause-decoding lemmas."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. CNF semantics and the fooling-set theorem are pr-57's (@instasamer); the parity chain and clause lemmas are pr-66's. Counter encodings and fooling sets are classical. No third-party code was copied. Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "Clause counts only. The upper bound for the auxiliary side is O(n²) clauses and auxiliary variables, not optimal (sorting networks give O(n log² n)); no auxiliary-variable lower bound is proved. The retained lower bound uses one boundary layer at a time and is not tight in general; for interval functions it is weaker than open PR #62's exact count, which is not re-proved. The converse half of the dichotomy (a function constant on [a, n−a] has a retained CNF of size at most (2a+2)·n^(2a), via one clause per pair of a small true set and a small false set per false block) is folklore and is not formalized here. Nothing is claimed about resolution, circuits, or P versus NP."
+}
