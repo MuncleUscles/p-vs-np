@@ -22,13 +22,29 @@
       "impactReserve": "140",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-80-f6af60c06d34-23bd8302b776",
+        "status": "provisional",
+        "budget": 140,
+        "band_points": 46,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-66-053e37c928ba-6648a3ee2966",
+            "points": "46",
+            "reason": "The downstream proof applies the earlier width-3 Tseitin projection theorem at n+2 to supply the general-CNF upper bound in its third part. It also uses the earlier variable type and joint assignment in the renamed-meet compatibility proof and Horn impossibility specialization. This establishes a concrete contrast in the same encoding, not merely a citation. However, the Tseitin construction is classical and replaceable, and the general Horn characterization and parity barrier do not depend on its upper bound. This supports modest infrastructure impact, not discovery credit or a higher band."
+          }
+        ],
+        "reason": "Award one band, paying 46 points from the existing 140-point reserve. Treat the upper-bound theorem and encoding definitions as one integrated reuse, without separate or recursive awards. The evidence shows no circular dependence; restating the upper bound alone would not justify credit, but its integration with the encoding-specific barrier supports band1. The remaining 94 points return to the downstream contributor, and the 560-point upfront payout remains unchanged."
+      },
       "dependencies": [
         "pr-66-053e37c928ba-6648a3ee2966"
       ],
       "report": "reports/pr-80-f6af60c06d34-23bd8302b776.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46962769604",
-      "updatedAt": "2026-12-02T20:41:01.272Z",
+      "updatedAt": "2026-12-02T20:41:08.799Z",
       "commentId": 7357659105,
       "needsResume": true
     },
