@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "pr-66's Tseitin chain is arc consistent: unit propagation derives every forced parity value and every conflict",
+  "claim": "UP.result introduces unit propagation as an inductive derivation relation Der T ρ l on the track's list-CNFs (l is in the literal set ρ, or some clause of T contains l and the negations of all its other literals are derived) and proves five things. (1) Soundness, for every variable type V, clause list T, literal set ρ and literal l: if Der T ρ l then every assignment satisfying all clauses of T and all literals of ρ satisfies l. (2) Generalized arc consistency of credited pr-66's Tseitin chain tseitin n t (n+1 retained variables x_j, n+1 auxiliary suffix parities u_j, 4n+3 clauses of width ≤ 3): for every partial retained assignment (values x on an arbitrary assigned set A ⊆ Fin (n+1)), every retained index j and bit b, if every model of tseitin n t that agrees with x on A has x_j = b, then unit propagation from Rho A x derives (x_j, b) or derives both signs of some variable (a conflict). The proof splits into: no parity-t completion (then A is everything and (4) applies); j assigned (base case); a second free coordinate (then both values of x_j extend, built with pr-66's adjust and tseitin_proj, so nothing is entailed); or exactly one free coordinate (then (3) applies). (3) From any n of the n+1 retained values, unit propagation derives the value of the remaining one in the unique parity-t completion: a forward sweep from the head unit u_0 = t and a backward sweep from the end clause u_n = x_n meet at the gate of the free coordinate (each XOR gate propagates any one of its three variables from the other two using the appropriate one of its four clauses, using pr-66's suffix-parity identities sp_cs and sp_last). (4) From a complete retained assignment of the wrong parity, unit propagation derives both signs of x_n. (5) In contrast, by pr-66's ParityTseitin.result (applied in the proof), every retained-variable CNF for parity of n+1 variables has at least 2^n clauses, (n+1)·2^n literals and only full-width non-tautological clauses; so pr-66's exponential compression loses no propagation strength.",
+  "novelty": "Credited P vs NP work measures encodings only by size, width and exact projection (pr-56, pr-57, pr-60, pr-61, pr-64, pr-66); no record defines or proves anything about unit propagation, the inference that SAT solvers actually run on an encoding. This record adds a reusable, sound unit-propagation derivation relation for the track's list-CNF semantics and proves that credited pr-66's linear-size Tseitin chain is a generalized-arc-consistent (propagation-strong for the retained variables) encoding of parity, including conflict detection, so the exponential separation of pr-66 holds without any loss of propagation strength. That XOR chain encodings are arc consistent is folklore in the SAT-encoding literature (Bessiere–Katsirelos–Narodytska–Walsh 2009; Bordeaux–Marques-Silva 2012 on propagation-complete encodings; Kučera–Savický–Vorel) and no discovery priority is claimed for that fact; the contribution is its machine-checked statement for every n against the credited encoding, with the full GAC case analysis, and the new Der infrastructure that later records can use for propagation-complete or lower-bound statements.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-66-053e37c928ba-6648a3ee2966 (parity Tseitin chain and literal separation), by @acastellana",
+      "relationship": "Imported formal dependency: ParityTseitin.result.2.1 is applied in part (5); tseitin, xorCls, eqCls, gates, Var, asg, sp, sp_cs, sp_last, adjust and tseitin_proj are its definitions and lemmas, used throughout."
+    },
+    {
+      "reference": "Accepted track contribution pr-57-05a2520b66c9-e4ebd77f6bef (subcube fooling sets), by @instasamer",
+      "relationship": "Lits, Holds and par are its definitions (reached through pr-66)."
+    },
+    {
+      "reference": "Accepted track contributions pr-71 (Tseitin resolution width), pr-73 (symmetric-function counter encodings) and pr-75 (width-2 median barrier), merged after the first draft of this record",
+      "relationship": "Context only; not formal dependencies and not used in the proof. None defines or proves anything about unit propagation."
+    },
+    {
+      "reference": "Accepted nonformal note pr-56-1e4ef3479f67-76f2f0f1595c, by @Amarudinn",
+      "relationship": "Framework of auxiliary-variable projections vs retained-variable CNFs; not a formal dependency."
+    },
+    {
+      "reference": "C. Bessiere, G. Katsirelos, N. Narodytska, T. Walsh, Circuit complexity and decompositions of global constraints (IJCAI 2009)",
+      "relationship": "Decompositions of constraints that unit propagation makes arc consistent; background, not re-used."
+    },
+    {
+      "reference": "L. Bordeaux, J. Marques-Silva, Knowledge compilation with empowerment (SOFSEM 2012); M. Babka, T. Balyo, O. Čepek, Š. Gurský, P. Kučera, V. Vlček, Complexity issues related to propagation completeness (AIJ 2013)",
+      "relationship": "Propagation-complete encodings; background for the notion proved here for the retained variables."
+    },
+    {
+      "reference": "P. Kučera, P. Savický, V. Vorel, A lower bound on CNF encodings of the at-most-one constraint (TCS 2019), https://arxiv.org/abs/1704.08934",
+      "relationship": "Lower bounds for propagation-complete encodings; motivates the Der infrastructure."
+    }
+  ],
+  "research_direction": "Exact formal CNF size measures and auxiliary-variable separations for explicit families.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/66",
+        "title": "Parity: every retained-variable CNF has (n+1)·2^n literals, while a width-3 Tseitin chain with 4n+3 clauses projects exactly onto it",
+        "authors": [
+          "acastellana (pr-66)"
+        ],
+        "relationship": "Supplies the encoding, its lemmas and the retained-variable lower bound contrasted in part (5).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger."
+      }
+    ],
+    "discovery_basis": "On 2026-12-02 (20:00 CET) the P vs NP ledger and all PRs on MuncleUscles/p-vs-np through merged #75 were read (credited #71, #73, #75 included); none defines unit propagation or propagation strength. Earlier pending drafts by the same author are class barriers and are not used here."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parity-chain-arc-consistency.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/parity-chain-arc-consistency.json --lean (dependency pr-66 fetched by exact bundle hash; pr-57 definitions reached through it)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-66-053e37c928ba-6648a3ee2966",
+      "use": "ParityTseitin.result.2.1 is applied in result part (5); the chain tseitin and its clause blocks, Var/asg, the suffix-parity lemmas sp_cs/sp_last, adjust and tseitin_proj are used in back, fwd, forced, conflict, model and gac.",
+      "importance": "Essential: every propagation statement is about pr-66's encoding and uses its lemmas."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. CNF semantics are pr-57's (@instasamer); the Tseitin chain and its lemmas are pr-66's. Arc consistency of XOR chains is folklore in the SAT-encoding literature. No third-party code was copied. Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "Arc consistency is proved for the retained variables only (not full propagation completeness including auxiliary literals), for the single pr-66 encoding; no lower bound on the size of propagation-strong encodings and no resolution, circuit or P-versus-NP consequence is claimed. The underlying fact is folklore."
+}
