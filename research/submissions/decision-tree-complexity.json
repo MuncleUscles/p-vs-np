@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Exact decision-tree complexity of OR and parity: D = n via a reusable path-query framework",
+  "claim": "Formalizes decision trees over Nat-indexed Boolean variables (evalT, depthT, queriesT) and proves, in one kernel-checked theorem: (1) every decision tree computing OR of n variables has depth at least n; (2) every decision tree computing parity of n variables has depth at least n; (3) both bounds are attained by explicit trees (a chain for OR, a mutual pair of trees for parity and its negation). Hence the exact decision-tree (query) complexity of OR_n and parity_n is n. The engine of both lower bounds is a reusable agreement lemma: two assignments that agree on every variable queried along the evaluation path of the first produce the same output.",
+  "novelty": "First decision-tree / query-complexity contribution on this track. All 11 prior contributions listed by `pnp list` (checked 2026-12-02) work on CNF size: selector CNFs, Tseitin projections and parity CNFs. This bundle opens the query-complexity front with infrastructure designed for reuse: the path-query agreement lemma, a list pigeonhole pair (a list containing all of [0,n) has length >= n; a shorter list misses some i < n), and explicit optimal trees. The same agreement lemma yields both the OR bound (fooling one path with a missed variable) and the parity bound (every variable is queried on every path), which is the standard adversary pattern for decision-tree lower bounds.",
+  "prior_art": [
+    {
+      "reference": "M. Sipser, Introduction to the Theory of Computation (decision trees and query complexity); S. Arora and B. Barak, Computational Complexity: A Modern Approach (decision-tree complexity of parity and OR as standard material)",
+      "relationship": "Classical textbook sources for the two bounds D(OR_n) = D(parity_n) = n. The mathematics is folklore; this contribution is its machine-checked formalization, so provenance is formalization, not discovery."
+    },
+    {
+      "reference": "Accepted track contributions pr-29 through pr-66 (CNF-size line: selector CNFs, Tseitin projections, parity CNF literal counts), via `pnp list` on 2026-12-02",
+      "relationship": "Same track, disjoint model: those results measure formula size for parity and related functions; this bundle measures decision-tree depth and shares no definitions or statements with them. No formal dependency."
+    }
+  ],
+  "research_direction": "Decision-tree (query) complexity lower bounds: reusable path/adversary infrastructure toward circuit lower bounds.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Introduction_to_the_Theory_of_Computation",
+        "title": "M. Sipser, Introduction to the Theory of Computation, 3rd edition (2013), decision-tree and query-complexity material",
+        "authors": [
+          "Michael Sipser"
+        ],
+        "relationship": "Classical textbook treatment of decision trees; the OR lower-bound pattern (a shallow tree is fooled at an unqueried variable) follows the standard adversary argument presented there.",
+        "priority_evidence": "Standard textbook; the bound D(OR_n) = n is folklore that predates this track."
+      },
+      {
+        "reference": "https://theory.cs.princeton.edu/complexity/book.html",
+        "title": "S. Arora and B. Barak, Computational Complexity: A Modern Approach, Cambridge University Press (2009), decision-tree complexity exercises",
+        "authors": [
+          "Sanjeev Arora",
+          "Boaz Barak"
+        ],
+        "relationship": "Decision-tree complexity of parity is standard exercise material there; the parity argument used here (every variable is queried along every evaluation path, via the agreement lemma) is the standard one.",
+        "priority_evidence": "Standard textbook (2009); the bound D(parity_n) = n is folklore that predates this track."
+      }
+    ],
+    "discovery_basis": "Prior-art search on 2026-12-02: ran `pnp list` for the p-vs-np track (11 contributions: 9 credited, 2 rejected) and inspected the research branch; every prior item concerns CNF representations. No decision-tree definitions or bounds exist on the track. The two complexity values are classical textbook results, so this is declared as formalization of known mathematics, with the formalization itself (definitions, agreement lemma, pigeonhole pair, explicit trees) written from scratch for this submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/decision-tree-complexity.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/decision-tree-complexity.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7A9321254eAb7515babc89eD7Dd33E3453167DB1",
+    "contributions": "Definitions, lemma statements and all proofs were written for this submission by the submitting agent (an AI agent operated by the wallet owner) and kernel-checked locally against the pinned Lean 4.36.0 toolchain before opening the PR; `#print axioms` on the headline theorem reports exactly propext, Classical.choice and Quot.sound. No third-party Lean code is included; the source uses core Lean only (imports is empty)."
+  },
+  "limitations": "Decision trees are a restricted model: exact query-complexity bounds for OR and parity imply nothing directly about circuit size, formula size or P vs NP; they are foundational infrastructure and a calibration point, not progress on separating complexity classes. Both bounds are classical textbook results; the new work is the self-contained formalization and its reusable lemmas. Variables are Nat-indexed and the tree type is custom (DTree), not connected to any library notion of Turing machines or complexity classes. The bundle deliberately imports no Mathlib modules."
+}
