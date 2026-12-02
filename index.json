@@ -21,13 +21,13 @@
       "initialPaid": "720",
       "impactReserve": "180",
       "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-84-2a6c916b850b-c7e4c08d5b43",
-        "status": "provisional",
+        "status": "settled",
         "budget": 180,
         "band_points": 60,
-        "paid_points": "0",
+        "paid_points": "180",
         "returned_points": "0",
         "allocations": [
           {
@@ -51,7 +51,7 @@
       ],
       "report": "reports/pr-84-2a6c916b850b-c7e4c08d5b43.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/46994985054",
-      "updatedAt": "2026-12-02T23:50:53.971Z",
+      "updatedAt": "2026-12-02T23:50:59.763Z",
       "commentId": 7362048478,
       "needsResume": true
     },
