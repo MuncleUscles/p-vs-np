@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Tree-like vs dag resolution: pebbling formulas on the height-h pyramid have dag refutations of size 10h²+4, while every tree-like refutation has 2^(h−3) nodes",
+  "claim": "TreeDag.result proves an exponential separation between tree-like and general (dag-like) resolution for every height h ≥ 1. Clauses are lists of literals (x, b), and a literal is true when x = b. TR Ax C s means C has a tree-like derivation from Ax with s nodes, axiom leaves counted with multiplicity. RP Ax K C means C has a dag-like derivation all of whose lines lie in the finite clause set K, so |K| bounds the dag size. Both use resolution with weakening: resolve A ∋ (x,b) and B ∋ (x,!b), with every other literal of A and B in the conclusion. Ax h is the two-colour pebbling formula Peb(G) of the pyramid G of height h. G has vertices (a,b) with a+b < h, sources on row h−1, sink (0,0), and predecessors (a+1,b) and (a,b+1). Each vertex v has two variables (v,0) and (v,1). The axioms say that every source has some colour (v,0) ∨ (v,1); that the sink has neither colour (two unit clauses); and that for every non-source v and colours a, b, ¬(u,a) ∨ ¬(w,b) ∨ (v,0) ∨ (v,1), where u, w are v's predecessors. (1) Prover–Delayer bound (Pudlák–Impagliazzo), for any variable type: if a Delayer strategy scores at least k points in every play that ends at a falsified axiom, every tree-like refutation has at least 2^k nodes. (2) Dag upper bound: some clause set K with |K| ≤ 10h²+4 has RP (Ax h) K []. The refutation derives (v,0) ∨ (v,1) for every vertex, top-down, with ten clauses per vertex, and then refutes at the sink. (3) Tree-like lower bound: every tree-like refutation TR (Ax h) [] s has s ≥ 2^(h−3). The proof formalizes the Ben-Sasson–Impagliazzo–Wigderson Delayer. The Delayer keeps the sets S (vertices it set true) and T (vertices it set false). It lets the Prover choose (scoring 1) exactly when v is in neither set and adding v to T does not reduce the black-pebbling price of T given S. Cook's path-blocking argument shows the sink has pebbling price at least h. The price of T given S drops only on scoring steps, and then by at most 1; at the end of every play it is at most 3, so the Delayer scores at least h−3. The pyramid has n = h(h+1)/2 vertices and 2n variables, so this is dag size O(n) versus tree-like size 2^Ω(√n).",
+  "novelty": "First separation between two proof systems on the P vs NP track, and the first tree-like vs dag-like resolution separation. The ledger has tree-like lower bounds (PR #88: torus Tseitin, complete graphs) and dag-like size lower bounds (PR #82, #83, #85), but every family on it is hard for both systems. This is the first formula family proved easy for dag resolution and exponentially hard for tree-like resolution. It is also the first pebbling formula family, the first pebbling-price lower bound (Cook's pyramid bound) and the first Prover–Delayer game argument on the track. Part (1) is a reusable game lower bound for any CNF. The mathematics is classical (Ben-Sasson–Impagliazzo–Wigderson 2004; Pudlák–Impagliazzo 2000; Cook 1974), and no priority is claimed. The contribution is the complete machine-checked separation for every h, with explicit constants.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution PR #88 (tree-resolution-size-width), by @acastellana",
+      "relationship": "Its tree-like size measure TR is re-declared here with identical constructors, so the size notion matches. Not imported, so the record stays dependency-free."
+    },
+    {
+      "reference": "Accepted track contribution PR #82 (resolution-size-width), by @acastellana",
+      "relationship": "Its dag-like RP (all lines in a finite clause set) is re-declared here with identical constructors. Not imported."
+    },
+    {
+      "reference": "E. Ben-Sasson, R. Impagliazzo, A. Wigderson, Near optimal separation of tree-like and general resolution, Combinatorica 24(4), 2004",
+      "relationship": "Pebbling formulas, the Delayer strategy and Lemmas 1–3 formalized in part (3)."
+    },
+    {
+      "reference": "P. Pudlák, R. Impagliazzo, A lower bound for DLL algorithms for k-SAT, SODA 2000",
+      "relationship": "The Prover–Delayer game, part (1)."
+    },
+    {
+      "reference": "S. A. Cook, An observation on time-storage trade off, JCSS 9(3), 1974",
+      "relationship": "The black-pebbling price of the height-h pyramid is at least h (path blocking), used in part (3)."
+    },
+    {
+      "reference": "M. L. Bonet, J. L. Esteban, N. Galesi, J. Johannsen, On the relative complexity of resolution refinements and cutting planes proof systems, SIAM J. Comput. 30(5), 2000",
+      "relationship": "Earlier tree-like vs general resolution separations using pebbling formulas."
+    }
+  ],
+  "research_direction": "Separations between proof systems: tree-like vs dag resolution, then near-optimal pebbling graphs and resolution vs cutting planes.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/s00493-004-0036-5",
+        "title": "Near optimal separation of tree-like and general resolution",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Russell Impagliazzo",
+          "Avi Wigderson"
+        ],
+        "relationship": "Source of the pebbling formulas, the Delayer strategy and Lemmas 1–3 formalized in part (3).",
+        "priority_evidence": "Published in Combinatorica 24(4), 2004."
+      },
+      {
+        "reference": "https://doi.org/10.5555/338219.338244",
+        "title": "A lower bound for DLL algorithms for k-SAT",
+        "authors": [
+          "Pavel Pudlák",
+          "Russell Impagliazzo"
+        ],
+        "relationship": "Source of the Prover–Delayer game lower bound formalized in part (1).",
+        "priority_evidence": "Published in SODA 2000."
+      },
+      {
+        "reference": "https://doi.org/10.1016/S0022-0000(74)80046-2",
+        "title": "An observation on time-storage trade off",
+        "authors": [
+          "Stephen A. Cook"
+        ],
+        "relationship": "Source of the pyramid black-pebbling lower bound (price ≥ h) used in part (3).",
+        "priority_evidence": "Published in JCSS 9(3), 1974."
+      }
+    ],
+    "discovery_basis": "On 2026-12-03 (CET) the MuncleUscles/p-vs-np research branch (head 1d16236, PR #88 merged) and the open PRs were read. The ledger has no separation between proof systems, no pebbling formulas and no Prover–Delayer argument."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tree-dag-pebbling-separation.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/tree-dag-pebbling-separation.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. The mathematics is Ben-Sasson–Impagliazzo–Wigderson's, Pudlák–Impagliazzo's and Cook's. No third-party code was copied. Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "Pyramid graphs only, so the separation is dag size O(n) versus tree-like size 2^Ω(√n) in the number n of vertices. The near-optimal 2^Ω(n/log n) separation of BIW needs Paul–Tarjan–Celoni graphs and is not formalized. Constants are not optimized: 2^(h−3) rather than 2^(h−O(1)) with the best constant. The dag bound counts the clauses in the line set K, not the derivation steps. The Delayer is noncomputable (classical). The two-colour (OR-of-2) variant of Peb(G) is used, as in BIW. No P-versus-NP consequence."
+}
