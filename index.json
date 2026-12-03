@@ -15,13 +15,16 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Tseitin refutations of width cutwidth + degree on any graph; on K_(4k−1) the width is between 2k² and 4k²+2k, so pr-71's complete-graph bound is tight up to 2",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-71-72adb3fd5e4f-f59f75a4b7c1",
+        "pr-84-2a6c916b850b-c7e4c08d5b43"
+      ],
       "report": "reports/pr-87-49108d909fc5-fee5c09757f4.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47036969567",
-      "updatedAt": "2026-12-03T04:47:09.671Z",
+      "updatedAt": "2026-12-03T04:47:16.496Z",
       "commentId": 7367917908,
       "needsResume": true
     },
