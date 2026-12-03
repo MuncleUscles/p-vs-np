@@ -29,10 +29,10 @@ jobs:
     env:
       OPEN_MATH_PROBLEM_DIR: ${{ github.workspace }}/problem
     steps:
-      - name: Read this exact reviewed problem configuration
+      - name: Read the configuration bound to existing federation journals
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ${{ github.sha }}
+          ref: 428362f9d7d48c373649e52673187f422aa6adf3
           path: problem
           persist-credentials: false
       - name: Read the pinned protocol implementation
