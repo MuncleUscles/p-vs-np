@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Resolution upper bounds by block sweeps: torus Tseitin formulas have width-4n refutations, so pr-84's ⌊n/3⌋ width lower bound is tight up to a factor 12",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -24,7 +24,7 @@
       ],
       "report": "reports/pr-86-d3ba0f2fd1fb-083d800b6591.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47029531754",
-      "updatedAt": "2026-12-03T03:50:49.821Z",
+      "updatedAt": "2026-12-03T03:50:55.025Z",
       "commentId": 7366824620,
       "needsResume": true
     },
