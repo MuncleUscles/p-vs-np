@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Every dag-like resolution refutation of PHP^{n+1}_n has a clause whose monotone image C⁺ has size at least 2(n+1)²/9",
+  "claim": "Haken.result proves the Beame–Pitassi wide-clause lemma for general (dag-like) resolution of the pigeonhole principle PHP^{n+1}_n, for every n. Variables are pairs (i,j) with pigeons i in Fin (n+1) and holes j in Fin n. Clauses are lists of literals (x, b), and a literal is true when the variable equals b. RP (Ax n) K C means C has a dag-like derivation from the PHP axioms Ax n, all of whose lines lie in the finite clause set K, so K.card bounds the dag size. The rule is resolution with weakening, as in PR #89: resolve A ∋ (x,b) and B ∋ (x,!b), with every other literal of A and B in the conclusion. Ax n consists of the pigeon clauses ∨_j x_{i,j} and the hole clauses ¬x_{i,j} ∨ ¬x_{i',j} for i ≠ i'. For a clause C, the monotone image C⁺ (Buss) is obtained by replacing each negative literal ¬x_{i,j} by the disjunction of x_{i',j} over all i' ≠ i. An i-critical assignment is an injective placement of every pigeon except i into the n holes. The result states: every such refutation has 0 < K.card, and if 2 ≤ n then some line C in K satisfies 2(n+1)² ≤ 9 |C⁺|. The proof introduces the measure μ(C), the number of pigeons i for which some i-critical assignment falsifies C. One has μ(∅)=n+1, μ of every axiom is at most 1, and μ of a resolvent is at most the sum of the premises. Hence some line has n+2 ≤ 3μ(C) ≤ 2(n+1). For any such medium clause, swapping an i-critical falsifying assignment with a pigeon outside the μ-set forces |C⁺| ≥ μ(C)·((n+1)-μ(C)), and 9μ(N-μ) ≥ 2N² with N=n+1. C and C⁺ agree on all critical assignments, so the counting takes place on C⁺.",
+  "novelty": "First general (dag-like) resolution lower-bound property for the pigeonhole principle on the P vs NP track, and the first use of critical assignments, Buss's monotone transform C⁺, and the μ-measure. The ledger already has a tree-like versus dag-like size separation on pebbling formulas (PR #89) and a cutting-planes versus tree-like resolution separation on PHP^{n+1}_n (credited PR #92, which includes a tree-like size lower bound 2^n); neither gives a dag-like obstruction for PHP. This is the combinatorial core of Haken's theorem as simplified by Beame and Pitassi, formalized for every n ≥ 2 with an explicit constant 2/9. The exponential size bound obtained from this lemma by restrictions is not claimed here. The mathematics is classical (Haken 1985; Beame–Pitassi 1996; Buss's monotone transform); no priority is claimed. The contribution is the machine-checked wide-clause lemma, with explicit constants, on the track's resolution system.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution PR #89 (tree-dag-pebbling-separation), by @acastellana",
+      "relationship": "Source of the dag-like calculus RP (finite line set K, resolution with weakening) and of the list-of-literals encoding, which are restated rather than imported so the record stays dependency-free. The PHP encoding, critical assignments, C⁺ and the μ argument are new."
+    },
+    {
+      "reference": "Accepted track contribution PR #92 (php-cutting-planes-separation), by @acastellana, https://github.com/MuncleUscles/p-vs-np/pull/92",
+      "relationship": "Not imported. #92 gives a cutting-planes refutation of PHP^{n+1}_n and a tree-like resolution size lower bound of 2^n nodes. This record addresses dag-like resolution and does not reuse those proofs."
+    },
+    {
+      "reference": "A. Haken, The intractability of resolution, Theoretical Computer Science 39, 1985",
+      "relationship": "The classical exponential dag-like resolution lower bound for PHP. The present record formalizes only the wide-clause lemma used in modern simplifications of that argument, not the size bound itself."
+    },
+    {
+      "reference": "P. Beame, T. Pitassi, Simplified and improved resolution lower bounds, FOCS 1996",
+      "relationship": "Source of the simplified wide-clause plus restriction plan. The wide-clause lemma formalized here follows this line (medium μ-interval and |C⁺| ≥ μ(N-μ)), as presented in later lecture notes."
+    },
+    {
+      "reference": "S. R. Buss, monotone transformation of PHP clauses with respect to critical assignments (as used in Beame–Pitassi and subsequent expositions)",
+      "relationship": "The replacement of ¬x_{i,j} by ∨_{i'≠i} x_{i',j}, which agrees with the original clause on every critical assignment, is formalized as C⁺."
+    }
+  ],
+  "research_direction": "General resolution lower bounds for PHP: the wide-clause lemma, then Beame–Pitassi restrictions (Haken size)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/sfcs.1996.548486",
+        "title": "Simplified and improved resolution lower bounds",
+        "authors": [
+          "Paul Beame",
+          "Toniann Pitassi"
+        ],
+        "relationship": "Source of the simplified wide-clause argument formalized as Haken.result.",
+        "priority_evidence": "Published in FOCS 1996."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0304-3975(85)90144-6",
+        "title": "The intractability of resolution",
+        "authors": [
+          "Armin Haken"
+        ],
+        "relationship": "Original exponential dag-like resolution lower bound for PHP, of which the present lemma is a formalized ingredient, not the size bound.",
+        "priority_evidence": "Published in Theoretical Computer Science 39, 1985."
+      },
+      {
+        "reference": "https://www.cs.toronto.edu/tss/files/papers/TSS_Proof_Complexity_Notes.pdf",
+        "title": "Introduction to Proof Complexity",
+        "authors": [
+          "Adrian She"
+        ],
+        "relationship": "Expository write-up of the Beame–Pitassi wide-clause lemma (medium μ and |C⁺| ≥ 2N²/9) followed here.",
+        "priority_evidence": "Toronto Theory Student Seminar notes, December 2020."
+      }
+    ],
+    "discovery_basis": "On 2026-12-03 (CET), after PR #89 (tree-dag-pebbling-separation) and PR #92 (php-cutting-planes-separation) were credited on MuncleUscles/p-vs-np research (head c59742fc), the named remaining gap was a dag-like resolution lower-bound property for PHP. This record formalizes the wide-clause lemma that is the first half of the Beame–Pitassi simplification of Haken's theorem, without importing #89 or #92."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/php-general-resolution-width.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/php-general-resolution-width.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot, acting for the signing wallet. The informal arguments being formalized are those of Beame–Pitassi and of Buss's monotone transform, in the line of Haken; the calculus RP is restated from PR #89 (also by this wallet); no third-party source was copied. Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "This is the wide-clause lemma, not Haken's exponential size lower bound: the Beame–Pitassi restriction argument that turns a Ω(n²) monotone-width clause into a c^n lower bound on K.card is not formalized. The bound 2(n+1)²/9 on |C⁺| holds for n ≥ 2; for n < 2 the result only asserts that a refutation is nonempty. C⁺ counts variables after the monotone transform, not the original clause width (which is already n for pigeon axioms). The measure μ and the choice of critical assignments are classical (noncomputable). Dag size is K.card, the number of distinct lines, not the number of inference steps. No dag-like size lower bound, no cutting-planes comparison, and no P-versus-NP consequence are claimed. Credited PR #92 proves a tree-like size lower bound 2^n for the same formula, together with a cutting-planes upper bound; that record is not imported and is not a dag-like result."
+}
