@@ -22,14 +22,36 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-86-d3ba0f2fd1fb-083d800b6591",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-71-72adb3fd5e4f-f59f75a4b7c1",
+            "points": "40",
+            "reason": "The downstream proof substantively uses the exact resolution constructors: lift inducts over Res, while weakening and window completeness construct Res.res derivations. It also applies the earlier soundness theorem to prove the reverse implication of finite-variable completeness, and uses TAx for the torus instance. This is useful reuse of established proof-system infrastructure, not merely an import. The definitions and soundness argument are standard and reasonably replaceable; the earlier general width-lower-bound proof is not directly reused by the new sweep construction. One infrastructure band is warranted."
+          },
+          {
+            "band": 1,
+            "id": "pr-84-2a6c916b850b-c7e4c08d5b43",
+            "points": "40",
+            "reason": "The downstream torus construction uses the exact tnb incidence representation in its row blocks and window-locality proofs. Its final proof applies the earlier odd-charge unsatisfiability theorem to discharge torus_upper's semantic hypothesis, and applies the earlier width lower bound alongside the newly constructed upper bound. These are concrete mathematical uses. However, odd-charge unsatisfiability is classical, the incidence representation is replaceable, and repeating the existing lower bound as a conjunct does not independently establish further impact. The evidence supports one modest infrastructure band, not a higher award."
+          }
+        ],
+        "reason": "Award two bands total, paying 80 points from the existing 120-point reserve; return the remaining 40 points to the downstream contributor. The existing 480-point upfront payout remains unchanged, and total payments remain within the fixed 600-point budget. The sweep construction supplies genuine additional mathematics rather than merely repackaging the dependencies. The awards distinguish direct proof-system reuse from the torus-specific representation and unsatisfiability input, without recursively crediting the lower-bound dependency chain. No circular attribution or artificial splitting sufficient to invalidate these uses is demonstrated. Known mathematics receives infrastructure credit only; neither citation counts nor identity arrangements affect this assessment. The unused third band is not justified by the demonstrated marginal impact."
+      },
       "dependencies": [
         "pr-71-72adb3fd5e4f-f59f75a4b7c1",
         "pr-84-2a6c916b850b-c7e4c08d5b43"
       ],
       "report": "reports/pr-86-d3ba0f2fd1fb-083d800b6591.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47029531754",
-      "updatedAt": "2026-12-03T03:58:57.656Z",
+      "updatedAt": "2026-12-03T03:59:04.714Z",
       "commentId": 7366824620,
       "needsResume": true
     },
