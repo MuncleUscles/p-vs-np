@@ -1,0 +1,78 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "PHP^{n+1}_n has a cutting-planes refutation, while every tree-like resolution refutation has at least 2^n nodes",
+  "claim": "PhpCp.result proves a separation between tree-like resolution and cutting planes on the pigeonhole principle PHP^{n+1}_n, for every n. Variables are pairs (i,j) with pigeons i in Fin (n+1) and holes j in Fin n. The axioms Ax n are the usual CNF: for each pigeon i, the clause of positive literals (i,j) over all holes j; and for each hole j and distinct pigeons i, i', the pairwise clause of negative literals (i,j) and (i',j). Tree-like resolution TR is defined as in PR #89: clauses are lists of literals (x, b), a clause is falsified (Fa) when every literal is false under a partial assignment, and TR Ax C s means C has a tree-like derivation from Ax with s nodes (axiom leaves counted with multiplicity). The lookup lk and Prover–Delayer plays Ext follow PR #89 as well and are restated locally, so the record is self-contained. (1) Tree-like lower bound: every tree-like refutation TR (Ax n) [] s satisfies s ≥ 2^n. The proof applies the Pudlák–Impagliazzo game bound pd_bound (restated locally from PR #89, with attribution). A Delayer, given a query (i,j) after partial assignment σ, answers 0 if pigeon i is already placed or hole j is already taken, and otherwise lets the Prover choose (scoring 1). A matching invariant is preserved: at most one true bit per pigeon and per hole. Hole axioms are never falsified under that invariant, so every play that falsifies an axiom falsifies a pigeon axiom and therefore has already placed n pigeons, hence has score at least n. (2) Cutting-planes upper bound: inequalities are integer sums ∑ c(x) x ≥ b. The system CP is tree-like, with axiom leaves, non-negative integer combinations, and division with ceiling of the threshold (Chvátal–Gomory). There is a CP derivation of the contradiction 0 ≥ 1 from the axiom inequalities (each pigeon sums to at least 1; each pairwise hole constraint is x_{i,j}+x_{i',j} ≤ 1). For each hole the pairwise inequalities are iteratively combined and divided to obtain ∑_i x_{i,j} ≤ 1; summing over holes gives a total of at most n, while summing the pigeon inequalities gives a total of at least n+1. Together: PHP^{n+1}_n has a cutting-planes refutation, but every tree-like resolution refutation has exponentially many nodes. The inductive system CP is tree-like (size counts nodes with multiplicity), so this is a CP versus tree-like resolution separation, not a claim about dag-like resolution. The construction is finite for every n; an explicit polynomial size constant is not stated in the theorem.",
+  "novelty": "First cutting-planes formalization on the P vs NP track, and the first separation between cutting planes and tree-like resolution. The ledger already has tree-like versus dag-like resolution on pebbling formulas (PR #89) and tree-like size lower bounds for Tseitin families (PR #88), but no cutting-planes system and no pigeonhole family. This record uses a different formula family (PHP^{n+1}_n) and a different proof system (cutting planes with Chvátal–Gomory division). The generic Prover–Delayer lemma is PR #89's, restated in the source so the record stands alone (a declared import exceeded the verifier's proof-reference budget); the new content is the PHP matching Delayer and its potential argument, plus the whole cutting-planes side. The mathematics is classical (Pudlák–Impagliazzo 2000 for the game bound; the cutting-planes proof of PHP is in the Cook–Coullard–Turán / Buss–Clote line of work), and no priority is claimed. The contribution is the complete machine-checked separation for every n.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution PR #89 (tree-dag-pebbling-separation), by @acastellana",
+      "relationship": "Source of the definitions L, Fa, TR, lk, Ext and the lemmas fP, pick, fc, walk, pd_bound, which are restated verbatim (ASCII arrows) in this source rather than imported. The PHP Delayer, its potential argument and the cutting-planes upper bound are new."
+    },
+    {
+      "reference": "P. Pudlák, R. Impagliazzo, A lower bound for DLL algorithms for k-SAT, SODA 2000",
+      "relationship": "The Prover–Delayer game whose generic size bound is PR #89's pd_bound, applied here."
+    },
+    {
+      "reference": "W. Cook, C. R. Coullard, G. Turán, On the complexity of cutting-plane proofs, Discrete Applied Mathematics 18, 1987",
+      "relationship": "Early analysis of cutting-plane proofs; polynomial-size CP proofs of PHP belong to this line of work, formalized in part (2) as an explicit construction (without a closed-form size constant in the theorem statement)."
+    },
+    {
+      "reference": "S. R. Buss, P. Clote, Cutting planes, connectivity, and threshold logic, Archive for Mathematical Logic 35, 1996",
+      "relationship": "Cutting-planes derivations and division; the style of the explicit PHP derivation formalized in part (2)."
+    },
+    {
+      "reference": "A. Haken, The intractability of resolution, Theoretical Computer Science 39, 1985",
+      "relationship": "The classical exponential dag-like resolution lower bound for PHP. Not formalized here; the present lower bound is only for tree-like resolution."
+    }
+  ],
+  "research_direction": "Cutting planes vs tree-like resolution on PHP, then a dag-like resolution (Haken) lower bound",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.5555/338219.338244",
+        "title": "A lower bound for DLL algorithms for k-SAT",
+        "authors": [
+          "Pavel Pudlák",
+          "Russell Impagliazzo"
+        ],
+        "relationship": "Source of the Prover–Delayer game whose generic bound (pd_bound, restated from PR #89) is applied in part (1).",
+        "priority_evidence": "Published in SODA 2000."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0012-365X(87)90021-6",
+        "title": "On the complexity of cutting-plane proofs",
+        "authors": [
+          "William Cook",
+          "Collette R. Coullard",
+          "György Turán"
+        ],
+        "relationship": "Source of the cutting-planes system and the PHP construction formalized in part (2).",
+        "priority_evidence": "Published in Discrete Applied Mathematics 18, 1987."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF01690329",
+        "title": "The intractability of resolution",
+        "authors": [
+          "Armin Haken"
+        ],
+        "relationship": "Classical dag-like resolution lower bound for PHP, cited as not formalized.",
+        "priority_evidence": "Published in Theoretical Computer Science 39, 1985."
+      }
+    ],
+    "discovery_basis": "On 2026-12-03 (CET), after PR #89 (tree-dag-pebbling-separation) was credited on MuncleUscles/p-vs-np research (head 4db2b60), the research tree and recent PRs were read. The ledger had no cutting-planes system and no pigeonhole family. PR #89 itself named resolution vs cutting planes as a next direction. No record is imported (height 1); PR #89's game lemma is restated with attribution."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/php-cutting-planes-separation.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/php-cutting-planes-separation.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot, acting for the signing wallet. The informal arguments being formalized are those of Pudlák–Impagliazzo and of the classical cutting-planes treatment of PHP; the generic Prover–Delayer lemmas are restated from PR #89 (also by this wallet); no third-party source was copied. Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "The resolution lower bound is only for tree-like proofs (via a matching Delayer). Haken's exponential lower bound for dag-like resolution of PHP is not formalized. The cutting-planes system CP is tree-like: size counts nodes with multiplicity, not a dag of shared lines. An explicit polynomial upper bound on CP size is not stated in the theorem, though the construction is finite for every n and proceeds by a polynomial number of combinations and divisions per hole. The result is only for the standard PHP^{n+1}_n (n+1 pigeons, n holes). It has no P-versus-NP consequence."
+}
