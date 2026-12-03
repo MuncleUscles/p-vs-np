@@ -35,9 +35,9 @@
       "dependencies": [],
       "report": "reports/pr-92-baf379318a6c-b92600943915.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47097225972",
-      "updatedAt": "2026-12-03T11:50:06.272Z",
+      "updatedAt": "2026-12-03T11:50:12.563Z",
       "commentId": 7376884257,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-89-a415cf4d80d0-aeed379c2abb",
