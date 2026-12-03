@@ -1,0 +1,43 @@
+name: P vs NP Lean readiness
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.open-math/open.json', '.github/workflows/verify-readiness.yml', '.github/workflows/research.yml']
+  push:
+    branches: [main]
+    paths: ['.open-math/open.json', '.github/workflows/verify-readiness.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Read this exact reviewed problem configuration
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: problem
+          persist-credentials: false
+      - name: Read the pinned protocol implementation
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: MuncleUscles/pnp.fun
+          ref: b02a481112904efa570c44e0a099db135a3a183a
+          path: protocol
+          persist-credentials: false
+      - name: Check shared proof references and distinct substitutions
+        working-directory: protocol
+        run: |
+          test "$(git rev-parse HEAD)" = "$(jq -er .protocol.commit ../problem/.open-math/open.json)"
+          python3 -B tests/test_full_lean.py FullLeanDataTests.test_shared_proof_nodes_and_distinct_substitutions
+      - name: Build pinned Lean and Mathlib
+        working-directory: protocol
+        run: bash github/build-full-lean.sh
+      - name: Check a valid proof and reject an invalid proof in isolation
+        working-directory: protocol
+        run: |
+          RUN_FULL_LEAN_DOCKER_TESTS=1 python3 -B tests/test_full_lean.py \
+            FullLeanDockerTests.test_simple_formal_proof \
+            FullLeanDockerTests.test_skipped_kernel_check_cannot_prove_false

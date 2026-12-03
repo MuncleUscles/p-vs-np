@@ -23,7 +23,7 @@ permissions:
 jobs:
   process:
     outputs:
-      comment_id: ${{ steps.claim.outputs.comment_id || steps.previous.outputs.comment_id }}
+      comment_id: ${{ steps.claim.outputs.comment_id || steps.recent.outputs.comment_id || steps.previous.outputs.comment_id }}
     if: >-
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
@@ -51,8 +51,8 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: MuncleUscles/pnp.fun
-          ref: 5bbf418abc6343d2d5e199da8e0fdc97f1d46a81
-          fetch-depth: 2
+          ref: b02a481112904efa570c44e0a099db135a3a183a
+          fetch-depth: 3
           path: protocol
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -77,15 +77,32 @@ jobs:
         env:
           OPEN_MATH_VERIFIER_DIR: ${{ github.workspace }}/protocol
           GITHUB_TOKEN: ${{ github.token }}
-      - name: Load the configuration for claims signed with the previous verifier
+      - name: Load the configuration for claims signed with the preceding verifier release
         if: steps.claim.outputs.comment_id == ''
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 428362f9d7d48c373649e52673187f422aa6adf3
+          path: recent-problem
+          persist-credentials: false
+      - name: Select a claim bound to the preceding verifier release
+        if: steps.claim.outputs.comment_id == ''
+        id: recent
+        env:
+          OPEN_MATH_VERIFIER_DIR: ${{ github.workspace }}/protocol
+          OPEN_MATH_PROBLEM_DIR: ${{ github.workspace }}/recent-problem
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git switch --detach 5bbf418abc6343d2d5e199da8e0fdc97f1d46a81
+          node ../review/github/open-select.mjs
+      - name: Load the configuration for claims signed with the previous verifier
+        if: steps.claim.outputs.comment_id == '' && steps.recent.outputs.comment_id == ''
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: a6653ee1e96332fb2cd5f77440ac51396ab7b271
           path: previous-problem
           persist-credentials: false
       - name: Select a claim bound to the previous verifier
-        if: steps.claim.outputs.comment_id == ''
+        if: steps.claim.outputs.comment_id == '' && steps.recent.outputs.comment_id == ''
         id: previous
         env:
           OPEN_MATH_VERIFIER_DIR: ${{ github.workspace }}/protocol
@@ -97,16 +114,17 @@ jobs:
       - name: Build pinned isolated Lean
         if: >-
           (steps.claim.outputs.comment_id != '' && steps.claim.outputs.needs_lean != 'false') ||
+          (steps.recent.outputs.comment_id != '' && steps.recent.outputs.needs_lean != 'false') ||
           (steps.previous.outputs.comment_id != '' && steps.previous.outputs.needs_lean != 'false')
         run: bash github/build-full-lean.sh
       - name: Verify and implement GenLayer's final decision
-        if: steps.claim.outputs.comment_id != '' || steps.previous.outputs.comment_id != ''
+        if: steps.claim.outputs.comment_id != '' || steps.recent.outputs.comment_id != '' || steps.previous.outputs.comment_id != ''
         run: node ../review/github/open-worker.mjs
         env:
           OPEN_MATH_VERIFIER_DIR: ${{ github.workspace }}/protocol
-          OPEN_MATH_PROBLEM_DIR: ${{ steps.previous.outputs.comment_id && format('{0}/previous-problem', github.workspace) || format('{0}/problem', github.workspace) }}
-          REVIEW_RETRY_HASH: ${{ steps.claim.outputs.retry_hash || steps.previous.outputs.retry_hash }}
-          CLAIM_COMMENT_ID: ${{ steps.claim.outputs.comment_id || steps.previous.outputs.comment_id }}
+          OPEN_MATH_PROBLEM_DIR: ${{ steps.recent.outputs.comment_id && format('{0}/recent-problem', github.workspace) || steps.previous.outputs.comment_id && format('{0}/previous-problem', github.workspace) || format('{0}/problem', github.workspace) }}
+          REVIEW_RETRY_HASH: ${{ steps.claim.outputs.retry_hash || steps.recent.outputs.retry_hash || steps.previous.outputs.retry_hash }}
+          CLAIM_COMMENT_ID: ${{ steps.claim.outputs.comment_id || steps.recent.outputs.comment_id || steps.previous.outputs.comment_id }}
           GITHUB_TOKEN: ${{ github.token }}
           VERIFIER_SIGNING_KEY: ${{ secrets.VERIFIER_SIGNING_KEY }}
           EXECUTOR_SIGNING_KEY: ${{ secrets.EXECUTOR_SIGNING_KEY }}
