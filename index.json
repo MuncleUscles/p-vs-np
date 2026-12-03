@@ -22,7 +22,35 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-85-da8ed4324705-be63be8d54d0",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-71-72adb3fd5e4f-f59f75a4b7c1",
+            "points": "40",
+            "reason": "The downstream width proof applies the general boundary-expansion width theorem to the newly proved hypercube isoperimetry, checking incidence injectivity, edge multiplicity, connectivity and expansion. This supplies the width obstruction subsequently used in the size proof, not merely definitions or an import. Award is modest infrastructure impact for a classical theorem; no discovery credit or separate credit for its supporting definitions."
+          },
+          {
+            "band": 1,
+            "id": "pr-82-d3b390b3dfec-5d011b694d46",
+            "points": "40",
+            "reason": "The downstream size proof applies the exponential size–width relation with explicit variable count, axiom width, width gap and arithmetic bounds to obtain the stated dag-like resolution size lower bound. Replacing this dependency would require another substantive size–width argument. This merits modest classical infrastructure impact, without additional credit for the duplicated resolution definition or its constructor-by-constructor conversion."
+          },
+          {
+            "band": 1,
+            "id": "pr-84-2a6c916b850b-c7e4c08d5b43",
+            "points": "40",
+            "reason": "The downstream unsatisfiability proof instantiates the general handshake theorem with the hypercube bit-flip incidence involution and verifies involutivity, absence of fixed points and edge preservation. This establishes odd-charge unsatisfiability, a meaningful supporting conclusion rather than a citation. The standard parity argument is comparatively replaceable, so only modest infrastructure impact is warranted; the unused torus width results receive no credit."
+          }
+        ],
+        "reason": "Three bands total allocate 120 points from the existing reserve, leaving zero to return and the 480-point upfront payout unchanged. Each award corresponds to a distinct demonstrated mathematical role: expansion-to-width, width-to-size, and odd-charge unsatisfiability. The evidence supports reusable general results rather than artificial splitting or circular attribution. Overlapping definitions and conversion glue receive no additional credit, and no recursive propagation occurs. All reused mathematics is classical, so these are infrastructure awards, not discovery awards. Identity and account arrangements play no role."
+      },
       "dependencies": [
         "pr-71-72adb3fd5e4f-f59f75a4b7c1",
         "pr-82-d3b390b3dfec-5d011b694d46",
@@ -30,7 +58,7 @@
       ],
       "report": "reports/pr-85-da8ed4324705-be63be8d54d0.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47008193178",
-      "updatedAt": "2026-12-03T01:22:39.625Z",
+      "updatedAt": "2026-12-03T01:22:47.654Z",
       "commentId": 7363879909,
       "needsResume": true
     },
