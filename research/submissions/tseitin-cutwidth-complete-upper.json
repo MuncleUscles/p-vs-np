@@ -1,0 +1,108 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Tseitin refutations of width cutwidth + degree on any graph; on K_(4k−1) the width is between 2k² and 4k²+2k, so pr-71's complete-graph bound is tight up to 2",
+  "claim": "TseitinCut.result works with pr-71's resolution with weakening Res (derived clauses of length at most w; axioms may be wider), pr-71's Tseitin CNF TAx nb χ for an arbitrary incidence structure nb (v : V) : Fin (dg v + 1) → E, and pr-71's edge boundary bd nb S (edges incident to a vertex of S and to a vertex outside S), the same quantity pr-71's width lower bound uses. (1) Vertex-sweep (cutwidth) upper bound for every graph: let E be finite with decidable equality, and let u 0, …, u (N−1) list every vertex exactly once. If the Tseitin CNF is unsatisfiable and, for every i < N, |bd nb {u 0, …, u (i−1)}| + deg (u i) + 1 ≤ w, then Res (TAx nb χ) w [], i.e. there is a refutation in which every derived clause has at most w literals. No simplicity is assumed: nb need not be injective and an edge may meet more than two vertices. The proof sweeps the vertices in order. At step i it derives every clause over the current boundary that is implied by the constraints of u 0, …, u (i−1), using the window boundary ∪ incidences of u i. Its engine is window completeness (axioms with variables in a window X that imply a clause with distinct variables in X give a width-|X| derivation) plus a projection step. These lemmas are re-proved here; they cannot be imported from PR #86, as that would exceed the depth limit. (2) Complete graphs, pr-71's K_(m+2) (knb m, axiom width m+1), odd total charge: Res (TAx (knb m) χ) w [] whenever (m+2)² + 4(m+1) ≤ 4w. The proof applies (1) to the order 0, 1, …, m+1 with |bd S| ≤ |S|·|Sᶜ| (every boundary edge is the sorted pair of a vertex in S and one outside) and 4|S||Sᶜ| ≤ (m+2)². Unsatisfiability is pr-84's (TseitinTorus.result part 3). Alongside, pr-71's lower bound is stated: no refutation of width w < k(m+3−2k) for 2 ≤ k, 2k ≤ m+3 (TseitinWidth.result part 4). (3) Sandwich: on K_(4k−1) (m = 4k−3, k ≥ 2) with odd charge there is a refutation of width 4k²+2k and none of width below 2k². So the minimum refutation width of complete-graph Tseitin formulas on n vertices is between about n²/8 and n²/4 + n, and pr-71's quadratic lower bound is tight up to a factor 2 + o(1).",
+  "novelty": "First resolution upper bound for Tseitin formulas on arbitrary graphs on the P vs NP track, and the first upper bound for the complete-graph family on which credited pr-71 (PR #71) and PR #83 (the 2^Ω(κ²) size bound on K_(3κ+2)) are built. Before this record those lower bounds had no matching construction. PR #86 gives a CNF-level block sweep and a torus instance with hand-built windows; its limitations list no general cutwidth/treewidth theorem for Tseitin formulas and no complete-graph or hypercube upper bound. Part (1) states the graph-level theorem in pr-71's own boundary bd: the lower bound is width > |bd S| for balanced S, the upper bound width ≤ max prefix |bd| + degree. Part (2) and (3) pin the complete-graph constant: factor 2, against PR #86's factor 12 on the torus. The mathematics is classical: Tseitin formulas are refutable in width about the cutwidth or pathwidth plus the degree (Tseitin 1968; Alekhnovich–Razborov 2011; Galesi–Talebanfard–Torán 2018). The cutwidth of K_n is ⌊n²/4⌋. No priority is claimed; the contribution is the formalization in pr-71's proof system and the explicit complete-graph sandwich.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-71-72adb3fd5e4f-f59f75a4b7c1 (tseitin-resolution-width, PR #71), by @acastellana",
+      "relationship": "Imported formal dependency: Res, TAx, bd, the complete graph knb and its width lower bound (TseitinWidth.result part 4), matched here."
+    },
+    {
+      "reference": "Accepted track contribution pr-84-2a6c916b850b-c7e4c08d5b43 (tseitin-torus-width, PR #84), by @acastellana",
+      "relationship": "Imported formal dependency: odd-charge unsatisfiability of K_(m+2) (TseitinTorus.result part 3), the hypothesis of the sweep."
+    },
+    {
+      "reference": "Accepted track contribution PR #86 (resolution-sweep-upper-bound), by @acastellana",
+      "relationship": "CNF-level block sweep and torus width-4n refutations. Not imported: importing it would exceed dependency depth 4. Its window-completeness and step lemmas are re-proved here. This record adds the graph-level cutwidth theorem and the complete-graph family."
+    },
+    {
+      "reference": "Accepted track contribution PR #83 (tseitin-resolution-size), by @acastellana",
+      "relationship": "Size lower bound on K_(3κ+2) via width; context, not a dependency."
+    },
+    {
+      "reference": "G. S. Tseitin, On the complexity of derivation in propositional calculus, 1968; M. Alekhnovich, A. Razborov, Satisfiability, branch-width and Tseitin tautologies, Computational Complexity 20, 2011",
+      "relationship": "Tseitin refutations along graph orderings and decompositions."
+    },
+    {
+      "reference": "N. Galesi, N. Talebanfard, J. Torán, Cops-robber games and the resolution of Tseitin formulas, SAT 2018 / ACM TOCT 2020",
+      "relationship": "Tseitin resolution width characterised by graph width parameters up to constants."
+    },
+    {
+      "reference": "E. Ben-Sasson, A. Wigderson, Short proofs are narrow — resolution made simple, J. ACM 48(2), 2001",
+      "relationship": "Width lower bounds via boundary expansion, matched by part (3) through pr-71."
+    },
+    {
+      "reference": "J. Christl, Lean proof complexity workbench, https://joshua.plus/lean/p/p-vs-np/",
+      "relationship": "Independent Lean lower bounds (Tseitin width, BSW size–width); not imported or copied; cited as prior formalization."
+    }
+  ],
+  "research_direction": "Formal Tseitin upper bounds matching credited lower bounds: vertex sweeps for the torus (2n+O(1)) and hypercube next.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/71",
+        "title": "Resolution width lower bounds for Tseitin formulas from boundary expansion",
+        "authors": [
+          "acastellana (pr-71)"
+        ],
+        "relationship": "Supplies Res, TAx, bd, the complete graph and its lower bound.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #71)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/84",
+        "title": "Tseitin formulas on the n×n torus and odd-charge unsatisfiability",
+        "authors": [
+          "acastellana (pr-84)"
+        ],
+        "relationship": "Supplies odd-charge unsatisfiability of K_(m+2).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #84)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/86",
+        "title": "Resolution upper bounds by block sweeps",
+        "authors": [
+          "acastellana (PR #86)"
+        ],
+        "relationship": "Earlier CNF-level sweep and torus instance; its limitations name the complete graph and a general cutwidth theorem as open on the track.",
+        "priority_evidence": "Credited contribution on the P vs NP ledger (PR #86)."
+      },
+      {
+        "reference": "https://doi.org/10.1007/s00037-011-0011-3",
+        "title": "Satisfiability, branch-width and Tseitin tautologies",
+        "authors": [
+          "Michael Alekhnovich",
+          "Alexander Razborov"
+        ],
+        "relationship": "Classical decomposition-based refutations of Tseitin formulas.",
+        "priority_evidence": "Published in Computational Complexity 20, 2011."
+      }
+    ],
+    "discovery_basis": "On 2026-12-03 (CET) the MuncleUscles/p-vs-np research branch (head 08661da, PR #86 merged) and the ledger were read. The only refutation-construction record is PR #86 (torus); no record gives an upper bound for the complete graph of pr-71 and PR #83, or a graph-level cutwidth theorem."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tseitin-cutwidth-complete-upper.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/tseitin-cutwidth-complete-upper.json --lean (dependencies pr-71 and pr-84 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-71-72adb3fd5e4f-f59f75a4b7c1",
+      "use": "Res, TAx, bd, mem_bd, kedge, knbo and knb are pr-71's definitions; TseitinWidth.result part (4) is the lower bound stated in parts (2) and (3).",
+      "importance": "Essential: the proof system, the Tseitin CNF, the boundary and the complete graph are pr-71's."
+    },
+    {
+      "id": "pr-84-2a6c916b850b-c7e4c08d5b43",
+      "use": "TseitinTorus.result part (3) supplies odd-charge unsatisfiability of K_(m+2), the hypothesis under which the sweep refutes.",
+      "importance": "Essential for parts (2) and (3)."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. Res, TAx, bd and the complete graph are pr-71's; odd-charge unsatisfiability is pr-84's (@acastellana), built on pr-57 (@instasamer). The mathematics is Tseitin's and the decomposition literature's. No third-party code was copied. Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "Width only: the size of the constructed refutations is not bounded, so PR #83's 2^Ω(κ²) size bound is not shown tight. The complete-graph gap is a factor 2 (about n²/8 vs n²/4 + n); the exact minimum width is not determined. Part (1) covers vertex orderings (cutwidth plus degree) only, not tree or branch decompositions or treewidth. No new torus or hypercube instance is given: the torus vertex sweep (about 2n + O(1)) and the hypercube remain open on the track. Unsatisfiability is a hypothesis, supplied by pr-84 for odd charge; even-charge satisfiability is not proved. The sweep engine re-proves PR #86's window and step lemmas because PR #86 cannot be imported within depth 4. No P-versus-NP consequence."
+}
