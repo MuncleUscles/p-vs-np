@@ -1,0 +1,95 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Tree-like resolution size–width: tree-like refutations have over 2^(w−w0) nodes, so torus Tseitin needs 2^(⌊n/3⌋−5) and K_(3k+2) needs 2^(k²−k−1)",
+  "claim": "TreeSize.result introduces a size measure for tree-like resolution and proves the tree-like Ben-Sasson–Wigderson relation for any CNF. TR Ax C s means C has a tree-like derivation from the axioms Ax with s nodes; every axiom occurrence is a leaf, counted with multiplicity. The rule is pr-71's resolution with weakening: resolve A ∋ (x,b) and B ∋ (x,!b), with every other literal of A and B in the conclusion. Clauses are pr-57 lists of literals. (1) Tree-like size–width, for any variable type with decidable equality: if every axiom has at most w0 literals and Ax has a tree-like refutation TR Ax [] s with s ≤ 2^d, then Res Ax (w0+d) [] in pr-71's system, i.e. a refutation in which every derived clause has at most w0+d literals. Equivalently, no width-(w0+d) refutation forces every tree-like refutation to have more than 2^d nodes. The proof is by strong induction on s. The root resolves a clause over x only with one over !x only. The smaller subtree (at most 2^(d−1) nodes) is restricted by the opposite literal, which yields a refutation of the restricted axioms, and is lifted to a width-(w0+d) derivation of the unit clause. The larger subtree is restricted by x := b, which strictly shrinks it. A unit cut then combines the two. Restriction is proved for TR and never increases the size. (2) Decision-tree completeness with size: over a finite variable type E, an unsatisfiable CNF has a tree-like refutation with fewer than 2^(|E|+1) nodes. (3) Torus Tseitin (pr-84's tnb n, n ≥ 2, axiom width 4), every charge: if 3(d+5) ≤ n, every tree-like refutation has more than 2^d nodes, i.e. at least 2^(⌊n/3⌋−5). With odd total charge (pr-84 unsatisfiability) a tree-like refutation with fewer than 2^(2n²+1) nodes exists, so the bound is not vacuous. (4) Complete graphs K_(m+2) (pr-71's knb m, axiom width m+1): if 2 ≤ k, 2k ≤ m+3 and m+1+d < k(m+3−2k), every tree-like refutation has more than 2^d nodes. On K_(3k+2), taking k+1 for k, this gives more than 2^(k²−k−1) nodes. With odd charge one with fewer than 2^((m+2)²+1) nodes exists, so tree-like size on K_n is 2^Θ(n²).",
+  "novelty": "First size measure for tree-like resolution on the P vs NP track, and the first tree-like size–width theorem. pr-82 (PR #82) proves the dag-like relation size ≥ exp(Ω((w−w0)²/N)), which is vacuous whenever the width is O(√N). Part (3) is the first exponential lower bound of any size measure for a bounded-degree Tseitin family on the track. On the n×n torus, N = 2n² and the width is Θ(n) (pr-84, PR #86), so the dag relation gives nothing, while the tree-like relation gives 2^(⌊n/3⌋−5). This holds even though PR #86 shows width-4n refutations exist. Part (4) gives K_(3k+2) a tree-like bound of exponent k²−k−1, a much larger constant than PR #83's dag-size exponent (which must divide by N ≈ 4.5κ²). Part (2) pins the complete-graph tree-like exponent to Θ(n²). The mathematics is classical (Ben-Sasson–Wigderson 2001, Corollary 3.4: tree-like size ≥ 2^(w−w0); Tseitin 1968), and no priority is claimed. The contribution is the formalization with an explicit size measure in pr-71's proof system, and the explicit torus and complete-graph instances.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-71-72adb3fd5e4f-f59f75a4b7c1 (tseitin-resolution-width, PR #71), by @acastellana",
+      "relationship": "Imported formal dependency: Res, TAx, the complete graph knb, its axiom width and width lower bound (TseitinWidth.result part 4), turned into tree-like size bounds here."
+    },
+    {
+      "reference": "Accepted track contribution pr-84-2a6c916b850b-c7e4c08d5b43 (tseitin-torus-width, PR #84), by @acastellana",
+      "relationship": "Imported formal dependency: the torus tnb, its axiom width, width lower bound and odd-charge unsatisfiability (TseitinTorus.result parts 2 and 3), plus K_(m+2) odd-charge unsatisfiability (part 3)."
+    },
+    {
+      "reference": "Accepted track contribution PR #82 (resolution-size-width), by @acastellana",
+      "relationship": "Dag-like size–width relation. Not imported. The restriction, lift and unit-cut steps here follow its proof pattern but are re-proved for the tree-like size measure and pr-71's Res."
+    },
+    {
+      "reference": "Accepted track contributions PR #83 (tseitin-resolution-size), PR #86 and PR #87 (resolution upper bounds), by @acastellana",
+      "relationship": "Context: dag size on K_(3κ+2); width-4n torus refutations; cutwidth bound. Not imported (PR #86/#87 would exceed depth 4)."
+    },
+    {
+      "reference": "E. Ben-Sasson, A. Wigderson, Short proofs are narrow — resolution made simple, J. ACM 48(2), 2001",
+      "relationship": "Corollary 3.4 (tree-like size ≥ 2^(w − w0)) is the theorem formalized in part (1)."
+    },
+    {
+      "reference": "G. S. Tseitin, On the complexity of derivation in propositional calculus, 1968; A. Urquhart, Hard examples for resolution, J. ACM 34, 1987",
+      "relationship": "Tseitin formulas and their resolution complexity."
+    },
+    {
+      "reference": "J. Christl, Lean proof complexity workbench, https://joshua.plus/lean/p/p-vs-np/",
+      "relationship": "Independent Lean lower bounds (Tseitin width, dag BSW size–width); not imported or copied; cited as prior formalization."
+    }
+  ],
+  "research_direction": "Formal proof-size lower bounds for resolution: tree-like vs dag separations and bounded-degree Tseitin families next.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/71",
+        "title": "Resolution width lower bounds for Tseitin formulas from boundary expansion",
+        "authors": [
+          "acastellana (pr-71)"
+        ],
+        "relationship": "Supplies Res, TAx, knb and the complete-graph width bound.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #71)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/84",
+        "title": "Tseitin formulas on the n×n torus and odd-charge unsatisfiability",
+        "authors": [
+          "acastellana (pr-84)"
+        ],
+        "relationship": "Supplies the torus, its width bound and odd-charge unsatisfiability.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #84)."
+      },
+      {
+        "reference": "https://doi.org/10.1145/375827.375835",
+        "title": "Short proofs are narrow — resolution made simple",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Avi Wigderson"
+        ],
+        "relationship": "Tree-like size–width relation (Corollary 3.4).",
+        "priority_evidence": "Published in J. ACM 48(2), 2001."
+      }
+    ],
+    "discovery_basis": "On 2026-12-03 (CET) the MuncleUscles/p-vs-np research branch (head 5373ce5, PR #87 merged) and the ledger were read. The only size measure is pr-82's dag RP; no record measures tree-like size, and no record gives a nonvacuous size lower bound for the torus."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tree-resolution-size-width.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/tree-resolution-size-width.json --lean (dependencies pr-71 and pr-84 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-71-72adb3fd5e4f-f59f75a4b7c1",
+      "use": "Res, TAx and knb are pr-71's definitions; TseitinWidth.result part (4) (axiom width m+1 and the width lower bound on K_(m+2)) is applied in part (4).",
+      "importance": "Essential: the proof system the size–width relation targets and the complete-graph lower bound are pr-71's."
+    },
+    {
+      "id": "pr-84-2a6c916b850b-c7e4c08d5b43",
+      "use": "tnb is pr-84's torus; TseitinTorus.result part (2) gives axiom width 4, the torus width bound and odd-charge unsatisfiability (part 3); part (3) also gives K_(m+2) odd-charge unsatisfiability.",
+      "importance": "Essential for parts (3) and (4)."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. Res, TAx and the complete graph are pr-71's; the torus and odd-charge unsatisfiability pr-84's (@acastellana), built on pr-57 (@instasamer). The mathematics is Ben-Sasson–Wigderson's and Tseitin's. No third-party code was copied. Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "Tree-like only: dag-like size of the torus is not bounded below, and no tree-like vs dag separation is proved. The upper bounds in parts (2)–(4) are crude decision trees over all of E (2^(2n²+1) on the torus, 2^((m+2)²+1) on K_(m+2)). The torus gap is between 2^(n/3) and 2^(2n²), and no 2^O(n) or 2^O(n log n) tree-like upper bound is formalized. Tree-like size counts axiom leaves with multiplicity in pr-71's rule with weakening. Parts (3) and (4) inherit pr-71's and pr-84's constants. The hypercube (PR #85) is not covered, since importing it would exceed depth 4. No P-versus-NP consequence."
+}
