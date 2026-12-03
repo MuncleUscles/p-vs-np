@@ -15,13 +15,16 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Tree-like resolution size–width: tree-like refutations have over 2^(w−w0) nodes, so torus Tseitin needs 2^(⌊n/3⌋−5) and K_(3k+2) needs 2^(k²−k−1)",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-71-72adb3fd5e4f-f59f75a4b7c1",
+        "pr-84-2a6c916b850b-c7e4c08d5b43"
+      ],
       "report": "reports/pr-88-3d8e0f70de0a-6144ba9626ea.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47054756605",
-      "updatedAt": "2026-12-03T07:09:32.755Z",
+      "updatedAt": "2026-12-03T07:09:39.087Z",
       "commentId": 7370531354,
       "needsResume": true
     },
