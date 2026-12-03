@@ -22,14 +22,36 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-88-3d8e0f70de0a-6144ba9626ea",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-71-72adb3fd5e4f-f59f75a4b7c1",
+            "points": "33",
+            "reason": "The downstream proof constructs width-bounded derivations using this artifact's Res constructors in weaken, lift and unit_cut, and directly applies its complete-graph axiom-width equality and width lower bound in TreeSize.complete with width m+1+d. These uses supply actual proof infrastructure and the quantitative premise for the complete-graph tree-size lower bound. Replacing them would require reconstructing compatible resolution infrastructure and a classical width argument. This supports modest infrastructure impact, with no discovery credit or additional award for definitions and theorem applications separately."
+          },
+          {
+            "band": 1,
+            "id": "pr-84-2a6c916b850b-c7e4c08d5b43",
+            "points": "33",
+            "reason": "TreeSize.torus directly applies this artifact's torus axiom-width equality and width lower bound at width 4+d to obtain the condition 3(d+5) <= n for the tree-size lower bound. Its odd-charge unsatisfiability results also supply the hypotheses of tcomplete for both torus and complete-graph refutation existence. This is substantive use of established formal infrastructure, replaceable by formalizing the classical torus and parity arguments again. The award covers its distinct torus and unsatisfiability contributions without duplicating credit for the underlying width machinery inherited from the other eligible artifact."
+          }
+        ],
+        "reason": "Award two bands total, paying 66 points from the downstream result's existing 100-point reserve. Both artifacts provide concrete mathematical premises, but the evidence supports modest reuse of known mathematics rather than a higher impact band. Their distinct width and unsatisfiability roles support separate limited awards; the dependency chain supplies no additional recursive credit. The supplied proofs show forward mathematical dependence and no circular attribution or duplicated proof contribution warranting further allocation. Identity and account arrangements have no effect on this judgment. The remaining 34 reserve points return to the downstream contributor, whose unchanged upfront payout is 400, yielding 434 points retained from the fixed 500-point result budget. The unused third band is not awarded."
+      },
       "dependencies": [
         "pr-71-72adb3fd5e4f-f59f75a4b7c1",
         "pr-84-2a6c916b850b-c7e4c08d5b43"
       ],
       "report": "reports/pr-88-3d8e0f70de0a-6144ba9626ea.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47054756605",
-      "updatedAt": "2026-12-03T07:21:10.920Z",
+      "updatedAt": "2026-12-03T07:21:19.446Z",
       "commentId": 7370531354,
       "needsResume": true
     },
