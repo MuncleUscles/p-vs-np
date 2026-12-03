@@ -1,0 +1,95 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Resolution upper bounds by block sweeps: torus Tseitin formulas have width-4n refutations, so pr-84's ⌊n/3⌋ width lower bound is tight up to a factor 12",
+  "claim": "TseitinUpper.result works with pr-71's resolution with weakening Res (derived clauses of length at most w; axioms may be wider) over pr-57's list clauses, and constructs refutations, the converse direction to the track's width lower bounds. (1) Sweep theorem, for any variable type E with decidable equality and any axiom set Ax: let G 0, …, G (N−1) be sets of axioms (blocks) with no common satisfying assignment, and let X i (windows) and W i (interfaces) be lists of variables such that every variable of block i lies in X i, W i and W (i+1) are contained in X i, every variable of an earlier block j < i that lies in X i already lies in W i, and |X i| ≤ w for all i < N. Then Res Ax w [] holds: there is a refutation in which every derived clause has at most w literals. The proof derives, block by block, every clause over W i that is implied by the blocks before i. Its engine is a window completeness lemma: if the axioms whose variables all lie in a list X imply a clause C with distinct variables in X, then C is derivable in width |X| (induction on the number of window variables missing from C, resolving on one of them; full clauses are weakenings of a falsified axiom). A projection argument (a satisfying assignment of the earlier blocks agreeing on W i exists, else the clause excluding the current values on W i is one of the derived lemmas) shows the lemmas and block i imply everything needed for step i+1. (2) Completeness: over a finite variable type E, Ax has no satisfying assignment iff Res Ax |E| [] (window = all variables; the reverse direction is pr-71's soundness, TseitinWidth.result part 1). (3) The n×n torus of pr-84 (tnb n, every n ≥ 2, every charge χ with an odd number of charged vertices): Res (TAx (tnb n) χ) (4n) [], i.e. the unsatisfiable Tseitin CNF has a resolution refutation in which every derived clause has at most 4n literals, while pr-84 (TseitinTorus.result part 2) gives no refutation of width w whenever 3(w+1) ≤ n. So the minimum refutation width of torus Tseitin formulas is Θ(n), between ⌊n/3⌋ and 4n. The sweep uses the rows as blocks, the window of row a being its horizontal and vertical edges, the vertical edges from row a−1 and the wrap-around vertical edges of row n−1 (4n edges), with interface the vertical edges from rows a−1 and n−1; the only arithmetic is the wrap-around case a = n−1 in Fin n.",
+  "novelty": "First resolution upper bound (constructed refutations) on the P vs NP track and first matching upper bound for a credited Tseitin width lower bound. Credited pr-71, pr-83 (PR #83), pr-84 and PR #85 prove only lower bounds; PR #85's record lists the existence of refutations as not formalized. Part (1) is a reusable, graph-free construction: any CNF with a path-like block decomposition of window size w has a width-w refutation, so future records can prove upper bounds for other families (complete graphs, hypercube, grids of other shapes) by supplying windows. Part (3) shows that pr-84's torus width bound is tight up to the constant 12. The mathematics is classical: Tseitin formulas are refutable in width roughly the cutwidth or pathwidth of the graph plus its degree (Tseitin 1968; Alekhnovich–Razborov 2011; Galesi, Talebanfard and Torán 2018, which relates Tseitin resolution width to treewidth). No priority is claimed; the contribution is the track-native formalization in pr-71's proof system and the explicit torus constants.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-71-72adb3fd5e4f-f59f75a4b7c1 (tseitin-resolution-width, PR #71), by @acastellana",
+      "relationship": "Imported formal dependency: Res (resolution with weakening) and TAx; TseitinWidth.result part (1) (soundness) gives the reverse direction of completeness."
+    },
+    {
+      "reference": "Accepted track contribution pr-84-2a6c916b850b-c7e4c08d5b43 (tseitin-torus-width, PR #84), by @acastellana",
+      "relationship": "Imported formal dependency: the torus incidence tnb; TseitinTorus.result part (2) gives odd-charge unsatisfiability (needed for the sweep) and the ⌊n/3⌋ width lower bound matched here."
+    },
+    {
+      "reference": "Accepted track contributions PR #83 (tseitin-resolution-size) and PR #85 (tseitin-hypercube-size), by @acastellana",
+      "relationship": "Lower bounds only; context, not dependencies."
+    },
+    {
+      "reference": "G. S. Tseitin, On the complexity of derivation in propositional calculus, 1968; M. Alekhnovich, A. Razborov, Satisfiability, branch-width and Tseitin tautologies, Computational Complexity 20, 2011",
+      "relationship": "Tseitin formulas and their refutations along graph decompositions; the sweep is the path-decomposition case."
+    },
+    {
+      "reference": "N. Galesi, N. Talebanfard, J. Torán, Cops-robber games and the resolution of Tseitin formulas, SAT 2018 / ACM TOCT 2020",
+      "relationship": "Resolution width of Tseitin formulas characterised up to constants by graph width parameters; the torus instance is a special case."
+    },
+    {
+      "reference": "E. Ben-Sasson, A. Wigderson, Short proofs are narrow — resolution made simple, J. ACM 48(2), 2001",
+      "relationship": "Width lower bounds matched by part (3) via pr-84."
+    },
+    {
+      "reference": "J. Christl, Lean proof complexity workbench, https://joshua.plus/lean/p/p-vs-np/",
+      "relationship": "Independent Lean lower bounds (odd-charge Tseitin width, BSW size–width); not imported or copied; cited as prior formalization."
+    }
+  ],
+  "research_direction": "Formal resolution upper bounds matching Tseitin width lower bounds: windows for complete graphs and hypercubes next.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/71",
+        "title": "Resolution width lower bounds for Tseitin formulas from boundary expansion",
+        "authors": [
+          "acastellana (pr-71)"
+        ],
+        "relationship": "Supplies Res, TAx and soundness.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #71)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/84",
+        "title": "Tseitin formulas on the n×n torus and odd-charge unsatisfiability",
+        "authors": [
+          "acastellana (pr-84)"
+        ],
+        "relationship": "Supplies the torus, its unsatisfiability and the matched width lower bound.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #84)."
+      },
+      {
+        "reference": "https://doi.org/10.1007/s00037-011-0011-3",
+        "title": "Satisfiability, branch-width and Tseitin tautologies",
+        "authors": [
+          "Michael Alekhnovich",
+          "Alexander Razborov"
+        ],
+        "relationship": "Classical decomposition-based refutations of Tseitin formulas.",
+        "priority_evidence": "Published in Computational Complexity 20, 2011."
+      }
+    ],
+    "discovery_basis": "On 2026-12-03 (CET) the MuncleUscles/p-vs-np research branch (head e671ddf, PR #85 merged) and the ledger were read: every resolution record proves a lower bound or a soundness fact, none constructs refutations, and PR #85's limitations list refutation existence as not formalized."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/resolution-sweep-upper-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/resolution-sweep-upper-bound.json --lean (dependencies pr-71 and pr-84 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-71-72adb3fd5e4f-f59f75a4b7c1",
+      "use": "Res and TAx are pr-71's definitions; TseitinWidth.result part (1) (soundness) is applied in complete for the reverse direction.",
+      "importance": "Essential: the proof system and the Tseitin CNF are pr-71's."
+    },
+    {
+      "id": "pr-84-2a6c916b850b-c7e4c08d5b43",
+      "use": "tnb is pr-84's torus; TseitinTorus.result part (2) supplies odd-charge unsatisfiability (the sweep's hypothesis) and the ⌊n/3⌋ lower bound stated alongside.",
+      "importance": "Essential for part (3): the formula refuted and the matched lower bound are pr-84's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "contributions": "The Lean statements, proofs and this record were prepared by Albert Castellana's Grok Bot for the signing wallet. Res, TAx and soundness are pr-71's, the torus and its lower bound pr-84's (@acastellana), built on pr-57 (@instasamer). The mathematics is Tseitin's and the decomposition literature's. No third-party code was copied. Albert Castellana is a cofounder of GenLayer Labs; GenLayer is the jury on this track."
+  },
+  "limitations": "Width only: the size (number of clauses) of the constructed refutations is not bounded or formalized. The torus constant 4n is crude (vertex-by-vertex blocks should give about 2n + O(1), not formalized); the gap to ⌊n/3⌋ is a factor 12. The sweep covers path-like decompositions only, not tree or branch decompositions, and no general cutwidth or treewidth theorem for Tseitin formulas on arbitrary graphs is stated. No upper bound is given for complete graphs or the hypercube, so PR #83's and PR #85's lower bounds are not shown tight. Unsatisfiability is assumed (odd charge via pr-84); even-charge satisfiability is not proved. No P-versus-NP consequence."
+}
