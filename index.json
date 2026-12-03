@@ -15,13 +15,17 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Tseitin formulas on the hypercube: edge isoperimetry, resolution width ≥ n/4, and a 2^Ω(n/log n) dag-like resolution size lower bound",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-71-72adb3fd5e4f-f59f75a4b7c1",
+        "pr-82-d3b390b3dfec-5d011b694d46",
+        "pr-84-2a6c916b850b-c7e4c08d5b43"
+      ],
       "report": "reports/pr-85-da8ed4324705-be63be8d54d0.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47008193178",
-      "updatedAt": "2026-12-03T01:10:48.698Z",
+      "updatedAt": "2026-12-03T01:10:54.517Z",
       "commentId": 7363879909,
       "needsResume": true
     },
