@@ -22,7 +22,35 @@
       "impactReserve": "160",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-94-c6255f04b82c-3f392f2550a9",
+        "status": "provisional",
+        "budget": 160,
+        "band_points": 53,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-84-2a6c916b850b-c7e4c08d5b43",
+            "points": "53",
+            "reason": "The downstream proof uses the exact torus incidence lists in its vertex-equation construction, par_hom to translate four-bit parity into ZMod 2, and the odd-charge unsatisfiability theorem to prove the necessary direction of the equivalence. This is meaningful reuse of known mathematics, but the handshake argument and encoding are replaceable infrastructure. No credit is assigned for the unused width bounds."
+          },
+          {
+            "band": 1,
+            "id": "pr-71-72adb3fd5e4f-f59f75a4b7c1",
+            "points": "53",
+            "reason": "TAx and Ok specify the actual CNF and vertex equations being solved. In even_sat, holds_map transfers satisfaction of the local parity clauses to clauses renamed onto torus edges. This supplies a useful, replaceable encoding interface, distinct from the torus handshake and the parity-CNF theorem; the resolution lower-bound results do not earn impact here."
+          },
+          {
+            "band": 1,
+            "id": "pr-57-05a2520b66c9-e4ebd77f6bef",
+            "points": "53",
+            "reason": "The downstream even_sat proof directly applies the canonical parity-CNF equivalence to asg_ok, converting the constructed vertex parity equations into satisfaction of every excluded-pattern clause. This is concrete theorem reuse beyond merely importing clause semantics, but it is elementary known infrastructure. The fooling-set and formula-size lower bounds are not credited."
+          }
+        ],
+        "reason": "Award three bands total for three distinct, demonstrated infrastructure roles, not for citations, identity arrangements, or dependency count. The classical mathematics supports modest infrastructure impact rather than discovery credit or higher bands. The independent prefix-parity construction is not attributed to earlier artifacts. Discarded conjunctions in the final wrapper add no impact; no circular attribution, artificial splitting, or duplicate award for inherited results is supported by the evidence. The allocation pays 159 points from the existing 160-point reserve, returning 1 point to the downstream contributor. The 640-point upfront payout and fixed 800-point result budget remain unchanged; no recursive propagation occurs."
+      },
       "dependencies": [
         "pr-84-2a6c916b850b-c7e4c08d5b43",
         "pr-71-72adb3fd5e4f-f59f75a4b7c1",
@@ -30,7 +58,7 @@
       ],
       "report": "reports/pr-94-c6255f04b82c-3f392f2550a9.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47303036172",
-      "updatedAt": "2026-12-04T09:23:07.225Z",
+      "updatedAt": "2026-12-04T09:23:12.940Z",
       "commentId": 7406787189,
       "needsResume": true
     },
