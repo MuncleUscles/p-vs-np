@@ -15,13 +15,17 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Tseitin formulas on every finite graph are satisfiable iff each connected component has even charge",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-84-2a6c916b850b-c7e4c08d5b43",
+        "pr-71-72adb3fd5e4f-f59f75a4b7c1",
+        "pr-57-05a2520b66c9-e4ebd77f6bef"
+      ],
       "report": "reports/pr-96-4b5608c9bc91-62616ade93ff.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47421823132",
-      "updatedAt": "2026-12-04T20:52:07.593Z",
+      "updatedAt": "2026-12-04T20:52:14.152Z",
       "commentId": 7423764434,
       "needsResume": true
     },
