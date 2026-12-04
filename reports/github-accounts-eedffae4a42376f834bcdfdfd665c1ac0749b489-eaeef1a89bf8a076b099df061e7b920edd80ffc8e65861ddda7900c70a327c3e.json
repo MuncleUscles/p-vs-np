@@ -17,8 +17,9 @@
         "method": "refresh_username",
         "argsSha256": "464387ad7a72f780bc49f49a5472226a81ca49fb150822f13b3cd36e6ee29375",
         "independent": true
-      }
+      },
+      "hash": "0xdf53522923cc688c7d08d4c5ebac96795f4ca69e632a404064e7dc7f3551611d"
     }
   },
-  "updatedAt": "2026-12-04T21:15:37.500Z"
+  "updatedAt": "2026-12-04T21:15:40.344Z"
 }
