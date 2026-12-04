@@ -15,15 +15,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Tseitin formulas on every finite graph have exactly 0 or 2^(|E| - |V| + c) satisfying assignments",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "480",
+      "awardBudget": "600",
+      "initialPaid": "480",
+      "impactReserve": "120",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-96-4b5608c9bc91-62616ade93ff"
       ],
       "report": "reports/pr-97-2cff069a1479-1fd6de9af310.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47430565162",
-      "updatedAt": "2026-12-04T21:55:10.473Z",
+      "updatedAt": "2026-12-04T21:55:16.258Z",
       "commentId": 7424942686,
       "needsResume": true
     },
