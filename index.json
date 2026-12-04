@@ -22,7 +22,35 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-95-f2b46fbd7737-03214df0ad18",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-84-2a6c916b850b-c7e4c08d5b43",
+            "points": "40",
+            "reason": "The downstream proof applies the general handshake theorem with the hypercube bit-flip pairing and the complete-graph odd-charge theorem to establish both necessity directions. Its par_hom also supplies the parity-to-sum conversion used in the constructive directions. These are meaningful proof steps, but classical, replaceable infrastructure rather than discovery."
+          },
+          {
+            "band": 1,
+            "id": "pr-71-72adb3fd5e4f-f59f75a4b7c1",
+            "points": "40",
+            "reason": "Beyond naming the formulas, holds_map is applied in sat_of_ok to transfer clause satisfaction along incidence maps, and kedge and knb are unfolded and analyzed in kedge_val and k_ok to verify the star assignment on the exact complete-graph encoding. This warrants modest infrastructure credit; the resolution width results are not substantively reused."
+          },
+          {
+            "band": 1,
+            "id": "pr-57-05a2520b66c9-e4ebd77f6bef",
+            "points": "40",
+            "reason": "The canonical parity-CNF equivalence is directly applied in sat_of_ok to turn the constructed vertex parity equations into satisfaction of every Tseitin clause for both graph families. This is concrete semantic reuse beyond generic definitions, but the equivalence is elementary known infrastructure and readily replaceable. The unrelated fooling-set and formula-size bounds receive no credit."
+          }
+        ],
+        "reason": "Award three bands total, paying 120 points from the existing 120-point reserve; the 480-point upfront payout and 600-point total remain unchanged. Each award recognizes a distinct demonstrated role: global parity obstruction, incidence-map and graph-encoding infrastructure, and local parity-CNF correctness. No credit is assigned to the artificial conjunction-and-projection wrappers retaining earlier result bundles, unused theorem components, citations, or transitive dependencies alone. The evidence supports neither circular attribution nor treating these distinct mathematical roles as artificial splitting. All reused mathematics is classical, so no discovery credit or higher band is justified. No recursive propagation occurs."
+      },
       "dependencies": [
         "pr-84-2a6c916b850b-c7e4c08d5b43",
         "pr-71-72adb3fd5e4f-f59f75a4b7c1",
@@ -30,7 +58,7 @@
       ],
       "report": "reports/pr-95-f2b46fbd7737-03214df0ad18.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47307764886",
-      "updatedAt": "2026-12-04T09:56:57.166Z",
+      "updatedAt": "2026-12-04T09:57:03.695Z",
       "commentId": 7407507522,
       "needsResume": true
     },
