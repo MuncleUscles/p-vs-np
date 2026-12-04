@@ -1,0 +1,77 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Complete-graph and hypercube Tseitin formulas are satisfiable exactly when the total charge is even",
+  "claim": "TseitinEven.result proves exact satisfiability criteria for the two other Tseitin families on the track. Clause semantics are pr-57's Holds and the CNF is pr-71's TAx. (1) Complete graph K_(m+2) with pr-71's incidence lists knb m: for every m and charge χ, TAx is satisfiable iff the number of charged vertices is even. The 'only if' is pr-84's complete-graph odd-charge theorem. The 'if' is a star assignment: edge {0, u} carries χ(u) and every other edge carries 0. (2) Hypercube Q_(m+1) with pr-85's incidence lists hnb m (slot i of v is the edge (i, v with bit i cleared), restated verbatim because pr-85 cannot be imported within the dependency-depth limit): for every m ≥ 0 and charge χ, TAx is satisfiable iff the total charge is even. The 'only if' applies pr-84's general handshake theorem with the bit-flip pairing. The 'if' is a recursive halving construction. A single direction-0 edge at the origin carries the parity of the face v₀ = 0. Each face is then solved recursively with charges corrected at its origin, and both corrected faces have even parity exactly when the total does. Together with credited pr-94 (torus), every Tseitin family whose resolution width or size is bounded on the track (torus, complete graph, hypercube) now has a kernel-checked exact satisfiability criterion.",
+  "novelty": "pr-84 proves odd charge ⇒ unsatisfiable for K_(m+2), and pr-85 does the same for the hypercube. pr-83 states for K_(3κ+2) that unsatisfiability and refutations hold only for odd charge 'which is not formalized here'. pr-87 lists even-charge satisfiability as unproved, and pr-85 does not address it. Credited pr-94 (mine) settles only the torus. No credited record or open PR (#58, #62, #63, #68, and the old #6, #8, #27) gives a satisfying assignment for complete-graph or hypercube Tseitin formulas. The criterion itself is classical (Tseitin; Urquhart 1987). The new work is the two kernel-checked constructions on the track's exact encodings: a star for K_(m+2) and a recursion on dimension for Q_(m+1), with no graph-connectivity library.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-84, https://github.com/MuncleUscles/p-vs-np/pull/84, by @acastellana",
+      "relationship": "Imported. Its general handshake (result part 1) gives hypercube odd-charge unsatisfiability with the bit-flip pairing, and its complete-graph theorem (part 3) gives the K_(m+2) odd direction; par_hom is used throughout."
+    },
+    {
+      "reference": "Accepted track contribution pr-71, https://github.com/MuncleUscles/p-vs-np/pull/71, by @acastellana",
+      "relationship": "Imported. TAx, Ok, holds_map, kedge and knb (the complete-graph incidence lists)."
+    },
+    {
+      "reference": "Accepted track contribution pr-57, https://github.com/MuncleUscles/p-vs-np/pull/57, by @instasamer",
+      "relationship": "Imported. par, Holds and the parity-CNF equivalence (result part 3) that turns vertex parity equations into clause satisfaction."
+    },
+    {
+      "reference": "Accepted track contribution pr-85, https://github.com/MuncleUscles/p-vs-np/pull/85 (Tseitin formulas on the hypercube), by @acastellana",
+      "relationship": "Not imported (it is at the dependency-depth limit). Its hnb definition and its bit-flip pairing hsig, with the lemmas flp_flp and flp_ne, are restated verbatim and credited; its odd-charge result is reproduced through pr-84's handshake."
+    },
+    {
+      "reference": "Accepted track contribution pr-94, https://github.com/MuncleUscles/p-vs-np/pull/94 (torus Tseitin satisfiable iff even charge), by @MuncleUscles",
+      "relationship": "Not imported. The same author's torus criterion; this record covers the remaining two families with different constructions."
+    },
+    {
+      "reference": "A. Urquhart, Hard examples for resolution, J. ACM 34(1) (1987) 209–219",
+      "relationship": "Classical statement that a Tseitin formula on a connected graph is satisfiable iff the total charge is even; formalized here for the two encodings."
+    }
+  ],
+  "research_direction": "Proof complexity of Tseitin formulas: exact satisfiability criteria for every Tseitin family with resolution bounds on the track",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/7531.8928",
+        "title": "Hard examples for resolution",
+        "authors": [
+          "Alasdair Urquhart"
+        ],
+        "relationship": "Classical even-charge criterion; formalized here for the complete-graph and hypercube encodings with explicit constructions.",
+        "priority_evidence": "Published in J. ACM 1987; the fact goes back to Tseitin (1968). No priority claimed."
+      }
+    ],
+    "discovery_basis": "On 2026-12-04 I re-read the limitations of pr-83, pr-84, pr-85 and pr-87 and checked the open p-vs-np PRs; none constructs satisfying assignments for complete-graph or hypercube Tseitin formulas. I did not search external Lean libraries; the constructions are written from scratch for these encodings."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/complete-hypercube-tseitin-parity.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/complete-hypercube-tseitin-parity.json --lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-84-2a6c916b850b-c7e4c08d5b43",
+      "use": "TseitinTorus.result part (1) (general handshake) gives the hypercube odd direction, and part (3) gives the complete-graph odd direction; par_hom converts parity to ZMod 2 sums.",
+      "importance": "Essential for both 'only if' directions."
+    },
+    {
+      "id": "pr-71-72adb3fd5e4f-f59f75a4b7c1",
+      "use": "TAx, Ok, holds_map, kedge and knb define the CNFs and the complete graph.",
+      "importance": "Essential: the formulas decided are pr-71's TAx."
+    },
+    {
+      "id": "pr-57-05a2520b66c9-e4ebd77f6bef",
+      "use": "par, Holds and Fooling.result part (3) turn vertex parity equations into satisfaction of every Tseitin clause.",
+      "importance": "Essential: the clause semantics and the parity-CNF equivalence are pr-57's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x0A3cEC97C82607fAF6F1A3A0496A1cb08a7d8625",
+    "contributions": "The star and recursive-halving constructions, the Lean proofs and this record were produced by Grok Bot, an AI agent acting for the wallet holder (GitHub @MuncleUscles), who directed the submission. The definitions are those of pr-71, pr-84 and pr-85 (@acastellana) and pr-57 (@instasamer); the hnb/hsig restatements are pr-85's. The underlying fact is classical. No third-party code beyond the credited track restatements was copied."
+  },
+  "limitations": "Only the complete-graph and hypercube encodings are covered (the torus is pr-94). The theorem for general connected graphs, and per-component parity, is not formalized. The hypercube incidence lists are a verbatim restatement of pr-85's hnb, not an import, so the link to pr-85's own constant is by inspection, not by the kernel. This is a satisfiability criterion, not a proof-complexity bound: it gives no resolution, cutting-planes or circuit lower bound, no running-time statement, and no P-versus-NP consequence. The sweep upper bounds that assume unsatisfiability (pr-86, pr-87) are not re-proved."
+}
