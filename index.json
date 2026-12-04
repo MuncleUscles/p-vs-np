@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Complete-graph and hypercube Tseitin formulas are satisfiable exactly when the total charge is even",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -25,7 +25,7 @@
       ],
       "report": "reports/pr-95-f2b46fbd7737-03214df0ad18.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47307764886",
-      "updatedAt": "2026-12-04T09:47:33.995Z",
+      "updatedAt": "2026-12-04T09:47:39.679Z",
       "commentId": 7407507522,
       "needsResume": true
     },
