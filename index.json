@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-97-2cff069a1479-1fd6de9af310",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-96-4b5608c9bc91-62616ade93ff",
+            "points": "40",
+            "reason": "The downstream proof substantively applies the earlier satisfiability equivalence in both directions to identify the edge-parity map's image with the component-even charges, obtain a base solution for the fibre-counting argument, and prove the zero-model case. It also uses the earlier component definitions and connectivity symmetry to construct the component-parity quotient map. This saves rebuilding the graph-specific realizability argument. The criterion is classical and replaceable by a standard incidence-map image or rank proof, so the demonstrated impact warrants modest infrastructure credit rather than discovery credit or a higher band."
+          }
+        ],
+        "reason": "Award one band, paying 40 points from the downstream result's existing 120-point reserve. The evidence demonstrates meaningful mathematical reuse beyond imports or citations. The earlier satisfiability criterion has a coherent standalone statement and proof, while the downstream result adds fibre counting and a surjective component-parity map; their relationship does not establish artificial splitting or duplication. No circular attribution is demonstrated. Classical infrastructure and its supporting definitions receive one combined award, without separate credit for inherited dependencies. The remaining 80 reserve points return to the downstream contributor; the existing 480-point upfront payout remains unchanged, the total budget stays 600, and no recursive propagation occurs. Identity and account arrangements have no effect on this assessment."
+      },
       "dependencies": [
         "pr-96-4b5608c9bc91-62616ade93ff"
       ],
       "report": "reports/pr-97-2cff069a1479-1fd6de9af310.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47430565162",
-      "updatedAt": "2026-12-04T21:56:46.250Z",
+      "updatedAt": "2026-12-04T21:56:52.228Z",
       "commentId": 7424942686,
       "needsResume": true
     },
