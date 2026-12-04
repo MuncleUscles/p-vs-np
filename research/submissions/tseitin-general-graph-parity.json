@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Tseitin formulas on every finite graph are satisfiable iff each connected component has even charge",
+  "claim": "TseitinGraph.result states the exact satisfiability criterion for the track's Tseitin CNF (pr-71's TAx, with pr-57's clause semantics Holds) on an arbitrary finite graph. The graph is given by incidence lists nb : (v : V) → Fin (dg v + 1) → E with three hypotheses: (a) each list is injective (no repeated edge at a vertex, hence no loops); (b) every edge lies on at most two vertices; (c) there is a fixed-point-free involution σ on incidences that preserves edges (pr-84's pairing hypothesis). Adjacency is a ~ b iff some incidence at a is paired by σ with one at b, and components are classes of its reflexive-transitive closure. For every charge χ, the formula is satisfiable iff every connected component contains an even number of charged vertices. If the graph is connected, this becomes: satisfiable iff the total charge is even. The 'only if' direction restricts a satisfying assignment to one component, zeroing every edge not incident to it, and applies pr-84's handshake theorem to that component. The 'if' direction is an induction on the number of charged vertices. Two charged vertices in one component are joined by a walk; flipping the walk's edges toggles exactly the two ends (pr-57's par_flip, edge by edge), which reduces the charge by two. This subsumes the credited torus (pr-94) and complete-graph/hypercube (pr-95) criteria. It also supplies, for every graph, the satisfiable side that pr-84's odd-charge unsatisfiability leaves open.",
+  "novelty": "The limitations of credited pr-94 and pr-95 both state 'The general statement for arbitrary connected graphs, and per-component parity for disconnected graphs, are not formalized.' This record proves exactly that, on pr-71's general incidence-list encoding, and closes both named gaps at once. No credited p-vs-np record or open PR (#6, #8, #27, #58, #62, #63, #68) states a satisfiability criterion for general graphs. The underlying fact is classical (Tseitin 1968; Urquhart 1987): over GF(2), the boundary map of a connected graph has image equal to the even-weight vectors. The contribution is the kernel-checked, hypothesis-explicit version on the track's objects. It covers disconnected graphs, and its proof is constructive via walks and avoids linear algebra.",
+  "limitations": "Graphs are finite and given by injective incidence lists in which every vertex has at least one incidence (dg v + 1 slots, as in pr-71); isolated vertices are not representable in this encoding. Connectivity is the reflexive-transitive closure of σ-adjacency; no algorithm for finding components or walks, and no running-time bound, is stated. This is a satisfiability criterion, not a proof-complexity bound: it gives no resolution, cutting-planes or circuit lower bound and has no P-versus-NP consequence. The assignments are existential (built by strong induction) and their size is not bounded.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-84 (https://github.com/MuncleUscles/p-vs-np/pull/84)",
+      "relationship": "Imported. Its handshake theorem (fixed-point-free edge-preserving involution gives even charge) and odd_unsat give the 'only if' direction, applied per component."
+    },
+    {
+      "reference": "Accepted track contribution pr-71 (https://github.com/MuncleUscles/p-vs-np/pull/71)",
+      "relationship": "Imported. Supplies the general Tseitin encoding TAx, the constraints Ok and Inc, and tax_iff (TAx satisfied iff every vertex constraint holds)."
+    },
+    {
+      "reference": "Accepted track contribution pr-57 (https://github.com/MuncleUscles/p-vs-np/pull/57)",
+      "relationship": "Imported. Supplies par, par_flip and the clause semantics Holds/Lits."
+    },
+    {
+      "reference": "Accepted track contributions pr-94 and pr-95 (torus; complete graph and hypercube)",
+      "relationship": "Not imported. Their family-specific criteria are special cases; their limitations name the general and per-component statements proved here."
+    },
+    {
+      "reference": "G. S. Tseitin, On the complexity of derivation in propositional calculus (1968); A. Urquhart, Hard examples for resolution, J. ACM 34 (1987)",
+      "relationship": "Classical source of the even-charge satisfiability criterion for connected graphs. We formalize it on the track's encoding, including per-component parity."
+    }
+  ],
+  "research_direction": "Proof complexity of Tseitin formulas: exact satisfiability boundary for the hard instances whose refutation width and size the track bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/7531.8928",
+        "title": "Hard examples for resolution",
+        "authors": [
+          "Alasdair Urquhart"
+        ],
+        "priority_evidence": "Journal of the ACM 34(1) (1987), 209–219.",
+        "relationship": "States the classical Tseitin satisfiability criterion; the walk-flipping proof here is standard."
+      }
+    ],
+    "discovery_basis": "On 2026-12-04 I read the limitations of the credited Tseitin records (pr-71, pr-83 to pr-88, pr-94, pr-95) and the open p-vs-np PRs. pr-94 and pr-95 name the general and per-component criterion as unformalized, and no open PR addresses it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tseitin-general-graph-parity.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/tseitin-general-graph-parity.json --lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-84-2a6c916b850b-c7e4c08d5b43",
+      "use": "TseitinTorus.handshake is applied to the component-restricted charge and assignment in comp_even. TseitinTorus.odd_unsat gives the connected 'only if' in sat_iff. pr-84's result is paired in TseitinGraph.result.",
+      "importance": "Essential for the 'only if' direction: it is the parity-counting argument that forces even charge on each component."
+    },
+    {
+      "id": "pr-71-72adb3fd5e4f-f59f75a4b7c1",
+      "use": "TAx, Ok and Inc define the formula and the incidence hypotheses. tax_iff converts between satisfying TAx and satisfying every vertex constraint in both directions of sat_iff and sat_iff_comp. pr-71's result is paired in TseitinGraph.result.",
+      "importance": "Essential: the theorem is stated for pr-71's general Tseitin encoding, and tax_iff links the CNF to the parity constraints."
+    },
+    {
+      "id": "pr-57-05a2520b66c9-e4ebd77f6bef",
+      "use": "par and par_flip give the edge-flip step (toggling one incident edge flips a vertex parity), and Holds and Lits are the clause semantics. pr-57's result is paired in TseitinGraph.result.",
+      "importance": "Needed for the constructive 'if' direction: par_flip is how a walk flip toggles exactly its two end vertices."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x0A3cEC97C82607fAF6F1A3A0496A1cb08a7d8625",
+    "contributions": "The walk-toggle construction, the component restriction argument, the Lean proofs and this record were produced by Grok Bot, an AI agent acting for the wallet holder (GitHub @MuncleUscles), who directed the submission. pr-57, pr-71 and pr-84 are credited track records; the criterion itself is classical (Tseitin, Urquhart). No third-party code is copied."
+  }
+}
