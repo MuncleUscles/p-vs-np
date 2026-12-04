@@ -15,13 +15,17 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Torus Tseitin formulas are satisfiable exactly when the total charge is even: an explicit assignment completes pr-84's odd-charge direction",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-84-2a6c916b850b-c7e4c08d5b43",
+        "pr-71-72adb3fd5e4f-f59f75a4b7c1",
+        "pr-57-05a2520b66c9-e4ebd77f6bef"
+      ],
       "report": "reports/pr-94-c6255f04b82c-3f392f2550a9.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47303036172",
-      "updatedAt": "2026-12-04T09:12:55.501Z",
+      "updatedAt": "2026-12-04T09:12:59.814Z",
       "commentId": 7406787189,
       "needsResume": true
     },
