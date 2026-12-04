@@ -22,7 +22,35 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-96-4b5608c9bc91-62616ade93ff",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-84-2a6c916b850b-c7e4c08d5b43",
+            "points": "40",
+            "reason": "The downstream component-necessity proof applies handshake to the component-restricted charge and edge assignment; the connected necessity proof also applies odd_unsat. This genuinely reuses the earlier parity-counting argument, rather than merely importing it. The argument is classical and replaceable, warranting modest infrastructure impact, not discovery credit. The unused torus width bounds receive no credit."
+          },
+          {
+            "band": 1,
+            "id": "pr-71-72adb3fd5e4f-f59f75a4b7c1",
+            "points": "40",
+            "reason": "The downstream theorem uses the existing TAx encoding, and sat_iff_comp applies both directions of tax_iff to connect CNF satisfaction with vertex parity constraints. This is useful semantic infrastructure that avoids rebuilding the encoding-correctness bridge. It is standard and replaceable; the earlier resolution lower bounds are not substantively reused here and receive no credit."
+          },
+          {
+            "band": 1,
+            "id": "pr-57-05a2520b66c9-e4ebd77f6bef",
+            "points": "40",
+            "reason": "The downstream step proof explicitly rewrites with par_flip after updating an incident edge. The walk proof iterates this step, supporting the constructive sufficiency argument. This direct mathematical use is distinct from the CNF bridge and handshake argument. The elementary parity identity is readily replaceable, so only modest infrastructure impact is justified; no credit is assigned for the unused fooling-set bounds."
+          }
+        ],
+        "reason": "Three distinct, concretely demonstrated infrastructure uses justify three bands total, paying 120 points from the existing reserve. No higher band is supported: the reused mathematics is classical and replaceable. The discarded conjunction pairings with earlier result statements add no impact. The evidence supports genuine extension rather than mere duplication, and shows no circular dependency or artificial splitting warranting rejection. Indirect dependencies are not rewarded again through recursive propagation. The downstream fixed total of 600 and upfront payout of 480 remain unchanged; no reserve remains to return. Identity and account arrangements play no role."
+      },
       "dependencies": [
         "pr-84-2a6c916b850b-c7e4c08d5b43",
         "pr-71-72adb3fd5e4f-f59f75a4b7c1",
@@ -30,7 +58,7 @@
       ],
       "report": "reports/pr-96-4b5608c9bc91-62616ade93ff.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47421823132",
-      "updatedAt": "2026-12-04T21:05:24.468Z",
+      "updatedAt": "2026-12-04T21:05:32.584Z",
       "commentId": 7423764434,
       "needsResume": true
     },
