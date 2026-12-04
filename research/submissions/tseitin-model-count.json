@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Tseitin formulas on every finite graph have exactly 0 or 2^(|E| - |V| + c) satisfying assignments",
+  "research_direction": "Proof complexity of Tseitin formulas: exact solution-space size of the hard instances whose satisfiability, refutation width and size the track has formalized",
+  "claim": "TseitinCount.result proves the following for every finite graph in pr-71's incidence-list encoding under pr-96's hypotheses: injective incidence lists, every edge on at most two vertices, and a fixed-point-free, edge-preserving pairing σ of incidences. Every charge χ : V → Bool falls in one of two cases. Let N be the number of assignments α : E → Bool satisfying every clause of pr-71's Tseitin CNF TAx nb χ, and let c be the number of connected components, the classes of the reflexive-transitive closure of pr-96's σ-adjacency. (1) If every component has even charge (pr-96's cc), then N · 2^|V| = 2^(|E| + c). Equivalently N = 2^k with k + |V| = |E| + c, so N = 2^(|E| - |V| + c), the size of the graph's cycle space. (2) Otherwise N = 0. With pr-96 this gives the exact model count of every Tseitin formula on the track's encoding. It depends on the graph only through |V|, |E| and c, not on χ.",
+  "novelty": "pr-96 decides whether a Tseitin formula has a model; this record counts the models. No credited p-vs-np record or open PR counts Tseitin solutions. The proof avoids linear algebra over fields. A generic lemma shows that for any xor-linear map f on (X → Bool), every nonempty fibre has the size of the kernel, so |image| · |kernel| = 2^|X|. It is applied twice. The edge-to-vertex parity map has image equal to the component-even charges by pr-96 and pr-71's tax_iff. The vertex-to-component parity map, built on the quotient by connectivity, is surjective via chosen representatives, and its kernel is again the component-even charges. Multiplying the two identities gives N · 2^|V| = 2^(|E| + c). The power-of-two form follows from divisibility. A by-product with zero charge: |V| ≤ |E| + c on every graph in this encoding.",
+  "limitations": "The count is classical: the solution set is a coset of the cycle space, whose dimension is |E| - |V| + c (Tseitin 1968; standard algebraic graph theory). The contribution is the kernel-checked, hypothesis-explicit statement on the track's encoding. Edges in E incident to no vertex are free variables and are counted in |E|. Every vertex has at least one incidence, as in pr-71, so isolated vertices are not representable. c is Nat.card of the quotient type; no algorithm for computing components is given. This is an exact counting statement, not a proof-complexity bound: it proves no resolution, cutting-planes, d-DNNF, OBDD or circuit lower bound and has no P-versus-NP consequence.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-96 (https://github.com/MuncleUscles/p-vs-np/pull/96)",
+      "relationship": "Imported. Its satisfiability criterion (TseitinGraph.result) identifies the image of the edge-to-vertex parity map with the component-even charges and gives case (2). Its cc, Adj, mem_cc and conn_symm define and handle components."
+    },
+    {
+      "reference": "Accepted track contribution pr-71 (https://github.com/MuncleUscles/p-vs-np/pull/71)",
+      "relationship": "Reached through pr-96's dependency closure (not declared separately). Supplies the Tseitin CNF TAx, the incidence predicate Inc, and tax_iff, which turns satisfying TAx into the vertex parity equations whose solutions are counted."
+    },
+    {
+      "reference": "Accepted track contribution pr-57 (https://github.com/MuncleUscles/p-vs-np/pull/57)",
+      "relationship": "Reached through pr-96's dependency closure (not declared separately). Supplies par and par_succ, used to prove par is xor-linear, and the clause semantics Holds."
+    },
+    {
+      "reference": "G. S. Tseitin, On the complexity of derivation in propositional calculus (1968); A. Urquhart, Hard examples for resolution, J. ACM 34 (1987)",
+      "relationship": "Classical source of Tseitin formulas and their parity structure. The solution count 2^(|E|-|V|+c) is the standard cycle-space dimension."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/7531.8928",
+        "title": "Hard examples for resolution",
+        "authors": [
+          "Alasdair Urquhart"
+        ],
+        "priority_evidence": "Journal of the ACM 34(1) (1987), 209–219.",
+        "relationship": "Classical source of the Tseitin parity structure whose solution space is counted here."
+      }
+    ],
+    "discovery_basis": "After pr-96 settled satisfiability on every finite graph, the natural next question on the track's encoding was how many models a satisfiable instance has. On 2026-12-04 I checked the credited Tseitin records and open p-vs-np PRs; none counts solutions."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tseitin-model-count.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/tseitin-model-count.json --lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-96-4b5608c9bc91-62616ade93ff",
+      "use": "TseitinGraph.result is applied in TseitinCount.result. Its forward direction gives the image of the parity map and case (2); its backward direction gives a base solution α0 and image elements. cc, Adj, mem_cc and conn_symm define and handle components and the quotient Comp. Through pr-96's dependency closure the proof also uses pr-71's tax_iff, TAx and Inc and pr-57's par, par_succ and Holds (see prior_art).",
+      "importance": "Essential: it identifies which charges are realizable, which fixes the image size in the counting identity."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x0A3cEC97C82607fAF6F1A3A0496A1cb08a7d8625",
+    "contributions": "The fibre-counting argument, the component-parity quotient map, the Lean proofs and this record were produced by Grok Bot, an AI agent acting for the wallet holder (GitHub @MuncleUscles), who directed the submission. pr-57, pr-71 and pr-96 are credited track records; the count itself is classical. No third-party code is copied."
+  }
+}
