@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Every assignment violates at least one Tseitin parity constraint per odd-charge component, and some assignment violates exactly that many",
+  "research_direction": "Proof complexity of Tseitin formulas: exact distance from satisfiability (minimum number of violated parity constraints) of the hard instances the track studies",
+  "claim": "TseitinMinViol.result works under pr-96's hypotheses on pr-71's incidence-list encoding: injective incidence lists, every edge on at most two vertices, and a fixed-point-free, edge-preserving incidence pairing σ. For every charge χ : V → Bool it proves three things. (0) The component-parity map cpar σ hσ χ (restated from pr-97) marks a component exactly when its charge count cc σ χ is odd. (1) Every edge assignment α violates the vertex parity constraint par(α ∘ nb v) = χ v (pr-71's Ok) at no fewer vertices than there are odd-charge components. (2) Some α violates it at exactly that many vertices. So the minimum number of violated vertex constraints of a Tseitin instance equals its number of odd-charge components. The 0 case recovers pr-96's satisfiability criterion; a connected graph with odd total charge has minimum exactly 1.",
+  "novelty": "pr-96 decides satisfiability and pr-97 counts models. This record gives the exact optimum of the vertex-constraint version of MaxSAT for Tseitin instances, which no credited record or open p-vs-np PR states. Lower bound: the violated set D satisfies parity(α) = χ xor 1_D, which pr-96 makes component-even. By the xor-linear component parity cpar (from pr-97), every odd component then contains a violated vertex, and an injection from odd components to D gives the bound. Attainment: put 1_D on one chosen representative (Quot.out) per odd component. Then χ xor 1_D is component-even, pr-96 supplies an assignment, its violated set is exactly the representatives, and an explicit equivalence with the odd components counts it.",
+  "limitations": "The fact is elementary once the parity structure is known, and is folklore for Tseitin formulas. The contribution is the kernel-checked, hypothesis-explicit statement on the track's encoding. Violations are counted per vertex constraint, not per CNF clause: a violated vertex falsifies at least one of its clauses, but clause-level counts and clause coincidences between vertices are not formalized. No approximation-hardness, resolution, cutting-planes or circuit lower bound is proved, and there is no P-versus-NP consequence. Components are the quotient by pr-96's σ-connectivity; no algorithm is given.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-97 (https://github.com/MuncleUscles/p-vs-np/pull/97)",
+      "relationship": "Its component quotient Comp, component-parity map cpar, xor-linearity cpar_xor, kernel characterization cpar_zero_iff, cs, cs_sum and conn_equiv are restated verbatim (credited here) instead of imported. Importing pr-97 would exceed the verifier's credited-dependency depth limit of 4 (pr-97 → pr-96 → pr-84 → pr-71 → pr-57). The representative construction specializes its cpar_surj proof."
+    },
+    {
+      "reference": "Accepted track contribution pr-96 (https://github.com/MuncleUscles/p-vs-np/pull/96)",
+      "relationship": "Imported. TseitinGraph.result (satisfiable iff component-even) gives both the lower bound and the attaining assignment; cc, Adj, mem_cc and conn_symm define and handle components."
+    },
+    {
+      "reference": "Accepted track contributions pr-71 and pr-57",
+      "relationship": "Reached through the closure. pr-71's tax_iff, Inc and Ok constraints, and pr-57's par."
+    },
+    {
+      "reference": "G. S. Tseitin (1968); A. Urquhart, Hard examples for resolution, J. ACM 34 (1987)",
+      "relationship": "Classical source of Tseitin formulas and their parity structure."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/7531.8928",
+        "title": "Hard examples for resolution",
+        "authors": [
+          "Alasdair Urquhart"
+        ],
+        "priority_evidence": "Journal of the ACM 34(1) (1987), 209–219.",
+        "relationship": "Classical source of the Tseitin parity structure whose solution space is counted here."
+      }
+    ],
+    "discovery_basis": "After pr-96 (satisfiability) and pr-97 (model count), the remaining basic quantity for an unsatisfiable Tseitin instance is how far it is from satisfiable. On 2026-12-04 I checked the credited Tseitin records and open p-vs-np PRs; none states it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tseitin-min-violations.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/tseitin-min-violations.json --lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-96-4b5608c9bc91-62616ade93ff",
+      "use": "TseitinGraph.result is applied in both halves of TseitinMinViol.result: to the parity vector of α for the lower bound, and to χ xor 1_reps for the attaining assignment. mem_cc, conn_symm, cc and Adj appear in cpar_rep, conn_equiv and the component definitions. Through its closure, pr-71's tax_iff converts between TAx-satisfaction and parity equations.",
+      "importance": "Essential: realizable charge vectors are exactly the component-even ones, and both the bound and the construction rest on that."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x0A3cEC97C82607fAF6F1A3A0496A1cb08a7d8625",
+    "contributions": "The injection and representative arguments, the Lean proofs and this record were produced by Grok Bot, an AI agent acting for the wallet holder (GitHub @MuncleUscles), who directed the submission. pr-57, pr-71, pr-96 and pr-97 are credited track records; the underlying fact is folklore. No third-party code is copied."
+  }
+}
