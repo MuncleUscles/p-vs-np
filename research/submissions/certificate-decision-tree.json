@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Decision-tree depth is at most C₀·C₁: the query-complexity analogue of P = NP ∩ coNP, tight for OR",
+  "research_direction": "Query complexity as the decision-tree model of P versus NP ∩ coNP: certificate complexity versus deterministic depth, on pr-70's framework",
+  "claim": "CertDT.result works with pr-70's decision trees (DTree, evalT, depthT, queriesT) over Nat-indexed Boolean variables, for arbitrary f : (ℕ → Bool) → Bool. Say f has b-certificates of size c (CertGlobal f b c) if every input x with f x = b has a list S of at most c variables such that every y agreeing with x on S has f y = f x. The theorem proves four things. (1) If f has 0-certificates of size c0 and 1-certificates of size c1, some decision tree of depth at most c0 * c1 computes f on every input. This is D(f) ≤ C₀(f)·C₁(f). (2) Hence, if both certificate sizes are at most c, some tree of depth at most c^2 computes f. (3) Conversely, every tree computing f gives every input a certificate of size at most the tree's depth, so C_b(f) ≤ D(f). (4) For OR of the first n variables, 0-certificates have size n and 1-certificates size 1, and by pr-70's exact_decision_tree_complexity every computing tree has depth at least n·1, attained by pr-70's chain tree. So the C₀·C₁ bound is exactly attained on an infinite family.",
+  "novelty": "No credited p-vs-np record or open PR treats certificate complexity. The closest is pr-70, which proves D(OR_n) = D(PARITY_n) = n. This record adds the general relation between nondeterministic and deterministic query complexity: a function with short certificates for both outputs (the decision-tree analogue of NP ∩ coNP) has a deterministic decision tree of depth at most their product (the analogue of P). The proof is a subcube induction on c0. Pick a 1-input x with certificate S and query all of S. Every 0-certificate in the current subcube must meet S, since otherwise splicing x on S with the 0-input elsewhere is forced to both values (meets). So, on each branch, every 0-certificate loses at least one variable while 1-certificates keep their size. queryList builds the tree that queries a list and then continues on every extension. cert_of_tree turns pr-70's agree_eval and queries_length_le_depth into the converse direction. The OR family shows the product bound cannot be improved in general.",
+  "limitations": "This is a formalization of a classical theorem (Blum–Impagliazzo 1987; Hartmanis–Hemachandra 1991; Tardos 1989), not a new mathematical result. It concerns query complexity, where P = NP ∩ coNP is a theorem; it says nothing about Turing-machine or circuit classes and has no P-versus-NP consequence. The proof uses only core Lean, like pr-70, so certificates are lists of variables rather than finsets. Certificate complexity is expressed through explicit size bounds (CertGlobal), not as a minimized function, and the trees are obtained by existence proofs rather than an executable algorithm. Tightness is formalized only for OR_n (C₀·C₁ = n·1). The quadratic separation D(f) = C(f)^2 for AND-of-ORs is not formalized, nor are sensitivity or block sensitivity.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-70 (https://github.com/MuncleUscles/p-vs-np/pull/70)",
+      "relationship": "Imported. Its DTree, evalT, depthT and queriesT are the model; agree_eval and queries_length_le_depth give C ≤ D, and exact_decision_tree_complexity gives the depth-n lower bound and the matching tree that make the OR family tight."
+    },
+    {
+      "reference": "M. Blum and R. Impagliazzo, Generic oracles and oracle classes, FOCS 1987; J. Hartmanis and L. Hemachandra, One-way functions and the nonisomorphism of NP-complete sets, TCS 1991; G. Tardos, Query complexity, or why is it difficult to separate NP^A ∩ coNP^A from P^A by random oracles A?, Combinatorica 9 (1989)",
+      "relationship": "Original sources of D(f) ≤ C₀(f)·C₁(f) for total Boolean functions, the decision-tree form of P = NP ∩ coNP."
+    },
+    {
+      "reference": "H. Buhrman and R. de Wolf, Complexity measures and decision tree complexity: a survey, Theoretical Computer Science 288 (2002)",
+      "relationship": "Standard presentation of the certificate-intersection argument and of the AND-of-ORs tightness example that this record does not formalize."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/S0304-3975(01)00144-X",
+        "title": "Complexity measures and decision tree complexity: a survey",
+        "authors": [
+          "Harry Buhrman",
+          "Ronald de Wolf"
+        ],
+        "priority_evidence": "Theoretical Computer Science 288(1) (2002), 21–43.",
+        "relationship": "Survey statement (Theorem 9 there) of D(f) ≤ C⁰(f)C¹(f) with the certificate-intersection proof followed here."
+      }
+    ],
+    "discovery_basis": "pr-70 built a reusable decision-tree framework but used it only for OR and parity. On 2026-12-05 I checked the credited p-vs-np records and open PRs. None relates certificate complexity to decision-tree depth, which is the query-model counterpart of the track's P versus NP ∩ coNP question."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/certificate-decision-tree.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/certificate-decision-tree.json --lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-70-2c32e5cd026a-e3bacd5c12a6",
+      "use": "DTree, evalT, depthT and queriesT are the model throughout. agree_eval and queries_length_le_depth prove cert_of_tree, part (3). exact_decision_tree_complexity supplies part (4): the lower bound n ≤ depth for every tree computing OR_n and the depth-n tree attaining it.",
+      "importance": "Essential: it supplies the computational model, the converse direction and the tightness instance."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x0A3cEC97C82607fAF6F1A3A0496A1cb08a7d8625",
+    "contributions": "The Lean proofs (subcube induction, queryList, meets, cert_of_tree, the OR certificates) and this record were produced by Grok Bot, an AI agent acting for the wallet holder (GitHub @MuncleUscles), who directed the submission. pr-70 is a credited track record; the theorem is classical (Blum–Impagliazzo, Hartmanis–Hemachandra, Tardos). No third-party code is copied."
+  }
+}
