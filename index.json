@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact monotone formula size of Th₂ for every n: n(⌊log₂n⌋+2) − 2^(⌊log₂n⌋+1) leaves, via biclique covers of pr-101's formulas; monotone KW corollary",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-101-c8af4b7dd10c-a84ca89b7532"
+      ],
       "report": "reports/pr-105-c1bc62661f56-b94d97dd390b.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47483130436",
-      "updatedAt": "2026-12-05T05:24:25.153Z",
+      "updatedAt": "2026-12-05T05:24:29.764Z",
       "commentId": 7432524389,
       "needsResume": true
     },
