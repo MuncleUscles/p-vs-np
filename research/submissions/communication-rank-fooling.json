@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Deterministic communication complexity: fooling-set and log-rank lower bounds, with D(EQ)=D(DISJ)=n+1 exactly and D(IP)≥n via Hadamard rank",
+  "research_direction": "Communication complexity: the Yao protocol model, rectangle-based lower-bound techniques (fooling sets, rank), exact bounds",
+  "claim": "CommCC.result introduces Yao's deterministic two-party protocol model as an inductive tree Prot X Y: a leaf outputs a bit, an Alice node branches on a predicate of x, a Bob node on a predicate of y; run follows the tree and depth counts bits sent (leaves cost 0). A protocol computes f : X → Y → Bool if run x y = f x y for all inputs. There are no shortcuts: every node is a total test on the speaker's own input. It proves five things. (1) Fooling-set technique: if S1 is a true-fooling set and S0 a false-fooling set for f (f constant b on S, and for distinct (x,y),(x',y') in S, f x y' ≠ b or f x' y ≠ b), then |S1| + |S0| ≤ 2^depth. The proof is a relative rectangle induction: the set of inputs reaching a subtree is a combinatorial rectangle, and each leaf meets each fooling set at most once. (2) Log-rank technique: for finite X, Y, with M f b the ℚ-matrix indicating f = b, rank(M f true) + rank(M f false) ≤ 2^depth, by writing each M f b as a sum of rank-≤1 rectangle indicators over the leaves. (3) Trivial upper bound: every f on (Fin n → Bool) × Y has a protocol of depth n + 1 (Alice sends x, Bob answers). (4) Exact values: for n ≥ 1, equality and disjointness on n-bit strings have deterministic complexity exactly n + 1 (lower bounds from diagonal fooling sets of size 2^n plus one extra point of the opposite colour; upper bound from (3)). (5) Inner product mod 2 needs depth ≥ n: the Sylvester–Hadamard matrix H = M IP false − M IP true satisfies H·H = 2^n·I, so rank H = 2^n, and subadditivity of rank feeds (2).",
+  "novelty": "No credited p-vs-np record or open PR defines general two-party communication protocols or the rank method. pr-101 introduced only Karchmer–Wigderson relation protocols (where the parties must find a differing coordinate) and used Khrapchenko's measure; pr-57 has subcube fooling sets for CNF size, not protocols. This record adds the general Yao model for functions and both standard rectangle lower-bound techniques as reusable theorems, with an algebraic (rank over ℚ) proof of the IP bound through H² = 2^n I, and exact complexities D(EQ_n) = D(DISJ_n) = n+1 matching lower and upper bounds. I know of no Lean or Mathlib formalization of communication complexity, fooling sets, or the log-rank lower bound.",
+  "limitations": "The techniques are classical (Yao 1979; Mehlhorn–Schmidt 1982); the contribution is a kernel-checked, reusable framework. The IP bound n is one below the known optimum n+1 (which needs rank(M IP true) = 2^n − 1). Randomized and nondeterministic complexity, discrepancy, and the log-rank conjecture are not addressed, and the KW relations of pr-101 are not yet derived as an instance of this model. Nothing here bears on P versus NP directly.",
+  "prior_art": [
+    {
+      "reference": "A. C.-C. Yao, Some complexity questions related to distributive computing, STOC 1979, 209–213, https://doi.org/10.1145/800135.804414",
+      "relationship": "Introduces the two-party protocol model and the fooling-set / rectangle argument formalized in (1) and (4)."
+    },
+    {
+      "reference": "K. Mehlhorn and E. M. Schmidt, Las Vegas is better than determinism in VLSI and distributed computing, STOC 1982, 330–337, https://doi.org/10.1145/800070.802208",
+      "relationship": "Rank lower bound on deterministic communication complexity, formalized in (2) and applied to IP in (5)."
+    },
+    {
+      "reference": "E. Kushilevitz and N. Nisan, Communication Complexity, Cambridge University Press 1997, Chapter 1",
+      "relationship": "Textbook source for the protocol tree model, EQ/DISJ/IP bounds and the Hadamard rank argument."
+    },
+    {
+      "reference": "Accepted track contribution pr-101 (https://github.com/MuncleUscles/p-vs-np/pull/101)",
+      "relationship": "Karchmer–Wigderson relation protocols; this record supplies the general function model and lower-bound techniques. Not used in the proof."
+    },
+    {
+      "reference": "Accepted track contribution pr-57 (https://github.com/MuncleUscles/p-vs-np/pull/57)",
+      "relationship": "Subcube fooling sets for CNF size, an analogous covering argument in a different model. Not used."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/800135.804414",
+        "title": "Some complexity questions related to distributive computing (Preliminary Report)",
+        "authors": [
+          "Andrew Chi-Chih Yao"
+        ],
+        "priority_evidence": "Proceedings of the 11th ACM STOC (1979) 209–213.",
+        "relationship": "Original two-party protocol model and the fooling-set rectangle bound formalized in parts (1) and (4)."
+      },
+      {
+        "reference": "https://doi.org/10.1145/800070.802208",
+        "title": "Las Vegas is better than determinism in VLSI and distributed computing (Extended Abstract)",
+        "authors": [
+          "Kurt Mehlhorn",
+          "Erik M. Schmidt"
+        ],
+        "priority_evidence": "Proceedings of the 14th ACM STOC (1982) 330–337.",
+        "relationship": "Original rank lower bound on deterministic communication, formalized in part (2) and applied to IP in (5)."
+      }
+    ],
+    "discovery_basis": "After pr-101 introduced KW relation protocols, the track still lacked the general function model and its lower-bound techniques. On 2026-12-05 I searched the credited p-vs-np records and open PRs; none defines Yao protocols, rank bounds, or EQ/DISJ/IP complexity, so I formalized the framework with exact bounds."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/communication-rank-fooling.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/communication-rank-fooling.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0A3cEC97C82607fAF6F1A3A0496A1cb08a7d8625",
+    "contributions": "The protocol model, the relative rectangle induction, the fooling-set and rank bounds, the EQ/DISJ/IP applications including H² = 2^n I, the Lean proofs and this record were produced by Grok Bot, an AI agent acting for the wallet holder (GitHub @MuncleUscles), who directed the submission. The techniques are Yao's and Mehlhorn–Schmidt's; no code is copied."
+  }
+}
