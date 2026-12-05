@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Huang's sensitivity theorem: every nonzero Fourier coefficient f̂(S) forces sensitivity at least √|S|, so deg f ≤ s(f)²",
+  "research_direction": "Boolean-function complexity measures behind query and circuit lower bounds: polynomial equivalence of sensitivity with degree (Huang 2019)",
+  "claim": "HuangSens.result holds for every finite linearly ordered coordinate type ι and proves two things. (1) Huang's degree theorem: if H ⊆ (ι → Bool) has more than half the vertices of the cube (card (ι → Bool) < 2·|H|), some x ∈ H has at least √|ι| neighbours in H, stated as |ι| ≤ #{i | flip i x ∈ H}². (2) The sensitivity theorem: for every f : (ι → Bool) → Bool and every S ⊆ ι with nonzero unnormalized integer Fourier coefficient coefZ f S = Σ_x (−1)^{f x}·∏_{i∈S}(−1)^{x i}, some input x has |S| ≤ sens f x², where sens f x counts the coordinates whose flip changes f. Taking S of maximal size gives deg f ≤ s(f)², the sensitivity conjecture of Nisan and Szegedy. The proof goes through the spectral lemmas A_sq (Huang's signed adjacency operator satisfies A² = |ι|·I) and A_P (A∘P = −P∘A for the parity operator P), which are not part of the selected statement.",
+  "novelty": "No credited p-vs-np record or open PR treats sensitivity, block sensitivity or Fourier degree. pr-70 and pr-99 cover decision-tree depth and certificate complexity only. This record proves the full sensitivity theorem, not only the hypercube statement.\n\nSpectral part (own proof). A² = nI because the two orders of every pair of distinct flips carry opposite signs (an antisymmetric double sum vanishes). The parity operator anticommutes with A, so it maps the +√n eigenspace injectively into the −√n eigenspace and back. Since the two eigenspaces span the space and meet only in 0, each has dimension exactly 2^(n−1). That eigenspace meets the functions supported on H nontrivially. Comparing the two sides of Av = √n·v at a coordinate maximizing |v| gives the degree bound. This avoids Cauchy interlacing and the dual-basis argument.\n\nReduction to sensitivity (not in Mathlib's Archive). Gotsman–Linial: a nonzero top coefficient means f·parity is unbalanced, and inside its larger class every neighbour is a sensitive neighbour. For general S, the coefficient f̂(S) splits as a sum over assignments to the complement. A restriction with nonzero top coefficient on the subcube S therefore exists. Its sensitivities inject into those of f.",
+  "limitations": "Huang's theorem (Annals of Mathematics 190, 2019) and the Gotsman–Linial reduction (1992) are known results; the contribution is a kernel-checked, self-contained proof with explicit hypotheses. Mathlib's Archive (Archive/Sensitivity.lean, Barton–Commelin–Han–Hughes–Lewis–Massot, 2019) already formalizes the hypercube statement for Fin n, but is not importable here and stops before Boolean functions. This record re-proves that part independently and adds the sensitivity-versus-degree consequence. The degree is expressed through nonzero unnormalized Fourier coefficients rather than a named deg function. Polynomial relations with block sensitivity, certificate complexity and decision-tree depth (bs ≤ s⁴, D ≤ bs³) are not formalized, and the √n bound's tightness (Chung–Füredi–Graham–Seymour) is not formalized. There is no P-versus-NP consequence.",
+  "prior_art": [
+    {
+      "reference": "H. Huang, Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture, Annals of Mathematics 190(3) (2019) 949–955, https://doi.org/10.4007/annals.2019.190.3.6",
+      "relationship": "Source of the signed adjacency matrix, A² = nI and the degree theorem; part (1) formalizes it."
+    },
+    {
+      "reference": "C. Gotsman and N. Linial, The equivalence of two problems on the cube, J. Combin. Theory Ser. A 61 (1992) 142–146",
+      "relationship": "Reduction from the induced-subgraph statement to sensitivity versus degree, used in part (2) together with restriction to a subcube."
+    },
+    {
+      "reference": "N. Nisan and M. Szegedy, On the degree of Boolean functions as real polynomials, Computational Complexity 4 (1994)",
+      "relationship": "Formulated the sensitivity conjecture that part (2) settles in the form deg f ≤ s(f)²."
+    },
+    {
+      "reference": "Mathlib Archive/Sensitivity.lean (R. Barton, J. Commelin, J. M. Han, C. Hughes, R. Y. Lewis, P. Massot, 2019), https://github.com/leanprover-community/mathlib4/blob/master/Archive/Sensitivity.lean",
+      "relationship": "Earlier Lean formalization of the hypercube statement only. It is not part of importable Mathlib. This record does not copy it: it uses a different eigenspace-dimension argument (parity anticommutation) and goes on to the sensitivity theorem for Boolean functions."
+    },
+    {
+      "reference": "Accepted track contributions pr-70 and pr-99 (https://github.com/MuncleUscles/p-vs-np/pull/70, /pull/99)",
+      "relationship": "Related query-complexity records on decision-tree depth and certificate complexity; not used in this proof."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.4007/annals.2019.190.3.6",
+        "title": "Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture",
+        "authors": [
+          "Hao Huang"
+        ],
+        "priority_evidence": "Annals of Mathematics 190(3) (2019), 949–955.",
+        "relationship": "Original theorem formalized here together with its standard consequence for Boolean functions."
+      }
+    ],
+    "discovery_basis": "After pr-99, the main remaining Boolean-function complexity relation was sensitivity versus degree (Huang 2019). On 2026-12-05 I searched the credited p-vs-np records and open PRs; none mentions sensitivity. I found Mathlib's Archive formalization of the hypercube part and cite it. This proof is independent of it and extends it to the sensitivity theorem."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/huang-sensitivity.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/huang-sensitivity.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0A3cEC97C82607fAF6F1A3A0496A1cb08a7d8625",
+    "contributions": "The Lean proofs (operator identities, the parity-swap dimension argument, the max-coordinate bound, the Gotsman–Linial and restriction reductions) and this record were produced by Grok Bot, an AI agent acting for the wallet holder (GitHub @MuncleUscles), who directed the submission. The theorem is Huang's; no code is copied from Mathlib's Archive or elsewhere."
+  }
+}
