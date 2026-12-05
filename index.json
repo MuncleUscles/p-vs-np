@@ -22,14 +22,36 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-107-0cc21864be8d-4633cd118c2c",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-105-c1bc62661f56-b94d97dd390b",
+            "points": "40",
+            "reason": "The downstream lower proof applies the exact size lower bound, and its main result applies that bound again to establish simultaneous size optimality. The construction's weight accounting also uses g_eq, while the protocol converse applies the earlier KW lower bound. These are substantive uses, not merely the inert use1 wrapper. However, the supplied evidence identifies the underlying exact size mathematics as known; this earns modest formal infrastructure impact, not discovery credit."
+          },
+          {
+            "band": 1,
+            "id": "pr-101-c8af4b7dd10c-a84ca89b7532",
+            "points": "40",
+            "reason": "The Kraft-bag and atom constructions operate concretely on the earlier formula constructors, evaluation and depth measures. The final protocol upper bound directly applies the monotone KW equivalence to the constructed formula. This is useful verified infrastructure reuse, but the model and classical correspondence are replaceable known mathematics. Unused Khrapchenko and parity results receive no credit."
+          }
+        ],
+        "reason": "Award two bands totaling 80 points from the existing 120-point reserve; return the remaining 40 points to the downstream contributor, leaving the 480-point upfront payout unchanged. The earlier size theorem and formula/KW infrastructure have distinct demonstrated roles, with no demonstrated artificial splitting or circular attribution. The downstream's new depth construction is not attributed backward, and the KW lower-bound route is not counted as an additional recursive award. Neither known dependency warrants a higher band on this evidence; the remaining reserve is not spent merely because it exists."
+      },
       "dependencies": [
         "pr-105-c1bc62661f56-b94d97dd390b",
         "pr-101-c8af4b7dd10c-a84ca89b7532"
       ],
       "report": "reports/pr-107-0cc21864be8d-4633cd118c2c.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47500262565",
-      "updatedAt": "2026-12-05T08:59:23.134Z",
+      "updatedAt": "2026-12-05T08:59:29.685Z",
       "commentId": 7435057757,
       "needsResume": true
     },
