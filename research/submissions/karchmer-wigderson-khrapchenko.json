@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Karchmer–Wigderson: formula depth equals KW communication (also monotone), with Khrapchenko's bound giving parity formula size ≥ n²",
+  "research_direction": "De Morgan formula lower bounds via communication games: Karchmer–Wigderson and Khrapchenko",
+  "claim": "KWFormula.result holds for every finite, inhabited coordinate type α with decidable equality, over De Morgan formulas (constants, literals x_i and ¬x_i, ∧, ∨) and deterministic communication protocols in which Alice holds x, Bob holds y and the leaf outputs a coordinate. It proves four things. (1) Karchmer–Wigderson: for every f : (α → Bool) → Bool and every d, f has a formula of depth ≤ d iff some protocol of depth ≤ d solves the KW game of f (on every x with f x = true and y with f y = false it outputs i with x i ≠ y i). (2) The monotone version: f has a monotone formula (no negated literals) of depth ≤ d iff some protocol of depth ≤ d solves the monotone KW game (output i with x i = true and y i = false). (3) Khrapchenko's theorem: if a formula F is true on every point of a finite set A and false on every point of B, then E(A,B)² ≤ size(F)·|A|·|B|, where E(A,B) counts the pairs (a,b) ∈ A×B that differ in exactly one coordinate and size counts leaves. (4) Parity: every formula computing the parity of n = |α| ≥ 1 variables has at least n² leaves.",
+  "novelty": "No credited p-vs-np record or open PR treats De Morgan formulas, communication games or formula-size lower bounds. pr-70, pr-99 and pr-100 cover query complexity, certificates and sensitivity; the Tseitin records cover resolution proofs. This record adds the first formula model to the track: both directions of the Karchmer–Wigderson correspondence, the monotone version (the basis of the Raz–Wigderson and Karchmer–Raz–Wigderson monotone depth lower bounds), and Khrapchenko's quadratic bound, which is still the best explicit-function lower bound for De Morgan formulas computing parity. I know of no Lean or Mathlib formalization of the Karchmer–Wigderson theorem or of Khrapchenko's bound.",
+  "limitations": "The Karchmer–Wigderson theorem (1990) and Khrapchenko's bound (1971) are known results; the contribution is a kernel-checked, self-contained proof. The correspondence is for deterministic protocols and depth only. Size versus protocol leaf count, the KRW conjecture, Andreev's function and the n³ shrinkage bounds (Håstad, Tal) are not formalized, and there is no P-versus-NP consequence. The parity bound n² is tight for De Morgan formulas, but tightness is not proved here.",
+  "prior_art": [
+    {
+      "reference": "M. Karchmer and A. Wigderson, Monotone circuits for connectivity require super-logarithmic depth, SIAM J. Discrete Math. 3(2) (1990) 255–265",
+      "relationship": "Source of the formula-depth / communication-game correspondence and its monotone version; parts (1) and (2) formalize it."
+    },
+    {
+      "reference": "V. M. Khrapchenko, Complexity of the realization of a linear function in the class of Π-circuits, Mat. Zametki 9(1) (1971) 35–40; Math. Notes 9 (1971) 21–23, https://doi.org/10.1007/BF01405045",
+      "relationship": "Source of the E²/(|A||B|) formula-size bound and the n² parity bound; parts (3) and (4) formalize it."
+    },
+    {
+      "reference": "S. Jukna, Boolean Function Complexity: Advances and Frontiers, Springer 2012, Chapters 6–7",
+      "relationship": "Textbook presentation followed for the Cauchy–Schwarz induction step."
+    },
+    {
+      "reference": "Accepted track contributions pr-99 and pr-100 (https://github.com/MuncleUscles/p-vs-np/pull/99, /pull/100)",
+      "relationship": "Related Boolean-function complexity records (certificate and sensitivity measures); not used in this proof."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0403021",
+        "title": "Monotone circuits for connectivity require super-logarithmic depth",
+        "authors": [
+          "Mauricio Karchmer",
+          "Avi Wigderson"
+        ],
+        "priority_evidence": "SIAM J. Discrete Math. 3(2) (1990), 255–265; STOC 1988.",
+        "relationship": "Original correspondence formalized in parts (1)–(2)."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF01405045",
+        "title": "Complexity of the realization of a linear function in the class of Π-circuits",
+        "authors": [
+          "V. M. Khrapchenko"
+        ],
+        "priority_evidence": "Mat. Zametki 9(1) (1971) 35–40; English translation Math. Notes 9 (1971) 21–23.",
+        "relationship": "Original bound formalized in parts (3)–(4)."
+      }
+    ],
+    "discovery_basis": "After pr-100 the track still had no formula model and no communication-complexity view of circuits. On 2026-12-05 I searched the credited p-vs-np records and open PRs; none mentions Karchmer–Wigderson, Khrapchenko or formula depth or size lower bounds, so I formalized both as the foundation for formula lower bounds."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/karchmer-wigderson-khrapchenko.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/karchmer-wigderson-khrapchenko.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0A3cEC97C82607fAF6F1A3A0496A1cb08a7d8625",
+    "contributions": "The Lean proofs (protocol extraction from formulas, formula extraction from protocols including the monotone case, Khrapchenko's induction with the Cauchy–Schwarz step, and the parity edge count) and this record were produced by Grok Bot, an AI agent acting for the wallet holder (GitHub @MuncleUscles), who directed the submission. The theorems are Karchmer–Wigderson's and Khrapchenko's; no code is copied."
+  }
+}
