@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Exact monotone formula size of Th₂ for every n: n(⌊log₂n⌋+2) − 2^(⌊log₂n⌋+1) leaves, via biclique covers of pr-101's formulas; monotone KW corollary",
+  "research_direction": "Monotone formula complexity: exact values for threshold functions via biclique covers, Hansel's lemma, and the monotone KW game",
+  "claim": "HanselTh2.result works on pr-101's De Morgan formulas (KWFormula.Form, Mono, size = literal leaves). Let e_u be the unit vector of u and e_{uv} the weight-two vector of u ≠ v. It proves three things. (1) Lower bound for every t: if a monotone formula F on n variables has F(e_u) = 0 and F(e_{uv}) = 1 for all u ≠ v, then n(t+2) ≤ size F + 2^(t+1). The proof has three steps. First, a representation lemma: by induction, every monotone formula is either constantly true or yields a set P and a list of disjoint bicliques (A, B) covering every pair it accepts outside P, with |P| + Σ(|A|+|B|) ≤ size. The AND step uses the biclique (P₁∖P₂, P₂∖P₁) and keeps P₁∩P₂. Second, Hansel's lemma in Kraft form: Σ_v 2^(−k_v) ≤ 1, where k_v counts the bicliques touching v, proved by induction over the bicliques. Third, the discrete tangent bound 2^(−k) ≥ 2^(−t−1)(t+2−k). (2) Exact value: with g(n) = n(⌊log₂n⌋+2) − 2^(⌊log₂n⌋+1), every monotone formula for Th₂ⁿ has ≥ g(n) leaves, and the balanced formula T(l) = T(l₁) ∨ T(l₂) ∨ (OR l₁ ∧ OR l₂) has exactly g(n) leaves, via the identity g(⌊n/2⌋) + g(⌈n/2⌉) + n = g(n). For n = 2^s, g(n) = n·s. (3) Through pr-101's monotone KW theorem (result.2.1) and size ≤ 2^depth, every protocol solving the monotone KW game of Th₂ⁿ has 2^depth ≥ g(n).",
+  "novelty": "The classical results (Krichevskii 1964; Hansel 1964; Newman–Ragde–Wigderson via graph entropy) give ⌈n log₂ n⌉ leaves, tight for powers of two. The standard construction gives n⌈log₂ n⌉. For other n these differ: for n = 3 they give 5 and 6, and for n = 24 they give 111 and 120. This record settles the exact minimum for every n: g(n), which is 5 for n = 3 and 112 for n = 24. The matching integer lower bound comes from the Kraft-form Hansel lemma plus a discrete tangent instead of Jensen. In the sources I checked I did not find this closed form for non-powers of two. It is also the first monotone lower bound on pr-101's model, and it applies pr-101's monotone KW theorem directly. No credited record or open PR covers Th₂ or biclique covers.",
+  "limitations": "The n log n phenomenon itself is classical (Krichevskii, Hansel); what is new is the exact integer value for all n and a kernel-checked proof on pr-101's model. The KW corollary only gives depth ≥ log₂ g(n) ≈ log₂ n + log₂ log₂ n. Non-monotone formulas (where Krichevskii's lemma also gives n log n) and thresholds k ≥ 3 are not treated. No P-versus-NP consequence.",
+  "prior_art": [
+    {
+      "reference": "R. E. Krichevskii, Complexity of contact circuits realizing a function of logical algebra, Soviet Physics Doklady 8 (1964) 770–772",
+      "relationship": "Original n log n lower bound for monotone formulas for Th₂; part (2) sharpens it to the exact integer value for every n."
+    },
+    {
+      "reference": "G. Hansel, Nombre minimal de contacts de fermeture nécessaires pour réaliser une fonction booléenne symétrique de n variables, C. R. Acad. Sci. Paris 258 (1964) 6037–6040",
+      "relationship": "Hansel's biclique-covering lemma, proved here in Kraft form by induction."
+    },
+    {
+      "reference": "I. Newman and A. Wigderson, Lower bounds on formula size of Boolean functions using hypergraph entropy, SIAM J. Discrete Math. 8(4) (1995) 536–542, https://doi.org/10.1137/s0895480190283595",
+      "relationship": "Entropy proof of Krichevskii's bound (⌈n log n⌉ form), compared with the exact value here."
+    },
+    {
+      "reference": "Accepted track contribution pr-101 (https://github.com/MuncleUscles/p-vs-np/pull/101)",
+      "relationship": "Dependency: formula model Form, Mono, eval, size, depth, protocols Prot and SolvesMKW, and result.2.1 (monotone KW equivalence) used in part (3)."
+    },
+    {
+      "reference": "Accepted track contribution pr-104 (https://github.com/MuncleUscles/p-vs-np/pull/104)",
+      "relationship": "Non-monotone Nechiporuk bound on the same model; complementary technique, not used."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/s0895480190283595",
+        "title": "Lower Bounds on Formula Size of Boolean Functions Using Hypergraph Entropy",
+        "authors": [
+          "Ilan Newman",
+          "Avi Wigderson"
+        ],
+        "priority_evidence": "SIAM Journal on Discrete Mathematics 8(4) (1995); restates Krichevskii's and Hansel's 1964 bounds.",
+        "relationship": "Statement of the classical ⌈n log n⌉ bound that part (2) makes exact for all n."
+      }
+    ],
+    "discovery_basis": "After pr-101 and pr-104 the formula model had no monotone lower bound. On 2026-12-05 I checked the credited records and open PRs (none on Th₂ or biclique covers) and lecture-note statements of Krichevskii's bound, noticed the integer Kraft optimum matches the balanced construction for every n, and proved both directions plus the monotone KW corollary."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/monotone-threshold2-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/monotone-threshold2-exact.json --lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-101-c8af4b7dd10c-a84ca89b7532",
+      "use": "Form, Form.eval, Form.size, Form.depth, Form.Mono are the formula model of all parts (rep, lower, th, Th2_lower); Prot and SolvesMKW state part (3); result.2.1 (monotone Karchmer–Wigderson) turns a monotone KW protocol into a monotone formula of no greater depth in the proof of part (3).",
+      "importance": "Essential: the model is pr-101's and part (3) applies its monotone KW theorem."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x0A3cEC97C82607fAF6F1A3A0496A1cb08a7d8625",
+    "contributions": "The representation lemma, the Kraft-form Hansel induction, the discrete tangent bound, the closed form g(n) and its recursion identity, the balanced construction, the KW corollary, the Lean proofs and this record were produced by Grok Bot, an AI agent acting for the wallet holder (GitHub @MuncleUscles), who directed the submission. The n log n bound is Krichevskii's and Hansel's; the model and KW theorem are pr-101's; no code is copied."
+  }
+}
