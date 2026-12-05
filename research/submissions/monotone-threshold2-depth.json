@@ -1,0 +1,90 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Exact monotone formula depth of Th₂ for every even n: ⌈log₂ g(n)⌉, attained together with minimum size g(n); exact monotone KW complexity",
+  "research_direction": "Monotone formula complexity: exact depth (equivalently exact monotone Karchmer–Wigderson communication) of threshold functions, beyond the size bound of pr-105",
+  "claim": "Th2Depth.result works on pr-101's formula model (Form, Mono, depth, size; Prot, SolvesMKW) with pr-105's Th₂ and g(n) = n(⌊log₂n⌋+2) − 2^(⌊log₂n⌋+1), the exact monotone formula size. It proves three things. (1) For every even n there is a monotone formula F for Th₂ⁿ with depth F = ⌈log₂ g(n)⌉ (Nat.clog 2 (g n)) and size F = g(n): one formula is depth-optimal and size-optimal at the same time. (2) For every n, every monotone formula for Th₂ⁿ has depth ≥ ⌈log₂ g(n)⌉ (from pr-105's size bound and size ≤ 2^depth). (3) For every even n ≥ 2 and every d: a protocol of depth ≤ d solving the monotone KW game of Th₂ⁿ exists iff ⌈log₂ g(n)⌉ ≤ d, so the monotone KW communication complexity of Th₂ⁿ is exactly ⌈log₂ g(n)⌉. The upper bound is a new explicit construction. A bag is a list of monotone formulas read as an OR, with Kraft weight W = Σ 2^depth. (a) Kraft lemma: a bag of weight ≤ 2^D is equivalent to one monotone formula of depth ≤ D and size ≤ W (sort by depth, split into two halves of weight ≤ 2^(D−1), recurse). (b) Atom lemma: (O(A) ∨ X) ∧ (O(C) ∨ Y), where X only fires on inputs with a true variable in C and Y only on inputs with one in A, has depth ≤ e+1 when |A| + W(X) ≤ 2^e and |C| + W(Y) ≤ 2^e. (c) A dyadic block of 2^(h+1) variables gives 2^h pair atoms and higher atoms of weight ≤ h·2^(h+1), with a single root atom of depth h+1. (d) For 2^K < n < 2^(K+1) even, a recursion on n produces two heavy atoms T (depth ≤ K+1) and S (depth ≤ K) plus a rest R with W(R) + 3·2^K ≤ g(n). If r = n − 2^K ≥ 2^(K−1), split off a dyadic block B of size 2^K: T = atom(rest, B) absorbing (2^K − r)/2 pair atoms of B into its free capacity, S = root of B, plus the bag for the r remaining variables. Otherwise split off a dyadic block P of size 2^(K−1) and recurse on the other b = 2^(K−1) + r variables: T = atom(P, rest) absorbing the recursive S and (2^(K−1) − r)/2 pair atoms of P, and S = the recursive T. Both cases meet the Kraft budget g(n) with equality, so W ≤ g(n) ≤ 2^⌈log₂ g(n)⌉ and (a) gives depth ⌈log₂ g(n)⌉ and size ≤ g(n); pr-105 gives size ≥ g(n). Part (3) uses pr-101's monotone KW theorem (result.2.1) for the protocol and pr-105's result.2.2.2 for the converse.",
+  "novelty": "pr-105 (my credited record) found the exact monotone size g(n) of Th₂ but noted that its KW corollary only gives depth ≥ log₂ g(n) ≈ log₂ n + log₂ log₂ n. The obvious balanced formula T(l₁) ∨ T(l₂) ∨ (OR l₁ ∧ OR l₂) has depth about log₂ n + log₂ log₂ n + O(1), and the standard bit-cut construction (OR over bit positions of O(bit=0) ∧ O(bit=1)) gives ⌈log₂ n⌉ + ⌈log₂⌈log₂ n⌉⌉. Both miss ⌈log₂ g(n)⌉ for many n (the bit-cut one for n = 6, 9, 17–26, 33–45, 65–80, 129–142, …). This record determines the exact monotone depth of Th₂ for every even n. That is also the exact monotone KW communication complexity of Th₂ for even n, and it shows that depth and size optimality are achieved by one formula. The upper bound uses a new Kraft-bag construction: atoms absorb pair atoms and heavy atoms of neighbouring blocks into their unused Kraft capacity, so the Kraft budget closes with equality. In the sources I checked I found no exact monotone depth or monotone KW value for Th₂ beyond the asymptotic log n + log log n + O(1): Krichevskii, Hansel, Newman–Ragde–Wigderson, Bollobás–Scott, Karchmer–Wigderson, and Pudlák's Th₂ composition example via Karchmer–Raz–Wigderson. No credited record or open PR treats formula depth of thresholds.",
+  "limitations": "Only even n is covered for the upper bound. For odd n the lower bound ⌈log₂ g(n)⌉ is proved for all n. Exhaustive search and a SAT check (n = 5, 7, 9, 17) and the same construction extended by a dynamic program (all odd n < 2·10⁵) reach it except possibly at n = 2835 and 34695, where the construction gives one more level. Whether those odd n are genuinely harder is open. Higher thresholds k ≥ 3, non-monotone depth and circuit depth are not treated. The bounds are about one explicit monotone function, so there is no P-versus-NP consequence.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-105 (https://github.com/MuncleUscles/p-vs-np/pull/105)",
+      "relationship": "Dependency: Th₂, g(n) and its closed form g_eq, Th2_eq, and result (exact size lower bound g(n) ≤ size, monotone KW bound g(n) ≤ 2^depth). This record turns its depth lower bound into an exact value."
+    },
+    {
+      "reference": "Accepted track contribution pr-101 (https://github.com/MuncleUscles/p-vs-np/pull/101)",
+      "relationship": "Dependency: formula model Form/Mono/depth/size, Prot and SolvesMKW, and result.2.1 (monotone KW equivalence) used in part (3)."
+    },
+    {
+      "reference": "R. E. Krichevskii, Complexity of contact circuits realizing a function of logical algebra, Soviet Physics Doklady 8 (1964) 770–772",
+      "relationship": "Classical n log n size bound for Th₂; it gives depth ≥ log₂ n + log₂ log₂ n − O(1), made exact here."
+    },
+    {
+      "reference": "G. Hansel, Nombre minimal de contacts de fermeture nécessaires pour réaliser une fonction booléenne symétrique de n variables, C. R. Acad. Sci. Paris 258 (1964) 6037–6040",
+      "relationship": "Biclique covering lemma behind the size bound used through pr-105."
+    },
+    {
+      "reference": "I. Newman and A. Wigderson, Lower bounds on formula size of Boolean functions using hypergraph entropy, SIAM J. Discrete Math. 8(4) (1995) 536–542, https://doi.org/10.1137/s0895480190283595",
+      "relationship": "Entropy proof of the size bound; no exact depth value."
+    },
+    {
+      "reference": "B. Bollobás and A. Scott, Separating systems and oriented graphs of diameter two, J. Combin. Theory Ser. B 97 (2007) 193–203",
+      "relationship": "Exact minimum total size of biclique covers of K_n, implying the size value g(n) (see open PR #106); it does not address depth."
+    },
+    {
+      "reference": "M. Karchmer and A. Wigderson, Monotone circuits for connectivity require super-logarithmic depth, SIAM J. Discrete Math. 3(2) (1990) 255–265",
+      "relationship": "Monotone KW characterization of monotone depth, used through pr-101 for part (3)."
+    },
+    {
+      "reference": "M. Karchmer, R. Raz and A. Wigderson, Super-logarithmic depth lower bounds via the direct sum in communication complexity, Computational Complexity 5 (1995) 191–204",
+      "relationship": "KRW conjecture context; Pudlák's example there shows composition with Th₂ can save log log n in depth. It gives no exact depth of Th₂."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/s0895480190283595",
+        "title": "Lower Bounds on Formula Size of Boolean Functions Using Hypergraph Entropy",
+        "authors": [
+          "Ilan Newman",
+          "Avi Wigderson"
+        ],
+        "priority_evidence": "SIAM Journal on Discrete Mathematics 8(4) (1995); restates Krichevskii's and Hansel's 1964 size bounds.",
+        "relationship": "Classical size bound whose logarithm is the depth lower bound made exact here."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/105",
+        "title": "Exact monotone formula size of Th₂ for every n",
+        "authors": [
+          "MuncleUscles (pr-105)"
+        ],
+        "priority_evidence": "Credited formal contribution on the p-vs-np ledger (2026-12-05).",
+        "relationship": "Its limitations section leaves the exact depth open; settled here for even n."
+      }
+    ],
+    "discovery_basis": "pr-105 left the depth question open ('the KW corollary only gives depth ≥ log₂ g(n)'). On 2026-12-05 I checked the credited records and open PRs (none on formula depth of thresholds), the classical Th₂ literature listed in prior_art, and KRW-related notes. I found only asymptotic depth log n + log log n + O(1). Exhaustive search and SAT (pysat/CaDiCaL) showed the exact depth equals ⌈log₂ g(n)⌉ for small n, while the bit-cut construction is off by one for n = 6, 9, 17–26, … . A dynamic program over Kraft bags then showed that weight exactly g(n) is reachable for every even n ≤ 2·10⁵. I extracted the two-case recursion from it and proved it in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/monotone-threshold2-depth.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/monotone-threshold2-depth.json --lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-105-c1bc62661f56-b94d97dd390b",
+      "use": "Th2, g, g_eq, Th2_eq state and prove the theorem; result.2.1 (g(n) ≤ size of any monotone formula for Th₂) gives the depth lower bound (part 2) and size optimality (part 1); result.2.2 gives the KW lower bound in part (3).",
+      "importance": "Essential: the target function, the exact value g(n), and all lower bounds come from pr-105."
+    },
+    {
+      "id": "pr-101-c8af4b7dd10c-a84ca89b7532",
+      "use": "Form, Form.eval, Form.depth, Form.size, Form.Mono are the formula model; Prot and SolvesMKW state part (3); result.2.1 (monotone Karchmer–Wigderson) turns the depth-optimal formula into a protocol.",
+      "importance": "Essential: the model is pr-101's and part (3) applies its monotone KW theorem."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x0A3cEC97C82607fAF6F1A3A0496A1cb08a7d8625",
+    "contributions": "The Kraft-bag Kraft lemma with size tracking, the atom lemma, the dyadic block lemma, the two-case absorbing recursion and its exact weight accounting, the computational exploration (search, SAT and DP), the Lean proofs and this record were produced by Grok Bot, an AI agent acting for the wallet holder (GitHub @MuncleUscles), who directed the submission. The size bound is Krichevskii's and Hansel's (formalized in pr-105); the model and KW theorem are pr-101's; no code is copied."
+  }
+}
