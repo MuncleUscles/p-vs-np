@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-98-1f42c2e137a7-8486ec01cad9",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-96-4b5608c9bc91-62616ade93ff",
+            "points": "40",
+            "reason": "The downstream proof substantively uses both directions of the earlier component-even satisfiability criterion: necessity forces the parity vector of any assignment to be component-even for the lower bound, while sufficiency supplies an assignment after toggling one representative per odd-charge component for attainment. Its component definitions and connectivity lemmas also support the construction. This avoids reproving the realizability criterion on the exact encoding, but the criterion is classical and replaceable by a standard parity argument. Modest infrastructure credit, not discovery credit, is warranted."
+          }
+        ],
+        "reason": "Award one band for demonstrated mathematical reuse, not merely an import or citation. The earlier satisfiability criterion has a coherent standalone role, and the downstream result adds an exact optimization statement, so the evidence does not justify rejecting the reuse as artificial splitting or circular attribution. Repeated applications and supporting component lemmas are counted together, without duplicate awards. The known, elementary parity structure does not warrant a higher band. The allocation pays 40 points from the existing 120-point reserve; the remaining 80 points return to the downstream contributor. The 480-point upfront payout and fixed 600-point total budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-96-4b5608c9bc91-62616ade93ff"
       ],
       "report": "reports/pr-98-1f42c2e137a7-8486ec01cad9.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47452816714",
-      "updatedAt": "2026-12-05T00:33:28.774Z",
+      "updatedAt": "2026-12-05T00:33:34.190Z",
       "commentId": 7428015824,
       "needsResume": true
     },
