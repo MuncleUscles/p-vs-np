@@ -15,15 +15,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Every assignment violates at least one Tseitin parity constraint per odd-charge component, and some assignment violates exactly that many",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "480",
+      "awardBudget": "600",
+      "initialPaid": "480",
+      "impactReserve": "120",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-96-4b5608c9bc91-62616ade93ff"
       ],
       "report": "reports/pr-98-1f42c2e137a7-8486ec01cad9.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47452816714",
-      "updatedAt": "2026-12-05T00:32:11.767Z",
+      "updatedAt": "2026-12-05T00:32:16.677Z",
       "commentId": 7428015824,
       "needsResume": true
     },
