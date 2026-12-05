@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-99-f8538ea6d43d-1905bbde485f",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-70-2c32e5cd026a-e3bacd5c12a6",
+            "points": "26",
+            "reason": "Concrete reuse extends beyond an import: the downstream construction uses the decision-tree model throughout, and cert_of_tree combines queriesT, queries_length_le_depth and agree_eval to establish the certificate bound C_b(f) <= D(f). The final OR tightness clause also directly uses the earlier depth lower bound and matching tree. This is useful, replaceable infrastructure for classical mathematics, warranting one band rather than discovery credit or a higher-impact award. The reused definitions, path lemmas and OR result are assessed together, without duplicate awards; the parity result is not credited because no substantive downstream use is shown."
+          }
+        ],
+        "reason": "Award one band, paying 26 points from the existing 80-point reserve. The evidence demonstrates meaningful integration into a distinct certificate-complexity development, not merely citation or artificial splitting. No circular attribution or separate duplicate award is supported. The general certificate-intersection induction is downstream work, so its impact is not attributed wholesale to the earlier infrastructure. The remaining 54 reserve points return to the downstream contributor; the 320-point upfront payout remains unchanged, preserving the fixed 400-point total. No recursive propagation occurs."
+      },
       "dependencies": [
         "pr-70-2c32e5cd026a-e3bacd5c12a6"
       ],
       "report": "reports/pr-99-f8538ea6d43d-1905bbde485f.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47460926543",
-      "updatedAt": "2026-12-05T01:38:56.792Z",
+      "updatedAt": "2026-12-05T01:39:02.755Z",
       "commentId": 7429215570,
       "needsResume": true
     },
