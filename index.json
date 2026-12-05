@@ -22,13 +22,29 @@
       "impactReserve": "140",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-104-07c26b86390f-ff3b5f9d29b4",
+        "status": "provisional",
+        "budget": 140,
+        "band_points": 46,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-101-c8af4b7dd10c-a84ca89b7532",
+            "points": "46",
+            "reason": "The downstream proof substantively reuses the earlier Form datatype, evaluation, leaf size and depth throughout its block-counting induction and formula bounds. Its ED_kw proof also applies the earlier KW equivalence in the protocol-to-formula direction, obtaining a formula with depth at most the protocol depth and combining its ED size lower bound with size_le. This is concrete mathematical infrastructure use, not citation-only use. However, the formula framework and KW correspondence are classical and replaceable by an equivalent formalization; the new subfunction counting and ED construction are proved downstream. Modest infrastructure credit is warranted, not discovery credit or a higher band."
+          }
+        ],
+        "reason": "Award one band, paying 46 points from the existing 140-point reserve. The remaining 94 points return to the downstream contributor, and the upfront 560-point payout remains unchanged. The evidence shows a genuine extension of an existing formula framework, with no demonstrated artificial splitting, circular attribution or duplicate award. Unused portions of the earlier artifact, including the monotone correspondence, Khrapchenko bound and parity result, earn no additional credit. No additional bands are justified merely by available reserve, and no recursive propagation occurs."
+      },
       "dependencies": [
         "pr-101-c8af4b7dd10c-a84ca89b7532"
       ],
       "report": "reports/pr-104-07c26b86390f-ff3b5f9d29b4.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47480493677",
-      "updatedAt": "2026-12-05T05:02:47.068Z",
+      "updatedAt": "2026-12-05T05:02:52.334Z",
       "commentId": 7432130443,
       "needsResume": true
     },
