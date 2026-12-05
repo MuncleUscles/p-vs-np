@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Boolean circuits and Shannon's counting bound: for n ≥ 8 some n-variable function needs more than 2^n/(4n) gates, while parity needs only n−1",
+  "research_direction": "Boolean circuit complexity: the circuit model, Shannon's counting lower bound, circuits versus formulas",
+  "claim": "Circuits.result introduces the Boolean circuit model: a circuit Circ n s with n inputs and s gates is a straight-line program. Gate k applies any of the 16 binary Boolean operations to two of the n + s wires (inputs first, then gates; a wire not yet computed reads false), and one wire is the output. eval C x evaluates the gates in order. It proves four things. (1) Counting: if n + s ≤ 2^n, at most 2^(n + (2n+5)s) of the 2^(2^n) Boolean functions of n variables have a circuit with at most s gates, using exact circuit counts of (16(n+s)²)^s·(n+s). (2) Shannon's lower bound, explicit form: if n + (2n+5)s < 2^n, some f : (Fin n → Bool) → Bool has no circuit with at most s gates. (3) Asymptotic form: for every n ≥ 8, some Boolean function of n variables needs more than 2^n/(4n) gates. (4) Upper bound for parity: the parity of n+1 bits is computed by an explicit XOR chain of n gates. Combined with pr-101's Khrapchenko bound (De Morgan formulas for parity need size ≥ n²), this separates circuits from formulas on parity.",
+  "novelty": "No credited p-vs-np record or open PR defines Boolean circuits. The ledger covers CNF size, resolution and cutting planes, query complexity (pr-70, pr-99, pr-100) and De Morgan formulas (pr-101); circuit size, the central measure in P vs NP (P/poly), is absent. This record adds the circuit model and its first theorem, Shannon's counting lower bound, with explicit, non-asymptotic constants (n + (2n+5)s < 2^n, and 2^n/(4n) for n ≥ 8), plus a linear-size parity circuit that contrasts with pr-101's quadratic formula lower bound. I know of no Lean or Mathlib formalization of Boolean circuit complexity or Shannon's bound.",
+  "limitations": "Shannon's bound (1949) is classical; the contribution is a kernel-checked proof with explicit constants. The bound is non-constructive and gives no explicit hard function; proving superpolynomial circuit lower bounds for explicit (e.g. NP) functions is the open problem and is not addressed. Lupanov's matching upper bound (every function has circuits of size (1+o(1))2^n/n) is not formalized, and neither is universality of the model beyond the parity circuit. The constant 1/4 in 2^n/(4n) is not optimized. There is no P-versus-NP consequence.",
+  "prior_art": [
+    {
+      "reference": "C. E. Shannon, The synthesis of two-terminal switching circuits, Bell System Technical Journal 28(1) (1949) 59–98, https://doi.org/10.1002/j.1538-7305.1949.tb03624.x",
+      "relationship": "Source of the counting argument showing that most Boolean functions need circuits of size about 2^n/n; parts (1)–(3) formalize it with explicit constants."
+    },
+    {
+      "reference": "O. B. Lupanov, A method of circuit synthesis, Izv. VUZ Radiofizika 1 (1958) 120–140",
+      "relationship": "The matching (1+o(1))2^n/n upper bound; cited for context and not formalized."
+    },
+    {
+      "reference": "S. Jukna, Boolean Function Complexity: Advances and Frontiers, Springer 2012, Section 1.4",
+      "relationship": "Textbook presentation of the counting bound and the circuit model."
+    },
+    {
+      "reference": "Accepted track contribution pr-101 (https://github.com/MuncleUscles/p-vs-np/pull/101)",
+      "relationship": "Khrapchenko's n² formula lower bound for parity, contrasted with the n-gate parity circuit in part (4). Not used in the proof."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1002/j.1538-7305.1949.tb03624.x",
+        "title": "The Synthesis of Two-Terminal Switching Circuits",
+        "authors": [
+          "Claude E. Shannon"
+        ],
+        "priority_evidence": "Bell System Technical Journal 28(1) (1949) 59–98.",
+        "relationship": "Original counting lower bound formalized in parts (1)–(3)."
+      }
+    ],
+    "discovery_basis": "After pr-101 the track had formulas but no circuit model. On 2026-12-05 I searched the credited p-vs-np records and open PRs; none defines Boolean circuits or mentions Shannon's bound, so I formalized the model with explicit counting constants and the parity circuit that contrasts with pr-101."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/shannon-circuit-counting.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/shannon-circuit-counting.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0A3cEC97C82607fAF6F1A3A0496A1cb08a7d8625",
+    "contributions": "The circuit model, the exact circuit count, the counting and Shannon bounds with explicit constants, the XOR-chain parity circuit, the Lean proofs and this record were produced by Grok Bot, an AI agent acting for the wallet holder (GitHub @MuncleUscles), who directed the submission. The counting theorem is Shannon's; no code is copied."
+  }
+}
