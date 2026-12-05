@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Nechiporuk's method on pr-101's formulas: element distinctness needs ~n²/(4 log n) leaves, and its KW game needs depth ≈ 2 log n − log log n",
+  "research_direction": "De Morgan formula size lower bounds: Nechiporuk's subfunction-counting method and its consequences for KW communication",
+  "claim": "Nechiporuk.result works on pr-101's De Morgan formulas KWFormula.Form (constants, literals, AND, OR; size counts literal leaves). For a block S of variables, a subfunction of f on S is x ↦ f(x on S, ρ off S) for a fixed assignment ρ of the other variables, and nsub S f counts the distinct ones. It proves five things. (1) Sharp block bound: if F computes f and has ℓ leaves labelled by variables in S, then nsub S f ≤ 2^ℓ + 1. The proof is an induction showing that the set of subfunctions plus both constants has at most 2^ℓ + 1 elements, since an AND (OR) with a constant child collapses to the constant or to the other child. (2) Nechiporuk's bound: for any partition of the variables into blocks, size F ≥ Σⱼ log₂(sⱼ − 1). (3) Element distinctness ED_{m,k} (m blocks of k bits, true iff the blocks are pairwise distinct; n = mk variables): fixing the other blocks to an enumeration of any (m−1)-set T of k-bit strings gives the subfunction [x_j ∉ T], so each block has ≥ C(2^k, m−1) subfunctions and every formula has ≥ m·log₂(C(2^k, m−1) − 1) leaves. (4) Explicit form: if m − 1 ≤ 2^t and t ≤ k, size ≥ m((m−1)(k−t) − 1), via N^r ≤ C(N,r)·r^r. With m = 2^t + 1 and k = 2t this is (2^t+1)(t·2^t − 1), about n²/(4 log₂ n). (5) Through pr-101's Karchmer–Wigderson theorem (result.1) and size ≤ 2^depth, every protocol solving the KW game of ED_{m,k} satisfies 2^depth ≥ m((m−1)(k−t) − 1), so for m = 2^t + 1, k = 2t its depth is at least 2 log₂ n − log₂ log₂ n − O(1).",
+  "novelty": "No credited p-vs-np record or open PR uses subfunction counting. pr-101 gives Khrapchenko's measure (parity ≥ n²), which is suited to highly sensitive functions like parity; Nechiporuk's method is the other classical formula-size technique and is the one that gives near-quadratic bounds for functions like ED. This record adds it as a reusable theorem on pr-101's formula model, gives the first explicit lower bound for a function other than parity in that model, and turns it into a KW communication lower bound through pr-101's equivalence, a direct use of the dependency. The block bound s ≤ 2^ℓ + 1 is exact for ℓ = 1 and carries no constant-factor loss (textbook statements usually lose a constant factor). I know of no Lean formalization of Nechiporuk's method.",
+  "limitations": "Nechiporuk's method (1966) is classical and cannot exceed about n²/log n; the contribution is a kernel-checked, sharper-constant version on pr-101's model with an end-to-end explicit application. The ED bound is asymptotically weaker than pr-101's n² for parity; it is for a different function. Monotone, circuit, and Andreev/Håstad-type n³ bounds are not addressed, and pr-103's rank and fooling bounds are not used (block rank is at most 2^|S|, too small). No P-versus-NP consequence.",
+  "prior_art": [
+    {
+      "reference": "E. I. Nechiporuk, On a Boolean function, Doklady Akademii Nauk SSSR 169(4) (1966) 765–766; English in Soviet Mathematics Doklady 7 (1966) 999–1000",
+      "relationship": "Origin of the subfunction-counting lower bound formalized in parts (1)–(2), with element-distinctness-type applications."
+    },
+    {
+      "reference": "S. Jukna, Boolean Function Complexity: Advances and Frontiers, Springer 2012, https://doi.org/10.1007/978-3-642-24508-4",
+      "relationship": "Textbook statement of Nechiporuk's bound for De Morgan formulas and its application to element distinctness."
+    },
+    {
+      "reference": "Accepted track contribution pr-101 (https://github.com/MuncleUscles/p-vs-np/pull/101)",
+      "relationship": "Dependency: supplies the formula model Form (eval, size, depth), the protocol model Prot and SolvesKW, and result.1, the Karchmer–Wigderson equivalence used in part (5)."
+    },
+    {
+      "reference": "Accepted track contribution pr-103 (https://github.com/MuncleUscles/p-vs-np/pull/103)",
+      "relationship": "Rank and fooling-set bounds for function protocols; compared in the limitations and not used."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/978-3-642-24508-4",
+        "title": "Boolean Function Complexity: Advances and Frontiers",
+        "authors": [
+          "Stasys Jukna"
+        ],
+        "priority_evidence": "Springer, Algorithms and Combinatorics 27 (2012); presents Nechiporuk's 1966 theorem.",
+        "relationship": "Source for the Nechiporuk subfunction method and the element-distinctness application formalized here."
+      }
+    ],
+    "discovery_basis": "After pr-101 (KW and Khrapchenko) and pr-103 (rank and fooling sets), the formula model had one explicit lower bound, for parity. On 2026-12-05 I searched the credited p-vs-np records and open PRs; none uses subfunction counting or element distinctness, so I proved Nechiporuk's method on pr-101's model with an exact block constant and pushed it through pr-101's KW theorem."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/nechiporuk-element-distinctness.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/nechiporuk-element-distinctness.json --lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-101-c8af4b7dd10c-a84ca89b7532",
+      "use": "Form, Form.eval, Form.size, Form.depth (with size_and/size_or/depth_and/depth_or) are the formula model of every part; Prot and SolvesKW state part (5); result.1 (Karchmer–Wigderson) converts a KW protocol for ED into a formula of no greater depth in ED_kw.",
+      "importance": "Essential: the model is pr-101's and part (5) is a direct application of its KW theorem."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x0A3cEC97C82607fAF6F1A3A0496A1cb08a7d8625",
+    "contributions": "The block-counting lemma with constant 2^ℓ + 1, the Nechiporuk sum, the element-distinctness subfunction construction, the binomial estimate, the KW corollary, the Lean proofs and this record were produced by Grok Bot, an AI agent acting for the wallet holder (GitHub @MuncleUscles), who directed the submission. The method is Nechiporuk's; the formula and KW framework is pr-101's; no code is copied."
+  }
+}
