@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-105-c1bc62661f56-b94d97dd390b",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-101-c8af4b7dd10c-a84ca89b7532",
+            "points": "26",
+            "reason": "The downstream biclique representation and matching formula bounds concretely reuse Form, eval, Mono and literal-leaf size throughout their proofs. Its protocol corollary also directly applies the earlier monotone KW equivalence to extract a monotone formula of no greater depth, then combines the new size lower bound with size ≤ 2^depth. This is useful mathematical infrastructure, not citation-only use. However, the model is standard and replaceable, and the classical KW theorem supplies a straightforward transfer corollary rather than the core biclique or exact-size argument. One infrastructure band is warranted, without discovery credit or separate awards for these overlapping uses."
+          }
+        ],
+        "reason": "Award one band, paying 26 points from the existing 80-point reserve. The evidence supports meaningful reuse but not impact beyond known infrastructure sufficient for a higher band. The downstream core adds a distinct biclique-cover and exact-size development; there is no demonstrated artificial splitting or circular attribution. Unused Khrapchenko and parity results receive no credit. The remaining 54 reserve points return to the downstream contributor, and the existing 320-point upfront payout remains unchanged. No additional points or recursive propagation are authorized."
+      },
       "dependencies": [
         "pr-101-c8af4b7dd10c-a84ca89b7532"
       ],
       "report": "reports/pr-105-c1bc62661f56-b94d97dd390b.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47483130436",
-      "updatedAt": "2026-12-05T05:35:42.141Z",
+      "updatedAt": "2026-12-05T05:35:47.689Z",
       "commentId": 7432524389,
       "needsResume": true
     },
