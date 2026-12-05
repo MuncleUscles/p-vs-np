@@ -15,15 +15,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Nechiporuk's method on pr-101's formulas: element distinctness needs ~n²/(4 log n) leaves, and its KW game needs depth ≈ 2 log n − log log n",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "560",
+      "awardBudget": "700",
+      "initialPaid": "560",
+      "impactReserve": "140",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-101-c8af4b7dd10c-a84ca89b7532"
       ],
       "report": "reports/pr-104-07c26b86390f-ff3b5f9d29b4.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47480493677",
-      "updatedAt": "2026-12-05T05:01:14.713Z",
+      "updatedAt": "2026-12-05T05:01:19.051Z",
       "commentId": 7432130443,
       "needsResume": true
     },
