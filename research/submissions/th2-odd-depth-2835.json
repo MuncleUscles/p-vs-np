@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Exact monotone threshold-two formula depth at 2,835 variables",
+  "research_direction": "Exact monotone formula depth and monotone Karchmer–Wigderson communication complexity for odd-arity threshold two",
+  "claim": "The exact minimum depth of a binary monotone formula computing Th2 on 2,835 variables is 15. Equivalently, a deterministic monotone Karchmer–Wigderson protocol of depth d exists exactly when d ≥ 15. The checked construction starts from three 2-by-2 bicliques covering all ten pairs on five variables with Kraft weight 12. A depth-count certificate builds larger blocks by absorbing selected bins into the cross atom from PR #107. The final disjunction has Kraft weight at most 32,768. PR #107 gives depth at least 15 using the exact size bound from PR #105, since g(2835) = 32,759.",
+  "novelty": "PR #107 specifically names 2,835 as an odd arity where its search gave one extra depth level. This contribution gives a formula witness that reaches the lower bound, along with a reusable Lean lemma to combine depth-count certificates for arbitrary blocks. The search only proposes integer bin counts and split points. Lean checks each merge, the five-variable seed for all 32 assignments, and the final size and depth inequalities used by the result.",
+  "limitations": "The equality is proved at 2,835 variables. The 34,695-variable case and general odd arity remain open in this contribution. The witness is optimized for depth and no minimum leaf-size claim is made. The result concerns threshold two in binary monotone formulas.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/107",
+      "relationship": "Explicitly leaves n = 2835 and 34695 open; supplies the atom and Kraft packing lemmas."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/105",
+      "relationship": "Supplies the exact size function and the resulting lower bound."
+    },
+    {
+      "reference": "https://doi.org/10.1137/0403021",
+      "relationship": "Supplies the monotone communication characterization formalized in pr-101."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/107",
+        "title": "Exact monotone depth of Th2 for even n",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "priority_evidence": "Credited record pr-107",
+        "relationship": "Explicitly leaves n = 2835 and 34695 open; supplies the atom and Kraft packing lemmas."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/105",
+        "title": "Exact monotone threshold-two formula size",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "priority_evidence": "Credited record pr-105",
+        "relationship": "Supplies the exact size function and the resulting lower bound."
+      },
+      {
+        "reference": "https://doi.org/10.1137/0403021",
+        "title": "Monotone circuits for connectivity require super-logarithmic depth",
+        "authors": [
+          "Mauricio Karchmer",
+          "Avi Wigderson"
+        ],
+        "priority_evidence": "SIAM Journal on Discrete Mathematics, 1990.",
+        "relationship": "Supplies the monotone communication characterization formalized in pr-101."
+      }
+    ],
+    "discovery_basis": "Started from the two unresolved odd input counts listed in PR #107. Searched split trees with greedy absorption by powers of two, enumerated small biclique covers, and introduced the five-variable cover as an additional seed. The retained witness reduces the initial 32,770-unit construction to 32,768."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/th2-odd-depth-2835.json",
+    "reproduce": "Run the pinned pnp check research/submissions/th2-odd-depth-2835.json --lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-107-0cc21864be8d-4633cd118c2c",
+      "use": "Applies Th2Depth.result.2.1 directly for the lower bound. Uses atom, kraft, W_le and Th2_eq for the upper bound. PR #105 is inherited through this bundle.",
+      "importance": "The certificate relies on the atom semantics and Kraft packing theorem from this credited proof."
+    },
+    {
+      "id": "pr-101-c8af4b7dd10c-a84ca89b7532",
+      "use": "Formula and protocol definitions and the monotone Karchmer–Wigderson equivalence used in the final proof.",
+      "importance": "It fixes the formula and protocol model and proves the communication equivalence used in the corollary."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "contributions": "PowerVANO directed the contribution. Codex searched the constructions and wrote the Lean certificate. Prior formal models, Kraft packing and lower bounds are imported from the referenced credited contributions."
+  }
+}
