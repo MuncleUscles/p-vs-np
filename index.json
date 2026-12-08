@@ -15,13 +15,16 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact monotone threshold-two formula depth at 2,835 variables",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-107-0cc21864be8d-4633cd118c2c",
+        "pr-101-c8af4b7dd10c-a84ca89b7532"
+      ],
       "report": "reports/pr-108-78dbbad95434-488cb1659990.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/47979836574",
-      "updatedAt": "2026-12-08T03:49:43.230Z",
+      "updatedAt": "2026-12-08T03:49:47.869Z",
       "commentId": 7504878957,
       "needsResume": true
     },
