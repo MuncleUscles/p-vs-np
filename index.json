@@ -22,13 +22,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-116-afa053c4106f-948b09e82017",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-115-771998d92d01-fed1267a9fe9",
+            "points": "20",
+            "reason": "Concrete reuse goes beyond citation: the downstream proof uses the exact pair-removal identity to derive its iterated contraction, the odd-bias bound as its induction base, and signed-count identities to translate bias into split gains. It also specializes the earlier endpoint-compatible convolution ordering to a point mass, establishing nonnegative gains outside the interior window. These are useful but replaceable combinatorial infrastructure. The earlier quantitative-gap theorem itself is not reused, and the finite-power improvement is proved downstream; this supports modest infrastructure impact, not discovery credit or a higher band."
+          }
+        ],
+        "reason": "Award one band, paying 20 points from the existing 60-point reserve. The verified use provides genuine mathematical support, but the evidence does not demonstrate unusually strong impact or substantive reuse beyond replaceable infrastructure. There is no demonstrated circular attribution or duplicate allocation; the downstream iteration adds a distinct estimate rather than merely restating the earlier result. Return the remaining 40 reserve points to the downstream contributor, leave the 240-point upfront payout unchanged, and issue no additional points or recursive propagation."
+      },
       "dependencies": [
         "pr-115-771998d92d01-fed1267a9fe9"
       ],
       "report": "reports/pr-116-afa053c4106f-948b09e82017.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/48630201769",
-      "updatedAt": "2026-12-10T19:56:27.856Z",
+      "updatedAt": "2026-12-10T19:56:34.871Z",
       "commentId": 7598071886,
       "needsResume": true
     },
