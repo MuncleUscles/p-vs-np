@@ -1,0 +1,106 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Iterated finite-power bounds for normalized Tseitin odd-split gains",
+  "claim": "Let an odd-charge Tseitin component of size N=2a+t split into parts a and a+t. Let r≤a, q>0, D≥(N−2)(N−1) and D≥2q², and put P=D^r and F=(D−2q²)^r. At each odd weight k with k,N−k≥2r+q, let C=choose(N,k) and let C_s,C_l be the weight-k split counts when the smaller or larger block, respectively, retains the odd charge. The gains N C_s−a C and (a+t) C−N C_l are equal. Twice P times the common gain lies between (P−F)tC and (P+F)tC. Under the endpoint condition N even or a odd, twice P times the full convolution of each gain is bounded below by (P−F)t times the convolution of the pooled profile restricted to the odd interior window. The other component profile may be any nonnegative sequence.",
+  "novelty": "Iterates the exact paired-index contraction to get a tunable finite-power error about the common split-gain center. The selected theorem gives both sides of that envelope and a stronger lower bound on the entire convolved gain in terms of its central component mass.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/115",
+      "relationship": "Direct formal source for the one-pair improvement and the nonnegative full-profile ordering under its endpoint condition. The new proof iterates the pair contraction and uses the prior ordering on the complementary convolution terms."
+    },
+    {
+      "reference": "https://www.khoury.northeastern.edu/home/viola/papers/SSS-I.pdf#page=23",
+      "relationship": "Corollary 16 and Lemma 36 give general finite exponential Krawtchouk and elementary symmetric polynomial bounds. This result uses a different parameterized odd-bias bound with an explicit first-layer imbalance factor, and transfers it to both local split gains and convolved defect profiles."
+    },
+    {
+      "reference": "https://eccc.weizmann.ac.il/report/2026/305/",
+      "relationship": "Section 3.3.4, Lemma 3.12 gives the one-odd-component comparison and its exact order-three specialization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/97",
+      "relationship": "Credited incidence-fiber interpretation of exact finite Tseitin defect counts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/113",
+      "relationship": "Credited simultaneous upper bound across shifted defect strata and component profiles."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/114",
+      "relationship": "Credited exact raw loss for splitting an even component into two even blocks."
+    },
+    {
+      "reference": "https://doi.org/10.1109/TIT.2013.2250579",
+      "relationship": "Corollary 10 gives a prior absolute first-layer bias bound in the binary unbalanced case."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1709.09011",
+      "relationship": "Theorem 1.2 gives the prior first-layer bound and, by normalized reciprocity, the two qualitative interior comparisons."
+    }
+  ],
+  "research_direction": "Quantitative finite Tseitin defect profiles under splitting and convolution",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/115",
+        "title": "Quantitative gaps between normalized Tseitin profiles after splitting the odd component",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "Direct formal source for the one-pair improvement and the nonnegative full-profile ordering under its endpoint condition. The new proof iterates the pair contraction and uses the prior ordering on the complementary convolution terms.",
+        "priority_evidence": "Credited pr-115-771998d92d01-fed1267a9fe9."
+      },
+      {
+        "reference": "https://www.khoury.northeastern.edu/home/viola/papers/SSS-I.pdf#page=23",
+        "title": "Pseudorandomness, symmetry, smoothing: I",
+        "authors": [
+          "Harm Derksen",
+          "Peter Ivanov",
+          "Chin Ho Lee",
+          "Emanuele Viola"
+        ],
+        "relationship": "Corollary 16 and Lemma 36 give general finite exponential Krawtchouk and elementary symmetric polynomial bounds. This result uses a different parameterized odd-bias bound with an explicit first-layer imbalance factor, and transfers it to both local split gains and convolved defect profiles.",
+        "priority_evidence": "May 20, 2024 manuscript, Corollary 16 and Lemma 36."
+      },
+      {
+        "reference": "https://eccc.weizmann.ac.il/report/2026/305/",
+        "title": "Nonnegative Rank Bounds for the Algebraic Monotone Calculus",
+        "authors": [
+          "Fedor Part"
+        ],
+        "relationship": "Section 3.3.4, Lemma 3.12 gives the one-odd-component comparison and its exact order-three specialization.",
+        "priority_evidence": "ECCC TR26-305, Section 3.3.4, Lemma 3.12."
+      },
+      {
+        "reference": "https://doi.org/10.1109/TIT.2013.2250579",
+        "title": "Spherically Punctured Biorthogonal Codes",
+        "authors": [
+          "Ilya Dumer",
+          "Olga Kapralova"
+        ],
+        "relationship": "Corollary 10 gives a prior absolute first-layer bias bound in the binary unbalanced case.",
+        "priority_evidence": "IEEE Transactions on Information Theory 59(9), 6010–6017, 2013, Corollary 10."
+      }
+    ],
+    "discovery_basis": "Track both branches of the matched-pair signed coefficient recurrence. A common interior window gives a uniform integer contraction at each removal. Apply both signs of the resulting bias bound and sum the gain inequalities, using #115 on the complement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tseitin-iterated-odd-split-profile-gaps.json",
+    "reproduce": "Run the pinned P versus NP verifier on IteratedOddSplit.contribution with credited #115."
+  },
+  "dependencies": [
+    {
+      "id": "pr-115-771998d92d01-fed1267a9fe9",
+      "use": "Applies the selected full-profile ordering through its point-mass convolution and uses the pair-removal and signed-count identities from the same credited module.",
+      "importance": "Certifies the endpoint-compatible nonnegative gain on all terms outside the new interior window, so the improvement holds for the full convolution."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with Codex independently developed and formalized the iterated integer contraction, two-sided gain envelope and localized convolution bound."
+  },
+  "limitations": "Finite counts in the odd-component parity-split model. The two-sided estimate applies on the stated interior window. The full convolution lower bound uses the endpoint condition N even or a odd."
+}
