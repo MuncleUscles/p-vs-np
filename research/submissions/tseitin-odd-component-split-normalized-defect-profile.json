@@ -1,0 +1,96 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Quantitative gaps between normalized Tseitin profiles after splitting the odd component",
+  "claim": "Split a positive odd-parity Tseitin component of size N=A+B into blocks with 0<A<=B. Normalize each admissible defect count by its exact singleton count. At every odd k<N, the normalized split count is at least the pooled count when A keeps the odd charge, and at most the pooled count when B keeps it. If N is even or A is odd, convolving these locally normalized profiles with any nonnegative remaining-component count sequence preserves the order at every weight. The denominators remain N, A, and B. For odd 3 <= k <= N-3, both cross-multiplied gaps N*S_A-A*C(N,k) and B*C(N,k)-N*S_B are at least (B-A)*C(N,k)*(k-1)*(N-k-1)/((N-2)*(N-1)), where S_A and S_B are the split counts with the respective block odd.",
+  "novelty": "Proves an explicit strictly smaller interior bound on odd Krawtchouk bias than the classical first-layer bound when A and B differ. It yields quantitative normalized gaps for the two odd-child splits and a full-weight criterion that transports the qualitative order through arbitrary nonnegative component factors.",
+  "research_direction": "Understand normalized defect profiles under Tseitin component refinement.",
+  "prior_art": [
+    {
+      "reference": "https://eccc.weizmann.ac.il/report/2026/305/",
+      "relationship": "Section 3.3.4, Lemma 3.12 gives a global bound and the order-three ratio, which already gives both local directions at k=3."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/97",
+      "relationship": "Credited uniform incidence fiber counts for Tseitin parity constraints."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/113",
+      "relationship": "Credited simultaneous upper bound across shifted strata and profiles."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/114",
+      "relationship": "Credited raw count loss for a split into two even blocks."
+    },
+    {
+      "reference": "https://www.theoryofcomputing.org/articles/v010a003/",
+      "relationship": "Section 2 describes the classical binary Krawtchouk coefficients and their sign symmetry."
+    },
+    {
+      "reference": "https://doi.org/10.1109/TIT.2013.2250579",
+      "relationship": "Corollary 10 gives the binary first-layer absolute bound in the unbalanced case."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1709.09011",
+      "relationship": "Theorem 1.2 restates and proves the binary first-layer bound. With normalized reciprocity it implies both unquantified interior comparisons."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eccc.weizmann.ac.il/report/2026/305/",
+        "title": "Nonnegative Rank Bounds for the Algebraic Monotone Calculus",
+        "authors": [
+          "Fedor Part"
+        ],
+        "relationship": "Section 3.3.4, Lemma 3.12 gives a global bound and the order-three ratio, which already gives both local directions at k=3.",
+        "priority_evidence": "ECCC TR26-305, Section 3.3.4, Lemma 3.12."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/114",
+        "title": "Exact defect-stratum loss when splitting an even Tseitin component",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "Credited raw count loss for a split into two even blocks.",
+        "priority_evidence": "Previously credited and merged on the P versus NP research branch."
+      },
+      {
+        "reference": "https://doi.org/10.1109/TIT.2013.2250579",
+        "title": "Spherically Punctured Biorthogonal Codes",
+        "authors": [
+          "Ilya Dumer",
+          "Olga Kapralova"
+        ],
+        "relationship": "Corollary 10 gives the binary first-layer absolute bound in the unbalanced case.",
+        "priority_evidence": "IEEE Transactions on Information Theory 59(9), 6010–6017, 2013, Corollary 10."
+      },
+      {
+        "reference": "https://arxiv.org/abs/1709.09011",
+        "title": "The smallest eigenvalues of Hamming graphs, Johnson graphs and other distance-regular graphs with classical parameters",
+        "authors": [
+          "Andries E. Brouwer",
+          "Sebastian M. Cioabă",
+          "Ferdinand Ihringer",
+          "Matt McGinnis"
+        ],
+        "relationship": "Theorem 1.2 restates and proves the binary first-layer bound. With normalized reciprocity it implies both unquantified interior comparisons.",
+        "priority_evidence": "arXiv:1709.09011, Theorem 1.2."
+      }
+    ],
+    "discovery_basis": "The split-count comparison reduces to a normalized parity bias. Pairing vertices of opposite signs removes the odd terms of their generating factors. A two-vertex binomial recurrence bounds the unsigned matching count uniformly at odd interior weights. An additional application retains the exact binomial gap coming from subsets that select one paired endpoint."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tseitin-odd-component-split-normalized-defect-profile.json",
+    "reproduce": "Run the pinned v6 verifier on OddSplitBias.contribution."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with Codex independently developed the matching bound and verified the split comparisons and convolution in Lean."
+  },
+  "limitations": "The theorem compares finite admissible defect-subset counts. The usual cancellation of uniform assignment fibers interprets the ratios for each fixed residual graph profile. The graph cut and its component charges must be realizable to apply this interpretation. Weighted edge assignments are outside the theorem."
+}
