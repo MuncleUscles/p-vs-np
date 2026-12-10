@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Sharp simultaneous bound for all shifted Tseitin defect-stratum ratios",
+  "research_direction": "Quantitative control of parity defect strata in Tseitin residual component profiles.",
+  "claim": "In a finite parity component profile, let r be the number of odd components and T the number of vertices remaining after reserving one mandatory defect in each odd component. The number of parity-admissible vertex subsets with r+d defects divided by the positive count at r defects is at most choose(T,d) for each d. The profile with r singleton odd components and a single even component on T vertices simultaneously attains the bound at every even d. The selected Lean statement counts actual subsets of every component.",
+  "novelty": "Part gives all odd strata for one odd component and simultaneous graph-setting tightness in TR26-305, Section 3.3.4, Lemmas 3.12 and 3.13. The present proof treats arbitrary r, counts and normalizes actual finite component subsets, and attains all even shifted strata simultaneously for arbitrary r. Credited #109 supplies the sharper second-best r=1, d=2 bound.",
+  "prior_art": [
+    {
+      "reference": "https://eccc.weizmann.ac.il/report/2026/305/",
+      "relationship": "Section 3.3.4, Lemma 3.12 bounds every odd stratum when r=1. The singleton odd and single even profile is prior at r=1. Lemma 3.13 shows joint tightness in its graph setting. The new result verifies arbitrary r and exact normalized finite subset counts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/109",
+      "relationship": "Proves the sharper second-best r=1, d=2 bound on the three-defect/one-defect ratio."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/97",
+      "relationship": "Provides the uniform Tseitin syndrome fiber count interpretation."
+    }
+  ],
+  "limitations": "The theorem counts independent component defect sets by parity. It applies to assignment ratios when all admissible sets have a common positive fiber size, as in the uniform Tseitin incidence model. Simultaneous attainment concerns a freely chosen component profile.",
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tseitin-all-shifted-defect-ratios.json",
+    "reproduce": "Run pnp check research/submissions/tseitin-all-shifted-defect-ratios.json --lean. Selected theorem: MultiOddAllOrders.result."
+  },
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with Codex developed the coefficientwise extension, exact finite subset enumeration, and simultaneous sharpness proof."
+  },
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eccc.weizmann.ac.il/report/2026/305/",
+        "title": "Nonnegative Rank Bounds for the Algebraic Monotone Calculus",
+        "authors": [
+          "Fedor Part"
+        ],
+        "relationship": "Prior all-strata bound for r=1, the singleton odd and single even extremizer, and simultaneous tightness under the graph hypotheses.",
+        "priority_evidence": "ECCC report TR26-305, Section 3.3.4, Lemmas 3.12 and 3.13."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/109",
+        "title": "Exact second-best three-defect/one-defect ratio for Tseitin residual component profiles",
+        "authors": [
+          "using-system, assisted by Codex"
+        ],
+        "relationship": "Sharper second-best bound for the one-odd-component case at shifted order two.",
+        "priority_evidence": "Credited and merged on the P versus NP research branch."
+      }
+    ],
+    "discovery_basis": "Use the exact minimum-stratum multiplicity to normalize each odd component, then compare every shifted coefficient with the binomial series on surplus vertices."
+  }
+}
