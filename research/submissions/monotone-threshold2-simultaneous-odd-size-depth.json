@@ -1,0 +1,108 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Simultaneous optimal size and depth for an infinite odd threshold-two family",
+  "claim": "For every k≥0, let n=(4^(k+1)−1)/3 and g(n)=n(⌊log₂ n⌋+2)−2^(⌊log₂ n⌋+1). One monotone binary De Morgan formula computes threshold two on n inputs with exactly g(n) literal occurrences and depth exactly the natural binary ceiling logarithm of g(n). For one input the constant false has size zero in this model, and Nat.clog 2 0 = 0. These are the classical size lower bound and its induced depth lower bound.",
+  "novelty": "A reusable seven-cell rectangle construction gives an unbounded family of odd-input formulas that simultaneously meet both lower bounds. The supporting construction reserves a sub-bag with exactly n−1 allocated Kraft units, making the odd family recur without any finite search.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/107",
+      "relationship": "Direct formal source for the atom construction, Kraft aggregation and all-size depth lower bound. Refines its small-remainder even construction to expose an allocated sub-bag of the needed size."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/117",
+      "relationship": "Uses the same seven-cell refinement in the depth-19 witness and exposes exact allocated bills 94 and 552 at 21 and 85 variables. Kraft aggregation and the credited lower bounds give simultaneous finite attainment there. The new proof propagates a reserved sub-bag and proves both optima for all k."
+    },
+    {
+      "reference": "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v30i3p29/pdf",
+      "relationship": "The seven-cell partition used here refines the bit complement of their five-cell S3 partition by splitting its two singleton fibers after adding a new coordinate."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/108",
+      "relationship": "Its five-input witness supplies the small odd seed, and its dyadic profile method gives prior threshold-atom absorption."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/105",
+      "relationship": "Formalizes the exact classical monotone formula-size lower bound and size attainment for all n."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1604.01288",
+      "relationship": "Lemma 41 classifies the three-coordinate tight irreducible partition underlying S3."
+    },
+    {
+      "reference": "https://doi.org/10.1016/j.ejc.2006.04.003",
+      "relationship": "Theorem 3 gives the same exact bound in the equivalent weighted biclique-cover formulation. The new construction controls binary formula depth at that size."
+    },
+    {
+      "reference": "https://doi.org/10.1007/978-3-642-24508-4",
+      "relationship": "Surveys the classical Krichevskii–Hansel formula-size bound for threshold two."
+    }
+  ],
+  "research_direction": "Monotone threshold-two formula depth and size in odd input families",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/107",
+        "title": "Exact monotone depth of Th₂ for every even n",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "priority_evidence": "Credited pr-107-0cc21864be8d-4633cd118c2c.",
+        "relationship": "Direct formal source for the atom construction, Kraft aggregation and all-size depth lower bound. Refines its small-remainder even construction to expose an allocated sub-bag of the needed size."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/117",
+        "title": "Exact monotone threshold-two depth at 34,695 variables",
+        "authors": [
+          "using-system"
+        ],
+        "priority_evidence": "Credited pr-117-d77606ff31f1-e97f2795bf63.",
+        "relationship": "Uses the same seven-cell refinement in the depth-19 witness and exposes exact allocated bills 94 and 552 at 21 and 85 variables. Kraft aggregation and the credited lower bounds give simultaneous finite attainment there. The new proof propagates a reserved sub-bag and proves both optima for all k."
+      },
+      {
+        "reference": "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v30i3p29/pdf",
+        "title": "Irreducible Subcube Partitions",
+        "authors": [
+          "Yuval Filmus",
+          "Edward Hirsch",
+          "Sascha Kurz",
+          "Ferdinand Ihringer",
+          "Artur Riazanov",
+          "Alexander Smal",
+          "Marc Vinyals"
+        ],
+        "priority_evidence": "Electronic Journal of Combinatorics 30(3), 2023, §1 and Theorem 20.",
+        "relationship": "The seven-cell partition used here refines the bit complement of their five-cell S3 partition by splitting its two singleton fibers after adding a new coordinate."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/108",
+        "title": "Exact monotone threshold-two depth at 2,835 variables",
+        "authors": [
+          "PowerVANO"
+        ],
+        "priority_evidence": "Merged PR #108 on 2026-12-08.",
+        "relationship": "Its five-input witness supplies the small odd seed, and its dyadic profile method gives prior threshold-atom absorption."
+      }
+    ],
+    "discovery_basis": "Choose a seven-cell refinement of the five-cell cube partition and balance the four rectangular gates at recursive odd and even block sizes. The reserve for the next step combines a fresh rectangle of bill 3n+1 with the unchanged reserve n−1 of one large child."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/monotone-threshold2-simultaneous-odd-size-depth.json",
+    "reproduce": "Run the pinned P versus NP verifier on ThresholdTwoSharpSeeds.sharp_seed_formula with credited #107."
+  },
+  "dependencies": [
+    {
+      "id": "pr-107-0cc21864be8d-4633cd118c2c",
+      "use": "Uses its actual all-size depth lower-bound theorem in the final simultaneous optimum and its even and Kraft construction helpers.",
+      "importance": "Realizes the allocated rectangle and packing budgets as monotone formulas, and supplies the matching depth lower bound."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with Codex independently developed the recursive reserved-bag construction and Lean proof."
+  },
+  "limitations": "The result applies to the specified infinite sequence of odd sizes. It leaves the general all-odd size-and-depth attainment question open."
+}
