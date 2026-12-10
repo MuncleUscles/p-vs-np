@@ -22,13 +22,29 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-118-0472612668cf-a5bee73d3b8f",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-107-0cc21864be8d-4633cd118c2c",
+            "points": "66",
+            "reason": "Substantive construction reuse, not merely citation or lower-bound infrastructure: the downstream companion_cut refines the earlier dyadic-block and recursive even construction using dy, trip, full and atom to expose the allocated sub-bag required by the odd-family recursion. Its rectangle assembly again uses atom, and the final proof uses kraft with size tracking to turn the recursively budgeted bag into a single formula attaining both bounds. Replacing this machinery would require substantial reconstruction. The classical depth lower bound alone would merit only infrastructure credit; the award rests on the demonstrated construction reuse. The downstream reserved-bag invariant and infinite odd-family recursion remain distinct new work, so unusually strong band3 impact is not established."
+          }
+        ],
+        "reason": "Award two bands, totaling 66 points from the existing 100-point reserve; return the remaining 34 points to the downstream contributor. The evidence supports a genuine mathematical extension rather than artificial splitting, circular attribution or duplicate awards. The interlocking helper uses are assessed together as one contribution, without recursive credit to its dependencies. The existing 400-point upfront payout and fixed 500-point result budget remain unchanged."
+      },
       "dependencies": [
         "pr-107-0cc21864be8d-4633cd118c2c"
       ],
       "report": "reports/pr-118-0472612668cf-a5bee73d3b8f.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/48649482509",
-      "updatedAt": "2026-12-10T21:38:13.159Z",
+      "updatedAt": "2026-12-10T21:38:19.876Z",
       "commentId": 7600706509,
       "needsResume": true
     },
