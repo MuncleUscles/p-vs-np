@@ -22,13 +22,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-117-d77606ff31f1-e97f2795bf63",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-107-0cc21864be8d-4633cd118c2c",
+            "points": "40",
+            "reason": "Substantive reuse goes beyond importing a lower bound: the downstream merge construction applies the earlier absorbing atom lemma to incorporate selected parts of neighboring threshold witnesses within exact depth capacities. Its seven-cell construction also uses that lemma for the absorbing component and rectangle realizations. Finally, the earlier Kraft aggregation theorem converts the certified 524,288-unit profile into a depth-19 formula. Replacing this combination would require reconstructing the capacity-preserving realization argument, not merely substituting a routine citation. The classical size-derived lower bound merits infrastructure credit only; no discovery credit is assigned for it. The unused even-size recursion receives no credit, and the downstream seven-cell gadget and numerical certificates remain downstream contributions."
+          }
+        ],
+        "reason": "Award two bands, totaling 40 points from the existing 60-point reserve. The demonstrated construction-level reuse supports band2, but does not establish unusually strong impact warranting band3. The earlier general framework and the later new gadget have distinct mathematical roles; the evidence does not indicate artificial splitting, circular attribution, or duplicate awards. Return the remaining 20 points to the downstream contributor, leaving the upfront payout and fixed total budget unchanged. No recursive propagation is awarded."
+      },
       "dependencies": [
         "pr-107-0cc21864be8d-4633cd118c2c"
       ],
       "report": "reports/pr-117-d77606ff31f1-e97f2795bf63.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/48636792080",
-      "updatedAt": "2026-12-10T20:33:02.325Z",
+      "updatedAt": "2026-12-10T20:33:09.055Z",
       "commentId": 7598984013,
       "needsResume": true
     },
