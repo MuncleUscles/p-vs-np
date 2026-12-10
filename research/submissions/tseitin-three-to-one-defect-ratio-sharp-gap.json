@@ -1,0 +1,49 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Exact second-best three-defect/one-defect ratio for Tseitin residual component profiles",
+  "research_direction": "Quantitative bounds for the Tseitin defect strata used in the Algebraic Monotone Calculus.",
+  "claim": "For a bounded-bias Tseitin residual component profile with one odd-charge component, let n >= 4 be the total vertex count. Excluding the maximizing profile with one odd vertex and one even component, the largest ratio of three-defect to one-defect mass is exactly choose(n - 1, 2) - (n - 2). The bound is attained by an odd component of size two and one even component of size n - 2. Lean proves the cross-multiplied component count inequality and a matching equality.",
+  "novelty": "Part's Lemma 3.12 gives the maximum and classifies equality. This Lean result gives the sharp uniform quantitative deficit n - 2 away from equality and a matching profile. It decomposes the deficit into pair counts within and across components.",
+  "prior_art": [
+    {
+      "reference": "https://eccc.weizmann.ac.il/report/2026/305/",
+      "relationship": "Lemmas 3.9 and 3.12 and Proposition 3.10 supply the defect-stratum counts and original extremal bound in the bounded-bias setting."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/97",
+      "relationship": "Credited exact satisfying-assignment counts for the track's finite Tseitin graph model."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/98",
+      "relationship": "Credited exact minimum violation count, with one unavoidable defect per odd-charge component."
+    }
+  ],
+  "dependencies": [],
+  "limitations": "The formal statement is about positive residual component sizes and the exact binomial expressions in Part's Lemma 3.12. Attainability is across component profiles. It establishes no guarantee that a given ambient graph admits the attaining profile and no ratio bound for unrestricted edge biases. It is not a P versus NP separation or a new proof-size lower bound.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tseitin-three-to-one-defect-ratio-sharp-gap.json",
+    "reproduce": "Run pnp check research/submissions/tseitin-three-to-one-defect-ratio-sharp-gap.json --lean. Selected theorem: DefectGap.exact_second_ratio."
+  },
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with Codex (GPT-6.2 Sol, high reasoning) independently derived the sharp profile deficit and verified its inequality and equality in Lean."
+  },
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eccc.weizmann.ac.il/report/2026/305/",
+        "title": "Nonnegative Rank Bounds for the Algebraic Monotone Calculus",
+        "authors": [
+          "Fedor Part"
+        ],
+        "relationship": "Lemma 3.12 determines the maximizing profile and the exact ratio in terms of component sizes.",
+        "priority_evidence": "ECCC TR26-305, published November 5, 2026, Section 3.3.4."
+      }
+    ],
+    "discovery_basis": "Derived the quantitative gap from a binomial decomposition of Part's stated component formula. No Lean code from another submission is imported or copied."
+  }
+}
