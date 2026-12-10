@@ -22,11 +22,20 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-112-0dfa3c1eb1c6-2850ffdd902c",
+        "status": "settled",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "60",
+        "allocations": [],
+        "reason": "No verified direct dependency; the unused reserve returns to the result's contributor."
+      },
       "dependencies": [],
       "report": "reports/pr-112-0dfa3c1eb1c6-2850ffdd902c.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/48560898223",
-      "updatedAt": "2026-12-10T14:08:34.092Z",
+      "updatedAt": "2026-12-10T14:08:42.068Z",
       "commentId": 7588197904,
       "needsResume": true
     },
