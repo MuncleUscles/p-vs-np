@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Exact odd threshold-two formula depth outside a logarithmically sparse set",
+  "research_direction": "Refine exact finite-size monotone formula depth for a basic threshold function.",
+  "claim": "For odd n, the monotone binary De Morgan depth of the at-least-two function equals the ceiling of log2(g(n)) whenever this ceiling has the same value at n and n+1. For every cutoff N, fewer than or equal to ceiling(log2(g(N))) odd sizes below N can fail this condition. Here g is the classical exact monotone formula size formalized in #105. The proof uses the even-size upper bound and the all-size lower bound from credited #107.",
+  "novelty": "A uniform odd-size extension of the credited even-size theorem, with a bound on the number of capacity crossings below any cutoff. The depth-preserving restriction sets the final input false. Every crossing injects into a distinct logarithmic formula-weight capacity.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1007/978-3-642-24508-4",
+      "relationship": "Jukna, Boolean Function Complexity (2012), credits the classical exact monotone threshold-two size formula to Krichevskii and Hansel."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/105",
+      "relationship": "Credited exact size formula g for all sizes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/107",
+      "relationship": "Credited exact depth for every even size and a depth lower bound for all sizes. Direct formal dependency. Its public discussion also reports numerical attainment for odd n < 200,000 except possible n=2,835 and n=34,695. Our result is a uniform proof on capacity plateaus and proves a bound on the number of crossings."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/108",
+      "relationship": "Credited exact depth at the specific odd capacity crossing n=2,835. The present general theorem handles all noncrossing odd sizes and quantifies the remaining set."
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "pr-107-0cc21864be8d-4633cd118c2c",
+      "use": "Uses the main selected Th2Depth.result for both the optimal n+1 even witness and the lower bound at n.",
+      "importance": "Transfers the even-size construction onto odd dimensions and proves the matching depth lower bound."
+    }
+  ],
+  "limitations": "This proves the exact depth on plateau sizes. The count bounds the possible exceptions to this construction. It neither claims that a capacity-crossing size has larger depth nor establishes simultaneous size and depth optimality for the restricted formula. The example n=2,835 in credited #108 attains the lower bound even though it crosses a capacity.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/th2-odd-depth-sparse-capacity-crossings.json",
+    "reproduce": "Run pnp check research/submissions/th2-odd-depth-sparse-capacity-crossings.json --lean. Selected theorem: OddThresholdDepth.odd_depth_with_sparse_exceptions."
+  },
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with an AI coding assistant independently proved the uniform plateau transfer and sparse capacity-crossing bound."
+  },
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/107",
+        "title": "Exact monotone threshold-two depth at even sizes",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Applies the selected theorem to extract a formula and establish the reusable lower bound.",
+        "priority_evidence": "Credited native pr-107-0cc21864be8d-4633cd118c2c."
+      }
+    ],
+    "discovery_basis": "Independently derived the restriction to one fewer variable and the injection into logarithmic capacity values after reading the credited even and odd cases."
+  }
+}
