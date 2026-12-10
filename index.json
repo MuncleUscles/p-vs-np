@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Simultaneous optimal size and depth for an infinite odd threshold-two family",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-107-0cc21864be8d-4633cd118c2c"
+      ],
       "report": "reports/pr-118-0472612668cf-a5bee73d3b8f.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/48649482509",
-      "updatedAt": "2026-12-10T21:27:18.868Z",
+      "updatedAt": "2026-12-10T21:27:25.103Z",
       "commentId": 7600706509,
       "needsResume": true
     },
