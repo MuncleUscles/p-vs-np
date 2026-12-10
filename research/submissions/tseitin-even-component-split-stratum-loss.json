@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Exact defect-stratum loss when splitting an even Tseitin component",
+  "research_direction": "Quantify how refinement of even parity components changes the finite Tseitin defect strata.",
+  "claim": "Split an even-parity Tseitin defect block of size A+B into two even-parity blocks of positive sizes A and B. At an even weight k with 2 <= k <= A+B, the exact loss of admissible defect subsets is the sum of three nonnegative terms. They count odd-odd subsets avoiding two chosen markers, choose(A+B-2,k-1) subsets containing exactly one marker, and even-even subsets after removing both markers. The loss is at least the middle term. It is positive at all positive interior even weights. At k=A+B, when A+B is even, the loss is positive precisely when both block sizes are odd.",
+  "novelty": "Part already obtains the size-two gain AB from merging two even blocks and its strictness for positive A and B. Credited #113 gives a simultaneous global upper bound. The present theorem gives the exact local loss at even weights k>=4, a uniform binomial lower bound, and the precise boundary classification at k=A+B when A+B is even.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/113",
+      "relationship": "Previously credited all-stratum bound and simultaneous profile attainment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/109",
+      "relationship": "Sharp second-best result for the three-defect/one-defect ratio in one odd component."
+    },
+    {
+      "reference": "https://eccc.weizmann.ac.il/report/2026/305/",
+      "relationship": "Section 3.3.4, Lemma 3.12 gives the one-odd all-strata bound and the even-block merge gain AB at shifted order two, with strictness for positive A and B."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/97",
+      "relationship": "Gives the uniform Tseitin syndrome fiber interpretation."
+    }
+  ],
+  "dependencies": [],
+  "limitations": "The formal endpoint compares admissible defect subsets, encoded by finite binomial parity generating functions. It does not compare the absolute number of edge assignments across arbitrary different graphs. A transfer to normalized assignment counts needs the common within-profile fiber factor of the uniform Tseitin incidence model. Graph realizability and bounded-bias extensions are outside the statement.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tseitin-even-component-split-stratum-loss.json",
+    "reproduce": "Run pnp check research/submissions/tseitin-even-component-split-stratum-loss.json --lean. Selected theorem: TseitinParitySplit.result."
+  },
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with Codex independently developed the marked-vertex split-loss formula and formalized its quantitative and strictness statements."
+  },
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/113",
+        "title": "Sharp simultaneous bound for all shifted Tseitin defect-stratum ratios",
+        "authors": [
+          "using-system, assisted by Codex"
+        ],
+        "relationship": "The earlier global bound motivates measuring the loss across a local even-block refinement.",
+        "priority_evidence": "Credited and merged on the P versus NP research branch."
+      },
+      {
+        "reference": "https://eccc.weizmann.ac.il/report/2026/305/",
+        "title": "Nonnegative Rank Bounds for the Algebraic Monotone Calculus",
+        "authors": [
+          "Fedor Part"
+        ],
+        "relationship": "Gives the one-odd all-strata framework and the strict even-block merge gain AB at shifted order two.",
+        "priority_evidence": "ECCC TR26-305, Section 3.3.4, Lemma 3.12, proof of maximisation."
+      }
+    ],
+    "discovery_basis": "Split the missing odd-odd choices by inclusion of a fixed vertex from each block. The cases taking one marker give ordinary Vandermonde at an odd residual weight. The empty and double-marker cases remain explicit parity-constrained coefficients."
+  }
+}
