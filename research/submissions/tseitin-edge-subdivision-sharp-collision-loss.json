@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Exact weighted Tseitin syndrome collision loss under edge subdivision",
+  "research_direction": "Refine weighted parity distribution and defect statistics of finite Tseitin instances.",
+  "claim": "For a finite Tseitin incidence graph with positive rational mass on every old edge labeling, compare adding an independent edge at a leaf with inserting it into a chosen old edge. The exact syndrome collision-mass reduction is (2p-1)^2 times the joint mass of old labeling pairs with equal syndromes and different bits on the chosen edge. This reduction is strictly positive precisely when p differs from one half and the two old endpoints are connected after deleting the chosen edge.",
+  "novelty": "Credited #111 proves weak convex-order monotonicity on a cycle with attached leaves and already computes the local exact square loss in SyndromeMixing.exact_square_loss as 2*m false*m true*(2*p-1)^2. The present theorem extends the exact collision loss to arbitrary finite incidence graphs with positive joint masses on old labels. For p different from one half, strict loss is equivalent to endpoint connectivity after deleting the selected edge.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/111",
+      "relationship": "Provides the weighted cycle-lengthening comparison and the exact local square loss 2*m false*m true*(2*p-1)^2 in SyndromeMixing.exact_square_loss. The new proof treats arbitrary incidence graphs and links the strict loss with endpoint connectivity after edge deletion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/97",
+      "relationship": "Provides uniform Tseitin syndrome fiber counts in the track’s finite graph setting."
+    }
+  ],
+  "dependencies": [],
+  "limitations": "The theorem compares two specific edge insertions. Old masses may be unnormalized and correlated. For the probability interpretation the old masses sum to one and p lies in [0,1]. The equality identity in the source is valid without strict positivity. The strictness criterion requires full support and permits loops and parallel edges. This is a finite syndrome-mass result.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tseitin-edge-subdivision-sharp-collision-loss.json",
+    "reproduce": "Run pnp check research/submissions/tseitin-edge-subdivision-sharp-collision-loss.json --lean. Selected theorem: GraphSyndromeSubdivision.result."
+  },
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with Codex independently developed the arbitrary-graph collision calculation and its exact edge-deletion reachability criterion."
+  },
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/111",
+        "title": "Weighted Tseitin syndrome mixing under cycle lengthening",
+        "authors": [
+          "using-system, assisted by Codex"
+        ],
+        "relationship": "Establishes a weak convex-order inequality for a cycle with pendant edges and proves SyndromeMixing.exact_square_loss for the exact local square loss. This filing applies a pair-collision argument to arbitrary incidence graphs and proves the cut characterization of equality.",
+        "priority_evidence": "Credited and merged on the P versus NP research branch."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/97",
+        "title": "Tseitin formulas on every finite graph have exact uniform fiber counts",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Establishes the corresponding uniform parity-syndrome counting setting.",
+        "priority_evidence": "Credited and merged on the P versus NP research branch."
+      }
+    ],
+    "discovery_basis": "Split the pair-collision sum by whether the old source labelings agree on the selected edge. A deleted-edge path produces an even boundary labeling that flips the selected edge. Conversely the reachable side of the deleted-edge cut certifies that such a labeling cannot exist."
+  }
+}
