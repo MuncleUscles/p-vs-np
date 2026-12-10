@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Cycle lengthening mixes biased Tseitin syndromes in convex order",
+  "claim": "For a cycle whose leaves attach at a distinguished root, moving one pendant edge into the cycle weakly lowers the sum of any convex rational-to-rational function of the nonroot syndrome masses. The entering edge is independent of the possibly unnormalized nonnegative joint mass on the other edge labels.",
+  "novelty": "A finite syndrome coordinate equivalence exposes the exact two-point mixing as a pendant edge enters the cycle. In each block indexed by the original nonroot parities and the other pendant labels, a symmetric two-by-two stochastic matrix mixes the two old output masses. The resulting convex order controls every separable rational convex cost on the syndrome masses, beyond the uniform-support and fiber-size statements.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/96",
+      "relationship": "The credited solvability characterization uses connected-component parity. The new result compares distributions under a one-edge transformation with biased inputs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/97",
+      "relationship": "This credited result gives exact cardinalities for uniform assignment fibers. The new proof uses an explicit cycle coordinate equivalence to track nonuniform masses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/109",
+      "relationship": "This credited result studies ratios of uniform defect strata under restricted profiles. The new quantity is the complete weighted nonroot syndrome distribution under cycle lengthening."
+    }
+  ],
+  "research_direction": "Biased Tseitin restrictions and exact syndrome distributions on cyclic graph models.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "title": "Credited P versus NP #97",
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/97",
+        "relationship": "Uniform fiber counts and the existing parity-constraint setting.",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "priority_evidence": "The repository records this uniform fiber theorem as credited PR #97."
+      },
+      {
+        "reference": "https://eccc.weizmann.ac.il/report/2026/305/",
+        "title": "Nonnegative Rank Bounds for the Algebraic Monotone Calculus",
+        "authors": [
+          "Fedor Part"
+        ],
+        "relationship": "Sections 3.3.2 and 3.3.7 study weighted and bounded-bias refinements on fixed Tseitin instances. The present result compares a pair of graphs related by an explicit cycle-lengthening transformation.",
+        "priority_evidence": "ECCC report TR26-305, published 5 November 2026."
+      },
+      {
+        "reference": "https://link.springer.com/book/10.1007/978-0-387-68276-1",
+        "title": "Inequalities: Theory of Majorization and Its Applications",
+        "authors": [
+          "Albert W. Marshall",
+          "Ingram Olkin",
+          "Barry C. Arnold"
+        ],
+        "relationship": "Chapters 2–4 give the standard doubly stochastic and convex-sum principle used after the explicit parity mass computation.",
+        "priority_evidence": "Springer published the cited second edition in 2011."
+      }
+    ],
+    "discovery_basis": "We compared direct parity distributions on small cycle-with-leaves graphs using exact rational arithmetic, then identified the two-member fibers determined by a distinguished cycle edge. Pairing those fibers before and after the edge insertion yields the mixing step and the exact theorem. The elementary convexity inequality is standard."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tseitin-cycle-lengthening-convex-syndrome-mixing.json",
+    "reproduce": "Run pnp check research/submissions/tseitin-cycle-lengthening-convex-syndrome-mixing.json --lean. Selected theorem: SyndromeMixing.extend_cycle_lowers_syndrome_cost."
+  },
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with an AI coding assistant developed the syndrome transport and finite convex-order argument."
+  },
+  "limitations": "The theorem concerns a rooted cycle with leaf edges, an independent entering label and the finite nonroot syndrome. For a probability distribution the joint masses sum to one and p lies between zero and one. The result does not provide a resolution lower bound for arbitrary graphs."
+}
