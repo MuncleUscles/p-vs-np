@@ -15,15 +15,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Iterated finite-power bounds for normalized Tseitin odd-split gains",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "240",
+      "awardBudget": "300",
+      "initialPaid": "240",
+      "impactReserve": "60",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-115-771998d92d01-fed1267a9fe9"
       ],
       "report": "reports/pr-116-afa053c4106f-948b09e82017.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/48630201769",
-      "updatedAt": "2026-12-10T19:54:51.271Z",
+      "updatedAt": "2026-12-10T19:54:57.920Z",
       "commentId": 7598071886,
       "needsResume": true
     },
