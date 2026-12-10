@@ -1,0 +1,86 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Exact monotone threshold-two formula depth at 34,695 variables",
+  "claim": "The minimum depth of a monotone binary De Morgan formula computing the at-least-two function on 34,695 variables equals 19. The constructed histogram has exactly 524,288 Kraft units. The classical minimum leaf size is 524,279, which already excludes depth 18.",
+  "novelty": "Closes the 34,695 candidate exception identified in #107. Two uses of one seven-cell Boolean subcube partition produce odd threshold witnesses on 21 and 85 variables with exact Hansel bills. Nine subsequent profile merges yield the full depth-19 witness.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/108",
+      "relationship": "Adapted its Kraft profile bins, certified two-block merge, and five-input seed. Its selected odd endpoint is 2,835."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/107",
+      "relationship": "Direct formal dependency for rectangle realization, Kraft aggregation, and the all-size depth lower bound. Lists 34,695 as a possible odd exception to numerical attainment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/105",
+      "relationship": "Formalizes the classical exact monotone leaf-size formula used by the depth lower bound."
+    },
+    {
+      "reference": "https://doi.org/10.1007/978-3-642-24508-4",
+      "relationship": "Surveys classical Krichevskii–Hansel bounds for monotone threshold-two formula size."
+    }
+  ],
+  "research_direction": "Exact monotone formula depth of threshold two at the sparse odd Kraft-capacity crossings",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/108",
+        "title": "Exact monotone threshold-two depth at 2,835 variables",
+        "authors": [
+          "PowerVANO"
+        ],
+        "priority_evidence": "PR #108 merged on 2026-12-08 at 03:58 UTC.",
+        "relationship": "Adapted its Kraft profile bins, certified two-block merge, and five-input seed. Its selected odd endpoint is 2,835."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/107",
+        "title": "Exact monotone depth of Th₂ for every even n",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "priority_evidence": "Credited pr-107-0cc21864be8d-4633cd118c2c.",
+        "relationship": "Direct formal dependency for rectangle realization, Kraft aggregation, and the all-size depth lower bound. Lists 34,695 as a possible odd exception to numerical attainment."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/105",
+        "title": "Exact monotone formula size of Th₂ for every n",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "priority_evidence": "PR #105 merged on 2026-12-05 at 05:31 UTC.",
+        "relationship": "Formalizes the classical exact monotone leaf-size formula used by the depth lower bound."
+      },
+      {
+        "reference": "https://doi.org/10.1007/978-3-642-24508-4",
+        "title": "Boolean Function Complexity: Advances and Frontiers",
+        "authors": [
+          "Stasys Jukna"
+        ],
+        "priority_evidence": "Springer, Algorithms and Combinatorics 27, 2012.",
+        "relationship": "Surveys classical Krichevskii–Hansel bounds for monotone threshold-two formula size."
+      }
+    ],
+    "discovery_basis": "Use parity on each equal-capacity limb to screen candidate nonslicing subcube partitions for a sharp odd initial bill. Reuse the surviving seven-cell partition at two scales and lift the resulting 85-input profile through a thin binary chain."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/monotone-threshold2-depth-34695.json",
+    "reproduce": "Run the pinned P versus NP verifier on ThresholdDepth19.result using credited #107."
+  },
+  "dependencies": [
+    {
+      "id": "pr-107-0cc21864be8d-4633cd118c2c",
+      "use": "Applies certified atom construction and Kraft aggregation helpers and the selected all-size depth lower bound.",
+      "importance": "Builds actual monotone formulas from the dyadic profile and excludes every depth below 19."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with Codex independently developed the seven-cell certificate, exact 34,695 profile and Lean binding."
+  },
+  "limitations": "The result concerns monotone binary De Morgan formula depth at the stated input size. The upper construction is a depth witness. Simultaneous minimum leaf size is outside the selected claim."
+}
