@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-123-5f0e99b604dd-82979b626bd1",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-121-ec8d94180915-4b59a32267a3",
+            "points": "52",
+            "reason": "The downstream proof extracts the cycle-core conjunct of exact_and_gap and uses its attaining decision trees in the core branch of exact_of_steps. This discharges genuine cyclic stopping cases, including seed cycles of length divisible by three, while the new separator argument handles attached terminal cycles. That is substantive reuse of an established weighted attainment theorem, not merely an import or citation. The ordered-cycle signed identities also support terminal_live, but their classical content receives no discovery credit. The unused bouquet-gap conjunct earns nothing. Replacement would require reconstructing the cyclic attainment argument; nevertheless, this bounded stopping-case role does not demonstrate band3 impact."
+          }
+        ],
+        "reason": "Award two bands, totaling 52 points from the existing 80-point reserve. The earlier cycle-core result and the downstream terminal-block extension have distinct mathematical roles; the supplied proof evidence supports neither artificial splitting nor circular attribution. Count the reused theorem and its supporting identities once, without a separate lineage award or recursive propagation. The remaining 28 reserve points return to the downstream contributor, and the existing 320-point upfront payout remains unchanged."
+      },
       "dependencies": [
         "pr-121-ec8d94180915-4b59a32267a3"
       ],
       "report": "reports/pr-123-5f0e99b604dd-82979b626bd1.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/48729785691",
-      "updatedAt": "2026-12-11T06:55:45.849Z",
+      "updatedAt": "2026-12-11T06:55:53.575Z",
       "commentId": 7612348390,
       "needsResume": true
     },
