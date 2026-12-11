@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Exact weighted deterministic graph-collision cost on pseudoforests",
+  "claim": "WeightedCollision.exact_and_gap proves exact worst-case deterministic vertex-query cost for graph collision with arbitrary natural vertex prices. Its positive hypothesis, HasCycleCores, requires that every nonempty induced vertex set has a vertex of degree at most one within that set or is a disjoint union of induced cycles with no edges between them. The minimax cost equals the maximum weight of a support with nonzero alternating independent-set count, which is the weighted multilinear degree. A separately checked native Lean bridge derives HasCycleCores from the pseudoforest condition that every induced subgraph has at most as many edges as vertices. As an attributed boundary example, the second clause gives total query cost W and weighted degree W minus the cheapest vertex price for a nonempty bouquet of an even number of cycles whose lengths are divisible by three.",
+  "novelty": "The contribution is exact weighted attainment on the pseudoforest class, extending the forest equality in #119 to cyclic inputs, including unicyclic graphs with attachments and vanishing whole-graph coefficient. The proof combines the leaf step with a new stopping case in the query argument: a residual disjoint union of cycles has a nonzero full coefficient, so querying the residual in full attains the polynomial lower bound. The bouquet clause formalizes a consequence of published formulas and serves as a boundary example.",
+  "limitations": "The isolated selected theorem uses the explicit HasCycleCores hypothesis. The density-to-certificate implication density_supplies_cycle_cores and its application exact_pseudoforest_from_combined are separately checked native Lean declarations outside the isolated artifact. Lean uses the signed support sum; the weighted polynomial interpretation follows by Boolean Mobius inversion. The result gives a minimax characterization, with no polynomial-time optimizer for cyclic inputs and no extension of the equality to general cacti.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/119",
+      "relationship": "Credited exact weighted equality on forests. The recursive proof uses ForestCollision.exact_weighted_query_cost to obtain an optimal tree on forest residuals and builds on its query model, coefficient bound and leaf argument."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/120",
+      "relationship": "Credited ForestDP.four_state_recurrence optimizes over supports and produces witnesses on rooted forests. It is a distinct forest optimizer, cited for context; neither its recurrence nor its proof is a dependency here."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2205.04224",
+      "relationship": "Amarilli and Amsterdamer, Section 3.4, give a polynomial-time test for whether the unit-cost optimum is full depth on acyclic graph DNFs."
+    },
+    {
+      "reference": "https://doi.org/10.4230/LIPIcs.MFCS.2016.17",
+      "relationship": "Balaji, Datta, Kulkarni and Podder study the same fixed-base vertex-query model and give extremal unit-cost bounds for testing independence."
+    },
+    {
+      "reference": "https://arxiv.org/abs/0904.4819",
+      "relationship": "Levit and Mandrescu give the signed deletion identity and classical path and cycle evaluations at minus one. The cycle evaluations provide the coefficient used at the residual cycle-cover step."
+    },
+    {
+      "reference": "https://doi.org/10.1016/j.disc.2016.05.019",
+      "relationship": "Cutler and Kahl's Pasting Lemma gives the two products for graphs joined at a root. Together with the published path values it implies the bouquet coefficients and the coefficient after each single-vertex deletion."
+    },
+    {
+      "reference": "https://doi.org/10.1007/s10801-017-0794-y",
+      "relationship": "Przytycki and Silvero give the relevant bouquet noncontractibility results, which also imply full unit-cost evasiveness via Kahn, Saks and Sturtevant. The bundle records the weighted boundary through the published coefficient formulas."
+    }
+  ],
+  "research_direction": "Exact weighted deterministic query complexity of monotone graph-collision functions",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/0904.4819",
+        "title": "The independence polynomial of a graph at -1",
+        "authors": [
+          "Vadim E. Levit",
+          "Eugen Mandrescu"
+        ],
+        "relationship": "Classical signed deletion recurrence and path and cycle values, used in the cycle-core argument and the attributed bouquet calculation.",
+        "priority_evidence": "Proposition 1.5(i) and Lemmas 2.1 and 2.3."
+      },
+      {
+        "reference": "https://arxiv.org/abs/1410.7726",
+        "title": "A note on the values of independence polynomials at -1",
+        "authors": [
+          "Jonathan Cutler",
+          "Nathan Kahl"
+        ],
+        "relationship": "The Pasting Lemma supplies the signed multiplication rule at a common root. The bouquet gap is a formalized consequence of this rule and the path formulas.",
+        "priority_evidence": "Lemma 2.2, Pasting Lemma; published in Discrete Mathematics in 2016."
+      }
+    ],
+    "discovery_basis": "Starting from the exact forest query theorem, we observed that the residual minimum-degree-two pieces of a pseudoforest are separated cycles with nonzero full coefficients. Using these pieces as stopping cases extends attainment of the weighted support maximum beyond forests. Exact minimax and Mobius calculations on small graphs informed the boundary example; the bouquet coefficient calculation is attributed to the published formulas."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/weighted-collision-cycle-cores.json",
+    "reproduce": "Select WeightedCollision.exact_and_gap from the exact version-2 artifact with the pinned Policy v6 verifier and the credited #119 artifact specified by the manifest. The local six-kernel receipt covers the cycle-core and bouquet clauses. The separate native bridge checks the induced edge-count formulation."
+  },
+  "dependencies": [
+    {
+      "id": "pr-119-b66456366e7d-e12369d6fa9a",
+      "use": "Whenever a recursive residual satisfies Peels, the selected proof takes the attaining run-cost tree from the exact credited theorem ForestCollision.exact_weighted_query_cost.",
+      "importance": "The theorem discharges the forest subproblems for arbitrary natural prices. The extension adds the cases needed for cyclic pseudoforest residuals."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "The pseudoforest extension, Lean formalization and separate native density bridge were developed by GPT-6.2 Sol in OpenCode for using-system. Actual forest-theorem reuse is attributed to #119; the distinct forest optimizer is credited to #120. The bouquet calculation formalizes the cited published formulas. Original extensions are Apache-2.0."
+  }
+}
