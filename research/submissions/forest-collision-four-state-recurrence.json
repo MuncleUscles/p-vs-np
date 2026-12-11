@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "algorithm",
+  "title": "Four-state Bellman optimizer for weighted forest supports",
+  "claim": "In an ordered rooted forest with natural vertex weights, a support chooses vertex occurrences. State bits test nonzero signed balance on the support and after omitting the original component roots without re-rooting. ForestDP.four_state_recurrence certifies that a cell is absent exactly when infeasible and otherwise stores its state's maximum score and an attaining support. At a nonempty constructor each populated cell attains the largest score among compatible root-choice, child-state and remaining-root-state moves. A move adds the two scores and the root weight if retained and composes the two sub-supports with the root choice. The best entry with nonzero whole balance attains the overall eligible maximum.",
+  "novelty": "A certified four-cell optimizer and composed witnesses for the weighted support maximum of #119. The classical signed recurrences supply the transitions; the certificate gives per-state and Bellman optimality, including the states not selectable at the top.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/119",
+      "relationship": "Settled pr-119-b66456366e7d-e12369d6fa9a proves the query-cost equality and attainment. This result certifies how to compute the support optimum."
+    },
+    {
+      "reference": "https://arxiv.org/html/2205.04224v1#S3.SS4",
+      "relationship": "Amarilli–Amsterdamer §3.4, Theorem 3.8 and Lemmas 3.11–3.12 test full unweighted evasiveness of a given forest DNF."
+    },
+    {
+      "reference": "https://doi.org/10.1016/j.ejc.2012.03.021",
+      "relationship": "Marietti–Testa Theorems 3.13, 4.2 and 4.10 give full evasiveness and signed/parity identities. Inclusion–exclusion gives (-1)^|S| * I(G[S],-1) for the independence-indicator coefficient."
+    },
+    {
+      "reference": "https://arxiv.org/html/0904.4819v1",
+      "relationship": "Levit–Mandrescu Proposition 1.5, Corollaries 2.6 and 2.10, and Lemma 3.3 give deletion/gluing, the three-valued range and agreement of nonzero signs."
+    },
+    {
+      "reference": "https://arxiv.org/html/2201.00432v1",
+      "relationship": "Kadrawi et al., §§1.2 and 2–3, compute the independence polynomial of a fixed tree rather than optimize weights over supports."
+    }
+  ],
+  "research_direction": "Certified optimization of weighted supports for forest collision",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/119",
+        "title": "Exact weighted deterministic node-query complexity of graph collision on every forest",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "Supplies the objective and query-cost equality; no formal import.",
+        "priority_evidence": "Settled pr-119-b66456366e7d-e12369d6fa9a."
+      }
+    ],
+    "discovery_basis": "Compute #119's support maximum by storing one best witness per boundary state and merging with the classical signed recurrence."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/forest-collision-four-state-recurrence.json",
+    "reproduce": "Check ForestDP.four_state_recurrence with the pinned P versus NP Policy v6 isolated verifier; no credited bundle is required."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system with GPT-6.2 Sol in OpenCode; original solver and proofs under Apache-2.0."
+  },
+  "limitations": "Companions: balance_exact checks the signed fold against the reference even-minus-odd independent-subset count; solve_attempts counts 32 attempted triples per nonempty constructor, including infeasible ones. The distinct-label graph/query bridge is separate private native evidence. The solver outputs a support; no query tree, runtime or bit-cost bound is claimed."
+}
