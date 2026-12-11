@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-124-c66e9d3d703b-fc84e6f4705f",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-121-ec8d94180915-4b59a32267a3",
+            "points": "80",
+            "reason": "The downstream proof uses the upstream artifact in its proof body at two load-bearing points. First, whole_upper takes the first conjunct of exact_and_gap (cycle-core exactness) for the right cycle path in the unmarked branch, sequences it with the left graph, and gets the attaining tree. Second, exact_for_barbells uses full_cost_and_degree_of_deletions at the cancelling connector lengths to get the full cost and the cheapest-vertex degree gap. The downstream Tail, Bridge and Shape structures are also built on the upstream RingOrder, PathOrder, ringVertices, segment, pathValue and balance_union vocabulary. This goes beyond a citation or a decorative import, because the weighted-exact result depends on these pieces. The generic deletion criterion and cycle-core tree are not trivially replaceable, since replacing them would need a new lower-bound argument and a new attaining construction. The reuse is not band 3. The upstream arguments rest on published signed-independence identities (Levit–Mandrescu, Cutler–Kahl). The downstream verdict rates novelty, significance and reusability at 2. The reuse also targets a single downstream result, and the evidence shows no wider downstream demonstration."
+          }
+        ],
+        "reason": "Only pr-121 is eligible, and its proof-body use in pr-124 is verified and substantive: the cycle-core exact tree and the deletion-based full-cost criterion are both used. That justifies band 2 (well-supported reuse beyond routine infrastructure) but not band 3. There is no sign of artificial splitting, circular attribution or duplication. The allocation is identical in kind to what would apply under any wallet or GitHub-account arrangement, and the rest of the reserve is left unspent."
+      },
       "dependencies": [
         "pr-121-ec8d94180915-4b59a32267a3"
       ],
       "report": "reports/pr-124-c66e9d3d703b-fc84e6f4705f.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/48743285835",
-      "updatedAt": "2026-12-11T08:33:55.055Z",
+      "updatedAt": "2026-12-11T08:34:00.710Z",
       "commentId": 7614350624,
       "needsResume": true
     },
