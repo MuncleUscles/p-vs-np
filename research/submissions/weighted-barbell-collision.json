@@ -1,0 +1,107 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Exact weighted first-answer costs and signed-support deficit on divisible-cycle barbells",
+  "claim": "WeightedBarbell.exact_for_barbells assumes the explicit Shape in the fixed finite simple graph model: two vertex-disjoint induced cycles of lengths divisible by three, connected by exactly one path of positive edge length L and no other edges. For arbitrary natural vertex prices, including zero, let W be the total price and m the least price. The exact worst-case executed deterministic vertex-query cost is W. The largest total price of a support with nonzero alternating independent-set count is W-m if 3 divides L, and W otherwise. For every first vertex v and either answer, the exact remaining executed cost is W-w(v): an attaining tree is correct on that answer domain, and every correct residual tree has a consistent input reaching at least that cost. The decision output is independence; complementing it preserves costs and gives collision.",
+  "novelty": "The checked advance is the joint first-answer profile for these vertex-disjoint barbells together with their exact residue-dependent signed-support deficit. Every single deletion has balance magnitude in {1,2,4}; the classical whole-graph magnitude is 0 or 3, so every closed-neighborhood deletion is also nonzero. The two residual balances force the full remaining weight for each answer, including the marked branch where accepting inputs require all neighbors unmarked. At cancelling lengths any cheapest deletion realizes the signed-support maximum. The proof combines established enumerative identities and query principles on this particular family.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/html/1410.7726v1#S2",
+      "relationship": "Cutler–Kahl, Lemmas 2.2–2.3 and Table 2, give rooted pasting, the extension transfer, and the same normalized tail table. Extending by L edges and pasting onto the other root gives the entire whole-barbell balance specialization: zero for L divisible by three, otherwise magnitude three. Claim 1 at k=2, q=3 already includes two hexagons at distance two."
+    },
+    {
+      "reference": "https://arxiv.org/html/0904.4819v1#S2",
+      "relationship": "Levit–Mandrescu, Proposition 1.5 and Lemma 2.3, give the classical vertex/edge deletion and disjoint-union identities and the signed path/cycle evaluations. Edge deletion is also a way to obtain the final bridge specialization."
+    },
+    {
+      "reference": "https://arxiv.org/html/1608.03002v1#S3",
+      "relationship": "Przytycki–Silvero, Proposition 3.15, gives noncontractibility for cacti of divisible cycles with at most one leaf, including these barbells. With the Kahn–Saks–Sturtevant theorem it already gives their full unit-cost query depth."
+    },
+    {
+      "reference": "https://doi.org/10.1007/BF02579140",
+      "relationship": "Kahn–Saks–Sturtevant show that a non-evasive complex is collapsible. Unit-cost evasiveness combined with nonnegative prices gives the full weighted cost by a path that queries every vertex."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/119",
+      "relationship": "Supplies the same decision-tree execution model, signed-support lower bound and fixed-assignment cancellation. The credited source and imports are unchanged in the transitive closure."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/121",
+      "relationship": "Supplies the generic full-cost and degree criterion from nonzero deletions, rooted cycle arithmetic, and the exact theorem for cycle cores. Its even divisible bouquet shares a common vertex; the two barbell cycles are disjoint."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/123",
+      "relationship": "Supplies the adapted short-circuit sequenceAnd tree and its evaluation/cost laws, and the separated-independence lemma. The credited cactus result admits at most one divisible cycle per connected component."
+    },
+    {
+      "reference": "https://arxiv.org/html/2409.14576v1#S2",
+      "relationship": "Cutler–Kahl–Zielonka, Theorem 2.1, bounds the magnitude using the number of vertices needed to hit the divisible cycles. The bound by itself does not decide the zeros or give the branch costs."
+    }
+  ],
+  "research_direction": "Exact deterministic decision-tree complexity and signed-support bounds for graph-collision functions",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/html/1410.7726v1#S2",
+        "title": "A note on the values of independence polynomials at -1",
+        "authors": [
+          "Jonathan Cutler",
+          "Nathan Kahl"
+        ],
+        "relationship": "Their rooted extension (a,b) to (a-b,a) becomes (A+B,-A) with (A,B)=(a,-b). Their Pasting Lemma applied after L extensions computes the whole-graph balance for this family.",
+        "priority_evidence": "arXiv:1410.7726v1 (2014), Lemmas 2.2–2.3 and Table 2; published at DOI 10.1016/j.disc.2016.05.019."
+      },
+      {
+        "reference": "https://arxiv.org/html/0904.4819v1#S2",
+        "title": "The independence polynomial of a graph at -1",
+        "authors": [
+          "Vadim E. Levit",
+          "Eugen Mandrescu"
+        ],
+        "relationship": "The classical deletion and product identities and the signed path/cycle arithmetic underlie the graph profiles.",
+        "priority_evidence": "arXiv:0904.4819v1 (2009), Proposition 1.5 and Lemma 2.3."
+      },
+      {
+        "reference": "https://arxiv.org/html/1608.03002v1#S3",
+        "title": "Homotopy type of circle graphs complexes motivated by extreme Khovanov homology",
+        "authors": [
+          "Jozef H. Przytycki",
+          "Marithania Silvero"
+        ],
+        "relationship": "Their divisible-cycle cactus case gives noncontractibility and hence, with Kahn–Saks–Sturtevant, full unit-cost evasiveness for the barbell family.",
+        "priority_evidence": "arXiv:1608.03002v1 (2016), Proposition 3.15; Section 3 also covers paths and cycle subdivision."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF02579140",
+        "title": "A topological approach to evasiveness",
+        "authors": [
+          "Jeff Kahn",
+          "Michael Saks",
+          "Dean Sturtevant"
+        ],
+        "relationship": "The non-evasive-implies-collapsible theorem transports the independence-complex noncontractibility to an all-vertices worst-case decision path.",
+        "priority_evidence": "Combinatorica 4 (1984), pages 297–306, DOI 10.1007/BF02579140."
+      }
+    ],
+    "discovery_basis": "The graph-specific deletion cases and weighted branch conclusion were derived in the fixed-graph model, checked by finite truth-table minimax, and formalized together. The comparison with published sources and canonical merged records is bounded; it does not establish a general priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/weighted-barbell-collision.json",
+    "reproduce": "Run the pinned Policy v6 isolated full-Lean verifier for WeightedBarbell.exact_for_barbells on this artifact, with the exact credited #121 bundle and its #119 closure. The artifact has no additional Mathlib imports."
+  },
+  "dependencies": [
+    {
+      "id": "pr-121-ec8d94180915-4b59a32267a3",
+      "use": "The first conjunct of WeightedCollision.exact_and_gap supplies an attaining tree for the right-cycle path when the right attachment is first queried and unmarked. The proof also uses full_cost_and_degree_of_deletions at the cancelling connector lengths.",
+      "importance": "The credited cycle-core tree actually runs in the unmarked branch, sequenced with the left graph. The generic deletion criterion finishes the exact weighted gap once the barbell deletion balances are verified."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system contributed the barbell certificate, checked deletion profiles and integrated weighted exactness proof under Apache-2.0. Adapted from our credited #123 continuation: sequenceAnd, its evaluation and executed-cost lemmas, and independent_union_iff. The #121 selected theorem is directly used; #119 remains unchanged and is transitive. The classical transfer, whole balance and pre-existing evasiveness consequence are credited in prior_art and provenance."
+  },
+  "limitations": "The result uses the explicit Shape on two disjoint divisible cycles and one positive-length connector. It concerns deterministic vertex queries in the fixed-graph model. It does not derive Shape from a SimpleGraph hypothesis, or give tree-size, runtime, general-graph or P-versus-NP bounds. The formal calculation uses signed independent-set sums directly."
+}
