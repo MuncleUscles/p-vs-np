@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Exact nonadaptive simulation and weighted query tradeoffs for linear outputs",
+  "claim": "LinearReadSimulation.result proves a pointwise coupling and a separate feasibility equivalence for coordinate queries and an additive homomorphism f between abelian groups. One nonadaptive schedule and decoder work for all actual inputs and natural price functions. For each fixed actual input x, drawing a uniform dummy on the whole finite input cube gives the same joint law of charged list cost and additive output error as running the adaptive tree on a uniform reference input on that cube. A transcript-preserving permutation witnesses pointwise equality; the decoder uses only the dummy and the values at its chosen indices. Exact cost equality counts the original list, including repeats. Deduplication preserves the available values and cannot increase cost. Separately, on finite coordinate and digit types with natural prices and finite rational mixtures, one mixture meets a hard cap on every seed, an expected-cost bound and an exact-recovery target for every input if and only if a mixture of duplicate-free fixed read sets meets the same bounds using a separate decoder with independent uniform completion.",
+  "novelty": "The formal extension is the explicit transcript-preserving coupling of the full weighted list cost and group-valued additive error, with arbitrary reports, together with the sharp feasibility equivalence and constructive attainment. Finite-field property-test path sampling and coset-average acceptance, equal-fiber counting, and variable-cardinality analysis already have precedents.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1137/S0097539704445445",
+      "relationship": "Over any finite field, Claim 5.8 equates acceptance of the nonadaptive linear test on x with the adaptive linear test's average acceptance over x+V; paths are sampled from uniform inputs in V. Theorem 5.6 removes adaptivity, and Theorem 3.3 combines this with relabeling for one-sided error. Here the joint law concerns full-cube reference inputs, weighted list cost and group-valued error."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0885-064X%2886%2990002-6",
+      "relationship": "Wasilkowski studies variable-cardinality adaptive information for linear recovery, including a Gaussian average-case approximation setting. The present result gives an exact per-input law and feasibility equivalence for finite coordinate queries."
+    },
+    {
+      "reference": "https://doi.org/10.1109/18.133259",
+      "relationship": "Wei's generalized Hamming weights give the classical fixed-observation coding interpretation; this interpretation is outside the selected theorem."
+    },
+    {
+      "reference": "https://doi.org/10.1002/j.1538-7305.1984.tb00072.x",
+      "relationship": "Ozarow and Wyner analyze equivocation after fixed coordinate observations, a precedent for the fixed-set information calculation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/70",
+      "relationship": "Merged #70 and #99 use deterministic Boolean decision trees. This result treats randomized recovery of the whole value of a group homomorphism."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/97",
+      "relationship": "Merged #97 proves a generic lemma: every nonempty fiber of an XOR-linear map on a Boolean cube has the size of its kernel. It applies the lemma to Tseitin model counts. This proof cites that precedent and does not import the bundle."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/111",
+      "relationship": "Merged #111 and #112 compare biased graph-dependent Tseitin syndrome distributions. The present prices and adaptive reads concern recovery for a fixed homomorphism."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/121",
+      "relationship": "Merged #119 through #121 study deterministic weighted graph collision, with a different output and objective."
+    }
+  ],
+  "research_direction": "Exact weighted randomized coordinate-query complexity of linear output recovery",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/S0097539704445445",
+        "title": "Some 3CNF Properties Are Hard to Test",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Prahladh Harsha",
+          "Sofya Raskhodnikova"
+        ],
+        "relationship": "Finite-field linear-property testing precedent: path sampling from V and coset-average acceptance in Claim 5.8.",
+        "priority_evidence": "SIAM Journal on Computing 35(1), 2005, Theorems 3.3 and 5.6 and Claim 5.8."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0885-064X%2886%2990002-6",
+        "title": "Information of varying cardinality",
+        "authors": [
+          "Grzegorz W. Wasilkowski"
+        ],
+        "relationship": "Prior comparison of adaptive linear recovery and varying cardinality in a different observation and approximation model.",
+        "priority_evidence": "Journal of Complexity 2(3), 1986, pages 204-228."
+      }
+    ],
+    "discovery_basis": "The using-system project developed the unread-coordinate permutation and matching feasible-region proof using pinned Mathlib. The comparison covers the cited literature and surveyed merged records; no claim of exhaustive priority is made."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/weighted-linear-output-queries.json",
+    "reproduce": "In MuncleUscles/pnp.fun@b02a481112904efa570c44e0a099db135a3a183a, run bash github/build-full-lean.sh and export the emitted TRUSTED_LEAN_IMAGE. Set CONFIG to MuncleUscles/p-vs-np at main commit 7e798139919d8f35cd98ec22c01c325bc77efcfa and WORKTREE to the contribution checkout. Run python3 -B scripts/verify_open.py --bundle \"$WORKTREE/research/artifacts/weighted-linear-output-queries.json\" --policy \"$CONFIG/.open-math/open-policy.json\" --policy-hash e75a2e10e8fc196c8ea6ddaf2c2c6808f13025a0bcd9e87a9b2d13889f5e0755 --repository MuncleUscles/p-vs-np --head \"$(git -C \"$WORKTREE\" rev-parse HEAD)\" --base \"$(git -C \"$WORKTREE\" rev-parse HEAD^)\" --protocol-commit b02a481112904efa570c44e0a099db135a3a183a. The verifier defaults to an empty dependency manifest."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "The using-system project contributed the joint-law and feasibility arguments and the AI-assisted Lean formalization using pinned Mathlib. Earlier results are credited as prior art. Original bundle source is Apache-2.0."
+  },
+  "limitations": "The uniform-completion optimizer need not preserve the joint-law decoder's error distribution. The budget equivalence uses noiseless coordinate queries, finite coordinate and digit types, natural prices and finite rational mixtures. The selected theorem does not formalize reciprocal image cardinality, coding weights or optimizer-complexity bounds. It concerns query cost and gives no computation-time, circuit-complexity or P-versus-NP result."
+}
