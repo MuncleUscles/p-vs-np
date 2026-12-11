@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Exact weighted graph-collision query cost under a rooted cactus block certificate",
+  "claim": "WeightedCactus.exact_for_blocks concerns a fixed finite vertex set with simple undirected adjacency and arbitrary natural vertex prices, including zero. The inductive BlockCertificate permits the empty graph and separated unions. Each component starts from a vertex or one induced cycle of any length at least three. A sequence of bridges and induced cycles extends this seed: each new block meets the existing vertices at exactly one attachment, with no additional cross edges, and each nonseed cycle has length not divisible by three. For every certified graph, a correct deterministic decision tree has actual execution cost at most the maximum weight of a vertex support with nonzero alternating count of its independent subsets. Every correct tree has an input on which its execution costs at least that maximum. The proof uses the independence output; complementing the answer gives graph collision at the same cost.",
+  "novelty": "The certificate permits multiple cycles in one component. At a surviving terminal nonseed cycle, exactly one of the two full signed factors vanishes, and the proof uses that fact to pay for both branches of a root-first tree. If joining the first-choice supports cancels, the other product makes a right-side support eligible for the other branch. The unmarked branch evaluates the two sides; the marked branch checks the root's neighbors before the remaining induced sides. If an induced subset meets such a cycle away from its attachment, it has a low-degree vertex or contains the full cycle.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/119",
+      "relationship": "The credited forest theorem supplies the identical query-tree and signed-support definitions, the general weighted lower bound, and leaf tools through #121's dependency closure."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/120",
+      "relationship": "The four-state recurrence optimizes supports on forests. The present theorem extends exact tree attainment to the certified block class and does not provide an optimizer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/121",
+      "relationship": "The credited pseudoforest theorem supplies attaining trees at cycle-core stopping cases and the proved signed identities for ordered cycles. The credited even-bouquet gap is outside the present scope."
+    },
+    {
+      "reference": "https://arxiv.org/abs/0904.4819",
+      "relationship": "Levit and Mandrescu, Lemma 2.3, give the classical signed path and cycle evaluations used to classify the terminal root factors."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1410.7726",
+      "relationship": "Cutler and Kahl, Lemma 2.2, give the classical signed pasting identity for graphs that meet at a root. The matching branch budgets are the extension here."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1608.03002",
+      "relationship": "Przytycki and Silvero study independence-complex topology for cacti, including the significance of cycle lengths divisible by three. The selected theorem is an exact weighted query-cost result."
+    }
+  ],
+  "research_direction": "Exact deterministic query cost for monotone graph-collision functions",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/119",
+        "title": "Exact weighted deterministic node-query complexity of graph collision on every forest",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "The verified forest contribution introduces the signed-support query model and proves the general weighted lower bound used in the extension.",
+        "priority_evidence": "Settled pr-119-b66456366e7d-e12369d6fa9a; imported transitively through #121."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/121",
+        "title": "Exact weighted deterministic graph-collision cost on pseudoforests",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "The cycle-core part of the selected credited theorem supplies attaining decision trees for the stopping cases in the certificate induction.",
+        "priority_evidence": "Settled pr-121-ec8d94180915-4b59a32267a3; direct Lean proof dependency."
+      }
+    ],
+    "discovery_basis": "The extension joins real signed independent-set sums at a root and applies a two-branch cancellation argument to the deterministic query trees. Induced deletion preserves the usable terminal-block reduction. The path evaluations and signed pasting identity are classical; the contribution is the matching weighted upper bound on the explicit block certificate."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/weighted-cactus-collision.json",
+    "reproduce": "Select WeightedCactus.exact_for_blocks with the pinned Policy v6 isolated verifier and the credited #121 artifact with its exact #119 closure. The selected theorem quantifies over actual trees and markings and compares their executed query costs to the signed-support bound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-121-ec8d94180915-4b59a32267a3",
+      "use": "Use the cycle-core conjunct of WeightedCollision.exact_and_gap to construct an attaining tree for certified core residuals.",
+      "importance": "This proves the whole-cycle stopping case, including a seed cycle of length divisible by three, and complements the new terminal-cycle separator step."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "The terminal-block reduction and Lean formalization were developed by GPT-6.2 Sol in OpenCode for using-system. Credited #119 and #121 provide the definitions and results specified above. The classical arithmetic and pasting identity are attributed in prior_art. Original contributions are licensed Apache-2.0."
+  },
+  "limitations": "The selected statement assumes the explicit inductive BlockCertificate and does not derive it from a generic graph-theoretic cactus hypothesis. It gives no runtime bound for computing the support maximum or building a succinct tree. It does not assert attainment for unrestricted cacti or for all cacti with odd cycles."
+}
