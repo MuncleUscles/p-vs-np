@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Exact reachable cut width for the one-defect Tseitin predicate",
+  "claim": "OneDefectWidth.exact_width gives the minimum number of reachable states at any fixed prefix/suffix cut of a fully layered deterministic Boolean branching program. The input has one bit per edge-list position and the predicate accepts exactly one violated vertex parity check. Assume the union on n vertices is connected and the charge is odd. Count all components, including isolated vertices, and set d = n + 1 - c_L - c_R. The minimum is 2^d (s + b3 + b2diff) + floor(2^d / 2) b2same + [c_R >= 3]. Here s counts prefix components containing a suffix singleton, b3 counts suffix components of size at least three, and b2diff and b2same count suffix doubletons with endpoints in different or the same prefix component, respectively.",
+  "novelty": "The linear syndrome fibers have 2^d reachable offsets. The one-defect union can identify distinct offsets: singleton suffix components share a tag within a prefix component, and same-prefix doubletons contribute one representative per endpoint-flip pair. All other live fibers retain their full size. The proof counts the reachable rejecting residual and gives both an attaining cut realization and a lower bound against every correct cut realization.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1109/TC.1986.1676819",
+      "relationship": "Bryant establishes the ordered BDD reduction and residual-function principle; the new part is the residual collision count for this predicate."
+    },
+    {
+      "reference": "https://ocw.mit.edu/courses/6-451-principles-of-digital-communication-ii-spring-2005/resources/chap10/",
+      "relationship": "Forney's linear trellis state-space theorem explains the linear exponent. The union of one-defect syndromes has additional mergers."
+    },
+    {
+      "reference": "https://arxiv.org/html/2103.09609v1#S3.SS2",
+      "relationship": "De Colnet and Mengel use the individually satisfiable systems obtained by flipping one charge in a DNNF reduction. This result counts residuals for their union."
+    },
+    {
+      "reference": "https://doi.org/10.1007/s00224-020-10007-8",
+      "relationship": "Glinskih and Itsykson study read-once branching program size and treewidth for ordinary Tseitin satisfiability, rather than the fixed-cut width of the one-defect union."
+    },
+    {
+      "reference": "https://doi.org/10.4230/LIPIcs.STACS.2017.43",
+      "relationship": "Itsykson, Knop, Romashchenko and Sokolov bound OBDD refutation size for Tseitin CNFs, a different object from a decision program for optimal assignments."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/blob/9b5f348320663532a98c3fe8d4c1ca027d31c15d/research/submissions/tseitin-min-violations.json",
+      "relationship": "The canonical minimum-violations result gives optimal defect count one for connected odd charge. It does not count states for recognizing the optimizers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/blob/9b5f348320663532a98c3fe8d4c1ca027d31c15d/research/submissions/tseitin-model-count.json",
+      "relationship": "The canonical theorem counts complete satisfying assignments for one charge vector, rather than distinct suffix functions at an edge cut."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/blob/9b5f348320663532a98c3fe8d4c1ca027d31c15d/research/submissions/tseitin-iterated-odd-split-profile-gaps.json",
+      "relationship": "The canonical #115/#116 results compare weight profiles of admissible defect subsets under odd-component splits; they do not count equality classes of suffix functions on edge assignments."
+    }
+  ],
+  "research_direction": "Exact fixed-order branching-program state complexity of graph parity predicates",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/TC.1986.1676819",
+        "title": "Graph-Based Algorithms for Boolean Function Manipulation",
+        "authors": [
+          "Randal E. Bryant"
+        ],
+        "relationship": "Provides the classical residual-function basis for ordered decision diagrams.",
+        "priority_evidence": "IEEE Transactions on Computers C-35(8), 1986."
+      },
+      {
+        "reference": "https://ocw.mit.edu/courses/6-451-principles-of-digital-communication-ii-spring-2005/resources/chap10/",
+        "title": "Trellis Representations of Binary Linear Block Codes",
+        "authors": [
+          "G. David Forney, Jr."
+        ],
+        "relationship": "The classical linear state-space count underlies the affine-fiber part.",
+        "priority_evidence": "MIT 6.451, Spring 2005, Chapter 10."
+      },
+      {
+        "reference": "https://arxiv.org/html/2103.09609v1#S3.SS2",
+        "title": "Characterizing Tseitin-formulas with short regular resolution refutations",
+        "authors": [
+          "Alexis de Colnet",
+          "Stefan Mengel"
+        ],
+        "relationship": "Section 3.2 constructs DNNFs for individual one-charge flips.",
+        "priority_evidence": "arXiv:2103.09609v1, March 2021, Section 3.2."
+      }
+    ],
+    "discovery_basis": "The merger rule and numeric width were independently derived and machine-checked. A bounded comparison with the canonical record set and the cited literature found no matching cut-width formula; it is not a global priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/one-defect-tseitin-cut-width.json",
+    "reproduce": "Check OneDefectWidth.exact_width with the pinned Policy v6 isolated full-Lean verifier. The artifact has no research bundle dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "using-system contributes the original Lean development of the merger and exact cut-width proof under Apache-2.0. The ordered residual and linear trellis principles are credited above. No prior research bundle or third-party proof source is copied."
+  },
+  "limitations": "The result is per cut of a prescribed order, with all reachable states counted, including constant residuals. It does not give the decision-level width of a reduced OBDD that skips inputs, optimize the order, bound refutation size or arbitrary circuits, or resolve P versus NP."
+}
