@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact weighted deterministic graph-collision cost on pseudoforests",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-119-b66456366e7d-e12369d6fa9a"
+      ],
       "report": "reports/pr-121-ec8d94180915-4b59a32267a3.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/48700407050",
-      "updatedAt": "2026-12-11T02:49:38.414Z",
+      "updatedAt": "2026-12-11T02:49:43.151Z",
       "commentId": 7607935919,
       "needsResume": true
     },
