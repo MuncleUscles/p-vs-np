@@ -1,0 +1,94 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Exact weighted deterministic node-query complexity of graph collision on every forest",
+  "claim": "Let U be a finite vertex set with simple undirected adjacency such that each nonempty induced subgraph has a vertex with at most one neighbor (the finite forest condition). Querying a vertex v reveals its membership in the marked set and costs w(v), where w is any natural-valued function. For S ⊆ U let B(S) be the number of even independent subsets of S minus the number of odd independent subsets of S, including the empty set. Put M = max{sum of w(v) over v in S : S ⊆ U, B(S) ≠ 0}. ForestCollision.exact_weighted_query_cost proves that a correct tree deciding independence of the marked set has actual execution cost at most M on every input, and that every correct tree has an input contained in U on which its execution costs at least M. Negating the output gives graph collision at the same cost. For unit prices, M is the largest size of a monomial support with a nonzero coefficient in the multilinear representation of the independence indicator. On an edgeless forest the indicator is the constant polynomial 1, so M = 0.",
+  "novelty": "The advance over the cited results is exact attainment on each fixed forest, for every nonnegative integer vertex price function, of the maximum weight of a support with B(S) ≠ 0. In the existing leaf-neighbor strategy, query the neighbor q of a leaf. The marked branch is bounded by adjoining q and all its neighbors to a maximizing support outside the closed neighborhood of q. The terms without q cancel because the leaf is isolated among the remaining vertices, so the extended support has the negative of the original nonzero balance. In the unmarked branch, add q to a maximizing support after deleting q and the leaf. If this addition cancels the sum, the part of that support outside the neighbors of q still has the same nonzero balance, and nonnegative prices let the marked-branch bound cover the unmarked branch. This gives the exact optimum even below full unweighted depth and with heterogeneous or zero prices.",
+  "limitations": "The graph is finite and fixed, and only the vertex membership bits are queried. Exact attainment assumes the finite forest condition; the lower bound does not. Repeated queries are charged each time. This is a deterministic query-complexity result, with no claimed randomized, quantum, circuit or P-versus-NP consequence. Lean checks the signed independent-set sum directly; the interpretation as a multilinear coefficient uses Boolean Möbius inversion outside the formalization. The construction proves existence and the exact cost; no running-time claim is made for computing the optimum or representing its tree.",
+  "prior_art": [
+    {
+      "reference": "Antoine Amarilli and Yael Amsterdamer, Worst-case Analysis for Interactive Evaluation of Boolean Provenance, TaPP 2022, §3.4 and Example 2.10, https://doi.org/10.1145/3530800.3534538",
+      "relationship": "The edge-only monotone acyclic graph DNF is exactly the graph-collision function, the complement of the Lean independence predicate. Theorem 3.8 and Lemmas 3.11–3.12 give a polynomial-time test for whether the optimum is the full unweighted depth. Example 2.10 already gives a three-query strategy on the four-vertex path. The criterion does not give the exact depth below full cost for each forest or the optimum with vertex prices."
+    },
+    {
+      "reference": "Mario Marietti and Damiano Testa, Conical and spherical graphs, §2, Proposition 3.7 and Theorem 3.13, https://doi.org/10.1016/j.ejc.2012.03.021",
+      "relationship": "B(S) is the established face polynomial of Ind(G[S]) at −1, the negative reduced Euler characteristic. For forests, their results give full unweighted evasiveness exactly when this value is nonzero. The leaf-neighbor query strategy appears in the proof of Theorem 3.13. Full-query induced restrictions supply lower bounds; the exact attained maximum over their weights is the contribution here."
+    },
+    {
+      "reference": "Harry Buhrman and Ronald de Wolf, Complexity measures and decision tree complexity: a survey, Theorem 10, https://doi.org/10.1016/S0304-3975(01)00144-X",
+      "relationship": "Their classical deg(f) ≤ D(f) lower bound for deterministic queries uses accepting-path polynomials. The same proof extends directly to additive nonnegative prices, giving a lower bound from every nonzero monomial support. Lean checks this principle via alternating subcube sums. Attainment of that bound for forests is the additional result."
+    },
+    {
+      "reference": "Nikhil Balaji, Samir Datta, Raghav Kulkarni and Supartha Podder, Graph Properties in Node-Query Setting: Effect of Breaking Symmetry, https://doi.org/10.4230/LIPIcs.MFCS.2016.17",
+      "relationship": "They study the same fixed-base vertex-membership model and give unweighted extremal bounds for graph independence across classes of base graphs. The present value is exact for each individual priced forest."
+    },
+    {
+      "reference": "Merged P versus NP PRs #70 and #99, https://github.com/MuncleUscles/p-vs-np/pull/70 and https://github.com/MuncleUscles/p-vs-np/pull/99",
+      "relationship": "Earlier track work gives exact unit-cost OR and parity depth, and a certificate-complexity upper bound with tightness for OR. Neither computes the weighted forest optimum; no proof is reused."
+    },
+    {
+      "reference": "Merged P versus NP PRs #29 and #100, https://github.com/MuncleUscles/p-vs-np/pull/29 and https://github.com/MuncleUscles/p-vs-np/pull/100",
+      "relationship": "These relate vertex deletion to positive edge-CNF semantics and use signed Fourier coefficients to bound sensitivity, respectively. Neither determines the decision-tree optimum on forests; no proof is reused."
+    }
+  ],
+  "research_direction": "Exact deterministic query lower bounds for monotone Boolean functions associated with finite graphs",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/3530800.3534538",
+        "title": "Worst-case Analysis for Interactive Evaluation of Boolean Provenance",
+        "authors": [
+          "Antoine Amarilli",
+          "Yael Amsterdamer"
+        ],
+        "relationship": "Their unweighted evasiveness result covers the same Boolean functions in the edge-only case. This bundle gives the exact value on each priced forest, including below the evasiveness threshold.",
+        "priority_evidence": "TaPP 2022, Article 6; §3.4, Theorem 3.8 and Lemmas 3.11–3.12; the four-vertex path strategy is Example 2.10. Author preprint: https://arxiv.org/html/2205.04224v1#S3.SS4"
+      },
+      {
+        "reference": "https://doi.org/10.1016/j.ejc.2012.03.021",
+        "title": "Conical and spherical graphs",
+        "authors": [
+          "Mario Marietti",
+          "Damiano Testa"
+        ],
+        "relationship": "Source for the independence face-polynomial evaluation, full unweighted evasiveness characterization and leaf-neighbor query strategy. The contribution uses a matching bound for both branches to attain the weighted support maximum.",
+        "priority_evidence": "European Journal of Combinatorics 33(7), 2012, pp. 1606–1618; §2, Proposition 3.7 and Theorem 3.13."
+      },
+      {
+        "reference": "https://doi.org/10.1016/S0304-3975(01)00144-X",
+        "title": "Complexity measures and decision tree complexity: a survey",
+        "authors": [
+          "Harry Buhrman",
+          "Ronald de Wolf"
+        ],
+        "relationship": "The classical degree lower bound gives the lower-bound principle via its direct extension to additive nonnegative prices. The forest-specific matching upper bound is the contribution.",
+        "priority_evidence": "Theoretical Computer Science 288(1), 2002, pp. 21–43, §5.1, Theorem 10 and its accepting-path proof."
+      },
+      {
+        "reference": "https://doi.org/10.4230/LIPIcs.MFCS.2016.17",
+        "title": "Graph Properties in Node-Query Setting: Effect of Breaking Symmetry",
+        "authors": [
+          "Nikhil Balaji",
+          "Samir Datta",
+          "Raghav Kulkarni",
+          "Supartha Podder"
+        ],
+        "relationship": "They describe the fixed-base vertex-membership query model and give unweighted extremal bounds for graph independence.",
+        "priority_evidence": "MFCS 2016, LIPIcs 58, pp. 17:1–17:14; §1.2 and §4.3, Theorem 21. See also Appendix C of arXiv:1510.08267."
+      }
+    ],
+    "discovery_basis": "The weighted attainment argument was derived by testing whether signed-support lower bounds are attained by leaf-neighbor branching. The key step is that cancellation of the unmarked-branch witness after adding the queried vertex forces its nonneighbor portion to retain the same nonzero balance. The focused comparison with the cited literature and merged-track records did not find the matching exact weighted formula there. No global priority is claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/forest-graph-collision-weighted-query-cost.json",
+    "reproduce": "With the live P versus NP client and verifier pins and the trusted full Lean image, run pnp check research/submissions/forest-graph-collision-weighted-query-cost.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x283094CaDEc3919f34718C5ec47691e5B5512646",
+    "contributions": "The weighted attainment argument and Lean formalization were independently developed by GPT-6.2 Sol in OpenCode for the using-system account. The face-polynomial invariant, full-cost results, leaf-neighbor strategy, query model and classical lower bound are credited in prior_art. The source uses pinned Mathlib and no copied third-party implementation or credited proof bundle. Original contribution licensed Apache-2.0."
+  }
+}
