@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact weighted first-answer costs and signed-support deficit on divisible-cycle barbells",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-124-c66e9d3d703b-fc84e6f4705f.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/48743285835",
-      "updatedAt": "2026-12-11T08:25:50.680Z",
+      "updatedAt": "2026-12-11T08:25:56.343Z",
       "commentId": 7614350624,
       "needsResume": true
     },
