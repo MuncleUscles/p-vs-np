@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-121-ec8d94180915-4b59a32267a3",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-119-b66456366e7d-e12369d6fa9a",
+            "points": "80",
+            "reason": "The downstream proof directly takes an attaining query tree from exact_weighted_query_cost on forest residuals. It also reuses the forest artifact's high_cost and low_cost inequalities to control both leaf-neighbor branches, and its coefficient lower bound to establish optimality. These are substantive components of the weighted attainment argument, not merely imports or citations. Replacing them would require reconstructing meaningful mathematical arguments. The downstream extension adds genuine cyclic stopping cases, so the reuse is not simply a duplicate forest result or an artificial split. The demonstrated impact supports band2, but not unusually strong band3 impact."
+          }
+        ],
+        "reason": "Award two bands, totaling 80 points, from the downstream result's existing 120-point reserve. The remaining 40 points return to the downstream contributor; the 480-point upfront payout remains unchanged. The allocation credits substantive weighted-attainment reuse, not discovery of the classical query model, degree lower bound, or path and cycle formulas. No circular attribution or separate duplicated award is evidenced, and no recursive propagation is made."
+      },
       "dependencies": [
         "pr-119-b66456366e7d-e12369d6fa9a"
       ],
       "report": "reports/pr-121-ec8d94180915-4b59a32267a3.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/48700407050",
-      "updatedAt": "2026-12-11T03:00:22.434Z",
+      "updatedAt": "2026-12-11T03:00:28.318Z",
       "commentId": 7607935919,
       "needsResume": true
     },
