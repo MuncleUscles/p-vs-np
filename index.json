@@ -22,14 +22,36 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-132-f1ffae1aeb7a-cadfcf213f23",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-99-f8538ea6d43d-1905bbde485f",
+            "points": "20",
+            "reason": "The downstream proof applies CertDT.result.1 to its constructed size-k certificates to obtain a computing tree of depth at most k², supplying the matching upper bound. Its Agree and CertGlobal definitions also support the subcube adversary and certificate lemmas. This is useful verified reuse of classical infrastructure, but an explicit block-querying tree could replace the upper-bound application; it warrants modest infrastructure credit, not discovery credit."
+          },
+          {
+            "band": 1,
+            "id": "pr-129-c2166c4b1474-07cc99703dd0",
+            "points": "20",
+            "reason": "The downstream proof applies BlockSens.result.2.1 to the two certificate bounds to establish BS at most k, supplying the block-sensitivity side of the quadratic separation. This is substantive use rather than an import or citation alone, but the classical certificate-intersection counting argument is replaceable. Credit is limited to this application and its framework, not the unused stronger depth bounds."
+          }
+        ],
+        "reason": "Award two bands totaling 40 points from the existing 60-point reserve; return the remaining 20 points to the downstream contributor without changing the upfront payout or fixed total budget. The two awards recognize distinct mathematical conclusions, not duplicate credit for the shared certificate framework. The evidence shows genuine integration with a separately proved adversary lower bound, rather than circular attribution or artificial splitting. Classical, replaceable infrastructure does not justify higher bands or spending the final band. No recursive propagation is awarded."
+      },
       "dependencies": [
         "pr-99-f8538ea6d43d-1905bbde485f",
         "pr-129-c2166c4b1474-07cc99703dd0"
       ],
       "report": "reports/pr-132-f1ffae1aeb7a-cadfcf213f23.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49018401243",
-      "updatedAt": "2026-12-12T20:14:08.830Z",
+      "updatedAt": "2026-12-12T20:14:14.535Z",
       "commentId": 7658656427,
       "needsResume": true
     },
