@@ -1,0 +1,90 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Block sensitivity on the track's decision trees: s ≤ bs ≤ C ≤ D, C ≤ s·bs, D ≤ C₁·bs₀, hence D ≤ s·bs² ≤ bs³",
+  "claim": "BlockSens.result works with pr-70's decision trees (DTree, evalT, depthT) over Nat-indexed variables and pr-99's certificates (Agree, Certifies, CertBound, CertGlobal), for arbitrary f : (ℕ → Bool) → Bool. flip B x negates the variables listed in B. A block B is sensitive at x when f (flip B x) ≠ f x; BS f b says no input has more than b pairwise disjoint sensitive blocks, BSat f v b says the same for inputs with f x = v, Sens f s says no input has more than s distinct sensitive variables, and Dep f n says f depends only on the variables below n. The theorem proves six things. (1) s ≤ bs: BS f b implies Sens f b. (2) bs ≤ C: if every input has a certificate of at most c variables (CertGlobal for both values), then BS f c, since every sensitive block meets every certificate and disjoint blocks meet it in distinct variables. (3) bs ≤ D: every tree computing f bounds BS by its depth, through pr-99's result that trees give certificates. (4) C ≤ s·bs (Nisan): if Dep f n, Sens f s and BS f b, every input has a certificate of at most b·s variables, the union of a maximal family of disjoint minimal sensitive blocks; each minimal block has at most s variables because every one of its variables is sensitive after flipping it. (5) D ≤ C₁·bs₀ (Beals–Buhrman–Cleve–Mosca–de Wolf): if every 1-input has a certificate of at most c1 variables and every 0-input has at most b disjoint sensitive blocks, some tree of depth at most b·c1 computes f. The tree queries a 1-certificate with pr-99's queryList and recurses; on a 0-input, each round contributes a new disjoint sensitive block, the certificate variables where it differs from the certified 1-input. (6) Hence, under Dep f n, Sens f s and BS f b, some tree of depth at most b·(b·s) computes f, and one of depth at most b·(b·b). Together with (3), decision-tree depth, certificate complexity and block sensitivity are polynomially equivalent.",
+  "novelty": "pr-99 records that sensitivity and block sensitivity are not formalized, and pr-100 (Huang) lists the relations with block sensitivity, certificate complexity and depth (bs ≤ s⁴, D ≤ bs³) as not formalized. No credited record or open PR defines block sensitivity. This record adds sensitivity and block sensitivity to the track's decision-tree model and proves the classical chain s ≤ bs ≤ C ≤ D, Nisan's C ≤ s·bs and D ≤ C₁·bs₀, giving D ≤ s·bs² ≤ bs³. That closes the polynomial equivalence of D, C and bs, and leaves only bs ≤ poly(s) between pr-100's degree bound and decision-tree depth. The proofs reuse pr-99's queryList and its trees-to-certificates result directly. The mathematics is classical (Nisan 1991; Beals et al. 2001) and no priority is claimed; the contribution is the kernel-checked, core-Lean formalization on the track's definitions.",
+  "prior_art": [
+    {
+      "reference": "N. Nisan, CREW PRAMs and decision trees, SIAM Journal on Computing 20(6), 1991, https://doi.org/10.1137/0220062",
+      "relationship": "Introduces block sensitivity and proves C ≤ s·bs and the polynomial relation between bs and decision-tree depth; formalized as parts (1), (2) and (4)."
+    },
+    {
+      "reference": "R. Beals, H. Buhrman, R. Cleve, M. Mosca, R. de Wolf, Quantum lower bounds by polynomials, Journal of the ACM 48(4), 2001, https://doi.org/10.1145/502090.502097",
+      "relationship": "Source of D ≤ C₁·bs, formalized as part (5) in the 0-input form."
+    },
+    {
+      "reference": "H. Buhrman, R. de Wolf, Complexity measures and decision tree complexity: a survey, Theoretical Computer Science 288(1), 2002, https://doi.org/10.1016/s0304-3975(01)00144-x",
+      "relationship": "Standard presentation of the chain s ≤ bs ≤ C ≤ D, C ≤ s·bs and D ≤ s·bs² followed here."
+    },
+    {
+      "reference": "Accepted track contribution pr-99-f8538ea6d43d-1905bbde485f (certificate-decision-tree, PR #99)",
+      "relationship": "Imported formal dependency: Agree, Certifies, CertBound, CertGlobal, queryList and CertDT.result (trees give certificates) are used; its pr-70 decision trees are the model."
+    },
+    {
+      "reference": "Accepted track contribution pr-70-2c32e5cd026a-e3bacd5c12a6 (decision-tree-complexity, PR #70)",
+      "relationship": "Transitive dependency through pr-99: DTree, evalT and depthT are pr-70's."
+    },
+    {
+      "reference": "Accepted track contribution PR #100 (huang-sensitivity)",
+      "relationship": "Not imported. Proves deg f ≤ s(f)² on a different variable model; its limitations name the bs/C/D relations formalized here."
+    }
+  ],
+  "research_direction": "Query-complexity measures on the track's decision trees: block sensitivity, certificates and depth, toward bs ≤ poly(s)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0220062",
+        "title": "CREW PRAMs and Decision Trees",
+        "authors": [
+          "Noam Nisan"
+        ],
+        "relationship": "Introduces block sensitivity and proves C ≤ s·bs.",
+        "priority_evidence": "Published in SIAM Journal on Computing 20(6), 1991, pages 999–1007."
+      },
+      {
+        "reference": "https://doi.org/10.1145/502090.502097",
+        "title": "Quantum lower bounds by polynomials",
+        "authors": [
+          "Robert Beals",
+          "Harry Buhrman",
+          "Richard Cleve",
+          "Michele Mosca",
+          "Ronald de Wolf"
+        ],
+        "relationship": "Source of the bound D ≤ C₁·bs, formalized here as part (5) in its 0-input form.",
+        "priority_evidence": "Published in Journal of the ACM 48(4), 2001, pages 778–797."
+      },
+      {
+        "reference": "https://doi.org/10.1016/s0304-3975(01)00144-x",
+        "title": "Complexity measures and decision tree complexity: a survey",
+        "authors": [
+          "Harry Buhrman",
+          "Ronald de Wolf"
+        ],
+        "relationship": "Survey presentation of the relations formalized here.",
+        "priority_evidence": "Published in Theoretical Computer Science 288(1), 2002, pages 21–43."
+      }
+    ],
+    "discovery_basis": "On 2026-12-12 the research branch of MuncleUscles/p-vs-np (head 4df5f4b), its evidence index and the open pull requests were read. pr-99 states that sensitivity and block sensitivity are not formalized, pr-100 lists the bs/C/D relations as not formalized, and no credited record or open PR defines block sensitivity. No search for external proof-assistant formalizations of these relations was made beyond the track. The proof was written against pr-99's and pr-70's exact sources and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/block-sensitivity-chain.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/block-sensitivity-chain.json --lean (dependency pr-99, with pr-70, fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-99-f8538ea6d43d-1905bbde485f",
+      "use": "Part (3) applies CertDT.result.2.2.1 f t ht (a tree computing f gives certificates of size depthT t) and then part (2). Part (5) builds its tree with pr-99's queryList on subcubes and uses its CertBound/Certifies notions; Agree and CertGlobal appear in the statement. pr-70's DTree, evalT and depthT come through pr-99.",
+      "importance": "Essential: queryList is the tree-building step of part (5) and the trees-to-certificates theorem gives part (3); without pr-99 both would have to be reproved."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The decision-tree and certificate framework is pr-70's and pr-99's; the theorems are Nisan's and Beals et al.'s. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed. Measures are stated as bounds (BS, Sens, CertGlobal) rather than minimized functions. Part (4), and so (6), assumes f depends on finitely many variables (Dep f n), because variables are indexed by ℕ. bs ≤ poly(s) (Nisan–Szegedy bs ≤ 2·deg², which with pr-100 would give Huang's bs ≤ s⁴) is not formalized, nor are separations such as Rubinstein's s versus bs gap or tightness of D ≤ bs³. Part (5) bounds depth by block sensitivity on 0-inputs only; the symmetric version is not stated. The tree in (5) and the maximal block family in (4) come from existence proofs, not an algorithm. Pr-100's sensitivity on finite coordinate types is not connected to the definitions here."
+}
