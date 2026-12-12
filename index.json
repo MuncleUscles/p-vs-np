@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Dag-like resolution is sound and complete with at most 3·2^|E| lines, so PHP^{n+1}_n has a refutation and its minimum size lies in [2^⌊n/20⌋, 3·2^((n+1)n)]",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-131-32a1d9e099de-3d52bb5536fe.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49015185393",
-      "updatedAt": "2026-12-12T19:31:15.255Z",
+      "updatedAt": "2026-12-12T19:31:20.954Z",
       "commentId": 7658171841,
       "needsResume": true
     },
