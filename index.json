@@ -22,13 +22,29 @@
       "impactReserve": "140",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-131-32a1d9e099de-3d52bb5536fe",
+        "status": "provisional",
+        "budget": 140,
+        "band_points": 46,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-126-936f99cde0ce-032dc6a3086f",
+            "points": "46",
+            "reason": "The downstream proof explicitly applies the first component of HakenSize.result to each PHP refutation, supplying the exponential lower endpoint of its minimum-size window. This is useful mathematical reuse: completeness supplies existence and an upper bound, but cannot supply this lower bound. Credit is limited because the reused result is classical, its downstream application restates the existing bound, and it does not contribute to the soundness or completeness construction."
+          }
+        ],
+        "reason": "Award modest infrastructure impact, not discovery credit. The lower bound and the new refutation-existence construction have distinct mathematical roles, so their combination is meaningful rather than citation-only use. However, the evidence does not demonstrate a new lower-bound argument, broader adaptation, or unusually strong impact warranting additional bands. No circular attribution is evident, and no separate credit is allocated for transitive definitions or duplicated statements. One band pays 46 points from the existing 140-point reserve; the remaining 94 points return to the downstream contributor. The upfront payout remains unchanged, with no additional issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-126-936f99cde0ce-032dc6a3086f"
       ],
       "report": "reports/pr-131-32a1d9e099de-3d52bb5536fe.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49015185393",
-      "updatedAt": "2026-12-12T19:40:36.438Z",
+      "updatedAt": "2026-12-12T19:40:42.264Z",
       "commentId": 7658171841,
       "needsResume": true
     },
