@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-126-936f99cde0ce-032dc6a3086f",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-93-c109569ddd0c-fbe59de6a56a",
+            "points": "80",
+            "reason": "The downstream proof applies the earlier wide-clause theorem to the refutation remaining after repeated restrictions. Its quantitative bound supplies a surviving big clause, which turns the shrinking big-line count into an exponential size lower bound. The proof also substantively uses the earlier monotone-image definitions and membership lemma to establish restriction compatibility. Replacing this dependency would require reproving a substantial combinatorial lemma, not merely substituting routine infrastructure. This is substantive formal reuse of classical mathematics, not discovery credit."
+          }
+        ],
+        "reason": "The wide-clause lemma and the downstream restriction-and-iteration argument are mathematically substantial, complementary modules; the evidence does not indicate artificial splitting, circular attribution, or duplicated size-bound proofs. The demonstrated impact supports band2, but not unusually strong band3 credit. Allocate 80 points from the existing 120-point reserve and return the remaining 40 to the downstream contributor. The 480-point upfront payout and fixed 600-point total remain unchanged; no recursive propagation occurs."
+      },
       "dependencies": [
         "pr-93-c109569ddd0c-fbe59de6a56a"
       ],
       "report": "reports/pr-126-936f99cde0ce-032dc6a3086f.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/48984468741",
-      "updatedAt": "2026-12-12T14:34:25.426Z",
+      "updatedAt": "2026-12-12T14:34:30.350Z",
       "commentId": 7653114911,
       "needsResume": true
     },
