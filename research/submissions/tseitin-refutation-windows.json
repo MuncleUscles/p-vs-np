@@ -1,0 +1,100 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Odd-charge Tseitin formulas on K_(3κ+2) and the hypercube have refutations: pr-82's resolution is complete, giving explicit size windows for pr-83 and pr-85",
+  "claim": "TseitinWindow.result works in pr-82's dag-like resolution with weakening (RP Ax P C, every line in the finite set P), with pr-57's clause semantics Holds and pr-71's Tseitin CNF TAx. Unsat A says every assignment falsifies some clause of A. The theorem proves three things. (1) Soundness and completeness of pr-82's calculus: for every finite variable type E, a clause set has a refutation iff it is unsatisfiable, and then some refutation has P.card + 1 ≤ 3·2^|E|. The construction is the Davis–Putnam splitting tree: weakening of a falsified axiom at the leaves and resolution on the split variable at inner nodes. Weakening is a resolution step with equal premises. (2) Complete graphs: for κ ≥ 2 and every charge χ on K_(3κ+2) with odd total charge, the Tseitin CNF TAx (knb (3κ)) χ is unsatisfiable (pr-95). So it has a refutation with P.card + 1 ≤ 3·2^((3κ+2)²), and every refutation has at least 2^(mexp κ) lines (pr-83). (3) Hypercubes: for f ≥ 2 and odd total charge on pr-85's hypercube with N1 (f+3) coordinates, the Tseitin CNF is unsatisfiable (pr-85). So it has a refutation with P.card + 1 ≤ 3·2^|E|, and every refutation has at least 2^(2^f/(32(f+4))) lines (pr-85). Hence the size lower bounds of pr-83 and pr-85 are statements about refutations that exist, with explicit upper windows.",
+  "novelty": "The Tseitin records pr-71, pr-83, pr-84 and pr-85 list the existence of refutations (completeness) as not formalized. pr-131 proved completeness only for pr-93's calculus, which uses different constants from pr-82's calculus that pr-83 and pr-85 bound. No credited record proves completeness for pr-82's RP, or that any Tseitin formula on the track has a refutation. This record supplies both. It combines completeness with pr-95's and pr-85's unsatisfiability theorems, so that pr-83's 2^Ω(κ²) and pr-85's 2^Ω(2^f/f) lower bounds become two-sided windows for refutations that exist. The mathematics is classical (Robinson 1965; Davis–Putnam 1960; Tseitin 1968) and no priority is claimed. The contribution is the kernel-checked integration of pr-82, pr-83, pr-85 and pr-95.",
+  "prior_art": [
+    {
+      "reference": "J. A. Robinson, A Machine-Oriented Logic Based on the Resolution Principle, Journal of the ACM 12(1), 1965, https://doi.org/10.1145/321250.321253",
+      "relationship": "Refutational completeness of resolution, formalized here for pr-82's calculus."
+    },
+    {
+      "reference": "M. Davis, H. Putnam, A Computing Procedure for Quantification Theory, Journal of the ACM 7(3), 1960, https://doi.org/10.1145/321033.321034",
+      "relationship": "The splitting procedure giving the completeness construction and the 3·2^|E| bound."
+    },
+    {
+      "reference": "Accepted track contributions pr-83-66fb75eea6a9-4aee331c9461 (K_(3κ+2) size bound) and pr-85-da8ed4324705-be63be8d54d0 (hypercube)",
+      "relationship": "Imported formal dependencies: TseitinSize.result and TseitinHypercube.result (its unsatisfiability and size parts) give the lower halves and hypercube unsatisfiability. Their limitations name the existence of refutations as not formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-95-f2b46fbd7737-03214df0ad18 (complete-hypercube-tseitin-parity)",
+      "relationship": "Imported formal dependency: TseitinEven.result part (1), complete-graph Tseitin satisfiable iff even charge, gives unsatisfiability for odd charge."
+    },
+    {
+      "reference": "Accepted track contribution pr-131-32a1d9e099de-3d52bb5536fe (resolution completeness for pr-93's calculus)",
+      "relationship": "Not imported. The same splitting argument for a different set of constants; this record covers pr-82's calculus, which the Tseitin size bounds use."
+    }
+  ],
+  "research_direction": "Resolution proof complexity infrastructure: refutations exist for the track's Tseitin families, with explicit two-sided size windows",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/83",
+        "title": "A 2^Ω(κ²) resolution size lower bound for Tseitin formulas on K_(3κ+2)",
+        "authors": [
+          "acastellana (pr-83)"
+        ],
+        "relationship": "Supplies the complete-graph lower bound imported here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #83), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/85",
+        "title": "Tseitin formulas on the hypercube: edge isoperimetry, resolution width ≥ n/4, and a 2^Ω(n/log n) dag-like resolution size lower bound",
+        "authors": [
+          "acastellana (pr-85)"
+        ],
+        "relationship": "Supplies hypercube unsatisfiability and the hypercube lower bound imported here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #85), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/95",
+        "title": "Complete-graph and hypercube Tseitin formulas are satisfiable exactly when the total charge is even",
+        "authors": [
+          "MuncleUscles (pr-95)"
+        ],
+        "relationship": "Supplies complete-graph unsatisfiability for odd charge.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #95), December 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1145/321250.321253",
+        "title": "A Machine-Oriented Logic Based on the Resolution Principle",
+        "authors": [
+          "J. A. Robinson"
+        ],
+        "relationship": "Source of resolution completeness.",
+        "priority_evidence": "Published in Journal of the ACM 12(1), 1965, pages 23–41."
+      }
+    ],
+    "discovery_basis": "On 2026-12-12 the limitations of the Tseitin records on the research branch of MuncleUscles/p-vs-np were read; pr-71, pr-83, pr-84 and pr-85 name the existence of refutations as not formalized, and only pr-93's calculus has a completeness proof (pr-131). The proof was written against the exact sources and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tseitin-refutation-windows.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/tseitin-refutation-windows.json --lean (dependencies pr-83, pr-85 and pr-95, with pr-82, pr-71, pr-84 and pr-57, fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-83-66fb75eea6a9-4aee331c9461",
+      "use": "Part (2) applies TseitinSize.result κ hκ χ P hP for the 2^(mexp κ) lower bound on every refutation; mexp is its definition.",
+      "importance": "Essential for the lower half of the complete-graph window."
+    },
+    {
+      "id": "pr-85-da8ed4324705-be63be8d54d0",
+      "use": "Part (3) applies TseitinHypercube.result: its second part for unsatisfiability under odd charge, and its third part for the 2^(2^f/(32(f+4))) lower bound; Vx, Ex and hnb are its definitions.",
+      "importance": "Essential for both halves of the hypercube window."
+    },
+    {
+      "id": "pr-95-f2b46fbd7737-03214df0ad18",
+      "use": "Part (2) applies TseitinEven.result part (1) with m = 3κ to conclude that odd total charge makes the complete-graph Tseitin CNF unsatisfiable, which feeds completeness.",
+      "importance": "Essential for the existence of complete-graph refutations."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The calculus is pr-82's, the encodings and bounds are pr-71's, pr-83's, pr-85's and pr-95's; completeness of resolution is classical. No third-party code was copied."
+  },
+  "limitations": "A formalization and integration of classical results; no P-versus-NP consequence is claimed. The upper bound is the full splitting tree, 2^O(|E|), far above the lower bounds; sharper Tseitin refutations (via cut width, pr-87) are not connected here. Completeness is proved for pr-82's calculus only, not for pr-71's width-bounded Res, and the torus family (pr-84) is not instantiated. Size is the number of distinct lines P.card."
+}
