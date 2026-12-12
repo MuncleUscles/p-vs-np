@@ -22,13 +22,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-130-4f782c88d5f5-2480299f9bbf",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-103-5ae3b3c97a12-3f724b34f141",
+            "points": "20",
+            "reason": "Concrete mathematical reuse is demonstrated: the downstream Lindsey proof applies H_mul_H to evaluate the squared row-sum total and H_eq to identify matrix entries with inner-product signs. Its correlation induction also uses the earlier protocol constructors and run/depth equations. These are useful, replaceable classical infrastructure, warranting modest impact credit rather than discovery credit. The reused exact protocol supports the upper-bound comparison but does not merit a separate award."
+          }
+        ],
+        "reason": "Award one band, paying 20 points from the existing 60-point reserve. The downstream distributional bound genuinely extends the earlier exact-computation development; the evidence does not indicate artificial splitting or circular attribution. Credit is limited to the infrastructure actually reused, not the earlier contribution's unused fooling-set and rank bounds. Classical replaceability does not support a higher band. The remaining 40 points return to the downstream contributor; the 240-point upfront payout remains unchanged, with no new issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-103-5ae3b3c97a12-3f724b34f141"
       ],
       "report": "reports/pr-130-4f782c88d5f5-2480299f9bbf.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49013024328",
-      "updatedAt": "2026-12-12T19:16:06.369Z",
+      "updatedAt": "2026-12-12T19:16:12.070Z",
       "commentId": 7657854543,
       "needsResume": true
     },
