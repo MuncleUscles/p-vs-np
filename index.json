@@ -15,15 +15,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Inner product is hard on average: Lindsey's lemma, (4ⁿ − 2·errors)² ≤ 2^depth·8ⁿ for every protocol, so error ≤ 1/4 needs n − 2 bits",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "240",
+      "awardBudget": "300",
+      "initialPaid": "240",
+      "impactReserve": "60",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-103-5ae3b3c97a12-3f724b34f141"
       ],
       "report": "reports/pr-130-4f782c88d5f5-2480299f9bbf.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49013024328",
-      "updatedAt": "2026-12-12T19:13:48.371Z",
+      "updatedAt": "2026-12-12T19:13:53.983Z",
       "commentId": 7657854543,
       "needsResume": true
     },
