@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Nondeterministic vs deterministic communication: covers from protocols, Aho–Ullman–Yannakakis D ≤ (log C¹+1)(log C⁰+2), and one-sided covers do not suffice",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-128-7d06f78eef47-8e557d8edd48.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49005453817",
-      "updatedAt": "2026-12-12T18:01:20.622Z",
+      "updatedAt": "2026-12-12T18:01:25.674Z",
       "commentId": 7656731119,
       "needsResume": true
     },
