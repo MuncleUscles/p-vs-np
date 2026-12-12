@@ -1,0 +1,83 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "AND-of-ORs is evasive: D = C₀·C₁ = C₁·bs₀ = k² while C = bs = k, so pr-99's and pr-129's bounds are tight and D is quadratic in C",
+  "claim": "AndOr.result works with pr-70's decision trees and pr-99's certificates over Nat-indexed variables. For a list Bs of blocks (lists of variables), fB Bs x is the AND over the blocks of the OR of each block's variables. Good Bs says the blocks are pairwise disjoint, duplicate-free and nonempty. The theorem proves two things. (1) Evasiveness: if Good Bs, every decision tree computing fB Bs has depth at least the total number of variables, Bs.flatten.length. The proof is an adversary argument on subcubes: answer 0, except answer 1 to the last free variable of a block not yet satisfied. The potential, the number of free variables in unsatisfied blocks, drops by at most one per query, and a leaf is only correct when it is zero. (2) For the k × k instance (k blocks of k consecutive variables): (a) every 0-input has a certificate of size k (a false block) and every 1-input one of size k (one true variable per block); (b) hence its block sensitivity is at most k, by pr-129's bs ≤ C; (c) by pr-99's D ≤ C₀·C₁, some tree of depth k·k computes it; (d) by (1), every tree computing it has depth at least k·k. So D = k² exactly, while C₀ = C₁ = k and bs ≤ k. pr-99's bound D ≤ C₀·C₁ and pr-129's bound D ≤ C₁·bs₀ are both attained, and D is quadratic in certificate complexity and in block sensitivity.",
+  "novelty": "pr-99 lists the quadratic separation D = C² for AND-of-ORs as not formalized; its only tightness example is OR_n, where C₀·C₁ = n·1 and D = C. pr-129 proves D ≤ C₁·bs₀ ≤ bs³ but gives no lower-bound example. This record supplies both: a general evasiveness theorem for read-once AND-of-ORs with an explicit adversary, and the k × k instance showing D = C₀·C₁ = C₁·bs₀ = k² with C = k. This is the standard example that the quadratic relations between D, C and bs cannot be improved to linear. The mathematics is classical (see the Buhrman–de Wolf survey); no priority is claimed. The contribution is the kernel-checked, core-Lean formalization, reusing pr-99's certificate theorem for the upper bound and pr-129's bs ≤ C for the block-sensitivity bound.",
+  "prior_art": [
+    {
+      "reference": "H. Buhrman, R. de Wolf, Complexity measures and decision tree complexity: a survey, Theoretical Computer Science 288(1), 2002, https://doi.org/10.1016/s0304-3975(01)00144-x",
+      "relationship": "Standard presentation of AND-of-ORs as the example with D = C² and of the adversary argument for read-once AND/OR functions; formalized here."
+    },
+    {
+      "reference": "Accepted track contribution pr-99-f8538ea6d43d-1905bbde485f (certificate-decision-tree, PR #99)",
+      "relationship": "Imported formal dependency: CertDT.result part (1), D ≤ C₀·C₁, gives the matching upper bound; Agree and CertGlobal are its definitions. Its limitations name this separation as not formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-129-c2166c4b1474-07cc99703dd0 (block-sensitivity-chain, PR #129)",
+      "relationship": "Imported formal dependency: BlockSens.result part (2), bs ≤ C, bounds the block sensitivity; BS is its definition. This record shows its D ≤ C₁·bs₀ is attained."
+    },
+    {
+      "reference": "Accepted track contribution pr-70-2c32e5cd026a-e3bacd5c12a6 (decision-tree-complexity, PR #70)",
+      "relationship": "Transitive dependency: DTree, evalT and depthT. Its OR and parity lower bounds are the one-block and linear special cases."
+    }
+  ],
+  "research_direction": "Query-complexity separations on the track's decision trees: tightness of the D, C and bs relations",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/s0304-3975(01)00144-x",
+        "title": "Complexity measures and decision tree complexity: a survey",
+        "authors": [
+          "Harry Buhrman",
+          "Ronald de Wolf"
+        ],
+        "relationship": "Source of the AND-of-ORs separation and the adversary argument formalized here.",
+        "priority_evidence": "Published in Theoretical Computer Science 288(1), 2002, pages 21–43."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/99",
+        "title": "Decision-tree depth is at most C₀·C₁: the query-complexity analogue of P = NP ∩ coNP, tight for OR",
+        "authors": [
+          "MuncleUscles (pr-99)"
+        ],
+        "relationship": "Supplies the certificate framework and the imported upper bound.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #99), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/129",
+        "title": "Block sensitivity on the track's decision trees: s ≤ bs ≤ C ≤ D, C ≤ s·bs, D ≤ C₁·bs₀, hence D ≤ s·bs² ≤ bs³",
+        "authors": [
+          "filipmm (pr-129)"
+        ],
+        "relationship": "Supplies the block-sensitivity definition and the imported bs ≤ C.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #129), 2026-12-12."
+      }
+    ],
+    "discovery_basis": "On 2026-12-12 the limitations of all records on the research branch of MuncleUscles/p-vs-np were read; pr-99 names the AND-of-ORs separation as not formalized and no record proves an evasiveness or adversary lower bound beyond pr-70's OR and parity. No search for external proof-assistant formalizations was made. The proof was written against pr-70's, pr-99's and pr-129's exact sources and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/and-or-quadratic-separation.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/and-or-quadratic-separation.json --lean (dependencies pr-99 and pr-129, with pr-70, fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-99-f8538ea6d43d-1905bbde485f",
+      "use": "Part (2c) applies CertDT.result.1 to the size-k 0- and 1-certificates to obtain a tree of depth k·k; Agree and CertGlobal are used in the adversary and the certificate lemmas.",
+      "importance": "Essential for the upper half of D = k²; the lower half is proved here."
+    },
+    {
+      "id": "pr-129-c2166c4b1474-07cc99703dd0",
+      "use": "Part (2b) applies BlockSens.result.2.1 (bs ≤ C) to the same certificates to bound block sensitivity by k; BS appears in the statement.",
+      "importance": "Supplies the block-sensitivity side of the separation, showing pr-129's D ≤ C₁·bs₀ is attained."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The decision-tree and certificate framework is pr-70's and pr-99's, and the block-sensitivity definitions are pr-129's (the same wallet's earlier record). The separation is classical. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical separation; no P-versus-NP consequence is claimed. Only read-once AND-of-ORs is treated; the general evasiveness of other read-once formulas and the Rivest–Vuillemin theorem are not formalized. Block sensitivity is bounded above by k but its exact value and the sensitivity are not stated. The quadratic gap between D and bs is shown, but not a cubic one (D versus bs³ remains open in general). The adversary is an existence proof over subcubes, not an executable strategy."
+}
