@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-129-c2166c4b1474-07cc99703dd0",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-99-f8538ea6d43d-1905bbde485f",
+            "points": "40",
+            "reason": "pr-129 substantively reuses pr-99's certificate framework: CertDT.result.2.2.1 is applied directly in bs_le_depth (part 3), and queryList is the tree-building step in depth_le/depth_bs (part 5), with CertBound/Certifies/CertGlobal/Agree appearing in the formal statement. This is meaningful reuse beyond mere citation—two of the six parts of BlockSens.result rely on pr-99's infrastructure. However, the underlying mathematics (D ≤ C₁·bs₀, trees-to-certificates) is classical known infrastructure and the reuse is largely a straightforward composition of pr-99's lemmas into pr-129's larger chain. No novel theorem is contributed by pr-99 itself; it provides verified scaffolding that pr-129 builds on. Replaceable in principle by re-deriving the certificates-from-trees lemma, but the formal integration is concrete and non-trivial enough to merit band1 rather than band0."
+          }
+        ],
+        "reason": "Only pr-99 is listed as eligible (pr-70 is a transitive dependency through pr-99 and not separately listed). The downstream pr-129 makes genuine mathematical use of pr-99's queryList, CertDT.result (trees-to-certificates), and CertBound/Certifies notions in its proofs of parts (3) and (5). This is useful, verified infrastructure reuse, but the mathematics is classical (Nisan 1991, Beals et al. 2001) and pr-99's role is to supply known building blocks rather than novel results—fitting band1. No band2 or band3 is warranted: pr-99 does not enable a discovery, only a formalization. The three-band ceiling is respected (1 band used). No challenge was raised."
+      },
       "dependencies": [
         "pr-99-f8538ea6d43d-1905bbde485f"
       ],
       "report": "reports/pr-129-c2166c4b1474-07cc99703dd0.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49008106436",
-      "updatedAt": "2026-12-12T18:27:50.629Z",
+      "updatedAt": "2026-12-12T18:27:56.178Z",
       "commentId": 7657127899,
       "needsResume": true
     },
