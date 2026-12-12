@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Affine leg of Schaefer's classes: XOR systems with auxiliary variables express exactly the minority-closed functions, with at most m equations, tight",
+  "claim": "XorEnc.result treats XOR systems: an equation over variables V is a list of variables and a bit, satisfied when the parity of the listed variables equals the bit. A system T over Fin m ⊕ W encodes f : (Fin m → Bool) → Bool when f x = true iff some assignment u to the auxiliary variables W makes every equation hold under Sum.elim x u. mino x y z is the pointwise minority x ⊕ y ⊕ z, and MC f says f is closed under it. The theorem proves seven things. (1) For every m, every auxiliary type W and every system T, if T encodes f then f is minority-closed: witnesses combine by minority because parity is linear. (2) Conversely every minority-closed f is cut out exactly by an XOR system over its own m variables, with at most m equations when f has a true point and at most max(m,1) always. The system is built by recursion on the first coordinate: if one fiber is empty the coordinate is fixed by one equation; if both are nonempty the second fiber is the first shifted by a vector d, and each equation of the first fiber absorbs the coordinate exactly when its parity on d is odd. (3) Hence auxiliary variables never help: f has an XOR encoding with some auxiliary type iff it is minority-closed iff it has one with none (read over Fin m ⊕ Empty) of at most max(m,1) equations. (4) OR of n+2 variables and (5) threshold two (at least two true inputs) of n+3 variables are not minority-closed, so no XOR system of any size with any auxiliary variables encodes them. (6) Parity of m variables is the single equation over all of them. (7) The bound m in (2) is attained: every retained-variable XOR system whose only solution is one point has at least m equations, proved by Gaussian elimination of the first coordinate from a pivot equation.",
+  "novelty": "The track has the other two auxiliary-variable expressibility characterizations of Schaefer's tractable classes: pr-75 (width-2 CNF ↔ majority closure) and pr-80 (renamable Horn ↔ renamed meet closure). pr-80 lists the affine class only as prior art. No credited record or open PR treats XOR systems or minority closure, so this completes the triple. It also contrasts with pr-66: parity, which needs (n+1)·2^n literals in any retained-variable CNF and has no width-2 or renamable-Horn encoding with auxiliaries (pr-75, pr-80), is one XOR equation, while OR and threshold two (the function of pr-105/pr-107) are out of reach of XOR systems even with auxiliaries. Beyond the classical characterization, the converse gives the exact equation count: at most m equations for a satisfiable function, attained by every single point. The characterization is classical (Schaefer 1978; the minority polymorphism of affine relations) and no priority is claimed. The contribution is a self-contained kernel-checked proof on list-based XOR systems with arbitrary auxiliary types, using an elementary fiber recursion and elimination instead of a linear-algebra library.",
+  "prior_art": [
+    {
+      "reference": "T. J. Schaefer, The complexity of satisfiability problems, STOC 1978, https://doi.org/10.1145/800133.804350",
+      "relationship": "Introduces the affine class (systems of linear equations over GF(2)) among the tractable Boolean constraint classes; the characterization of affine relations is formalized here."
+    },
+    {
+      "reference": "D. Geiger, Closed systems of functions and predicates, Pacific Journal of Mathematics 27(1), 1968",
+      "relationship": "Galois connection between relations and polymorphisms behind statements of the form 'expressible with auxiliary variables iff closed under an operation'. Not formalized here; only the minority case is proved directly."
+    },
+    {
+      "reference": "N. Creignou, S. Khanna, M. Sudan, Complexity Classifications of Boolean Constraint Satisfaction Problems, SIAM Monographs on Discrete Mathematics and Applications, 2001",
+      "relationship": "Standard reference for the closure-property characterizations of the Boolean classes, including that affine relations are exactly those closed under x ⊕ y ⊕ z."
+    },
+    {
+      "reference": "Accepted track contribution pr-75-442ee2c0f0b9-dba6112175d0 (parity-width-two-median-barrier, PR #75), by @acastellana",
+      "relationship": "Not imported. Width-2 CNF with auxiliary variables ↔ majority closure. The present record is the affine counterpart, in its own XOR-system semantics."
+    },
+    {
+      "reference": "Accepted track contribution pr-80-f6af60c06d34-23bd8302b776 (parity-renamable-horn-barrier, PR #80), by @acastellana",
+      "relationship": "Not imported. Renamable-Horn CNF with auxiliary variables ↔ renamed meet closure; cites the affine class as prior art without proving it. This record supplies that class."
+    },
+    {
+      "reference": "Accepted track contribution pr-66-053e37c928ba-6648a3ee2966 (parity-tseitin-literal-separation, PR #66)",
+      "relationship": "Not imported. Parity needs (n+1)·2^n literals in any retained-variable CNF; here parity is one XOR equation. Only contrasted, not combined formally."
+    },
+    {
+      "reference": "Accepted track contributions pr-105-c1bc62661f56-b94d97dd390b and pr-107-0cc21864be8d-4633cd118c2c (monotone formula size and depth of Th₂)",
+      "relationship": "Not imported. Part (5) shows the same threshold-two function has no XOR encoding with any auxiliary variables; the definitions are restated independently."
+    }
+  ],
+  "research_direction": "Expressibility of Boolean functions by constraint languages with auxiliary variables: the affine/XOR leg of Schaefer's classes, with exact equation counts",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/800133.804350",
+        "title": "The complexity of satisfiability problems",
+        "authors": [
+          "Thomas J. Schaefer"
+        ],
+        "relationship": "Introduces the affine class whose closure characterization is formalized here.",
+        "priority_evidence": "Published in the proceedings of STOC 1978, pages 216–226."
+      },
+      {
+        "reference": "https://doi.org/10.2140/pjm.1968.27.95",
+        "title": "Closed systems of functions and predicates",
+        "authors": [
+          "David Geiger"
+        ],
+        "relationship": "Polymorphism–relation Galois connection underlying closure characterizations with auxiliary variables.",
+        "priority_evidence": "Published in Pacific Journal of Mathematics 27(1), 1968, pages 95–100."
+      },
+      {
+        "reference": "https://doi.org/10.1137/1.9780898718546",
+        "title": "Complexity Classifications of Boolean Constraint Satisfaction Problems",
+        "authors": [
+          "Nadia Creignou",
+          "Sanjeev Khanna",
+          "Madhu Sudan"
+        ],
+        "relationship": "Standard presentation of the Boolean closure properties, including minority closure of affine relations.",
+        "priority_evidence": "SIAM Monographs on Discrete Mathematics and Applications, 2001."
+      }
+    ],
+    "discovery_basis": "On 2026-12-12 the research branch of MuncleUscles/p-vs-np (head 3632c70), its evidence index and the open pull requests were read. pr-75 and pr-80 characterize width-2 and renamable-Horn encodings with auxiliary variables; no credited record or open PR treats XOR systems or minority closure, and pr-80 names the affine class only as prior art. A web search for Lean, Isabelle or Coq formalizations of Schaefer's dichotomy or of the affine/minority characterization found none; the Archive of Formal Proofs and Mathlib were not searched exhaustively. The proof was written for this record and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xor-affine-minority-closure.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/xor-affine-minority-closure.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The characterization is classical (Schaefer 1978 and the polymorphism literature); the fiber-recursion and elimination proofs were written for this record. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical characterization; no P-versus-NP consequence is claimed. The objects are XOR systems (linear equations over GF(2)), not CNFs: translating an XOR equation into clauses costs 2^(k-1) clauses for k variables or auxiliary variables, and that translation is not formalized. The size bound counts equations, not their lengths, and is tight only for single points; tightness for general affine sets (the codimension) is not proved. Part (7) is for retained-variable systems only; it is not shown that auxiliary variables cannot reduce the equation count. Only the minority leg is proved: the full Galois connection, the 0-valid and 1-valid classes, Schaefer's dichotomy itself and any combination with pr-75 and pr-80 are not formalized. The two barriers are examples, not a classification of non-affine functions. The retained-variable system is classical (noncomputable)."
+}
