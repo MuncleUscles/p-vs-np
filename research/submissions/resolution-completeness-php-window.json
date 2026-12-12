@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Dag-like resolution is sound and complete with at most 3·2^|E| lines, so PHP^{n+1}_n has a refutation and its minimum size lies in [2^⌊n/20⌋, 3·2^((n+1)n)]",
+  "claim": "ResComplete.result works in pr-93's dag-like resolution with weakening (RP A K C: C is derivable from the clause set A with every line in the finite set K) over an arbitrary finite variable type E, with clauses as literal lists. Unsat A says every assignment falsifies some clause of A. The theorem proves three things. (1) Soundness and completeness: A has a refutation RP A K [] for some K iff Unsat A; and if Unsat A, some refutation has K.card + 1 ≤ 3·2^|E|. Soundness is an induction on derivations (a resolvent of satisfied clauses is satisfied). Completeness builds the splitting (Davis–Putnam) tree: once a partial assignment ρ sets every variable outside a list ws, the clause falsified by ρ is derivable with at most 3·2^|ws| − 1 lines. At a leaf it is a weakening of an axiom falsified by ρ, and otherwise it is the resolvent of the two clauses for ρ extended by w = false and w = true. Weakening is a resolution step with equal premises, which pr-93's rule allows. (2) pr-93's PHP^{n+1}_n is unsatisfiable (a pigeon with no true variable falsifies its pigeon clause, and otherwise two pigeons share a hole by counting), so it has a refutation with K.card + 1 ≤ 3·2^((n+1)n). (3) Every refutation has at least 2^⌊n/20⌋ lines (Haken, applied from pr-126). Hence the minimum dag-like refutation size of PHP^{n+1}_n lies between 2^⌊n/20⌋ and 3·2^((n+1)n), and pr-126's lower bound is about refutations that exist.",
+  "novelty": "Several credited records list the existence of refutations (completeness of resolution) as not formalized: pr-71/pr-83/pr-84/pr-85 for Tseitin formulas, the resolution-soundness record, and pr-126 itself, whose Haken bound applies to any refutation that exists. No credited record proves completeness for any of the track's resolution calculi. This record proves soundness and completeness for pr-93's dag-like calculus with an explicit size bound 3·2^|E|, shows PHP^{n+1}_n is refutable, and pairs that with pr-126 to bracket the minimum refutation size of PHP. Completeness of resolution is classical (Robinson 1965; Davis–Putnam splitting) and no priority is claimed; the contribution is the kernel-checked track-native version, usable by later records that need refutations to exist.",
+  "prior_art": [
+    {
+      "reference": "J. A. Robinson, A Machine-Oriented Logic Based on the Resolution Principle, Journal of the ACM 12(1), 1965, https://doi.org/10.1145/321250.321253",
+      "relationship": "Resolution and its refutational completeness; the propositional case is formalized here for pr-93's dag-like calculus with weakening."
+    },
+    {
+      "reference": "M. Davis, H. Putnam, A Computing Procedure for Quantification Theory, Journal of the ACM 7(3), 1960, https://doi.org/10.1145/321033.321034",
+      "relationship": "The splitting procedure whose tree gives the completeness construction and the 3·2^|E| size bound."
+    },
+    {
+      "reference": "Accepted track contribution pr-126-936f99cde0ce-032dc6a3086f (php-resolution-size-haken, PR #126)",
+      "relationship": "Imported formal dependency: HakenSize.result gives the 2^⌊n/20⌋ lower bound in part (3); its record notes that the existence of a refutation is not formalized, which part (2) supplies."
+    },
+    {
+      "reference": "Accepted track contribution pr-93-c109569ddd0c-fbe59de6a56a (php-general-resolution-width, PR #93)",
+      "relationship": "Transitive dependency through pr-126: the calculus RP, clauses L, PHP variables X, axioms Ax, pigCl and holeCl are pr-93's."
+    },
+    {
+      "reference": "Accepted track contributions on Tseitin resolution (PRs #71, #83, #84, #85) and the resolution-soundness record",
+      "relationship": "Not imported. Their limitations list completeness or the existence of refutations as not formalized. Their calculi are separate constants with the same rules; transferring completeness to them is not done here."
+    }
+  ],
+  "research_direction": "Resolution proof complexity infrastructure: completeness with size bounds, making the track's lower bounds statements about refutations that exist",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/321250.321253",
+        "title": "A Machine-Oriented Logic Based on the Resolution Principle",
+        "authors": [
+          "J. A. Robinson"
+        ],
+        "relationship": "Introduces resolution and proves its refutational completeness.",
+        "priority_evidence": "Published in Journal of the ACM 12(1), 1965, pages 23–41."
+      },
+      {
+        "reference": "https://doi.org/10.1145/321033.321034",
+        "title": "A Computing Procedure for Quantification Theory",
+        "authors": [
+          "Martin Davis",
+          "Hilary Putnam"
+        ],
+        "relationship": "Source of the splitting procedure used for the completeness construction.",
+        "priority_evidence": "Published in Journal of the ACM 7(3), 1960, pages 201–215."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/126",
+        "title": "Haken's theorem: every dag-like resolution refutation of PHP^{n+1}_n has at least 2^⌊n/20⌋ lines",
+        "authors": [
+          "filipmm (pr-126)"
+        ],
+        "relationship": "Supplies the imported lower bound and, through pr-93, the calculus and PHP encoding.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #126), 2026-12-12."
+      }
+    ],
+    "discovery_basis": "On 2026-12-12 the limitations of all 63 records on the research branch of MuncleUscles/p-vs-np (head bc251c4) were read; six name completeness or the existence of refutations as not formalized, and none proves it. No search for external proof-assistant formalizations of propositional resolution completeness was made; such formalizations are likely to exist in other libraries and none is claimed absent. The proof was written against pr-93's and pr-126's exact sources and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/resolution-completeness-php-window.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/resolution-completeness-php-window.json --lean (dependency pr-126, with pr-93, fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-126-936f99cde0ce-032dc6a3086f",
+      "use": "Part (3) applies HakenSize.result n K hK (its first component, 2^(n/20) ≤ K.card) to every refutation of PHP^{n+1}_n. The calculus RP, clause type L, variables X, axioms Ax and pigCl/holeCl come from pr-93 through pr-126.",
+      "importance": "Essential for the lower half of the window in part (3); parts (1) and (2) supply the upper half and the existence of refutations that pr-126's bound is about."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The calculus is pr-93's and the lower bound is pr-126's (both on this ledger); completeness of resolution is classical. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed. Completeness is proved for pr-93's calculus only; the Tseitin records use separate constants for the same rules and are not connected here. The upper bound 3·2^|E| is the size of the full splitting tree and is crude: for PHP it gives 2^O(n²), while refutations of size 2^O(n)·poly(n) are known (so Haken's bound is tight in the exponent's order), and that sharper construction is not formalized. Size is the number of distinct lines K.card, as in pr-93 and pr-126. Only finite variable types are covered."
+}
