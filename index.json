@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Block sensitivity on the track's decision trees: s ≤ bs ≤ C ≤ D, C ≤ s·bs, D ≤ C₁·bs₀, hence D ≤ s·bs² ≤ bs³",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-99-f8538ea6d43d-1905bbde485f"
+      ],
       "report": "reports/pr-129-c2166c4b1474-07cc99703dd0.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49008106436",
-      "updatedAt": "2026-12-12T18:17:14.850Z",
+      "updatedAt": "2026-12-12T18:17:19.360Z",
       "commentId": 7657127899,
       "needsResume": true
     },
