@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Nondeterministic vs deterministic communication: covers from protocols, Aho–Ullman–Yannakakis D ≤ (log C¹+1)(log C⁰+2), and one-sided covers do not suffice",
+  "claim": "AUY.result works in pr-103's deterministic protocol model (Prot X Y with run and depth) for arbitrary f : X → Y → Bool. A rectangle is a pair of indicators (A, B); a b-cover of f is a list of rectangles, each b-monochromatic for f, covering every input with value b, so log₂ of its length is a nondeterministic cost. The theorem proves three things. (1) Protocols give covers: if a protocol of depth d computes f, then for each b there is a b-cover with at most 2^d rectangles (its b-leaves, by a relative rectangle induction). (2) Aho–Ullman–Yannakakis: if f has a 0-cover with at most 2^k0 rectangles and a 1-cover with at most 2^k1 rectangles, some protocol computing f has depth at most (k1 + 1)(k0 + 2). The protocol keeps a list of live 1-rectangles, initially the 1-cover. In each round Alice announces, with one flag bit and k0 index bits, a 0-rectangle containing her row whose rows meet at most half of the live 1-rectangles, or else Bob does the same for columns; the live list is filtered to the rectangles meeting the announcement. A 0-rectangle and a 1-rectangle cannot meet in both rows and columns, so whenever f(x, y) = 0 one of them can speak; if neither can, the output is 1. The live list halves each round and always contains a rectangle through (x, y) when f(x, y) = 1, so k1 + 1 rounds suffice. (3) Both covers are needed: for n ≥ 1, inequality of n-bit strings (the negation of pr-103's EQ) has a 1-cover with exactly 2n rectangles (x_i = b, y_i ≠ b), yet every protocol computing it has depth at least n + 1, by pr-103's EQ lower bound applied to the protocol with flipped leaves. So log C¹ ≈ log 2n while D = n + 1. Together, (1) and (2) say deterministic communication is polynomially bounded by the two nondeterministic costs, the communication analogue of P = NP ∩ coNP, as pr-99 is for query complexity.",
+  "novelty": "pr-103 introduced deterministic protocols with fooling-set, log-rank and trivial upper bounds, and lists nondeterministic complexity among what it does not address. No credited record or open PR defines rectangle covers or relates them to protocol depth. This record adds that layer on pr-103's exact model and proves the Aho–Ullman–Yannakakis theorem, the communication counterpart of pr-99's D ≤ C₀·C₁ for decision trees. The constructive part is a complete protocol (index encoding in k bits, halving rounds, a disjointness lemma for 0- and 1-rectangles) with an explicit depth bound. pr-103's EQ lower bound is reused to show that a small 1-cover alone does not bound depth. The mathematics is classical (Aho, Ullman and Yannakakis 1983; Kushilevitz and Nisan 1997) and no priority is claimed; the contribution is the kernel-checked track-native formalization.",
+  "prior_art": [
+    {
+      "reference": "A. V. Aho, J. D. Ullman, M. Yannakakis, On notions of information transfer in VLSI circuits, STOC 1983, https://doi.org/10.1145/800061.808742",
+      "relationship": "Source of the theorem that deterministic communication is at most a product of the 0- and 1-cover costs; formalized here as part (2)."
+    },
+    {
+      "reference": "E. Kushilevitz, N. Nisan, Communication Complexity, Cambridge University Press 1997, https://doi.org/10.1017/cbo9780511574948",
+      "relationship": "Standard presentation of rectangle covers, nondeterministic complexity, and the halving protocol followed here."
+    },
+    {
+      "reference": "Accepted track contribution pr-103-5ae3b3c97a12-3f724b34f141 (communication-rank-fooling, PR #103)",
+      "relationship": "Imported formal dependency: its Prot, run, depth, run/depth lemmas, pow_max_add, EQ and CommCC.result (its EQ lower bound, part (4) of pr-103) are used."
+    },
+    {
+      "reference": "Accepted track contribution pr-99-f8538ea6d43d-1905bbde485f (certificate-decision-tree, PR #99)",
+      "relationship": "Not imported. The query-complexity analogue D ≤ C₀·C₁; this record proves the communication analogue."
+    },
+    {
+      "reference": "A. C. Yao, Some complexity questions related to distributive computing, STOC 1979",
+      "relationship": "The two-party deterministic communication model of pr-103 used here."
+    }
+  ],
+  "research_direction": "Nondeterministic communication complexity on the track's protocol model: rectangle covers versus deterministic protocols",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/800061.808742",
+        "title": "On notions of information transfer in VLSI circuits",
+        "authors": [
+          "Alfred V. Aho",
+          "Jeffrey D. Ullman",
+          "Mihalis Yannakakis"
+        ],
+        "relationship": "Original source of the cover-product upper bound on deterministic communication formalized as part (2).",
+        "priority_evidence": "Published in the proceedings of STOC 1983, pages 133–139."
+      },
+      {
+        "reference": "https://doi.org/10.1017/cbo9780511574948",
+        "title": "Communication Complexity",
+        "authors": [
+          "Eyal Kushilevitz",
+          "Noam Nisan"
+        ],
+        "relationship": "Textbook presentation of covers, nondeterministic complexity and the halving protocol followed here.",
+        "priority_evidence": "Published by Cambridge University Press, 1997."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/103",
+        "title": "Deterministic communication complexity: fooling-set and log-rank lower bounds, exact D(EQ)=D(DISJ)=n+1, D(IP)≥n",
+        "authors": [
+          "MuncleUscles (pr-103)"
+        ],
+        "relationship": "Supplies the protocol model and the EQ lower bound imported here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #103), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-12 the research branch of MuncleUscles/p-vs-np (head 3632c70), its evidence index and the open pull requests were read. pr-103's limitations list nondeterministic complexity as not addressed, and no credited record or open PR defines rectangle covers or nondeterministic communication. pr-99 proves the query-complexity analogue only. No search for external proof-assistant formalizations of the Aho–Ullman–Yannakakis theorem was made beyond the track. The proof was written against pr-103's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/auy-nondeterministic-communication.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/auy-nondeterministic-communication.json --lean (dependency pr-103 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-103-5ae3b3c97a12-3f724b34f141",
+      "use": "The statement and all constructions use pr-103's Prot, run and depth with its run_alice/run_bob/run_out and depth lemmas, and pow_max_add bounds cover sizes in part (1). In part (3), CommCC.result.2.2.2.1 n hn (the EQ lower bound n + 1 ≤ depth) is applied to the leaf-flipped protocol to bound every protocol for inequality.",
+      "importance": "Essential: the protocol model and the EQ lower bound are pr-103's. Without them the cover bounds would not be stated on the track's model, and part (3) would need a separate fooling-set proof."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The protocol model and EQ lower bound are pr-103's; the theorem is Aho–Ullman–Yannakakis's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed. Covers are lists, so their length is an upper bound on the cover number rather than its minimum, and costs are stated with explicit k0, k1 rather than as minimized nondeterministic complexities. The bound (k1 + 1)(k0 + 2) has unoptimized constants and is asymmetric; the symmetric version is not stated separately. Tightness of the product bound (functions with D close to N⁰·N¹) is not formalized. Part (3) gives a one-sided separation only; a lower bound on 0-covers of inequality is not proved. Randomized complexity, the log-rank conjecture, and relations to pr-101's Karchmer–Wigderson games are not addressed. Covers and the protocol are classical (noncomputable)."
+}
