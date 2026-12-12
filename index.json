@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Haken's theorem: every dag-like resolution refutation of PHP^{n+1}_n has at least 2^⌊n/20⌋ lines",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-126-936f99cde0ce-032dc6a3086f.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/48984468741",
-      "updatedAt": "2026-12-12T14:30:34.346Z",
+      "updatedAt": "2026-12-12T14:30:39.589Z",
       "commentId": 7653114911,
       "needsResume": true
     },
