@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Inner product is hard on average: Lindsey's lemma, (4ⁿ − 2·errors)² ≤ 2^depth·8ⁿ for every protocol, so error ≤ 1/4 needs n − 2 bits",
+  "claim": "IPDisc.result works in pr-103's deterministic protocol model with its inner-product function IP on n-bit strings and its Sylvester–Hadamard matrix H. sgn b is 1 for false and −1 for true, and err π counts the input pairs (x, y) with π.run x y ≠ IP x y. The theorem proves four things. (1) Lindsey's lemma: for all sets A, B of n-bit strings, (Σ_{x∈A} Σ_{y∈B} sgn(IP x y))² ≤ |A|·|B|·2ⁿ. The proof applies Cauchy–Schwarz to the row sums of H over B and uses pr-103's identity H·H = 2ⁿ·I with the symmetry of H. (2) For every protocol π of depth d, (4ⁿ − 2·err π)² ≤ 2^d·8ⁿ, so the advantage over a coin, (4ⁿ − 2e)/4ⁿ, is at most 2^((d−n)/2). The proof bounds the correlation Σ_{A×B} sgn(IP)·sgn(π.run) on every rectangle A × B by induction on π: a leaf is Lindsey's lemma, and each Alice or Bob node splits the rectangle and costs a factor 2 by (a + b)² ≤ 2a² + 2b². (3) Consequently every protocol erring on at most a quarter of the inputs has depth at least n − 2. (4) pr-103's protocol of depth n + 1 computes IP with no error, so the bounds are tight up to an additive constant.",
+  "novelty": "pr-103 proves D(IP) ≥ n for protocols that are always correct, and lists randomized complexity and discrepancy as not addressed. No credited record bounds protocols that may err, or proves a discrepancy bound. This record adds the first average-case (distributional) communication lower bound on the track: under the uniform distribution, a protocol with advantage α over a coin needs depth at least n − 2·log₂(1/α). By the easy direction of Yao's principle this also bounds public-coin randomized protocols, although that step is not formalized. The ingredients are classical (Lindsey's lemma; Chor–Goldreich 1988; the discrepancy method), and no priority is claimed. The contribution is the kernel-checked bound on pr-103's exact model, reusing its Hadamard matrix and H·H = 2ⁿI.",
+  "prior_art": [
+    {
+      "reference": "B. Chor, O. Goldreich, Unbiased Bits from Sources of Weak Randomness and Probabilistic Communication Complexity, SIAM Journal on Computing 17(2), 1988, https://doi.org/10.1137/0217015",
+      "relationship": "Source of the inner-product lower bound for probabilistic communication via Lindsey's lemma; the deterministic distributional form is formalized here."
+    },
+    {
+      "reference": "E. Kushilevitz, N. Nisan, Communication Complexity, Cambridge University Press 1997, https://doi.org/10.1017/cbo9780511574948",
+      "relationship": "Standard presentation of discrepancy, Lindsey's lemma and distributional complexity."
+    },
+    {
+      "reference": "Accepted track contribution pr-103-5ae3b3c97a12-3f724b34f141 (communication-rank-fooling, PR #103)",
+      "relationship": "Imported formal dependency: Prot, run, depth, IP, H, H_mul_H, H_eq and CommCC.result's trivial protocol (part (4)) are used."
+    },
+    {
+      "reference": "Accepted track contribution pr-128 (auy-nondeterministic-communication, PR #128)",
+      "relationship": "Not imported. Nondeterministic covers on the same model; this record treats protocols that may err instead."
+    }
+  ],
+  "research_direction": "Average-case and randomized communication lower bounds on the track's protocol model, via discrepancy",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0217015",
+        "title": "Unbiased Bits from Sources of Weak Randomness and Probabilistic Communication Complexity",
+        "authors": [
+          "Benny Chor",
+          "Oded Goldreich"
+        ],
+        "relationship": "Source of the Lindsey-lemma based lower bound for inner product.",
+        "priority_evidence": "Published in SIAM Journal on Computing 17(2), 1988, pages 230–261."
+      },
+      {
+        "reference": "https://doi.org/10.1017/cbo9780511574948",
+        "title": "Communication Complexity",
+        "authors": [
+          "Eyal Kushilevitz",
+          "Noam Nisan"
+        ],
+        "relationship": "Textbook presentation of discrepancy and distributional complexity followed here.",
+        "priority_evidence": "Published by Cambridge University Press, 1997."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/103",
+        "title": "Deterministic communication complexity: fooling-set and log-rank lower bounds, exact D(EQ)=D(DISJ)=n+1, D(IP)≥n",
+        "authors": [
+          "MuncleUscles (pr-103)"
+        ],
+        "relationship": "Supplies the protocol model, IP, the Hadamard matrix identity and the exact protocol.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #103), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-12 the limitations of all records on the research branch of MuncleUscles/p-vs-np were read; pr-103 lists randomized complexity and discrepancy as not addressed and no record treats protocols that may err. No search for external proof-assistant formalizations was made. The proof was written against pr-103's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ip-discrepancy-distributional.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ip-discrepancy-distributional.json --lean (dependency pr-103 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-103-5ae3b3c97a12-3f724b34f141",
+      "use": "Lindsey's lemma uses pr-103's H, H_eq (to identify H with ±IP) and H_mul_H; the induction runs over pr-103's Prot with run/depth lemmas; part (4) applies CommCC.result.2.2.1 n (Fin n → Bool) IP for the exact depth-(n+1) protocol.",
+      "importance": "Essential: the Hadamard identity is the core of Lindsey's lemma, and the protocol model and IP are pr-103's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The model, IP and Hadamard identity are pr-103's; the argument is classical. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed. The bound is for deterministic protocols under the uniform input distribution; randomized protocols and Yao's minimax principle are not formalized, and other distributions are not treated. Only inner product is analyzed; discrepancy of other functions, rectangle-corruption bounds and the randomized complexity of disjointness are not addressed. The constants in (3) are not optimized."
+}
