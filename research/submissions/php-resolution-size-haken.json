@@ -1,0 +1,95 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Haken's theorem: every dag-like resolution refutation of PHP^{n+1}_n has at least 2^⌊n/20⌋ lines",
+  "claim": "HakenSize.result proves an exponential size lower bound for general (dag-like) resolution refutations of the pigeonhole principle PHP^{n+1}_n, for every n, in pr-93's own calculus and encoding. Variables are pairs (i,j) with pigeons i in Fin (n+1) and holes j in Fin n; Ax n is pr-93's axiom set (pigeon clauses and pairwise hole clauses); RP (Ax n) K C is pr-93's dag-like resolution with weakening, all of whose lines lie in the finite set K, so K.card is the number of distinct lines. The statement: for every n and K, RP (Ax n) K [] implies (1) 2^(n/20) ≤ K.card with natural-number division, and (2) if n ≥ 4 then 81^k ≤ 73^k · K.card for k = ⌊(n+2)/3⌋, i.e. K.card ≥ (81/73)^⌊(n+2)/3⌋. The proof is the Beame–Pitassi restriction argument on top of pr-93's wide-clause lemma. For a pigeon i and hole j of PHP^{n+2}_{n+1}, the restriction rho sets x_{i,j} true and every other variable of pigeon i or hole j false; the surviving variables are the image of the PHP^{n+1}_n variables under phi = (i.succAbove, j.succAbove). Theorem restrict shows by induction on the derivation that every line is satisfied by rho or its restriction g C is derivable from Ax n inside the restricted line set Kr (unsatisfied axioms restrict to axioms, a resolution step on a live variable stays a resolution step, and a step on an assigned variable becomes a weakening). So Kr refutes PHP^{n+1}_n (refute). The monotone image C⁺ of pr-93 (cplus) behaves well: phi embeds cplus (g C) into cplus C (cplus_g), and (i,j) ∈ cplus C forces C to be satisfied by rho (sat_of_cplus). Call a line big when 81·|C⁺| ≥ 8·V for a fixed V at least the number of variables. By double counting (avg) some variable lies in C⁺ for at least 8/81 of the big lines, so one restriction removes them: 81·|big K'| ≤ 73·|big K| (step). Iterating k times (iter) from PHP^{n+k+1}_{n+k} down to PHP^{n+1}_n and applying pr-93's Haken.result at the bottom, whose wide clause is big whenever 3k ≤ n+k+2, gives 81^k ≤ 73^k·K.card (main). The numeric fact 8·73^20 ≤ 81^20 converts this into 2^⌊n/20⌋ (num).",
+  "novelty": "pr-93 proved only the wide-clause lemma and its record states that the restriction argument turning it into a size bound is not formalized. This record supplies that missing half and so gives the track its first exponential dag-like resolution size lower bound for the pigeonhole principle: pr-92 has a tree-like bound for PHP, pr-83/pr-85 have dag-like size bounds for Tseitin formulas, pr-89 separates tree-like from dag-like on pebbling formulas. The new formal content is the restriction of a dag-like derivation with weakening to a sub-instance, without re-indexing the calculus (a membership-exact clause map that sends unsatisfied axioms to axioms), the compatibility of pr-93's monotone image with that restriction, the averaging step and the iteration with explicit constants. It is not a corollary obtained by instantiating pr-93: pr-93's theorem is applied once, at the bottom of a k-step induction whose step is proved here. The mathematics is classical (Haken 1985; Beame–Pitassi 1996) and no priority is claimed. It is also not the first proof-assistant formalization: J. Christl's external Lean workbench reports a sorry-free Haken theorem with constant 201/200 by the same elimination plan. That development was not read beyond its public summary page, is not imported, and uses its own definitions. The contribution here is the track-native theorem on pr-93's definitions, usable by later records through the dependency mechanism, with the stronger explicit rate (81/73)^(1/3) ≈ 1.035 per hole.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-93-c109569ddd0c-fbe59de6a56a (php-general-resolution-width, PR #93), by @acastellana, https://github.com/MuncleUscles/p-vs-np/pull/93",
+      "relationship": "Imported formal dependency. Its definitions L, RP, Ax, X, pigCl, holeCl, litP, cplus, its lemmas mem_pig and mem_cplus, and its theorem Haken.result (nonempty refutation; wide clause with 2(n+1)² ≤ 9|C⁺| for n ≥ 2) are used. Its record names the restriction argument as the missing step."
+    },
+    {
+      "reference": "A. Haken, The intractability of resolution, Theoretical Computer Science 39 (1985) 297–308",
+      "relationship": "The theorem formalized: resolution refutations of the pigeonhole principle have exponential size."
+    },
+    {
+      "reference": "P. Beame, T. Pitassi, Simplified and improved resolution lower bounds, FOCS 1996",
+      "relationship": "Source of the proof plan followed here: restrictions that place one pigeon in one hole remove a constant fraction of the wide clauses, and a wide clause must survive."
+    },
+    {
+      "reference": "J. Christl, Lean proof complexity workbench, https://joshua.plus/lean/p/p-vs-np/",
+      "relationship": "Independent external Lean development. Its summary page reports a sorry-free Haken theorem for PHP with constant 201/200 via fat-clause elimination and a matching restriction. Only that page was read; no source was available, copied or imported; its statement and definitions differ from pr-93's. Cited as prior formalization of the same classical theorem."
+    },
+    {
+      "reference": "Accepted track contribution PR #92 (php-cutting-planes-separation), by @acastellana, https://github.com/MuncleUscles/p-vs-np/pull/92",
+      "relationship": "Not imported. It gives a cutting-planes refutation of PHP^{n+1}_n and a 2^n tree-like resolution bound in its own restated definitions. The present dag-like bound is the resolution side of the classical resolution versus cutting-planes separation, but that combined statement is not formalized here."
+    },
+    {
+      "reference": "Accepted track contributions PR #82, PR #83 and PR #85 (size–width relation; Tseitin size bounds on complete graphs and hypercubes), by @acastellana",
+      "relationship": "Not imported. Dag-like size bounds for Tseitin formulas via width. The size–width method does not give Haken's bound for PHP, whose axioms already have width n; the present proof uses restrictions and the monotone image instead."
+    }
+  ],
+  "research_direction": "Dag-like resolution size lower bounds for the pigeonhole principle by restrictions (Haken's theorem), toward resolution vs cutting-planes separations",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0304-3975(85)90144-6",
+        "title": "The intractability of resolution",
+        "authors": [
+          "Armin Haken"
+        ],
+        "relationship": "Original exponential resolution lower bound for the pigeonhole principle; the theorem formalized here.",
+        "priority_evidence": "Published in Theoretical Computer Science 39 (1985), pages 297–308."
+      },
+      {
+        "reference": "https://doi.org/10.1109/sfcs.1996.548486",
+        "title": "Simplified and improved resolution lower bounds",
+        "authors": [
+          "Paul Beame",
+          "Toniann Pitassi"
+        ],
+        "relationship": "Source of the wide-clause plus restriction proof followed here.",
+        "priority_evidence": "Published in the proceedings of FOCS 1996, pages 274–282."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/93",
+        "title": "Every dag-like resolution refutation of PHP^{n+1}_n has a clause whose monotone image C⁺ has size at least 2(n+1)²/9",
+        "authors": [
+          "acastellana (pr-93)"
+        ],
+        "relationship": "Supplies the calculus, the PHP encoding, the monotone image and the wide-clause lemma that this record imports.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #93), 2026-12-03."
+      },
+      {
+        "reference": "https://joshua.plus/lean/p/p-vs-np/",
+        "title": "P vs NP — Lean proofs and research (Lean workbench)",
+        "authors": [
+          "J. Christl"
+        ],
+        "relationship": "Prior independent Lean formalization of Haken's theorem reported on its summary page; not used.",
+        "priority_evidence": "Public web page read on 2026-12-12; no dated source file was available."
+      }
+    ],
+    "discovery_basis": "On 2026-12-12 the research branch of MuncleUscles/p-vs-np (head f33db7e, 60 credited records in the evidence index) and the open pull requests were read. pr-93's limitations name the Beame–Pitassi restriction argument as not formalized, and no credited record or open PR states a dag-like size bound for PHP. A web search for proof-assistant formalizations of Haken's theorem found only the Christl workbench page cited above; other libraries were not searched exhaustively. The proof was then written against pr-93's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/php-resolution-size-haken.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/php-resolution-size-haken.json --lean (dependency pr-93 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-93-c109569ddd0c-fbe59de6a56a",
+      "use": "Haken.result n K' hK' is applied in theorem main to the refutation K' of PHP^{n+1}_n obtained after k restrictions: its second component gives the wide line C that is shown to be big, and its first component gives 0 < K.card for n < 4 in theorem result. The statement and every lemma are phrased in pr-93's L, RP, Ax, X and cplus, and its lemmas mem_pig and mem_cplus are used.",
+      "importance": "Essential: the wide-clause lemma is the base of the induction and the definitions are pr-93's. Without it the restriction argument proves only that the number of big lines shrinks, not that any line exists."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The definitions and the wide-clause lemma are pr-93's (@acastellana); the informal argument is Beame–Pitassi's simplification of Haken's theorem. No third-party source was copied."
+  },
+  "limitations": "A formalization of a classical theorem; no new mathematics and no P-versus-NP consequence is claimed. Size is K.card, the number of distinct lines, as in pr-93, not the number of inference steps. The exponent ⌊n/20⌋ is 0 for n < 20, where part (1) only restates that a refutation is nonempty; part (2) is the sharper form for n ≥ 4. The constants are not optimized, and the bound is 2^Ω(n) while the formula has Θ(n³) clauses, so it is exponential in the cube root of the formula size. Only PHP with n+1 pigeons is covered; the weak pigeonhole principle with more pigeons, functional or onto variants, and other proof systems are not. The existence of a refutation (completeness of resolution, or an explicit PHP refutation in RP) is not formalized here, so the statement is a lower bound on any refutation that exists. The separation from cutting planes suggested by PR #92 is not stated as a theorem. The clause map g and the big-line sets are classical (noncomputable)."
+}
