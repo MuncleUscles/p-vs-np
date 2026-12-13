@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Ryser's inclusion-exclusion formula for the permanent, with the perfect-matching count for 0-1 matrices",
+  "research_direction": "Algebraic complexity and counting: the permanent, VP versus VNP, and inclusion-exclusion algorithms",
+  "claim": "Ryser.result proves two things for matrices over a finite index type. (1) Ryser's formula: for an n by n matrix A over any commutative ring, permanent A = sum over all row subsets S of (-1)^(|S complement|) times the product over columns j of the column sum over rows in S, A i j. The sum is indexed by the 2^|n| row subsets, against the |n|! permutation terms of the definition; this is the classical O(n 2^n) permanent algorithm. The proof expands each product of column sums over row-choice functions f, swaps the sums, and uses the inclusion-exclusion cancellation: for a fixed f, the alternating sum over excluded row sets disjoint from the range of f is 1 if f is surjective and 0 otherwise, so exactly the bijective choices survive. (2) For a 0-1 integer matrix, permanent A equals the number of permutations sigma with A (sigma j) j = 1 for every column j, i.e. the number of perfect matchings of the bipartite graph it encodes; with (1) this counts perfect matchings by inclusion-exclusion over row subsets.",
+  "novelty": "First permanent result on this track: no credited or open track work treats the permanent, Ryser's formula or perfect-matching counting (checked live against the credited ledger checked 2026-12-13, the changelog, and all open and merged p-vs-np PRs; keyword scans for permanent, ryser, determinant and hafnian found no such ground). The contribution is the formalization of the inclusion-exclusion kernel: the alternating subset cancellation, the product-of-column-sums expansion over row-choice functions, and the survival of exactly the bijective choices, as one reusable statement that later permanent-algorithm, counting-matching and VP/VNP work can build on. No priority for Ryser's formula itself is claimed.",
+  "limitations": "Classical formula (Ryser 1963), formalized here; the permanent is Mathlib's Matrix.permanent definition. No runtime bound is formalized beyond the subset indexing of the sum, and no VP-versus-VNP or P-versus-NP consequence is claimed: the permanent's VNP-completeness (Valiant) is cited as context, not proved. The matching count is for 0-1 matrices over the integers.",
+  "prior_art": [
+    {
+      "reference": "H. J. Ryser, Combinatorial Mathematics, Carus Mathematical Monographs 14, Mathematical Association of America (1963)",
+      "relationship": "States the inclusion-exclusion formula for the permanent; classical prior art, formalized here, not claimed as discovery."
+    },
+    {
+      "reference": "L. G. Valiant, The complexity of computing the permanent, Theoretical Computer Science 8 (1979), 189-201",
+      "relationship": "Shows the permanent is complete for VNP even for 0-1 matrices; context for why the formula matters, not proved here."
+    },
+    {
+      "reference": "A. Bjorklund, T. Husfeldt and M. Kaski, Computing the Tutte polynomial in vertex-exponential time, and related inclusion-exclusion counting work (2008)",
+      "relationship": "Modern inclusion-exclusion counting algorithms built on Ryser-style subset sums; downstream use, not formalized here."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "H. J. Ryser, Combinatorial Mathematics, Carus Mathematical Monographs 14, Mathematical Association of America (1963)",
+        "title": "Combinatorial Mathematics",
+        "authors": [
+          "Herbert John Ryser"
+        ],
+        "relationship": "Origin of the inclusion-exclusion permanent formula.",
+        "priority_evidence": "1963 monograph publication."
+      },
+      {
+        "reference": "L. G. Valiant, The complexity of computing the permanent, Theoretical Computer Science 8 (1979), 189-201",
+        "title": "The complexity of computing the permanent",
+        "authors": [
+          "Leslie G. Valiant"
+        ],
+        "relationship": "VNP-completeness of the permanent; significance context.",
+        "priority_evidence": "1979 journal publication."
+      }
+    ],
+    "discovery_basis": "We audited the credited ledger, changelog and open/merged research PRs on both federation tracks, found no permanent ground, verified the column form of Ryser's formula numerically against the permutation definition on 1200 random integer matrices of sizes 0 to 5, and formalized the inclusion-exclusion cancellation directly. No credited declarations are imported; Mathlib's permanent definition is used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ryser-permanent-inclusion-exclusion.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ryser-permanent-inclusion-exclusion.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. Ryser's formula is attributed above; no priority for it is claimed."
+  }
+}
