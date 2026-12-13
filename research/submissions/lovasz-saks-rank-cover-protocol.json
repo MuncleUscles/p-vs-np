@@ -1,0 +1,101 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Lovász–Saks on pr-128's covers: D(f) ≤ (log₂ rank M_f + 1)(log₂ C⁰ + 2) via a zero-block rank split; rank can replace the 1-cover in AUY",
+  "claim": "LovaszSaks.result works on pr-103's Prot (run, depth), its 1-entry matrices M f true and ind f true A B (rank over ℚ), and pr-128's Rect and Cover, for all finite X, Y and f : X → Y → Bool. It proves five parts. (1) If f has a 0-cover with at most 2^k rectangles, a 1-cover with at most 2^k1 rectangles, and rank(M f true) ≤ 2^r, some protocol computing f has depth at most (min(r, k1) + 1)(k + 2); the k1 case is pr-128's AUY theorem, the r case is part (2). (2) Lovász–Saks: a 0-cover with at most 2^k rectangles and rank(M f true) ≤ 2^r give a protocol computing f with depth at most (r + 1)(k + 2), i.e. D(f) ≤ (log₂ rank + 1)(log₂ C⁰ + 2). (3) Dual: a 1-cover with at most 2^k rectangles and rank(M f false) ≤ 2^r give depth at most (r + 1)(k + 2). (4) Zero-block rank split: if the rectangle R is 0-monochromatic for f, then for every rectangle A × B, rank(ind f true (A ∩ rows R) B) + rank(ind f true A (B ∩ cols R)) ≤ rank(ind f true A B). (5) For rational matrices N : X × Y, G : X × X, H : Y × Y with G N H = 0, rank(G N) + rank(N H) ≤ rank N (a special case of Frobenius' rank inequality), proved by rank–nullity: N H's column space lies in N's column space and in ker G. Part (4) is (5) with G, H the 0/1 diagonal masks of R's rows and columns. The protocol is pr-128's AUY scheme with a rank potential in place of the count of live 1-rectangles: on the live rectangle A × B, Alice announces (flag bit plus k index bits, pr-128's sendA) a 0-cover rectangle containing her row whose row restriction has at most half the current rank; otherwise Bob does the same for columns (sendB); if neither can, the output is 1. By (4), if f(x, y) = 0 the cover rectangle through (x, y) lets one of them speak. After r + 1 rounds the rank is 0, so the live rectangle has no 1-entries and the output is 0.",
+  "novelty": "pr-128's limitations say: \"Randomized complexity, the log-rank conjecture, and relations to pr-101's Karchmer–Wigderson games are not addressed.\" pr-139's say: \"the best known upper bounds (O(√rank · log rank), Lovett 2014) and the log-rank conjecture itself are not formalized.\" No credited record combines rank with covers: pr-103 has only the log-rank lower bound, pr-139 the linear bound D ≤ rank + 1, and pr-128 the AUY bound in log C⁰ and log C¹. This record is not a port of pr-128 to other constants. The protocol is pr-128's AUY scheme with a rank potential in place of the count of live 1-rectangles. The new mathematics is the zero-block rank lemma (parts 4 and 5) and the replacement of log C¹ by log rank, which is the classical bridge from covers to the log-rank conjecture (Lovász–Saks; used by Nisan–Wigderson). It builds on #128's tooling directly: sendA/sendB with run_sendA/run_sendB and depth_sendA/depth_sendB, pick_spec, nth, neg/run_neg/depth_neg, and AUY.result part (2). The theorem is classical and no priority is claimed; the contribution is its kernel-checked formalization on the track's model. The log-rank conjecture itself is not addressed beyond this classical bound.",
+  "prior_art": [
+    {
+      "reference": "L. Lovász, M. Saks, Lattices, Möbius functions and communications complexity, FOCS 1988, pp. 81–90, https://doi.org/10.1109/SFCS.1988.21924",
+      "relationship": "Source of the bound D(f) = O(log rank · log C⁰) formalized here as part (2)."
+    },
+    {
+      "reference": "L. Lovász, M. Saks, Communication complexity and combinatorial lattice theory, J. Comput. System Sci. 47(2) (1993) 322–349, https://doi.org/10.1016/0022-0000(93)90035-U",
+      "relationship": "Journal version of the above."
+    },
+    {
+      "reference": "N. Nisan, A. Wigderson, On rank vs. communication complexity, Combinatorica 15(4) (1995) 557–565, https://doi.org/10.1007/BF01192527",
+      "relationship": "Uses the rank-halving protocol to relate the log-rank conjecture to large monochromatic rectangles; that reduction is not formalized here."
+    },
+    {
+      "reference": "E. Kushilevitz, N. Nisan, Communication Complexity, Cambridge University Press 1997, https://doi.org/10.1017/cbo9780511574948",
+      "relationship": "Textbook presentation of covers, rank and the protocol followed here."
+    },
+    {
+      "reference": "Accepted track contribution pr-128-7d06f78eef47-8e557d8edd48 (auy-nondeterministic-communication, PR #128)",
+      "relationship": "Imported formal dependency: Rect, Cover, the index-sending protocols and lemmas, pick_spec, nth, neg and AUY.result are used."
+    },
+    {
+      "reference": "Accepted track contribution pr-103-5ae3b3c97a12-3f724b34f141 (communication-rank-fooling, PR #103)",
+      "relationship": "In pr-128's dependency closure: Prot, run, depth, M and ind are pr-103's."
+    },
+    {
+      "reference": "Accepted track contribution pr-139-b99fd102d32d-7b65575004a9 (log-rank-upper-bound, PR #139)",
+      "relationship": "Not imported. Its linear bound D ≤ rank + 1 is the rank-only counterpart; its limitations name the log-rank conjecture as not formalized."
+    }
+  ],
+  "research_direction": "Rank versus rectangle covers in deterministic communication on the track's protocol model",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/SFCS.1988.21924",
+        "title": "Lattices, mobius functions and communications complexity",
+        "authors": [
+          "László Lovász",
+          "Michael Saks"
+        ],
+        "relationship": "Original source of the rank-times-cover upper bound formalized as part (2).",
+        "priority_evidence": "Published in the proceedings of FOCS 1988 (29th Annual Symposium on Foundations of Computer Science), pages 81–90. Journal version: Communication complexity and combinatorial lattice theory, JCSS 47(2), 1993, 322–349, doi 10.1016/0022-0000(93)90035-U."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF01192527",
+        "title": "On rank vs. communication complexity",
+        "authors": [
+          "Noam Nisan",
+          "Avi Wigderson"
+        ],
+        "relationship": "Presents the rank-halving protocol in the context of the log-rank conjecture.",
+        "priority_evidence": "Published in Combinatorica 15(4), 1995, pages 557–565."
+      },
+      {
+        "reference": "https://doi.org/10.1017/cbo9780511574948",
+        "title": "Communication Complexity",
+        "authors": [
+          "Eyal Kushilevitz",
+          "Noam Nisan"
+        ],
+        "relationship": "Textbook presentation followed here.",
+        "priority_evidence": "Published by Cambridge University Press, 1997."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/128",
+        "title": "Nondeterministic vs deterministic communication: covers from protocols, Aho–Ullman–Yannakakis D ≤ (log C¹+1)(log C⁰+2), and one-sided covers do not suffice",
+        "authors": [
+          "MuncleUscles (pr-128)"
+        ],
+        "relationship": "Supplies covers, the index-sending protocol tooling and the AUY theorem imported here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #128), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-13 the research branch of MuncleUscles/p-vs-np (head 93e7758) was read. pr-128's limitations name the log-rank conjecture as not addressed, pr-139's name the log-rank conjecture and better rank bounds as not formalized, and no credited record relates rank to covers. No search for external proof-assistant formalizations of the Lovász–Saks bound was made. The proof was written against pr-128's exact source and checked in the pinned Lean 4.36 image; the axioms are propext, Classical.choice and Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/lovasz-saks-rank-cover-protocol.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/lovasz-saks-rank-cover-protocol.json --lean (dependency pr-128, with pr-103 in its closure, fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-128-7d06f78eef47-8e557d8edd48",
+      "use": "All statements use pr-128's Rect and Cover (on pr-103's Prot, M and ind). The protocol announces cover rectangles with pr-128's sendA/sendB; correctness and depth use run_sendA/run_sendB, depth_sendA/depth_sendB, pick_spec and nth. Part (3) flips leaves with neg, run_neg and depth_neg. Part (1) applies AUY.result.2.1 in the case k1 ≤ r.",
+      "importance": "Essential: the cover model, the index-sending protocol tooling and the AUY theorem compared against are pr-128's; without them the bound would need its own cover layer and encoding lemmas."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorem is Lovász–Saks's; covers and the protocol tooling are pr-128's, the protocol model and matrices pr-103's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed, and the log-rank conjecture is not addressed beyond this classical bound. Rank is over ℚ of the 1-matrix (pr-103's convention); part (3) uses the 0-matrix. As in pr-128, r and k are explicit and covers are lists, so their lengths are upper bounds on cover numbers, not minimized nondeterministic costs. Constants are not optimized. Lovett's O(√rank · log rank) bound, the Nisan–Wigderson reduction to large monochromatic rectangles, lower-bound tightness and randomized results are not formalized. The protocol is noncomputable (classical choices on ranks). The official verifier check (--lean) has not been run locally on the bundle; it compiled in the pinned image against the assembled dependency closure."
+}
