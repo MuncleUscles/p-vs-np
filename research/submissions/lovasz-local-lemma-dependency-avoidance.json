@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Lovasz Local Lemma, general and symmetric forms: dependency neighbourhoods with e p (d+1) at most 1 force an outcome avoiding every bad event",
+  "research_direction": "Probabilistic method and dependency graphs: local lemmas, satisfiability and combinatorial existence proofs",
+  "claim": "LovaszLocalLemma.result proves the general Lovasz Local Lemma in counting form over a finite uniform sample space, with the symmetric forms as corollaries in the same source. Bad events A i have dependency neighbourhoods N i: each A i is independent of avoiding any collection of events outside insert i (N i), stated as the exact counting identity the proof uses, and |A i| / |alpha| is at most x i times the product over j in N i of (1 - x j), for weights x i in [0,1). Then at least a product over i of (1 - x i) fraction of all outcomes avoid every bad event, so such an outcome exists. The conditional bound behind it is proved separately: conditioning on avoiding any set S of other bad events raises the probability of A i to at most x i, by splitting S into neighbours of i, whose avoidance is paid for by the product in the hypothesis, and non-neighbours, from which A i is independent. The symmetric corollary gives the exact threshold p (d+1) at most (d/(d+1))^d when every event has probability at most p and every neighbourhood has at most d events, and the classical condition e p (d+1) at most 1 is derived from (d/(d+1))^d at least 1/e. This is the kernel under bounded-occurrence satisfiability, hypergraph two-colouring, graph colouring and resampling arguments.",
+  "novelty": "First Lovasz Local Lemma, dependency-graph or probabilistic-method result on this track: no credited or open track work treats the local lemma, resampling, entropy compression or bad-event avoidance (checked live against the credited ledger checked 2026-12-13, the changelog, and all 145 open and merged p-vs-np PRs; keyword scans for lovasz, local lemma, probabilistic method, resampling, moser, entropy compression, mutual independence and bad event all returned zero hits on the track, in the credited archive and in the changelog, and search-API checks for lovasz returned zero; the single dependency graph hit is a dashboard description in infrastructure PR 15, read and distinguished). The contribution is the formalization of the conditional-bound kernel, general and symmetric forms together, as one reusable statement later satisfiability, colouring and algorithmic local lemma work can build on. No priority for the Lovasz Local Lemma itself is claimed.",
+  "limitations": "Classical lemma (Erdos and Lovasz 1975; symmetric e-form standard since Spencer; Shearer 1985 gives the optimal criterion, not proved here), formalized for a finite uniform sample space, with independence stated as the exact counting identity for avoiding collections outside the dependency neighbourhood rather than as Mathlib mutual independence of sigma-algebras. No application is claimed: bounded-occurrence satisfiability, hypergraph colouring and the Moser-Tardos resampling algorithm are cited as context, not proved. The symmetric form assumes d at least 1.",
+  "prior_art": [
+    {
+      "reference": "P. Erdos and L. Lovasz, Problems and results on 3-chromatic hypergraphs and some related questions, in Infinite and Finite Sets II, North-Holland, Amsterdam, 1975, 609-627",
+      "relationship": "Origin of the local lemma; classical prior art, formalized here, not claimed as discovery."
+    },
+    {
+      "reference": "J. Shearer, On a problem of Spencer, Combinatorica 5 (1985), 241-245",
+      "relationship": "Optimal Shearer criterion strengthening the general form; significance context, not proved here."
+    },
+    {
+      "reference": "R. A. Moser and G. Tardos, A constructive proof of the general Lovasz Local Lemma, Journal of the ACM 57 (2010), 11:1-11:15",
+      "relationship": "Algorithmic resampling form built on this kernel; context, not proved here."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "P. Erdos and L. Lovasz, Problems and results on 3-chromatic hypergraphs and some related questions, in Infinite and Finite Sets II, North-Holland, Amsterdam, 1975, 609-627",
+        "title": "Problems and results on 3-chromatic hypergraphs and some related questions",
+        "authors": [
+          "Paul Erdos",
+          "Laszlo Lovasz"
+        ],
+        "relationship": "Origin of the local lemma.",
+        "priority_evidence": "1975 conference volume publication."
+      },
+      {
+        "reference": "R. A. Moser and G. Tardos, A constructive proof of the general Lovasz Local Lemma, Journal of the ACM 57 (2010), 11:1-11:15",
+        "title": "A constructive proof of the general Lovasz Local Lemma",
+        "authors": [
+          "Robin A. Moser",
+          "Gabor Tardos"
+        ],
+        "relationship": "Algorithmic form and modern statement of the general lemma.",
+        "priority_evidence": "2010 journal publication."
+      }
+    ],
+    "discovery_basis": "We audited the credited ledger, changelog and open/merged research PRs on the p-vs-np track, found no local lemma or probabilistic-method ground, verified the conditional bound and conclusion by exhaustive enumeration over all 262,144 event, neighbourhood and weight configurations on a 2-point sample space with 3 events (9,856 satisfying the hypotheses) and exact equality for independent coordinate events up to 8 events, and formalized the neighbour/non-neighbour splitting induction directly. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/lovasz-local-lemma-dependency-avoidance.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/lovasz-local-lemma-dependency-avoidance.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The Lovasz Local Lemma is attributed above; no priority for it is claimed."
+  }
+}
