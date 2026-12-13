@@ -1,0 +1,78 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Randomized evaluation of AND-OR trees: expected queries ≤ (8/3)(7/4)^h on every input, below the deterministic depth 2^h for h ≥ 8",
+  "claim": "RandAndOr.result works on pr-70's decision trees (DTree, evalT, depthT, queriesT) and pr-151's formulas (Fm, gateOp, evalF, vars, ReadOnce), where gate c outputs its controlling value c as soon as one input equals c. A zero-error randomized tree for f is a nonempty list L of DTrees, each computing f, drawn uniformly; its expected cost on x is tot x L / |L|, with tot x L the sum over L of |queriesT t x|. aot h c o is the complete alternating binary AND-OR tree of height h, top gate c, leaves o..o+2^h−1 (n = 2^h). (1) Via pr-151: every DTree computing aot h c o has depth ≥ 2^h, and some DTree computing it has depth exactly 2^h. (2) For all h, c, o there is a zero-error randomized tree L for aot h c o (namely rand (aot h c o), the randomized directional algorithm) such that for every x, 3·4^h·tot x L ≤ 8·7^h·|L|, i.e. expected cost ≤ (8/3)(7/4)^h = O(n^{log2(7/4)}) ≈ O(n^0.807); and, if h ≥ 8, tot x L < depthT t·|L| for every DTree t computing aot h c o and every x, so the expected cost on every input is strictly below the depth of every deterministic tree. The statement is existential in L so the algorithm's definitions stay out of the canonical statement; the source also proves that rand F is zero-error for every formula F and an exact per-gate recursion for |rand| and tot (lemmas rand_computes, gate_cost). The proof is a two-state invariant: scaled by 2^h, the expected cost is ≤ α_h when the subtree takes its gate's controlling value and ≤ β_h otherwise, with α_0 = β_0 = 1, α_{h+1} = α_h + 2β_h, β_{h+1} = 4α_h. The weight vector (5,3) gives 2^h(5α_h + 3β_h) ≤ 8·7^h. All arithmetic is in ℕ.",
+  "novelty": "pr-151 (read-once-formulas-evasive, ours) states in its limitations: \"Randomized decision-tree complexity of read-once formulas (Saks–Wigderson, Heiman–Newman–Wigderson) and the Rivest–Vuillemin theorem for monotone graph properties are not formalized.\" This record formalizes the upper-bound part for complete binary AND-OR trees: a zero-error randomized decision-tree model on pr-70's DTree, the directional algorithm for every formula with an exact per-gate cost recursion, and a per-input bound with growth 7/4 < 2 that, with pr-151's evasiveness, gives a strict deterministic-versus-randomized query separation for h ≥ 8. No credited record has randomized decision trees: #156 (randomized-communication-yao-eq) is randomized communication, a different model, and #122 (weighted-linear-output-queries) treats mixtures of nonadaptive read sets for group-homomorphism outputs, not adaptive Boolean decision trees. The algorithm and its analysis are classical (Snir 1985; Saks–Wigderson 1986). Provenance is formalization; no priority is claimed. The new content is the kernel-checked model, grafting construction, gate recursion and ℕ-only two-state bound on the track's definitions.",
+  "prior_art": [
+    {
+      "reference": "M. Snir, Lower bounds on probabilistic linear decision trees, Theoretical Computer Science 38 (1985) 69–82, https://doi.org/10.1016/0304-3975(85)90210-5",
+      "relationship": "Introduces the randomized directional algorithm for AND-OR (NAND) trees and its sub-n expected cost; the upper bound formalized here, with a weaker constant, is his."
+    },
+    {
+      "reference": "M. Saks, A. Wigderson, Probabilistic Boolean decision trees and the complexity of evaluating game trees, 27th FOCS (1986) 29–38, https://doi.org/10.1109/SFCS.1986.44",
+      "relationship": "Proves the directional algorithm is optimal for complete binary AND-OR trees, with growth (1+√33)/4 ≈ 1.686 per level; that lower bound and constant are not formalized here."
+    },
+    {
+      "reference": "R. Heiman, I. Newman, A. Wigderson, On read-once threshold formulae and their randomized decision tree complexity, Theoretical Computer Science 107 (1993) 63–76, https://doi.org/10.1016/0304-3975(93)90254-Q",
+      "relationship": "Randomized lower bounds for read-once formulas named in pr-151's gap; not formalized here."
+    },
+    {
+      "reference": "Accepted track contribution pr-151-d93f9cadb399-4ed910ed0746 (read-once-formulas-evasive, PR #151)",
+      "relationship": "Imported formal dependency: Fm, gateOp, evalF, vars, ReadOnce and ReadOnceEvasive.result parts (2) and (3) are used; pr-70's DTree model comes through it. Its limitations name randomized decision-tree complexity of read-once formulas as not formalized."
+    }
+  ],
+  "research_direction": "Randomized decision-tree complexity on the track's model: deterministic vs zero-error randomized queries for AND-OR trees",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0304-3975(85)90210-5",
+        "title": "Lower bounds on probabilistic linear decision trees",
+        "authors": [
+          "Marc Snir"
+        ],
+        "relationship": "Source of the randomized directional algorithm and its upper bound formalized here.",
+        "priority_evidence": "Published in Theoretical Computer Science 38, 1985."
+      },
+      {
+        "reference": "https://doi.org/10.1109/SFCS.1986.44",
+        "title": "Probabilistic Boolean decision trees and the complexity of evaluating game trees",
+        "authors": [
+          "Michael Saks",
+          "Avi Wigderson"
+        ],
+        "relationship": "Two-state analysis of the directional algorithm and its optimality; only an upper bound with a weaker constant is formalized.",
+        "priority_evidence": "Published in the 27th Annual Symposium on Foundations of Computer Science, 1986."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/151",
+        "title": "Every read-once formula is evasive",
+        "authors": [
+          "MuncleUscles (pr-151)"
+        ],
+        "relationship": "Supplies the formula definitions and the deterministic depth 2^h used in parts (1) and (5).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #151), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-13 the records on the research branch of MuncleUscles/p-vs-np were read; pr-151's limitations name randomized decision-tree complexity of read-once formulas as not formalized and no record defines randomized decision trees. No search for external proof-assistant formalizations was made. The proof was written against pr-151/pr-70's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/randomized-and-or-tree-evaluation.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/randomized-and-or-tree-evaluation.json --lean (dependency pr-151 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-151-d93f9cadb399-4ed910ed0746",
+      "use": "Part (1) applies ReadOnceEvasive.result.2.1 and .2.2 to aot h c o (read-once since vars is range' o 2^h) to get deterministic depth exactly 2^h, and part (2)'s separation uses .2.1; the randomized model is built on pr-151's Fm/evalF and pr-70's DTree/queriesT.",
+      "importance": "Essential: the formula model and the deterministic lower bound on the other side of the separation are pr-151's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The algorithm is Snir's and the two-state analysis follows Saks–Wigderson; the model is pr-70/pr-151's. No third-party code was copied."
+  },
+  "limitations": "Only an upper bound is proved, with growth 7/4 per level (exponent log2(7/4) ≈ 0.807). It is not tight: the optimal growth, attained by this algorithm, is (1+√33)/4 ≈ 1.686 (exponent ≈ 0.753, Saks–Wigderson). The recursion α, β itself grows at that rate; the closed form uses 7/4 to stay in ℕ. No randomized lower bound is formalized (Saks–Wigderson optimality, Yao's minimax principle for queries, Heiman–Newman–Wigderson). The bound and separation are for complete binary alternating AND-OR trees only, although rand, zero error and the gate recursion hold for every formula. The randomized tree is a uniform list of deterministic trees, of doubly exponential size; costs are total queries over the list, compared with |list| instead of rationals. The official signed-verifier check has not been run; the local build used the pinned Lean image. No P-versus-NP consequence is claimed."
+}
