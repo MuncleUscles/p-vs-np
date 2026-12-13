@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "BLR linearity test: acceptance on a (1 - eps) fraction of pairs forces agreement with a parity on a (1 - eps) fraction of inputs, via Parseval and the Fourier cube identity",
+  "research_direction": "Property testing and Fourier analysis on the Boolean cube: linearity testing, dictator and junta tests, and PCP-style local tests",
+  "claim": "BLRLinearity.result proves completeness and soundness of the Blum-Luby-Rubinfeld linearity test for a sign-valued function f on the Boolean cube (inputs iota -> Bool, parity characters chi S x the product of coordinate signs over S), together with the two Fourier identities the soundness proof runs on, all in counting form with unnormalized Fourier coefficients fourier f S = sum over x of f x * chi S x. Parseval: the sum over S of fourier f S squared is (2^n) squared. Cube identity: the sum over S of fourier f S cubed is 2^n times the signed acceptance sum over pairs x, y of f x * f y * f (x xor y). Completeness: a parity function passes the test on every pair. Soundness: if the test accepts, f x * f y = f (x xor y), on at least a (1 - eps) fraction of all pairs, then some parity S agrees with f on at least a (1 - eps) fraction of all inputs. The mechanism is exact: acceptance bounds the signed sum below, the cube identity and Parseval force a Fourier coefficient of size at least (1 - 2 eps) 2^n, and a coefficient that large is agreement with its parity. This is the kernel dictator testing, junta testing and Fourier-based property testing stand on.",
+  "novelty": "First linearity test, Parseval identity or Fourier soundness argument on this track (checked live 2026-12-13 against the credited ledger checked 2026-12-13T03:57Z with 59 p-vs-np rows, the 49-entry changelog, all 146 open and merged p-vs-np PRs, and the research tree of 194 paths; keyword scans for blr, linearity test, linearity testing, parseval, walsh, boolean fourier, rubinfeld, dictator and junta test returned zero hits on the track, in the credited archive and in the changelog, and search-API checks for blr linearity, linearity test, parseval, walsh and rubinfeld returned zero). Two adjacent results were read and distinguished. Credited pr-100 (Huang sensitivity) uses a nonzero Fourier coefficient to force sensitivity; it proves no Parseval identity, no cube identity and no closeness-to-parity statement, and its mechanism is a signed adjacency operator, not test acceptance. Credited pr-122 simulates adaptive linear-property tests nonadaptively and optimizes query cost; it proves no soundness theorem and no statement that an accepted function is close to a parity. The single walsh archive hit is the surname in a Bessiere et al. citation inside pr-76 on Tseitin arc consistency. The contribution is the formalization of the complete test, identities included, as one reusable statement. No priority for the BLR test itself is claimed.",
+  "limitations": "Classical test (Blum, Luby and Rubinfeld 1993; Fourier proof standard since Bellare et al. 1996 and O'Donnell's book), formalized for sign-valued functions on a finite Boolean cube with unnormalized Fourier coefficients and counting-form acceptance and agreement fractions rather than a probability space. Soundness is the (1 - eps) to (1 - eps) form; the sharper list-decoding and agreement-testing strengthenings, dictator and junta tests, and any PCP consequence are cited as context, not proved. No query-complexity or running-time statement is made.",
+  "prior_art": [
+    {
+      "reference": "M. Blum, M. Luby and R. Rubinfeld, Self-testing/correcting with applications to numerical problems, Journal of Computer and System Sciences 47 (1993), 549-595",
+      "relationship": "Origin of the linearity test; classical prior art, formalized here, not claimed as discovery."
+    },
+    {
+      "reference": "M. Bellare, D. Coppersmith, J. Hastad, M. Kiwi and M. Sudan, Linearity testing in characteristic two, IEEE Transactions on Information Theory 42 (1996), 1781-1795",
+      "relationship": "Sharp analysis of linearity testing; significance context, the (1 - eps) form proved here is the standard Fourier argument."
+    },
+    {
+      "reference": "R. O'Donnell, Analysis of Boolean Functions, Cambridge University Press, 2014, Chapter 1",
+      "relationship": "Fourier expansion, Parseval and the cube-identity proof of BLR soundness in the form formalized here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/100",
+      "relationship": "Credited Huang sensitivity theorem; Fourier coefficients appear, but no Parseval identity, test acceptance or closeness to a parity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/122",
+      "relationship": "Credited nonadaptive simulation of adaptive linear-property tests; query cost, no soundness or closeness statement."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "M. Blum, M. Luby and R. Rubinfeld, Self-testing/correcting with applications to numerical problems, Journal of Computer and System Sciences 47 (1993), 549-595",
+        "title": "Self-testing/correcting with applications to numerical problems",
+        "authors": [
+          "Manuel Blum",
+          "Michael Luby",
+          "Ronitt Rubinfeld"
+        ],
+        "relationship": "Origin of the linearity test.",
+        "priority_evidence": "1993 journal publication."
+      },
+      {
+        "reference": "R. O'Donnell, Analysis of Boolean Functions, Cambridge University Press, 2014",
+        "title": "Analysis of Boolean Functions",
+        "authors": [
+          "Ryan O'Donnell"
+        ],
+        "relationship": "Fourier-analytic proof route formalized here.",
+        "priority_evidence": "2014 book publication."
+      }
+    ],
+    "discovery_basis": "We audited the credited ledger, changelog, research tree and all open and merged p-vs-np PRs, found linearity testing and Parseval ground untouched (pr-100 is sensitivity via a signed operator, pr-122 is query-cost simulation of linear tests), verified Parseval, the cube identity, the signed acceptance count and the largest-coefficient bound by exhaustive enumeration over every sign-valued function on cubes of dimension 0 to 4 (65,536 functions at dimension 4, exact integer arithmetic, zero mismatches), and formalized character orthogonality, both identities and the soundness argument directly. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/blr-linearity-test-fourier-soundness.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/blr-linearity-test-fourier-soundness.json --lean. The selected theorem is BLRLinearity.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The BLR linearity test is attributed above; no priority for it is claimed."
+  }
+}
