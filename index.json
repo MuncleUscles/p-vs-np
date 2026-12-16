@@ -13,15 +13,15 @@
       "policy": "e75a2e10e8fc196c8ea6ddaf2c2c6808f13025a0bcd9e87a9b2d13889f5e0755",
       "protocolCommit": "b02a481112904efa570c44e0a099db135a3a183a",
       "title": "Submission PR #167",
-      "status": "verifying",
+      "status": "invalid",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-167-bd43fbe97740-4f09cc356a63.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49854799640",
-      "updatedAt": "2026-12-16T17:11:14.689Z",
+      "updatedAt": "2026-12-16T17:11:23.549Z",
       "commentId": 7779074783,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-166-06f323c555e1-d82f8d4935b3",
