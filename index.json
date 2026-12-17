@@ -15,15 +15,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "XOR systems need exactly the codimension even with auxiliary variables: a minority-closed f with |f| = 2^k needs n − k equations (pr-127's gap)",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "240",
+      "awardBudget": "300",
+      "initialPaid": "240",
+      "impactReserve": "60",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-127-17c639d07fb8-6f1c84f17116"
       ],
       "report": "reports/pr-179-58ebfadab8de-6d2cbcefbb20.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50126274997",
-      "updatedAt": "2026-12-17T18:58:07.009Z",
+      "updatedAt": "2026-12-17T18:58:12.283Z",
       "commentId": 7816452381,
       "needsResume": true
     },
