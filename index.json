@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-172-f9fa735c048f-693ead4e48ca",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-155-ad3b33cd615a-0b2fcb56f606",
+            "points": "40",
+            "reason": "The graph-property proof applies the earlier prime-power evasiveness theorem to its restricted function on 4^(J-1) crossing edges, after establishing weak symmetry by xor-translations and unequal endpoint values. This supplies the restricted-tree depth lower bound, which the downstream restriction lemmas transfer to the original tree. This is meaningful reuse, not merely an import or citation. However, the reused theorem is classical mathematical infrastructure, replaceable by another proof of that known result; the graph reduction remains downstream work. Its repeated p = 2 specialization earns no separate award."
+          }
+        ],
+        "reason": "Award one band (40 points) for demonstrated use of known formal infrastructure, without discovery credit. The earlier theorem has standalone mathematical scope, while the downstream proof contributes a substantial graph-property reduction, so the evidence does not indicate artificial splitting or circular attribution. Definitions and repeated theorem applications are counted together, not duplicated. No stronger impact award is established. The remaining 80 reserve points return to the downstream contributor; the existing 480-point upfront payout remains unchanged, with no additional issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-155-ad3b33cd615a-0b2fcb56f606"
       ],
       "report": "reports/pr-172-f9fa735c048f-693ead4e48ca.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50099046452",
-      "updatedAt": "2026-12-17T16:45:33.917Z",
+      "updatedAt": "2026-12-17T16:45:39.966Z",
       "commentId": 7812456075,
       "needsResume": true
     },
