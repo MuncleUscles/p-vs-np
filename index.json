@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Symmetric functions: a width-3 binary-counter CNF with ≤ 8(n+1)(⌊log₂n⌋+2) clauses projects onto every one, improving pr-73's (n+1)(4n+3)",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-73-82eca91abeb3-7c0d2823813c"
+      ],
       "report": "reports/pr-177-e6b4ed5b991c-ed1196e634b3.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50120281845",
-      "updatedAt": "2026-12-17T18:09:32.763Z",
+      "updatedAt": "2026-12-17T18:09:38.265Z",
       "commentId": 7815502969,
       "needsResume": true
     },
