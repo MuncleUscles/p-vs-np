@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-180-37043c6b8b49-a87b3d0af95a",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-176-cc2468b6a9b3-ddc18e0ddd7b",
+            "points": "40",
+            "reason": "The proof body of PrivLower.result uses pr-176 in two ways. First, the upper-bound half of part (1) is PrivNewman.result.1 n, taken directly. Second, the private-coin model supplies the hypothesis of the lower-bound statements (1) and (2): PComputes is the hypothesis, and acc_bounds unfolds it through pmap_run, rerr and bad. This use is real and the downstream statement depends on it. It is still modest, because PComputes is a thin wrapper over pr-156's RComputes with pmap relabelling. The lower-bound arguments (leaf factorization, rounding and the distinct-rows bound) are new work and do not use pr-176's Newman or Chernoff machinery. The upper-bound half is restated rather than reused in a new argument. The material is known infrastructure that could be replaced by restating the definitions, so it earns band 1 and not band 2. I found no sign of artificial splitting, circular attribution or duplication."
+          }
+        ],
+        "reason": "Only pr-176 is eligible. Its use in the downstream proof body is verified and necessary: it supplies the private-coin model and PComputes, and its O(log n) EQ upper bound is taken directly. The downstream lower-bound technique is independent of pr-176's internals, and the model definitions are a replaceable wrapper over pr-156's notions. The result is a formalization of classical mathematics, so it earns modest infrastructure credit and no discovery credit. I award one band (40 points) and leave the remaining reserve unspent."
+      },
       "dependencies": [
         "pr-176-cc2468b6a9b3-ddc18e0ddd7b"
       ],
       "report": "reports/pr-180-37043c6b8b49-a87b3d0af95a.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50143764997",
-      "updatedAt": "2026-12-17T20:31:12.092Z",
+      "updatedAt": "2026-12-17T20:31:21.164Z",
       "commentId": 7818862659,
       "needsResume": true
     },
