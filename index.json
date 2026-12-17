@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Andreev's function on pr-101's formulas: Subbotovskaya shrinkage gives leaf size ≥ n^{5/2}/polylog n (asymptotic), with a KW-depth corollary",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-101-c8af4b7dd10c-a84ca89b7532"
+      ],
       "report": "reports/pr-175-f6ee5b56e9b2-252196f5d31e.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50092655330",
-      "updatedAt": "2026-12-17T15:54:27.863Z",
+      "updatedAt": "2026-12-17T15:54:33.795Z",
       "commentId": 7811507293,
       "needsResume": true
     },
