@@ -15,15 +15,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Torus Tseitin resolution width is between 2n and 2n+6, and tree-like size is 2^Θ(n) with exponent between 2n−5 and 12n+5",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "480",
+      "awardBudget": "600",
+      "initialPaid": "480",
+      "impactReserve": "120",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-88-3d8e0f70de0a-6144ba9626ea"
       ],
       "report": "reports/pr-185-cbbd2e844613-4f08ad78e1af.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50176774169",
-      "updatedAt": "2026-12-17T23:37:24.448Z",
+      "updatedAt": "2026-12-17T23:37:29.439Z",
       "commentId": 7823871120,
       "needsResume": true
     },
