@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Rivest–Vuillemin's quadratic bound on pr-155: every nontrivial monotone graph property on n = 2^J vertices needs decision-tree depth ≥ n²/4",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-172-f9fa735c048f-693ead4e48ca.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50099046452",
-      "updatedAt": "2026-12-17T16:41:59.221Z",
+      "updatedAt": "2026-12-17T16:42:04.938Z",
       "commentId": 7812456075,
       "needsResume": true
     },
