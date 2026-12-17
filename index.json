@@ -22,14 +22,36 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-174-f9008388b389-1fbcf93a7bb9",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-100-f00890bc0bec-518c92bf74e1",
+            "points": "33",
+            "reason": "The downstream proof directly applies the earlier sensitivity-versus-degree theorem to obtain degree at most s², yielding block sensitivity at most 4s⁴ and supporting depth at most 4s⁸. Its exact integer Fourier coefficients also underpin the downstream Fourier inversion. This is substantive reuse, not merely an import, but merits modest infrastructure credit for formalized known mathematics. Repeated applications and indirect reuse through the other dependency receive no separate credit."
+          },
+          {
+            "band": 1,
+            "id": "pr-154-8d6e283f9826-3820b8b0d134",
+            "points": "33",
+            "reason": "The downstream proof applies the earlier degree-to-depth and sensitivity-to-depth bounds to its new block-sensitivity bounds, producing computing trees of depth at most 4d⁴ and 4s⁸ without reproving the maxonomial hitting-set argument. This mathematical use goes beyond shared definitions. The classical argument is replaceable by another formalized depth bound, so modest infrastructure credit is appropriate."
+          }
+        ],
+        "reason": "The evidence supports two distinct, substantive dependency uses, with no demonstrated artificial splitting or circular attribution. Neither award claims mathematical discovery, and overlapping definitions and theorem applications are not counted separately. Two bands pay 66 points from the existing 100-point reserve; the remaining 34 return to the downstream contributor. The upfront payout and fixed total budget remain unchanged, with no recursive propagation. The evidence does not justify spending the third band."
+      },
       "dependencies": [
         "pr-100-f00890bc0bec-518c92bf74e1",
         "pr-154-8d6e283f9826-3820b8b0d134"
       ],
       "report": "reports/pr-174-f9008388b389-1fbcf93a7bb9.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50079884987",
-      "updatedAt": "2026-12-17T15:13:50.565Z",
+      "updatedAt": "2026-12-17T15:13:58.364Z",
       "commentId": 7809699731,
       "needsResume": true
     },
