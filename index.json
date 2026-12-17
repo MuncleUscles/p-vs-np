@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-182-36bc17180d57-8b56cf893467",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-92-baf379318a6c-b92600943915",
+            "points": "52",
+            "reason": "The downstream proof uses pr-92 substantively, and its main statement cannot be reproduced without pr-92's construction. The size count in part (2) follows pr-92's construction step by step through its identities: spp_one, spp_succ, cp_hs2, hs_cm, div_hs, dvd_cm, ap_succ, ah_succ, ap_ah_contr and pig_contr0. These identities give the exact sizes 2t-1, m²-3, 2k-1 and k((n+1)²-2)-1, and the total n(n+1)²+1. Part (1) is pr-92's PhpCp.result.1 (tree-like bound 2^n ≤ s), and part (4) combines it with the cubic bound. The bridge in part (5) is built on pr-92's Ax, AxI, pigCl, holeCl, pigI and pairI and uses ineq_eq. The reuse is therefore not citation-only, not artificially split, and not circular. It is capped at band 2 rather than band 3 because the underlying mathematics is classical (Cook–Coullard–Turán), so this is infrastructure and no discovery credit. The downstream result is also a modest formalization (significance 1) with no new lower bound or dag-like resolution result."
+          }
+        ],
+        "reason": "The only listed eligible ID is pr-92. The verified proof-body use is deep and non-replaceable: it uses pr-92's definitions, its construction identities and its tree-like lower bound. Under the rubric this is well-supported substantive reuse beyond routine infrastructure, so it earns band 2. Band 3 is not warranted because the mathematics is known and the downstream impact is modest. This uses 2 of the 3 allowed bands, and the remaining reserve returns to the downstream contributor. Treatment would be the same under any wallet or account arrangement."
+      },
       "dependencies": [
         "pr-92-baf379318a6c-b92600943915"
       ],
       "report": "reports/pr-182-36bc17180d57-8b56cf893467.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50156128227",
-      "updatedAt": "2026-12-17T21:32:50.951Z",
+      "updatedAt": "2026-12-17T21:32:57.778Z",
       "commentId": 7820751705,
       "needsResume": true
     },
