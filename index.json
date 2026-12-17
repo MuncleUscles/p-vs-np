@@ -22,7 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-183-a094f64aa9b4-2251db0591f7",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-174-f9008388b389-1fbcf93a7bb9",
+            "points": "52",
+            "reason": "The downstream proof of the headline bound bs ≤ deg² and of the endpoint bound (5) depends on pr-174's proof-body content. It builds pr-174's block polynomial Phi as an element of ℚ[X] using card_le, inv, pm_abs and phi_abs. It reads q'(0)=b through pr-174's exact derivative rule (L_phi, key), and it handles degree 0 with bs_zero. The Markov bound NisanSzeg.result.2.2.2.2 is applied to every self-composition of p. The new self-composition and Bernoulli step sits on top of this machinery and could not be replaced by a routine lemma. This is substantive reuse beyond routine infrastructure, but it is not band 3. The result is a known constant-factor improvement of Tal's theorem, and pr-174 is the sole source of the base machinery."
+          },
+          {
+            "band": 1,
+            "id": "pr-154-8d6e283f9826-3820b8b0d134",
+            "points": "26",
+            "reason": "pr-154's DT, bflip, BS and DegLE are the model in which every downstream statement is written. NisanSmol.result.1 and result.2.1 are used to get the depth bounds d⁴ and s⁸ from bs ≤ d² and bs ≤ s⁴. This is real proof-body use, but it only composes known infrastructure for the corollary parts (2) and (4). It does not touch the core self-composition argument, and the downstream verdict treats those corollaries as not independently significant. That makes it useful but replaceable infrastructure."
+          }
+        ],
+        "reason": "The global ceiling is three bands, so I gave pr-174 two and pr-154 one. pr-174 is the essential foundation for the new polynomial amplification and for the main bound bs ≤ deg². pr-154 supplies the definitions and the depth-from-bs corollaries. pr-100 supplies coefZ, sens and Huang's deg ≤ s². It is a real dependency, but it is used only for the sensitivity corollaries (3) and (4) and for the shared Fourier definitions. Under the three-band ceiling I gave it no award. Allocation reflects only the mathematical use, without regard to wallet or account identity. The remaining reserve returns to the downstream contributor, and the downstream result was assessed as modest and attributed, not as a discovery."
+      },
       "dependencies": [
         "pr-174-f9008388b389-1fbcf93a7bb9",
         "pr-154-8d6e283f9826-3820b8b0d134",
@@ -30,7 +52,7 @@
       ],
       "report": "reports/pr-183-a094f64aa9b4-2251db0591f7.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50162118139",
-      "updatedAt": "2026-12-17T22:21:23.108Z",
+      "updatedAt": "2026-12-17T22:21:30.230Z",
       "commentId": 7821595339,
       "needsResume": true
     },
