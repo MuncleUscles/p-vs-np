@@ -22,13 +22,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-179-58ebfadab8de-6d2cbcefbb20",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-127-17c639d07fb8-6f1c84f17116",
+            "points": "20",
+            "reason": "The verified proof body of pr-179 uses pr-127 substantively. It works inside pr-127's model (Eqn, Sat, mino, MC, Enc). It calls XorEnc.result.1 for minority closure and uses px_mino, sat_mino, elim_mino and mino_cons in the translation, halving and projection-halving lemmas. The upper bound in part (2) is an induction on pr-127's recursive retained system, using sys, sys_ok, len_sys and retained. The reuse is real and not artificial: pr-127 itself names the codimension and auxiliary-variable gap that pr-179 closes. It is still known GF(2) infrastructure. pr-179's lower-bound argument (cnt, translation, halving, projection-halving) is its own work, and the downstream result was credited as formalization rather than discovery. The upstream model and construction could be rebuilt without much difficulty, and a single dependency shows no unusually strong demonstrated impact. A modest band 1 fits; band 2 or 3 would overstate it."
+          }
+        ],
+        "reason": "Only one eligible upstream artifact exists, pr-127, and its use in pr-179 is verified and non-trivial. I award one band (20 points) for useful but replaceable known infrastructure. The remaining reserve is not spent and returns to the downstream contributor. The decision does not depend on wallet or account identities."
+      },
       "dependencies": [
         "pr-127-17c639d07fb8-6f1c84f17116"
       ],
       "report": "reports/pr-179-58ebfadab8de-6d2cbcefbb20.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50126274997",
-      "updatedAt": "2026-12-17T19:00:24.347Z",
+      "updatedAt": "2026-12-17T19:00:31.697Z",
       "commentId": 7816452381,
       "needsResume": true
     },
