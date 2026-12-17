@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "PR #92's cutting-planes refutation of PHP^{n+1}_n has exactly n(n+1)²+1 nodes, fewer than any tree-like resolution refutation for n ≥ 11",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-92-baf379318a6c-b92600943915"
+      ],
       "report": "reports/pr-182-36bc17180d57-8b56cf893467.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50156128227",
-      "updatedAt": "2026-12-17T21:19:51.178Z",
+      "updatedAt": "2026-12-17T21:19:56.094Z",
       "commentId": 7820751705,
       "needsResume": true
     },
