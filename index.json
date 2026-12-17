@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-185-cbbd2e844613-4f08ad78e1af",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-88-3d8e0f70de0a-6144ba9626ea",
+            "points": "40",
+            "reason": "The downstream proof substantively applies the earlier tree-like size–width theorem with axiom width 4 and d = 2n−5: a refutation with at most 2^(2n−5) nodes would yield width 2n−1, contradicting the new width lower bound. It also uses the earlier TR size measure. This is useful formal infrastructure, not citation-only use, but the conversion is established mathematics and replaceable by an equivalent formalization; it warrants modest infrastructure impact, not discovery credit."
+          }
+        ],
+        "reason": "Award one band, paying 40 points from the existing 120-point reserve. The new isoperimetric argument and width improvement belong to the downstream result; merely carrying earlier torus and width artifacts in the dependency closure earns no additional credit for the eligible ID. The evidence supports genuine reuse without demonstrated artificial splitting, circular attribution or duplicate allocation. Return the remaining 80 points to the downstream contributor, leaving the 480-point upfront payout and fixed 600-point total unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-88-3d8e0f70de0a-6144ba9626ea"
       ],
       "report": "reports/pr-185-cbbd2e844613-4f08ad78e1af.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50176774169",
-      "updatedAt": "2026-12-17T23:39:06.021Z",
+      "updatedAt": "2026-12-17T23:39:11.370Z",
       "commentId": 7823871120,
       "needsResume": true
     },
