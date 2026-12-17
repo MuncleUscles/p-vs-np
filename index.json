@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "k-wise independence on pr-173's model: Alon–Babai–Itai lower bounds and a 3-wise space of 2n seeds meeting them, with exact 7/8 MAX-E3SAT as a corollary",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-184-ef68b991c2a8-6f730f7bf4d5.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50171382204",
-      "updatedAt": "2026-12-17T22:56:23.015Z",
+      "updatedAt": "2026-12-17T22:56:29.148Z",
       "commentId": 7822975949,
       "needsResume": true
     },
