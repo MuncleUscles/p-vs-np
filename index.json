@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-184-ef68b991c2a8-6f730f7bf4d5",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-173-2abc7b78a009-0a00b69c16b3",
+            "points": "40",
+            "reason": "The use of pr-173 in pr-184's proof body is substantive. family_bound applies pr-173's result.1 (the orthogonality lower bound) to products of signs over index sets, and that is the engine behind conjuncts (1) and (2), the even and odd Alon–Babai–Itai bounds and the 2n bound for 3-wise spaces. The construction in (4) is built on pr-173's V, bit and sgn, and its lemmas sgn_add, bit_add_left, add_ne_zero, z2, card_seed and sum_sgn_mul_eq_zero. The 3-wise case then reduces to these. Both artifacts formalize classical mathematics: the lower bound is a standard linear-independence argument that could be re-proved in a few lines, and the model is routine. That makes pr-173's contribution useful, known infrastructure that is replaceable rather than a unique discovery, so band 1. The use is real and not artificial, citation-only or circular, and the same treatment applies whether or not the two records share a contributor."
+          }
+        ],
+        "reason": "Only pr-173 is eligible. Its lower-bound lemma and sign/inner-product model are used in the proof body of pr-184 and are central to its reduction and construction. Because the underlying mathematics is classical and the lemma is short to re-derive, the impact is modest infrastructure impact, not band 2 or 3. One band is allocated and the remaining reserve returns to the downstream contributor."
+      },
       "dependencies": [
         "pr-173-2abc7b78a009-0a00b69c16b3"
       ],
       "report": "reports/pr-184-ef68b991c2a8-6f730f7bf4d5.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50171382204",
-      "updatedAt": "2026-12-17T23:01:10.340Z",
+      "updatedAt": "2026-12-17T23:01:16.843Z",
       "commentId": 7822975949,
       "needsResume": true
     },
