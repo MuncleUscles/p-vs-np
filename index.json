@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-176-cc2468b6a9b3-ddc18e0ddd7b",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-156-9ec45ad7fea5-ffb08a84f9a5",
+            "points": "26",
+            "reason": "Concrete reuse goes beyond an import: the downstream proof extracts the three-parity fingerprint protocol with depth 4 and error 1/8 from the earlier result and supplies its proved guarantees to the public-to-private simulation, obtaining private-coin equality with error 1/4. It also uses the earlier weighted-error definitions in the seed-selection argument. This is useful, replaceable classical infrastructure, warranting modest impact credit rather than discovery credit. The deterministic equality lower bound merely passed through this artifact receives no separate credit."
+          }
+        ],
+        "reason": "Award one band for demonstrated mathematical use. The earlier public-coin construction and the downstream seed-reduction and private-coin simulation have distinct mathematical content; the evidence does not establish artificial splitting or circular attribution. Definitions, protocol guarantees, and the equality application are assessed together, not as duplicated awards. The downstream concentration argument is new work within that formalization, not impact attributable to the earlier artifact. Classical replaceability limits the award to band1. Pay 26 points from the existing 80-point reserve and return 54 to the downstream contributor; the upfront 320-point payout remains unchanged, with no additional issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-156-9ec45ad7fea5-ffb08a84f9a5"
       ],
       "report": "reports/pr-176-cc2468b6a9b3-ddc18e0ddd7b.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50114076376",
-      "updatedAt": "2026-12-17T17:56:09.807Z",
+      "updatedAt": "2026-12-17T17:56:16.434Z",
       "commentId": 7814625230,
       "needsResume": true
     },
