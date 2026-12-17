@@ -15,15 +15,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Private-coin EQ needs depth Ω(log n): every error-1/4 protocol of depth d has n ≤ (d+2)·2^d, closing pr-176's open lower bound",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "480",
+      "awardBudget": "600",
+      "initialPaid": "480",
+      "impactReserve": "120",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-176-cc2468b6a9b3-ddc18e0ddd7b"
       ],
       "report": "reports/pr-180-37043c6b8b49-a87b3d0af95a.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50143764997",
-      "updatedAt": "2026-12-17T20:29:19.368Z",
+      "updatedAt": "2026-12-17T20:29:25.090Z",
       "commentId": 7818862659,
       "needsResume": true
     },
