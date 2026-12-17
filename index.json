@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Schnorr's gate elimination on pr-102's circuits: Th₂ⁿ needs ≥ 2n − 3 gates and has a 3n-gate circuit (first explicit circuit lower bound)",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-181-50043f9bb986-4bf613048db4.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50150447930",
-      "updatedAt": "2026-12-17T20:52:27.701Z",
+      "updatedAt": "2026-12-17T20:52:32.980Z",
       "commentId": 7819920808,
       "needsResume": true
     },
