@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Subset construction and exponential DFA blowup",
+  "research_direction": "Finite automata on the track: determinization, distinguishability lower bounds, and the exact cost of removing nondeterminism",
+  "claim": "One kernel-checked statement builds finite automata from the definitions and prices nondeterminism in them exactly, from both sides. First the general lower-bound engine, over an arbitrary alphabet and arbitrary finite state and index types: if a family of prefixes is pairwise distinguished by a language - any two distinct prefixes have a continuation accepted after one and rejected after the other - then every deterministic automaton deciding that language has at least as many states as the family has members, because distinguished prefixes must reach distinct states. Second the Rabin-Scott subset construction in the same model: for every nondeterministic automaton with Boolean-valued transitions on a finite state type, the subset automaton, whose state after a word is proved to be exactly the set of states reachable on that word, accepts precisely the words on which some nondeterministic run reaches an accepting state, and it has 2^q states for q original states. Third, that exponential is unavoidable over a binary alphabet, with the witness priced exactly: for every n, the language of binary words whose symbol n places from the end is true (shorter words rejected) is accepted by a guessing nondeterministic automaton with n+2 states - stay in the start state, guess the relevant true, then count n more symbols - while every deterministic automaton deciding it, on any finite state type whatever, has at least 2^(n+1) states, and an explicit shift register with exactly 2^(n+1) states decides it, its cell i proved to hold the symbol i places from the end after every word. So the language's deterministic state complexity is exactly 2^(n+1) against n+2 nondeterministic states, within a factor two of what the subset construction gives.",
+  "novelty": "This is a formalization of classical automata theory, not a discovery; no priority is claimed for the subset construction, the distinguishability argument, or the exponential witness. We audited the p-vs-np track on 2026-12-18 - all 95 submissions on the research branch at abed383e, the open pull requests, and the newest credited work #172, #174, #175 and #176 on decision trees, formulas and communication: the track has no finite automaton at all, deterministic or nondeterministic, no subset construction, no Myhill-Nerode style distinguishability, and no state-complexity bound; searches for automaton, Myhill, Nerode and subset construction return nothing relevant. Its lower bounds are about formulas, decision trees, resolution and protocols, where the models are circuits and trees, not machines reading a word left to right. No statement, definition or proof from any track submission is used here (no dependencies). What the track gains is the reusable machine ground floor with the price of nondeterminism settled in the same statement: a general distinguishability engine, determinization for arbitrary alphabets and state types, and a binary witness whose deterministic cost is exact, not asymptotic - the smallest model in which nondeterminism provably buys an exponential, proved against every competitor automaton rather than for one program.",
+  "limitations": "Finite automata only: no Turing machine, no time or space class, and nothing here is a P-versus-NP consequence - determinization always succeeds here, at exponential state cost, which is the point of comparison, not a separation of classes. The witness has n+2 nondeterministic states against exactly 2^(n+1) deterministic ones, so against the 2^q of the subset construction for q = n+2 it is tight only within a factor two; the exact worst case 2^q for q-state automata is not proved. Transitions in the subset construction are Boolean-valued, so a transition relation must be decided before determinizing it; there are no epsilon transitions, no two-way or alternating automata, no regular expressions, and no minimization algorithm - the shift register is proved optimal for this language by the lower bound, not produced by a general minimizer. State counts are cardinalities of the state types, including unreachable states, and no transition-table size or running time is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1147/rd.32.0114",
+      "relationship": "Rabin, M. O. and Scott, D. (1959), Finite automata and their decision problems, IBM Journal of Research and Development 3(2), 114-125: nondeterministic finite automata and the subset construction formalized here."
+    },
+    {
+      "reference": "https://doi.org/10.1109/SWAT.1971.11",
+      "relationship": "Meyer, A. R. and Fischer, M. J. (1971), Economy of description by automata, grammars, and formal systems, SWAT 1971, 188-191: the classical exponential state cost of removing nondeterminism."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/175",
+      "relationship": "Newest credited lower-bound work on the track, Andreev's function for De Morgan formulas; a circuit model with no automaton, not used, no dependency."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1147/rd.32.0114",
+        "title": "Finite automata and their decision problems",
+        "authors": [
+          "Michael O. Rabin",
+          "Dana Scott"
+        ],
+        "relationship": "Nondeterministic finite automata and determinization by the subset construction.",
+        "priority_evidence": "IBM Journal of Research and Development 3(2), 114-125, 1959."
+      },
+      {
+        "reference": "https://doi.org/10.1109/SWAT.1971.11",
+        "title": "Economy of description by automata, grammars, and formal systems",
+        "authors": [
+          "Albert R. Meyer",
+          "Michael J. Fischer"
+        ],
+        "relationship": "Exponential state blowup between nondeterministic and deterministic finite automata.",
+        "priority_evidence": "Symposium on Switching and Automata Theory (SWAT 1971), 188-191, IEEE, 1971."
+      }
+    ],
+    "discovery_basis": "Classical arguments re-proved from the definitions in the artifact. The lower bound is one injectivity: distinguished prefixes reach distinct states, applied to the 2^(n+1) binary prefixes of length n+1, two of which are separated by padding with exactly enough symbols to bring a position where they differ to n places from the end. The subset automaton's state is characterized after every word as the reachable set, by induction on the word, and acceptance is read off that characterization. The guessing automaton is handled by two reachability facts - a counting state advances by the length of the word read, and any run out of the start state guesses at a unique true - and the shift register by the invariant that cell i holds the symbol i places from the end, proved by induction appending one symbol at a time. We audited the p-vs-np track on 2026-12-18 and found no finite automaton on it; no priority is claimed and no credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/subset-construction-exponential-dfa-blowup.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/subset-construction-exponential-dfa-blowup.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The subset construction and the exponential DFA blowup are classical (Rabin-Scott 1959; Meyer-Fischer 1971), attributed above; no priority for them is claimed."
+  }
+}
