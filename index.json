@@ -15,13 +15,17 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Tal's bs ≤ deg² on pr-100's model, removing #174's factor 4: bs ≤ s⁴, D ≤ deg⁴ and D ≤ s⁸ with constant 1",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-174-f9008388b389-1fbcf93a7bb9",
+        "pr-154-8d6e283f9826-3820b8b0d134",
+        "pr-100-f00890bc0bec-518c92bf74e1"
+      ],
       "report": "reports/pr-183-a094f64aa9b4-2251db0591f7.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50162118139",
-      "updatedAt": "2026-12-17T22:08:49.222Z",
+      "updatedAt": "2026-12-17T22:08:54.666Z",
       "commentId": 7821595339,
       "needsResume": true
     },
