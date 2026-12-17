@@ -22,13 +22,29 @@
       "impactReserve": "140",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-175-f6ee5b56e9b2-252196f5d31e",
+        "status": "provisional",
+        "budget": 140,
+        "band_points": 46,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-101-c8af4b7dd10c-a84ca89b7532",
+            "points": "46",
+            "reason": "Concrete reuse includes Form and its evaluation and leaf-size semantics throughout the restriction proof, parity_flip in the block-substitution argument, and the protocol-to-formula direction of the KW correspondence to derive the depth corollary. This is useful, replaceable classical infrastructure, not discovery of the shrinkage or Andreev lower bound. The unused Khrapchenko and parity-size bounds receive no additional credit."
+          }
+        ],
+        "reason": "Award one band for demonstrated infrastructure reuse. The downstream restriction, normalization, shrinkage, block-survival and hard-table counting arguments are supplied downstream; the KW statement is a corollary of the same size bound, not a separate impact award. The evidence shows no circular attribution or artificial splitting warranting additional credit. Allocate 46 points from the existing 140-point reserve and return the remaining 94 to the downstream contributor. The 560-point upfront payout remains unchanged, with no extra issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-101-c8af4b7dd10c-a84ca89b7532"
       ],
       "report": "reports/pr-175-f6ee5b56e9b2-252196f5d31e.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50092729964",
-      "updatedAt": "2026-12-17T16:13:26.976Z",
+      "updatedAt": "2026-12-17T16:13:34.026Z",
       "commentId": 7811507293,
       "needsResume": true
     },
