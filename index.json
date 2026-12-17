@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-181-50043f9bb986-4bf613048db4",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-102-6b353c2e9a37-8d90174531b5",
+            "points": "26",
+            "reason": "Useful, replaceable infrastructure is substantively reused: the downstream gate-elimination proof uses the earlier circuit semantics and its vals_succ and vals_input lemmas to establish closure of wire values, while the threshold-two construction uses the same semantics to verify its running-count invariant. This supports modest infrastructure impact, not discovery credit. The appended Shannon bound is a restatement and earns no additional credit."
+          }
+        ],
+        "reason": "Award one band for demonstrated infrastructure reuse. The substantive gate-elimination argument is developed downstream; the evidence does not justify attributing that advance to the earlier counting theorem or awarding a higher band. No artificial splitting, circular attribution, or separately creditable duplicated result is demonstrated. Allocate 26 points from the existing 80-point reserve and return the remaining 54 to the downstream contributor. The 320-point upfront payout remains unchanged; no extra points or recursive propagation are authorized."
+      },
       "dependencies": [
         "pr-102-6b353c2e9a37-8d90174531b5"
       ],
       "report": "reports/pr-181-50043f9bb986-4bf613048db4.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50150447930",
-      "updatedAt": "2026-12-17T21:01:09.902Z",
+      "updatedAt": "2026-12-17T21:01:15.680Z",
       "commentId": 7819920808,
       "needsResume": true
     },
