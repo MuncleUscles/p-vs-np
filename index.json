@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-198-461a64acb2d1-0f08290921d2",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-181-50043f9bb986-4bf613048db4",
+            "points": "26",
+            "reason": "The downstream proof applies the earlier 2n ≤ s + 3 lower bound to the minimum-size circuit. Combined with the separately proved grid upper bound, this establishes leading constant 2; the use is therefore substantive, not merely a repeated conjunct. The grid correctness proof also uses the earlier gate-evaluation and value-stability lemmas. This merits modest formal-infrastructure impact for known mathematics, not discovery credit. The evaluation lemmas are replaceable, and the reimplemented threshold chain and repeated lower-bound applications do not warrant separate awards."
+          }
+        ],
+        "reason": "Award one band for useful reuse of established formal infrastructure. The independent grid construction supplies genuine additional work, so the integration is not merely artificial splitting or duplication; no circular attribution is demonstrated. The evidence does not justify a higher band. Pay 26 points from the existing 80-point reserve and return the remaining 54 points to the downstream contributor. The 320-point upfront payout remains unchanged; no additional issuance or recursive propagation occurs."
+      },
       "dependencies": [
         "pr-181-50043f9bb986-4bf613048db4"
       ],
       "report": "reports/pr-198-461a64acb2d1-0f08290921d2.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50287840315",
-      "updatedAt": "2026-12-18T12:20:00.306Z",
+      "updatedAt": "2026-12-18T12:20:05.572Z",
       "commentId": 7839295669,
       "needsResume": true
     },
