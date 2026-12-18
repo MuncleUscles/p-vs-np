@@ -22,14 +22,36 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-193-3f55f7205f97-2ccd9dc4a2f6",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-129-c2166c4b1474-07cc99703dd0",
+            "points": "20",
+            "reason": "The downstream proof uses exists_minimal and flip_flip to construct and bound the minimal blocks underlying both certificate arguments, and blocks_le_cert and the sensitivity–block-sensitivity inequalities to close the equivalences. This is meaningful proof reuse, not merely shared definitions or an import. These classical finite-minimization and measure-comparison tools are replaceable known infrastructure, warranting modest impact credit rather than discovery credit."
+          },
+          {
+            "band": 1,
+            "id": "pr-99-f8538ea6d43d-1905bbde485f",
+            "points": "20",
+            "reason": "The downstream proof directly applies the certificate-product depth theorem to the newly established certificate bounds, obtaining the sensitivity-product decision-tree bounds. It also uses the OR certificates, depth lower bound and anyFrom characterization. This saves a substantive certificate-to-tree argument, but remains reuse of known infrastructure. The restated OR example and repeated applications receive no separate credit."
+          }
+        ],
+        "reason": "Award two bands totaling 40 points from the existing 60-point reserve; return the remaining 20 points to the downstream contributor, leaving the 240-point upfront payout unchanged. The artifacts supply distinct, concrete proof components. The monotone certificate argument is a genuine extension rather than an artificial split of the earlier inequalities, and the dependency direction provides no evidence of circular attribution. Shared certificate definitions, equivalent formulations and transitive dependencies are not counted again. Neither reuse demonstrates impact beyond modest classical infrastructure sufficient for a higher band. No recursive propagation or additional budget is authorized."
+      },
       "dependencies": [
         "pr-129-c2166c4b1474-07cc99703dd0",
         "pr-99-f8538ea6d43d-1905bbde485f"
       ],
       "report": "reports/pr-193-3f55f7205f97-2ccd9dc4a2f6.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50262284746",
-      "updatedAt": "2026-12-18T09:19:58.525Z",
+      "updatedAt": "2026-12-18T09:20:03.984Z",
       "commentId": 7835698701,
       "needsResume": true
     },
