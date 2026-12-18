@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-186-e33fdfcf9fab-10af5af2ba59",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-92-baf379318a6c-b92600943915",
+            "points": "80",
+            "reason": "The verified proof body of PhpAsym.result uses pr-92's artifacts substantively, and the use is not just a citation. The statement is built on pr-92's X, Ax and TR. Part (1) is pr-92's PhpCp.result.1 directly. The new wwalk lemma runs on pr-92's lk, Fa, pick, fc and fP. The asymmetric Delayer relies on pr-92's answer function an, the matching invariant Inv (inv_nil, inv_cons) and the Zs/Ts refusal and taken-hole sets with their update lemmas (zs_cons_false_eq, zs_cons_false_ne, zs_cons_false_taken, zs_subset_true, mem_Zs, mem_Ts, tru). The counts phi_nil and phi_end are also used. Inv is what rules out falsified hole clauses at the end of the walk, and the Zs/Ts lemmas drive the potential-function accounting. Rebuilding this would be real but not deep work. The impact is capped at band 2 and not band 3 for three reasons. The underlying mathematics is classical (Iwama–Miyazaki, Dantchev–Riis, Beyersdorff–Galesi–Lauria), so this is infrastructure impact, not discovery credit. The pr-92 model is a fairly generic encoding of PHP and tree-like resolution. The downstream result strengthens pr-92's own bound rather than opening a new area. The two records also share a signing wallet, and this has no effect on the decision."
+          }
+        ],
+        "reason": "Only pr-92 is eligible. Its definitions, matching invariant and Zs/Ts lemmas are used extensively in the verified proof body of the downstream result and are not merely cited, so I give band 2. I withhold band 3 because the mathematics is known, the infrastructure is partly replaceable, and there is no evidence of unusually strong external impact. The remaining reserve goes back to the downstream contributor. I did not count wallet or identity arrangements."
+      },
       "dependencies": [
         "pr-92-baf379318a6c-b92600943915"
       ],
       "report": "reports/pr-186-e33fdfcf9fab-10af5af2ba59.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50184962211",
-      "updatedAt": "2026-12-18T00:20:51.077Z",
+      "updatedAt": "2026-12-18T00:20:56.212Z",
       "commentId": 7824757970,
       "needsResume": true
     },
