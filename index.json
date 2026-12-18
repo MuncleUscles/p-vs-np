@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-203-69b5cea116c1-58c3e6613b6f",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-195-717c56b9bae4-a33d7a5eb194",
+            "points": "40",
+            "reason": "Concrete proof-body reuse supports a modest infrastructure award: the downstream selector construction uses the balanced literal selector and its correctness/depth lemmas, unfolds circuits through tf_ok, and compiles formulas back through of_fm. The threshold induction also uses the earlier DNF bound as its base case. These are useful, reusable formal components, not merely citations or imports. However, they implement replaceable classical infrastructure; the downstream relabelling, selector recursion and threshold iteration supply the additional work. The copied lower-bound conjunct earns no separate impact credit."
+          }
+        ],
+        "reason": "Award one band (40 points) from the existing 120-point reserve. The evidence establishes meaningful infrastructure reuse, but not discovery credit or unusually strong impact warranting additional bands. The earlier artifact has standalone mathematical content, and the dependency shown is not circular; no additional award is justified for splitting components or duplicating an already credited statement. Return the remaining 80 reserve points to the downstream contributor, leaving the 480-point upfront payout and fixed 600-point total unchanged. No recursive propagation is awarded."
+      },
       "dependencies": [
         "pr-195-717c56b9bae4-a33d7a5eb194"
       ],
       "report": "reports/pr-203-69b5cea116c1-58c3e6613b6f.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50326700000",
-      "updatedAt": "2026-12-18T16:25:32.445Z",
+      "updatedAt": "2026-12-18T16:25:39.021Z",
       "commentId": 7844918707,
       "needsResume": true
     },
