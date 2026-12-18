@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-197-ad2320be8b85-6aca821b20c0",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-130-4f782c88d5f5-2480299f9bbf",
+            "points": "26",
+            "reason": "The downstream proof applies the exact formal Lindsey inequality to obtain the zero-rectangle size bound. That bound then supports translation doubling for the sharper one-rectangle bound and the counting lower bounds for both cover problems. This is meaningful mathematical reuse, not merely an import or citation. However, Lindsey's lemma is classical, replaceable infrastructure; its use merits modest infrastructure impact, not discovery credit or a higher band."
+          }
+        ],
+        "reason": "Award one band, paying 26 points from the existing 80-point reserve. The downstream cover arguments extend the earlier discrepancy result rather than merely restating it, with no demonstrated artificial splitting or circular attribution. Repeated applications of the same bound are counted as one impact award, not separate awards. Return the remaining 54 reserve points to the downstream contributor; the existing upfront payout and fixed total budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-130-4f782c88d5f5-2480299f9bbf"
       ],
       "report": "reports/pr-197-ad2320be8b85-6aca821b20c0.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50281978895",
-      "updatedAt": "2026-12-18T11:42:32.705Z",
+      "updatedAt": "2026-12-18T11:42:38.338Z",
       "commentId": 7838476002,
       "needsResume": true
     },
