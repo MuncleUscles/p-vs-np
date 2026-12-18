@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Lovász–Saks rank-halving protocol on pr-103's model: ⌈log₂ rank⌉ ≤ D(f) ≤ (⌈log₂ rank M_f⌉ + 1)(⌈log₂ C⁰(f)⌉ + 2), via a zero-block rank split",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-103-5ae3b3c97a12-3f724b34f141"
+      ],
       "report": "reports/pr-200-234758eb75c1-26d4449989ec.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50312541835",
-      "updatedAt": "2026-12-18T14:29:25.076Z",
+      "updatedAt": "2026-12-18T14:29:30.442Z",
       "commentId": 7842856616,
       "needsResume": true
     },
