@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-199-face44f287c0-86fdab0fd723",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-155-ad3b33cd615a-0b2fcb56f606",
+            "points": "40",
+            "reason": "The downstream proof applies the earlier evasiveness result at p = 2 after proving weak symmetry and unequal endpoint values for the AND-OR function. This supplies the deterministic depth lower bound, which is then used to establish exact deterministic depth and the strict randomized-versus-deterministic separation for h >= 6. These are substantive uses, not merely citations or imports. However, this is known, replaceable lower-bound infrastructure: the evidence explicitly identifies an existing read-once-formula evasiveness alternative. It does not supply the randomized algorithm or its cost bound, so a higher band is not justified."
+          }
+        ],
+        "reason": "Award one band, paying 40 points from the existing 120-point reserve. The lower-bound application meaningfully supports the downstream separation, but its repeated appearances are uses of one mathematical ingredient, not separate impacts. No artificial splitting or circular attribution is demonstrated. No discovery credit is assigned for known mathematics. The remaining 80 reserve points return to the downstream contributor; the upfront payout is unchanged and no recursive propagation occurs."
+      },
       "dependencies": [
         "pr-155-ad3b33cd615a-0b2fcb56f606"
       ],
       "report": "reports/pr-199-face44f287c0-86fdab0fd723.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50309883389",
-      "updatedAt": "2026-12-18T14:14:41.296Z",
+      "updatedAt": "2026-12-18T14:14:47.729Z",
       "commentId": 7842485368,
       "needsResume": true
     },
