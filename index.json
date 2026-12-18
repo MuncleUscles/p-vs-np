@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Tree-like resolution of PHP^{n+1}_n has refutations with fewer than 3(2n+1)·n! nodes, so with #186's lower bound its size is 2^Θ(n log n)",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -24,7 +24,7 @@
       ],
       "report": "reports/pr-196-b61eb8865f31-c6112540db67.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50276165758",
-      "updatedAt": "2026-12-18T10:55:18.348Z",
+      "updatedAt": "2026-12-18T10:55:24.484Z",
       "commentId": 7837669740,
       "needsResume": true
     },
