@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-194-0fe44599b3fa-73747fcd9d1a",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-171-a0a703c9d988-3efce3f66196",
+            "points": "26",
+            "reason": "Concrete proof-body reuse goes beyond imports or citations: the downstream transfer proof applies the earlier search-correctness equivalence in both directions to preserve search answers at every budget j ≤ k, and the kernel theorem applies the earlier node bound to the reduced instance. This avoids reproving correctness and resource bounds for the existing search. However, these are replaceable textbook infrastructure: the sunflower lemma and hitting-set-equivalent kernel are proved separately, and the reused node bound gives no improved branching bound. One modest infrastructure band is warranted, not discovery credit."
+          }
+        ],
+        "reason": "The earlier search package and the downstream sunflower reduction have distinct mathematical content; the evidence does not indicate artificial splitting or circular attribution. Repeated applications of search correctness and the d = 2 specialization are not separate impacts. Allocate one band, paying 26 points from the existing 80-point reserve; return the remaining 54 points to the downstream contributor. The upfront payout remains unchanged, with no extra issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-171-a0a703c9d988-3efce3f66196"
       ],
       "report": "reports/pr-194-0fe44599b3fa-73747fcd9d1a.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50265125481",
-      "updatedAt": "2026-12-18T09:43:18.177Z",
+      "updatedAt": "2026-12-18T09:43:24.251Z",
       "commentId": 7836092357,
       "needsResume": true
     },
