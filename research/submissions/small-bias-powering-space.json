@@ -1,0 +1,98 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Small-bias spaces: the AGHP powering space on q² seeds is (n−1)/q-biased, with Vazirani's XOR lemma and a separation from exact k-wise independence",
+  "claim": "SmallBias.result works on pr-184's KWiseSample model (kwise k f: for f : ι → S → ℚ, every product of the values over a nonempty set of at most k indices sums to zero over S) with pr-173's sgn : ZMod 2 → ℚ (sgn 0 = 1, sgn 1 = −1). New definitions: sbias k ε f (every product over a nonempty set A of at most k indices has |Σ_s ∏_{i∈A} f i s| ≤ ε·|S|; with k at least the number of indices this is an ε-biased space) and pbit ψ i (x, y) = ψ(x^i·y), bit i of the powering space on seeds (x, y) ∈ F × F. F is a finite field with q elements; in (1) and (5), ψ : F → ZMod 2 is any additive map (ψ(a + b) = ψ a + ψ b) that is not identically zero. Five conjuncts. (1) Exact versus almost independence: if 0 < n and q² < 1 + Σ_{j=1..t} C(n, j) + C(n−1, t), then every ±1-valued g : Fin n → S → ℚ on a finite nonempty S with kwise (2t+1) g has q² < |S| (pr-184's odd Alon–Babai–Itai bound); the signs of the n powering bits are not kwise (2t+1); they satisfy sbias n ((n−1)/q); and |F × F| = q². (2) Every finite field F of characteristic 2 (CharP F 2) has such a ψ, and with it the signs of the n powering bits satisfy sbias n ((n−1)/q) for every n; ψ is the indicator of the complement of the image H of the additive map x ↦ x² + x, which has index 2 because x² + x = y² + y exactly when y ∈ {x, x + 1}. (3) For every f : ι → S → ℚ and every k, kwise k f ↔ sbias k 0 f. (4) Vazirani's XOR lemma, pointwise form: if the signs of bits x : ι → S → ZMod 2 satisfy sbias k ε, then for every set K of at most k indices and every pattern w, |2^|K|·#{s : x i s = w i for all i ∈ K} − |S|| ≤ (2^|K| − 1)·ε·|S|, so each pattern on K has frequency within (1 − 2^−|K|)·ε of 2^−|K|. (5) For every n, the signs of the n powering bits satisfy sbias n ((n−1)/q), and for every K ⊆ Fin n and pattern w, |2^|K|·#{(x, y) : pbit ψ i (x, y) = w i for all i ∈ K} − q²| ≤ (2^|K| − 1)·((n−1)/q)·q². Proof of the bias: the product of the signs over A is sgn ψ(y·P_A(x)) with P_A(x) = Σ_{i∈A} x^i; the sum over y is q when P_A(x) = 0 and 0 otherwise, because a nonzero additive ψ is balanced; and a nonempty sum of distinct powers x^i with i < n has at most n − 1 roots, proved by synthetic division without Mathlib's polynomial library.",
+  "novelty": "pr-184's limitations say: \"Only exact independence is covered: almost k-wise or small-bias spaces are not.\" and #189's say: \"no search procedure, running time, hardness, almost k-wise or small-bias space, pseudorandom generator or error amplification is formalized.\" This record supplies the small-bias part of both on pr-184's model: the definition and its exact link to kwise (3), Vazirani's XOR lemma turning small bias into almost k-wise pattern counts (4), the Alon–Goldreich–Håstad–Peralta powering space with bias (n−1)/q on q² seeds (5), an explicit nonzero additive ψ for every finite field of characteristic 2 (2), and a formal statement that the notions differ (1): under the stated inequality pr-184's own lower bound rules out exact (2t+1)-wise independence on q² points, while the powering space on q² points has every parity (n−1)/q-biased. Example, checked by arithmetic, not in Lean: in GF(32), n = 16, t = 3, exact 7-wise independence on 16 bits needs at least 1,152 points, more than the q² = 1,024 seeds, whose parities are all at most 15/32-biased. On 2026-12-18 all 107 records on the research branch and all 189 pull requests were read: none defines the bias of a sample space, almost k-wise independence or the XOR lemma (#116's bias bounds concern Tseitin split profiles; open #163 is the leftover hash lemma). Search procedures, running time, hardness, pseudorandom generators and error amplification from #189's sentence remain open. The results are classical (Alon, Goldreich, Håstad and Peralta 1992; Naor and Naor 1993; Vazirani 1986); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1002/rsa.3240030308",
+      "relationship": "Alon, N., Goldreich, O., Håstad, J. and Peralta, R. (1992), Simple constructions of almost k-wise independent random variables, Random Structures & Algorithms 3(3), 289-304: the powering construction (bits ⟨x^i, y⟩ on seeds x, y ∈ GF(2^m), bias at most (n−1)/2^m) formalized in (5), and its use with the XOR lemma for almost k-wise independence."
+    },
+    {
+      "reference": "https://doi.org/10.1137/0222053",
+      "relationship": "Naor, J. and Naor, M. (1993), Small-bias probability spaces: efficient constructions and applications, SIAM Journal on Computing 22(4), 838-856 (STOC 1990): introduced ε-biased sample spaces, the notion defined here as sbias; their construction is not formalized."
+    },
+    {
+      "reference": "https://doi.org/10.1007/978-3-642-22670-0_22",
+      "relationship": "Goldreich, O. (2011), Three XOR-Lemmas — An Exposition, in Studies in Complexity and Cryptography, LNCS 6650, 248-272: exposition of the XOR lemma attributed to U. Vazirani (PhD thesis, UC Berkeley, 1986), relating bias of parities to distance from uniform; (4) is its pointwise form."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0196-6774(86)90019-2",
+      "relationship": "Alon, N., Babai, L. and Itai, A. (1986), A fast and simple randomized parallel algorithm for the maximal independent set problem, Journal of Algorithms 7(4), 567-583: the lower bound on exact k-wise independent spaces, formalized in pr-184 and used in (1)."
+    },
+    {
+      "reference": "Accepted track contribution pr-184-ef68b991c2a8-6f730f7bf4d5 (kwise-independence-max3sat, PR #184)",
+      "relationship": "Imported formal dependency: kwise and the odd Alon–Babai–Itai bound result.2.1 are pr-184's; its limitations name almost k-wise and small-bias spaces as not covered."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/189",
+      "relationship": "Credited track record with k-wise independent polynomial sample spaces for every k; its limitations name almost k-wise and small-bias spaces as not formalized. Not imported."
+    }
+  ],
+  "research_direction": "Small-bias sample spaces on pr-184's model: AGHP powering construction, Vazirani's XOR lemma, separation from exact k-wise independence",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1002/rsa.3240030308",
+        "title": "Simple Constructions of Almost k-wise Independent Random Variables",
+        "authors": [
+          "Noga Alon",
+          "Oded Goldreich",
+          "Johan Håstad",
+          "René Peralta"
+        ],
+        "relationship": "Origin of the powering construction and its (n−1)/2^m bias bound formalized in (5).",
+        "priority_evidence": "Random Structures & Algorithms 3(3), 289-304, 1992."
+      },
+      {
+        "reference": "https://doi.org/10.1137/0222053",
+        "title": "Small-Bias Probability Spaces: Efficient Constructions and Applications",
+        "authors": [
+          "Joseph Naor",
+          "Moni Naor"
+        ],
+        "relationship": "Origin of ε-biased sample spaces, the notion sbias.",
+        "priority_evidence": "SIAM Journal on Computing 22(4), 838-856, 1993; conference version STOC 1990, 213-223."
+      },
+      {
+        "reference": "https://doi.org/10.1007/978-3-642-22670-0_22",
+        "title": "Three XOR-Lemmas — An Exposition",
+        "authors": [
+          "Oded Goldreich"
+        ],
+        "relationship": "Exposition of Vazirani's XOR lemma, whose pointwise form is (4).",
+        "priority_evidence": "Studies in Complexity and Cryptography, LNCS 6650, 248-272, 2011; the lemma is attributed there to U. Vazirani's 1986 Berkeley PhD thesis."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/184",
+        "title": "k-wise independence on pr-173's model: Alon–Babai–Itai lower bounds and a 3-wise space of 2n seeds meeting them, with exact 7/8 MAX-E3SAT as a corollary",
+        "authors": [
+          "filipmm (pr-184)"
+        ],
+        "relationship": "Supplies kwise and the odd Alon–Babai–Itai bound used in (1) and (3); names small-bias spaces as missing.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #184), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-18 the 107 records on the research branch of MuncleUscles/p-vs-np and all 189 pull requests were read. pr-184 and #189 both name small-bias spaces as not formalized, and no record or PR defines bias, almost k-wise independence or the XOR lemma. Method: for the powering space the product of the signs of bits in A is sgn ψ(y·P_A(x)) by additivity of ψ and sgn_add; a nonzero additive ψ takes each value on half of F (translate by a point where ψ is 1), so Σ_y sgn ψ(c·y) is q if c = 0 and 0 otherwise; in characteristic 2 such a ψ is the indicator of the complement of the image of the additive map x ↦ x² + x, whose fibres are the pairs {x, x + 1}, so the image has index 2; and P_A has at most n − 1 roots by synthetic division (x^i − r^i factors through x − r). The XOR lemma writes the indicator of a pattern as ∏_{i∈K}(1 + sgn x_i·sgn w_i)/2^|K| and expands it into 2^|K| − 1 nonempty parities plus the constant term. The separation applies pr-184's result.2.1 to an arbitrary ±1 space and to the powering space. No search for external proof-assistant formalizations was made. The proof was written against pr-184's and pr-173's exact sources and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/small-bias-powering-space.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/small-bias-powering-space.json --lean (dependency pr-184 fetched by exact bundle hash, with its dependency pr-173)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-184-ef68b991c2a8-6f730f7bf4d5",
+      "use": "Conjunct (1) applies pr-184's KWiseSample.result.2.1 (the odd Alon–Babai–Itai bound) to ±1 sign functions on Fin n, once for an arbitrary space and once for the powering space; kwise is pr-184's definition and (3) identifies it with sbias k 0. sgn, sgn_add, sgn_cases and z2 are pr-173's, reached through pr-184's closure.",
+      "importance": "Essential for (1) and (3): the exact-independence notion and its lower bound are pr-184's; the small-bias definition, the XOR lemma, the root bound, the characteristic-2 ψ and the powering construction with its bias are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The powering construction is Alon, Goldreich, Håstad and Peralta's, small-bias spaces are Naor and Naor's and the XOR lemma is attributed to Vazirani; kwise and the Alon–Babai–Itai bound are pr-184's and sgn is pr-173's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed and no complexity class or pseudorandom generator is formalized. The ψ of (2) is the indicator of the complement of the image of x ↦ x² + x; its equality with the absolute trace is not shown, and AGHP's inner-product bits ⟨x^i, y⟩ match ψ = trace after relabelling y only by an argument in text. Fields of a prescribed order 2^m are not constructed (no GaloisField in the closure). In a field of odd characteristic no nonzero additive ψ to ZMod 2 exists (argued in text, not a theorem). The separation (1) is conditional on q² < 1 + Σ_{j=1..t} C(n, j) + C(n−1, t). Its hypotheses are satisfiable in Lean (the reviewer instantiated F = ZMod 2, ψ = id, n = 3, t = 1), but there the bias bound is trivial; the meaningful instance (GF(32), n = 16, t = 3: exact 7-wise independence needs at least 1,152 > 1,024 = q² points while the bias is at most 15/32) is checked by arithmetic in text only, and that exact k-wise spaces need n^Ω(k) points while ε-biased spaces on n bits need only polynomially many in n/ε is argued in text, not proved. The bias bound (n−1)/q is vacuous when n > q. The XOR lemma is proved in its pointwise, per-pattern form; the statistical-distance form (summed over patterns, via Parseval) is not. Other small-bias constructions (Naor–Naor's, AGHP's LFSR and quadratic-character spaces), lower bounds on the size of ε-biased spaces, and their uses (derandomization, search procedures, running time, error amplification) are not treated. The record has passed the pinned isolated Lean check locally (SmallBias.result depends only on propext, Classical.choice and Quot.sound); the official worker check has not yet run."
+}
