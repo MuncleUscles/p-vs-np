@@ -15,13 +15,16 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Monotone f on pr-129's model: s_v = bs_v = C_v for each value v, so s = bs = C and D ≤ s₀·s₁ ≤ s², with OR_n attaining D = s₀·s₁",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-129-c2166c4b1474-07cc99703dd0",
+        "pr-99-f8538ea6d43d-1905bbde485f"
+      ],
       "report": "reports/pr-193-3f55f7205f97-2ccd9dc4a2f6.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50262284746",
-      "updatedAt": "2026-12-18T09:07:39.666Z",
+      "updatedAt": "2026-12-18T09:07:44.078Z",
       "commentId": 7835698701,
       "needsResume": true
     },
