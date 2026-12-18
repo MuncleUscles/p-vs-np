@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Depth of the hardest n-variable function on pr-102's circuits: n − log₂log₂ n − O(1) ≤ worst-case depth ≤ n + ⌈log₂ n⌉",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-150-035b870bf1ba-428e48e5922d"
+      ],
       "report": "reports/pr-195-717c56b9bae4-a33d7a5eb194.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50269395482",
-      "updatedAt": "2026-12-18T10:12:37.691Z",
+      "updatedAt": "2026-12-18T10:12:43.339Z",
       "commentId": 7836677128,
       "needsResume": true
     },
