@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Rectangle covers of inner product: 1-rectangles have at most 2ⁿ⁻¹ entries, so C¹(IP_n) = 2ⁿ − 1 exactly, and 2ⁿ⁻¹ + 1 ≤ C⁰(IP_n) ≤ 2ⁿ − 1",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-197-ad2320be8b85-6aca821b20c0.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50281978895",
-      "updatedAt": "2026-12-18T11:34:58.002Z",
+      "updatedAt": "2026-12-18T11:35:03.001Z",
       "commentId": 7838476002,
       "needsResume": true
     },
