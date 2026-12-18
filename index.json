@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Th₂ⁿ has a monotone circuit of 2n + 6⌊√n⌋ + 7 gates on pr-102's model, so with #181's 2n − 3 its circuit size is 2n + O(√n)",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-198-461a64acb2d1-0f08290921d2.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50287840315",
-      "updatedAt": "2026-12-18T12:16:15.053Z",
+      "updatedAt": "2026-12-18T12:16:20.544Z",
       "commentId": 7839295669,
       "needsResume": true
     },
