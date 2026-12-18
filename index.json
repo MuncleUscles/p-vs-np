@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-195-717c56b9bae4-a33d7a5eb194",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-150-035b870bf1ba-428e48e5922d",
+            "points": "40",
+            "reason": "The downstream depth_lower proof takes the earlier artifact's hard-function witness and combines its 2^n/n gate lower bound with circuit unfolding to derive 2^n < n·2^(depth C). This is concrete mathematical reuse, not merely an import or restatement. Its impact is modest: it supplies a classical, supporting size-to-depth route, while the sharper depth-counting lower bound and the upper bound do not depend on this theorem."
+          }
+        ],
+        "reason": "Award one band (40 points) for useful but replaceable known infrastructure, with no discovery credit. The copied size-bound conjunct earns no separate credit, and the circuit model inherited through the dependency is not attributed to this eligible artifact. The genuine size-to-depth derivation supports a modest award, but its redundancy with the stronger counting route does not justify additional bands. No circular attribution is evidenced. The remaining 80 reserve points return to the downstream contributor; the existing 480-point upfront payout and fixed 600-point total budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-150-035b870bf1ba-428e48e5922d"
       ],
       "report": "reports/pr-195-717c56b9bae4-a33d7a5eb194.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50269395482",
-      "updatedAt": "2026-12-18T10:24:48.027Z",
+      "updatedAt": "2026-12-18T10:24:58.835Z",
       "commentId": 7836677128,
       "needsResume": true
     },
