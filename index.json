@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Selector recursion on pr-102's circuits: every function of n ≤ 2^4109 + 4106 variables has depth ≤ n + 4, narrowing #195's n + ⌈log₂ n⌉",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-195-717c56b9bae4-a33d7a5eb194"
+      ],
       "report": "reports/pr-203-69b5cea116c1-58c3e6613b6f.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50326700000",
-      "updatedAt": "2026-12-18T16:11:49.624Z",
+      "updatedAt": "2026-12-18T16:11:55.676Z",
       "commentId": 7844918707,
       "needsResume": true
     },
