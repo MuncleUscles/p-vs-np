@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-200-234758eb75c1-26d4449989ec",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-103-5ae3b3c97a12-3f724b34f141",
+            "points": "26",
+            "reason": "Concrete reuse extends beyond an import: the rank-halving protocol is built in the earlier Prot model, its correctness and depth proofs use the run/depth constructor lemmas, and its rank potential and zero-block split use the earlier M and ind matrices. This is useful but replaceable classical infrastructure. The direct application of the earlier rank-sum bound merely restates the lower bound and does not warrant separate or higher credit; the substantive rank-splitting and upper-bound argument are supplied downstream."
+          }
+        ],
+        "reason": "Award one band (26 points) for demonstrated infrastructure impact, not discovery. The evidence supports genuine reuse without establishing unusually strong impact or reuse beyond known infrastructure. No circular attribution or artificial splitting is demonstrated, and repeated uses within this dependency are counted together rather than duplicated. The remaining 54 reserve points return to the downstream contributor; the existing 320-point upfront payout is unchanged, with no extra issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-103-5ae3b3c97a12-3f724b34f141"
       ],
       "report": "reports/pr-200-234758eb75c1-26d4449989ec.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50312541835",
-      "updatedAt": "2026-12-18T14:41:38.274Z",
+      "updatedAt": "2026-12-18T14:41:44.389Z",
       "commentId": 7842856616,
       "needsResume": true
     },
