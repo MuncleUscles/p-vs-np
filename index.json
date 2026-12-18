@@ -22,7 +22,35 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-202-671acc1d51f4-8b9860644c23",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-154-8d6e283f9826-3820b8b0d134",
+            "points": "33",
+            "reason": "The maxonomial lemma supplies the additional sensitive block inside each queried maxonomial, driving the block-sensitivity decrease and the induction proving D ≤ bs·deg. The proof also reuses degree preservation under restriction and the degree-zero constant lemma. This is concrete, central reuse, but of replaceable classical infrastructure rather than a new discovery."
+          },
+          {
+            "band": 1,
+            "id": "pr-174-f9008388b389-1fbcf93a7bb9",
+            "points": "33",
+            "reason": "The downstream proof applies the artifact's bounds bs ≤ 4·deg² and bs ≤ 4·s⁴ to obtain its cubic-degree and sixth-power sensitivity depth bounds. These are actual quantitative inputs, not citation-only dependencies. Their role is limited to replaceable known infrastructure for corollaries; the generic D ≤ bs·deg argument does not depend on them."
+          },
+          {
+            "band": 1,
+            "id": "pr-100-f00890bc0bec-518c92bf74e1",
+            "points": "33",
+            "reason": "The downstream proof directly applies the nonzero-Fourier-coefficient sensitivity theorem to establish DegLE f (s²), enabling D ≤ bs·s² and D ≤ 4·s⁶. This merits modest infrastructure impact beyond merely sharing definitions. Credit is for this direct use, not repeated propagation through the other dependencies or discovery of Huang's theorem."
+          }
+        ],
+        "reason": "Each artifact supplies a distinct, concretely used mathematical input. The evidence supports genuine reuse rather than artificial splitting, circular attribution or duplicate awards for the same input. Classical results and replaceable corollary inputs warrant band1 infrastructure credit, not discovery or exceptional-impact credit. Three bands allocate 99 points from the existing 100-point reserve; the remaining 1 point returns to the downstream contributor. The upfront payout and fixed total budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-174-f9008388b389-1fbcf93a7bb9",
         "pr-154-8d6e283f9826-3820b8b0d134",
@@ -30,7 +58,7 @@
       ],
       "report": "reports/pr-202-671acc1d51f4-8b9860644c23.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50315374233",
-      "updatedAt": "2026-12-18T15:31:07.472Z",
+      "updatedAt": "2026-12-18T15:31:14.407Z",
       "commentId": 7843643533,
       "needsResume": true
     },
