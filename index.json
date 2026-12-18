@@ -15,15 +15,16 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Small-bias spaces: the AGHP powering space on q² seeds is (n−1)/q-biased, with Vazirani's XOR lemma and a separation from exact k-wise independence",
-      "status": "verifying",
+      "status": "rejected",
+      "reason": "The finalized registration transaction failed execution.",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-190-34f5a6f3b7e3-8846d216bc70.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50236183330",
-      "updatedAt": "2026-12-18T06:05:23.273Z",
+      "updatedAt": "2026-12-18T06:05:26.291Z",
       "commentId": 7831779676,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-189-22d97eddfe13-51be650c3b60",
