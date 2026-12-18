@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Snir's randomized AND-OR tree evaluation on pr-70's model: expected queries ≤ (43/16)(27/16)^h = O(n^0.755), below the deterministic depth n = 2^h for h ≥ 6",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-199-face44f287c0-86fdab0fd723.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50309883389",
-      "updatedAt": "2026-12-18T14:05:16.980Z",
+      "updatedAt": "2026-12-18T14:05:22.715Z",
       "commentId": 7842485368,
       "needsResume": true
     },
