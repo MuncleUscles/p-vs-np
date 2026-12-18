@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Sunflower kernel for d-Hitting Set on pr-171's search: an equivalent instance with ≤ d!·k^d sets (Erdős–Rado), and k^d sets with no (k+1)-sunflower",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-171-a0a703c9d988-3efce3f66196"
+      ],
       "report": "reports/pr-194-0fe44599b3fa-73747fcd9d1a.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50265125481",
-      "updatedAt": "2026-12-18T09:30:51.697Z",
+      "updatedAt": "2026-12-18T09:30:57.584Z",
       "commentId": 7836092357,
       "needsResume": true
     },
