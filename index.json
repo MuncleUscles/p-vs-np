@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-208-940750089b6f-86fd7ee7eb7a",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-154-8d6e283f9826-3820b8b0d134",
+            "points": "26",
+            "reason": "Concrete proof-body reuse goes beyond imports: the earlier maxonomial lemma supplies the sensitive block used to prove certificate–maxonomial intersection; coef_fix and coefZ_upd_in establish degree reduction under certificate restriction; const_of_deg0 supplies the induction base. This is useful, integrated formal infrastructure, but the reused mathematics is classical and replaceable by a separate formalization. Award modest infrastructure impact, not discovery credit."
+          }
+        ],
+        "reason": "The evidence supports one band for meaningful reuse of the eligible artifact. The downstream certificate-query argument is mathematically distinct from the earlier block-sensitivity bound, so reuse is not merely artificial splitting or circular attribution. Repeated query-set and restriction helpers receive no additional credit, and the sensitivity corollary does not trigger recursive attribution. The demonstrated impact does not justify a higher band. Allocate 26 points from the existing 80-point reserve and return the remaining 54 to the downstream contributor; the 320-point upfront payout and fixed 400-point total remain unchanged."
+      },
       "dependencies": [
         "pr-154-8d6e283f9826-3820b8b0d134"
       ],
       "report": "reports/pr-208-940750089b6f-86fd7ee7eb7a.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50505212799",
-      "updatedAt": "2026-12-19T16:03:59.850Z",
+      "updatedAt": "2026-12-19T16:04:06.444Z",
       "commentId": 7869697888,
       "needsResume": true
     },
