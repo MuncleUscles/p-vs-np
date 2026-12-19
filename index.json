@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-212-2a5aa0369047-abb2593a4dd6",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-152-99aa9e60485c-8fba2aed7ef1",
+            "points": "40",
+            "reason": "The downstream construction substantively uses the earlier OR-of-ANDs function, its exact top Fourier coefficient of 2 to establish the parity-side size, and its pointwise sensitivity bound to control induced degree. These are useful, replaceable formal infrastructure for classical mathematics, warranting modest reuse credit rather than discovery credit. The copied sensitivity-witness conjunct receives no separate credit."
+          }
+        ],
+        "reason": "Award one band, totaling 40 points from the existing 120-point reserve. The downstream parity-side construction is a distinct mathematical step beyond the earlier function analysis; the supplied dependency direction shows no circular attribution, and the evidence does not establish artificial splitting. Multiple uses of the same earlier artifact are counted together, not as separate awards. The evidence supports useful infrastructure impact but not a higher band. The remaining 80 reserve points return to the downstream contributor; the existing 480-point upfront payout remains unchanged, with no additional issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-152-99aa9e60485c-8fba2aed7ef1"
       ],
       "report": "reports/pr-212-2a5aa0369047-abb2593a4dd6.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50517366104",
-      "updatedAt": "2026-12-19T18:40:57.192Z",
+      "updatedAt": "2026-12-19T18:41:02.982Z",
       "commentId": 7871867090,
       "needsResume": true
     },
