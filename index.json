@@ -15,15 +15,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Egervary's theorem: max-weight perfect matching equals min integral potential sum",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "480",
+      "awardBudget": "600",
+      "initialPaid": "480",
+      "impactReserve": "120",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-192-18893b82a549-521cc880a3cd"
       ],
       "report": "reports/pr-217-e75ef1126b8f-1592b6903f9a.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50549194518",
-      "updatedAt": "2026-12-19T22:56:33.775Z",
+      "updatedAt": "2026-12-19T22:56:38.045Z",
       "commentId": 7876024652,
       "needsResume": true
     },
