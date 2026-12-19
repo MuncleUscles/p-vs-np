@@ -15,15 +15,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "CFGS tightness of Huang part (1) on pr-152: a 2^(k²−1)+1-vertex induced subgraph of Q_{k²} with max degree k",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "480",
+      "awardBudget": "600",
+      "initialPaid": "480",
+      "impactReserve": "120",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-152-99aa9e60485c-8fba2aed7ef1"
       ],
       "report": "reports/pr-212-2a5aa0369047-abb2593a4dd6.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50517366104",
-      "updatedAt": "2026-12-19T18:38:51.714Z",
+      "updatedAt": "2026-12-19T18:38:57.595Z",
       "commentId": 7871867090,
       "needsResume": true
     },
