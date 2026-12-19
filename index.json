@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-209-faebdd2ed219-bc80823d3310",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-172-f9fa735c048f-693ead4e48ca",
+            "points": "26",
+            "reason": "Concrete reuse includes the power-of-two graph bound in the downstream graph induction and subst/subst_eval/subst_depth for depth-preserving row, transpose, vertex and crossing-edge restrictions. These support genuinely new arbitrary-size formal reductions, rather than citation-only use. Credit is limited to modest infrastructure impact: the mathematics is classical and replaceable, and the weak-symmetry theorem exposed by part (1) is inherited rather than a separate discovery. The related uses are counted once."
+          }
+        ],
+        "reason": "Award one band, paying 26 points from the existing 80-point reserve; return the remaining 54 points to the downstream contributor. The earlier graph theorem and restriction machinery have demonstrated mathematical use, while the downstream contribution supplies substantive additional reductions, supporting a meaningful dependency rather than merely artificial splitting. No circular attribution is evidenced. Multiple theorem calls and inherited results do not warrant duplicate awards or a higher band. The existing 320-point upfront payout and fixed 400-point total budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-172-f9fa735c048f-693ead4e48ca"
       ],
       "report": "reports/pr-209-faebdd2ed219-bc80823d3310.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50508264443",
-      "updatedAt": "2026-12-19T16:44:11.442Z",
+      "updatedAt": "2026-12-19T16:44:18.197Z",
       "commentId": 7870146954,
       "needsResume": true
     },
