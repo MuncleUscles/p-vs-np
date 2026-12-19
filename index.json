@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-217-e75ef1126b8f-1592b6903f9a",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-192-18893b82a549-521cc880a3cd",
+            "points": "40",
+            "reason": "Substantive proof-body reuse is demonstrated: the earlier result supplies an equal-size matching and vertex cover on the equality graph. The matching yields a tight perfect assignment when full-sized; otherwise, the cover preserves feasibility during potential adjustment, and its cardinality gives strict descent. This avoids reproving matching-cover duality. Band1 recognizes useful classical infrastructure, not discovery: the dependency is replaceable by another formalization of the same known theorem."
+          }
+        ],
+        "reason": "The reuse is mathematically meaningful, not citation-only. The earlier unweighted matching-cover package has standalone content, while the downstream proof adds weighted potentials and descent; the evidence does not establish artificial splitting, circular attribution, or duplicated awards. The unused Hall and deficiency conjuncts receive no separate credit. Allocate one band, paying 40 from the existing 120-point reserve; return the remaining 80 to the downstream contributor. The upfront payout and fixed 600-point total remain unchanged, with no recursive propagation. No stronger impact warranting additional bands is demonstrated."
+      },
       "dependencies": [
         "pr-192-18893b82a549-521cc880a3cd"
       ],
       "report": "reports/pr-217-e75ef1126b8f-1592b6903f9a.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50549194518",
-      "updatedAt": "2026-12-19T22:58:49.367Z",
+      "updatedAt": "2026-12-19T22:58:54.438Z",
       "commentId": 7876024652,
       "needsResume": true
     },
