@@ -15,15 +15,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Linear codes on pr-169's model: Hamming codes of length 2^r − 1 are perfect, and Varshamov's parity-check codes have distance d and ≥ 2^(n−m) words",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "480",
+      "awardBudget": "600",
+      "initialPaid": "480",
+      "impactReserve": "120",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-169-a4d76492e6a8-4496b627be94"
       ],
       "report": "reports/pr-206-3311d7cf963e-c2500e1f9368.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50498377493",
-      "updatedAt": "2026-12-19T14:38:28.117Z",
+      "updatedAt": "2026-12-19T14:38:34.048Z",
       "commentId": 7868710781,
       "needsResume": true
     },
