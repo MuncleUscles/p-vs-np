@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-216-f3d8e49071f0-977fbbb80b1e",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-192-18893b82a549-521cc880a3cd",
+            "points": "40",
+            "reason": "The downstream proof applies the exact earlier artifact to the bipartite double cover, extracting a matching M, cover (A,B), coordinate injectivity and |M| = |A| + |B|. These facts establish the doubled fractional-cover lower bound; the cover property also establishes the partition's neighbour restrictions. The lower bound then supports persistence and the kernel-size bound. This is meaningful mathematical reuse, not merely an import or citation. However, it supplies classical König infrastructure replaceable by another compatible formalization, so modest infrastructure credit rather than discovery credit is warranted."
+          }
+        ],
+        "reason": "Award one band, paying 40 points from the existing 120-point reserve. The downstream construction and perturbation argument add substantive work beyond the earlier theorem; the evidence does not indicate artificial splitting, circular attribution or duplicate allocations. The dependency's multiple consequences are not separate awards. Return the remaining 80 reserve points to the downstream contributor, leave the existing 480-point upfront payout unchanged, and issue no extra points or recursive awards."
+      },
       "dependencies": [
         "pr-192-18893b82a549-521cc880a3cd"
       ],
       "report": "reports/pr-216-f3d8e49071f0-977fbbb80b1e.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50539950220",
-      "updatedAt": "2026-12-19T21:38:27.877Z",
+      "updatedAt": "2026-12-19T21:38:35.267Z",
       "commentId": 7874740173,
       "needsResume": true
     },
