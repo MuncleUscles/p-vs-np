@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-206-3311d7cf963e-c2500e1f9368",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-169-a4d76492e6a8-4496b627be94",
+            "points": "40",
+            "reason": "Substantive proof-body reuse is demonstrated: cover_count applies the earlier exact ball-volume theorem, and hamming_size applies the earlier Hamming bound to supply the upper inequality that, together with covering, proves perfectness and determines code size. The shared distance and code predicates also support the constructions. These are useful but replaceable classical foundations, warranting modest infrastructure impact rather than discovery credit."
+          }
+        ],
+        "reason": "Award one band, paying 40 points from the existing 120-point reserve. The downstream parity-check constructions genuinely extend the earlier foundation; the evidence does not establish artificial splitting or circular attribution. The restated Hamming-bound conjunct receives no separate credit, and the earlier nonlinear Gilbert–Varshamov and Singleton results receive no credit merely for belonging to the imported artifact. Classical, replaceable infrastructure does not justify a higher band. The remaining 80 reserve points return to the downstream contributor; the existing 480-point upfront payout remains unchanged, with no additional issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-169-a4d76492e6a8-4496b627be94"
       ],
       "report": "reports/pr-206-3311d7cf963e-c2500e1f9368.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50498377493",
-      "updatedAt": "2026-12-19T14:40:51.374Z",
+      "updatedAt": "2026-12-19T14:40:56.551Z",
       "commentId": 7868710781,
       "needsResume": true
     },
