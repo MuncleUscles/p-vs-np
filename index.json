@@ -15,15 +15,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Hypercube Tseitin formulas have resolution width at most 2^d + d − 1, via a 2^d − 1 binary-order cut bound fed into pr-87's sweep",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "320",
+      "awardBudget": "400",
+      "initialPaid": "320",
+      "impactReserve": "80",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-87-49108d909fc5-fee5c09757f4"
       ],
       "report": "reports/pr-204-3ec58e9ae7cd-0a83f4747b7b.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50488569368",
-      "updatedAt": "2026-12-19T12:58:15.319Z",
+      "updatedAt": "2026-12-19T12:58:19.801Z",
       "commentId": 7867207295,
       "needsResume": true
     },
