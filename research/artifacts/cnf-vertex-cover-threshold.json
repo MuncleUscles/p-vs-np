@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "imports": [
+    "Mathlib.Combinatorics.SimpleGraph.Basic",
+    "Mathlib.Data.Fintype.Prod",
+    "Mathlib.Data.Fintype.Fin",
+    "Mathlib.Tactic"
+  ],
+  "source": "/- Threshold vertex covers correspond exactly to positive edge-CNF models\n   with a bounded number of true variables. The characterization reuses the\n   credited list-CNF graph semantics (bundle B, pr-29) and the finite\n   true-variable cardinality infrastructure (bundle C, pr-34). It records the\n   standard vertex-cover / threshold-SAT equivalence in the pilot's list-CNF\n   representation; no new complexity result is claimed. -/\n\nnamespace CoverThreshold\n\nopen B_dd8e844ea24178cf06ed26a50bb2f4b1a253fd25ec68dc0c55e415c8d52cfd70.Federation\nopen B_328410dde2a2015112162f0de6a948c40bdd6f5638dcd641d9e3c5fac64995c6.FederationDownstream\n\n/-- A Boolean assignment satisfies the positive edge CNF of `G` with at most\n    `k` true variables if and only if `G` has a vertex cover of cardinality at\n    most `k`: the true variables of a satisfying assignment form a cover, and\n    every finite cover induces a satisfying assignment via `assignmentOf`. -/\ntheorem sat_trueVars_iff_cover {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (k : Nat) :\n    (∃ a : Nat → Bool,\n      evalCNF a (relationCNF G.Adj) = true ∧ (trueVars (n := n) a).card ≤ k) ↔\n      ∃ S : Finset (Fin n),\n        (∀ u w : Fin n, G.Adj u w → u ∈ S ∨ w ∈ S) ∧ S.card ≤ k := by\n  constructor\n  · rintro ⟨a, hsat, hk⟩\n    exact ⟨trueVars (n := n) a,\n      fun u w huw => by\n        simpa [trueVars] using (relationCNF_semantics G.Adj a).mp hsat u w huw,\n      hk⟩\n  · rintro ⟨S, hcover, hk⟩\n    exact ⟨assignmentOf S,\n      (relationCNF_semantics G.Adj (assignmentOf S)).mpr\n        (fun u w huw => by simpa [assignmentOf_at] using hcover u w huw),\n      by rwa [trueVars_assignmentOf]⟩\n\nend CoverThreshold\n",
+  "theorem": "CoverThreshold.sat_trueVars_iff_cover",
+  "dependencies": [
+    {
+      "id": "pr-29-574730b7e55c-9f1a7872c261",
+      "bundle_hash": "dd8e844ea24178cf06ed26a50bb2f4b1a253fd25ec68dc0c55e415c8d52cfd70"
+    },
+    {
+      "id": "pr-34-8e94de7183c8-3f717fdbc388",
+      "bundle_hash": "328410dde2a2015112162f0de6a948c40bdd6f5638dcd641d9e3c5fac64995c6"
+    }
+  ]
+}
