@@ -28,9 +28,9 @@
       ],
       "report": "reports/pr-210-afff3291a7be-301c570b0ab2.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50512681775",
-      "updatedAt": "2026-12-19T17:21:11.248Z",
+      "updatedAt": "2026-12-19T17:22:28.559Z",
       "commentId": 7870787012,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-209-faebdd2ed219-bc80823d3310",
