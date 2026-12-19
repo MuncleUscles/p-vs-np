@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Plotkin bound for binary codes: pairwise distance above n/2 forces |C| (2d - n) <= 2d",
+  "claim": "For a finite set C of binary words of length n (functions Fin n -> Bool) whose pairwise Hamming distances are all at least d, if n < 2d then |C| * (2d - n) <= 2d, i.e. |C| <= 2d / (2d - n). Hamming distance is defined in the artifact as the number of coordinates where two words differ. The proof is the classical double count over ordered pairs: each ordered pair of distinct codewords contributes at least d, while each coordinate contributes exactly 2k(m-k) differing ordered pairs (k codewords true at that coordinate, m = |C|), at most m^2/2. The per-coordinate count is proved as a separate lemma.",
+  "novelty": "First coding-theory result on this track: no credited or open track work treats binary codes, Hamming distance or the Plotkin bound (checked against the credited ledger, the changelog, and all open and merged research PRs; keyword scans for plotkin, hamming, coding, singleton, gilbert and varshamov found no code ground). The contribution is the formalization of the double-counting kernel: a Hamming-distance definition, the exact per-coordinate ordered-pair count 2k(m-k), and the cross-multiplied bound as one reusable statement that later code bounds (Hamming, Gilbert-Varshamov, Johnson) and hardness-amplification work can build on. No priority for the Plotkin bound itself is claimed.",
+  "limitations": "Binary codes only, in the regime 2d > n where the Plotkin bound applies; the even/odd refinements and the second Plotkin bound for d <= n/2 are not claimed. The bound is stated cross-multiplied to avoid division and floors. No linear-code, list-decoding or P-versus-NP consequence is claimed beyond reusable coding-theory infrastructure.",
+  "research_direction": "Coding theory for complexity: Plotkin double counting as reusable infrastructure for code bounds and hardness amplification",
+  "prior_art": [
+    {
+      "reference": "Plotkin, Binary codes with specified minimum distance, IRE Transactions on Information Theory 6, 445 (1960)",
+      "relationship": "States and proves the Plotkin bound; classical prior art, formalized here, not claimed as discovery."
+    },
+    {
+      "reference": "MacWilliams and Sloane, The Theory of Error-Correcting Codes, North-Holland (1977), Chapter 2",
+      "relationship": "Standard textbook treatment of the Plotkin bound by double counting; the proof route formalized here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/138",
+      "relationship": "Our open sorting-network 0-1 principle stock; different model, no codes or Hamming distance."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "Plotkin, Binary codes with specified minimum distance, IRE Transactions on Information Theory 6, 445 (1960)",
+        "title": "Binary codes with specified minimum distance",
+        "authors": [
+          "Morris Plotkin"
+        ],
+        "relationship": "Origin of the Plotkin bound.",
+        "priority_evidence": "1960 journal publication."
+      },
+      {
+        "reference": "MacWilliams and Sloane, The Theory of Error-Correcting Codes, North-Holland (1977)",
+        "title": "The Theory of Error-Correcting Codes",
+        "authors": [
+          "F. Jessie MacWilliams",
+          "Neil J. A. Sloane"
+        ],
+        "relationship": "Textbook double-counting proof of the bound.",
+        "priority_evidence": "1977 textbook publication."
+      }
+    ],
+    "discovery_basis": "We audited the credited ledger, changelog and open/merged research PRs on both federation tracks, found no coding-theory ground, verified the bound and its tight examples numerically (n=2, d=2, m=2 and n=3, d=2, m=4 both meet equality), and formalized the ordered-pair double count directly. No credited declarations are imported."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/plotkin-bound-binary-codes.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/plotkin-bound-binary-codes.json --lean. The selected theorem is Plotkin.result."
+  },
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The classical Plotkin bound is attributed above; no priority for it is claimed."
+  }
+}
