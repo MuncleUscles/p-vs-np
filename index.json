@@ -22,13 +22,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-214-856ec25e5e56-122efe6dc848",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-191-e74f551b7af8-8c2fd81b6c47",
+            "points": "20",
+            "reason": "Substantive use is demonstrated: the downstream proof applies the earlier strong-duality result to obtain a maximum integral flow, a minimum cut, their equal values and optimality bounds, then applies its new path-decomposition theorem to that flow. The earlier flow, value and cut definitions also support the decomposition invariants. This saves reconstructing a substantial classical theorem, but remains replaceable known infrastructure and earns no discovery credit."
+          }
+        ],
+        "reason": "Award one band, paying 20 points from the existing 60-point reserve. The downstream path extraction, subtraction invariants and disjointness induction establish distinct marginal work, rather than an artificial split or duplicate of the earlier theorem. Repeated helper arguments do not warrant additional credit, and no circular attribution is evidenced. The classical flow-to-Menger application supports modest infrastructure impact, not a higher band. Return the remaining 40 reserve points to the downstream contributor; the 240-point upfront payout remains unchanged, with no new points or recursive propagation."
+      },
       "dependencies": [
         "pr-191-e74f551b7af8-8c2fd81b6c47"
       ],
       "report": "reports/pr-214-856ec25e5e56-122efe6dc848.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50529176667",
-      "updatedAt": "2026-12-19T20:06:20.130Z",
+      "updatedAt": "2026-12-19T20:06:26.252Z",
       "commentId": 7873229970,
       "needsResume": true
     },
