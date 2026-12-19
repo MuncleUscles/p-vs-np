@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-213-da374c276d43-25ba752e9151",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-192-18893b82a549-521cc880a3cd",
+            "points": "26",
+            "reason": "The downstream proof applies the exact earlier strong-duality theorem to the split poset graph, obtaining a matching and vertex cover of equal size. Matching-coordinate injectivity supports predecessor uniqueness, chain comparability and block counting; the cover property establishes the antichain. This is meaningful proof-body reuse, not merely a citation or import. However, the reused mathematics and reduction are classical, and an equivalent matching-duality development could replace this artifact, so the award is modest infrastructure credit rather than discovery credit."
+          }
+        ],
+        "reason": "Award one band, paying 26 points from the existing 80-point reserve; return the remaining 54 points to the downstream contributor, leaving the upfront payout unchanged. The downstream contribution supplies distinct chain-construction, termination, counting and antichain arguments, supporting a genuine extension rather than artificial splitting or duplication. The earlier artifact has no downstream dependency, so the supplied dependency evidence shows no circular attribution. Unused Hall-package conjuncts earn no additional credit, and the evidence does not justify a higher band. Identity and account arrangements do not affect this allocation, and no recursive propagation occurs."
+      },
       "dependencies": [
         "pr-192-18893b82a549-521cc880a3cd"
       ],
       "report": "reports/pr-213-da374c276d43-25ba752e9151.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50524804124",
-      "updatedAt": "2026-12-19T19:21:10.402Z",
+      "updatedAt": "2026-12-19T19:21:16.147Z",
       "commentId": 7872615812,
       "needsResume": true
     },
