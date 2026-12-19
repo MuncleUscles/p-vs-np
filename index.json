@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Rivest–Vuillemin for every n on pr-172: monotone graph properties on n ≥ 2 vertices need depth > n²/16; monotone bipartite properties on a×b need > ab/4",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-172-f9fa735c048f-693ead4e48ca"
+      ],
       "report": "reports/pr-209-faebdd2ed219-bc80823d3310.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50508264443",
-      "updatedAt": "2026-12-19T16:31:43.904Z",
+      "updatedAt": "2026-12-19T16:31:48.906Z",
       "commentId": 7870146954,
       "needsResume": true
     },
