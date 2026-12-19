@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Dilworth's theorem via pr-192's König duality: in every finite strict partial order, the fewest chains covering it equals the largest antichain size",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-213-da374c276d43-25ba752e9151.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50524804124",
-      "updatedAt": "2026-12-19T19:16:46.360Z",
+      "updatedAt": "2026-12-19T19:16:51.721Z",
       "commentId": 7872615812,
       "needsResume": true
     },
