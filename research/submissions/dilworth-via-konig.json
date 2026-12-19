@@ -1,0 +1,77 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Dilworth's theorem via pr-192's König duality: in every finite strict partial order, the fewest chains covering it equals the largest antichain size",
+  "research_direction": "Polynomial-time certificates: Dilworth decomposition of finite posets via bipartite matching",
+  "claim": "Dilworth.result is stated for every finite type P with decidable equality and every decidable relation lt that is irreflexive and transitive (a finite strict partial order). A chain is a finset any two distinct elements of which are comparable (lt x y or lt y x); an antichain is a finset no two distinct elements of which are comparable; a chain partition is a finset C of finsets that covers every element, whose distinct blocks are pairwise disjoint, and each of whose blocks is a chain. Two parts. (1) Attainment: there are a chain partition C and an antichain A with |A| = |C|. (2) Weak duality: every antichain has at most as many elements as every chain partition has blocks. Together: the maximum antichain size equals the minimum chain partition size. Proof of (1): apply pr-192's KonigHall.result to the split bipartite graph P x P with r x y = decide (lt x y) and take its strong-duality conjunct: a matching M, a cover (A,B) with |M| = |A| + |B|. The elements in neither A nor B form an antichain, because an edge between two of them would be uncovered, and it has at least |P| - |M| elements. Each matched pair (y,x) makes y the predecessor of x; following predecessors |P| steps maps every element to a root with no predecessor (by pigeonhole, as each step goes strictly down). The root fibres are the blocks: two walks that meet have one start on the other's walk, because M is injective in each coordinate, so a fibre is a chain; the roots are the elements outside M's right projection, so there are exactly |P| - |M| blocks. Part (2) maps each antichain element to its block, injectively, since two antichain elements cannot share a chain. KonigHall.result is cited, not re-proved.",
+  "novelty": "The new steps are the split-graph reduction (each element gets a left and a right copy with an edge exactly when x < y, so a matching of pr-192's bipartite model becomes predecessor links whose root fibres are |P| - |M| chains) and the antichain-from-cover step (the elements in neither side of a minimum Konig cover form an antichain of size at least |P| - |M|), which together close the gap pr-192 (konig-hall-bipartite-matching, PR #192) names in its limitations: \"weighted matching and Egervary's theorem, fractional matching and cover LP duality, Menger's theorem, edge-disjoint paths and Dilworth decomposition are not formalized\". pr-192's own novelty lists Dilworth arguments among what later records can build on it. Only Dilworth decomposition is closed here; weighted matching, LP duality, Menger and edge-disjoint paths remain open. We searched the track on 2026-12-19: the 125 submissions on the research branch at a184518 and the titles of all 210 pull requests in every state. No record or PR has Dilworth's theorem, a chain partition, a poset width or Mirsky's theorem; the only antichain on the ledger is #188's Sperner bound on row codes of rectangle covers, a different statement. The pinned Mathlib has no Dilworth theorem (source searched). KonigHall.result is cited through its strong-duality conjunct and not re-proved, so this is not a port. The theorem is Dilworth's (1950) and the reduction to Konig is Fulkerson's (1956); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "R. P. Dilworth, A decomposition theorem for partially ordered sets, Annals of Mathematics 51(1) (1950) 161-166, https://doi.org/10.2307/1969503",
+      "relationship": "Source of the theorem: the minimum number of chains covering a finite poset equals its maximum antichain size; formalized here."
+    },
+    {
+      "reference": "D. R. Fulkerson, Note on Dilworth's decomposition theorem for partially ordered sets, Proceedings of the American Mathematical Society 7(4) (1956) 701-702, https://doi.org/10.2307/2033375",
+      "relationship": "Source of the proof route via bipartite matching on the split graph (Konig's theorem), followed here."
+    },
+    {
+      "reference": "Accepted track contribution pr-192-18893b82a549-521cc880a3cd (konig-hall-bipartite-matching, PR #192)",
+      "relationship": "Imported formal dependency: KonigHall.result strong duality and the definitions IsMatching and IsCover; its limitations name Dilworth decomposition as not formalized."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/188",
+      "relationship": "Credited exact rectangle cover numbers record; uses an antichain of row codes with Sperner's theorem, not chain partitions of a poset. Not imported."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.2307/1969503",
+        "title": "A Decomposition Theorem for Partially Ordered Sets",
+        "authors": [
+          "R. P. Dilworth"
+        ],
+        "relationship": "Origin of the chain-partition/antichain equality.",
+        "priority_evidence": "Annals of Mathematics 51(1), 161-166, 1950."
+      },
+      {
+        "reference": "https://doi.org/10.2307/2033375",
+        "title": "Note on Dilworth's Decomposition Theorem for Partially Ordered Sets",
+        "authors": [
+          "D. R. Fulkerson"
+        ],
+        "relationship": "Origin of the reduction to bipartite matching that this proof formalizes.",
+        "priority_evidence": "Proceedings of the American Mathematical Society 7(4), 701-702, 1956."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/192",
+        "title": "Konig and Hall: bipartite matching equals vertex cover",
+        "authors": [
+          "QdanF (pr-192)"
+        ],
+        "relationship": "Supplies the Konig strong duality that part (1) applies.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #192), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-19 the credited records on the research branch of MuncleUscles/p-vs-np were read; pr-192 names Dilworth decomposition as not formalized, and a search of all 210 PR titles and the 125 submissions found no Dilworth, chain-partition or poset-width record. The proof follows Fulkerson's reduction; the chain construction by predecessor roots and the walk-merging lemma were written for this formalization. The proof was checked in the pinned Lean 4.36 image and with the track's pinned verifier (b02a481) locally; no search for external proof-assistant formalizations beyond the pinned Mathlib was made."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/dilworth-via-konig.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/dilworth-via-konig.json --lean (dependency pr-192 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-192-18893b82a549-521cc880a3cd",
+      "use": "Part (1) applies KonigHall.result to the split graph r x y = decide (lt x y) and uses its strong-duality conjunct (a matching M and cover (A,B) with |M| = |A| + |B|); IsMatching gives the injectivity behind the chain construction and IsCover the antichain.",
+      "importance": "Essential: the Konig equality is pr-192's; the poset reduction, the chains from the matching and the antichain from the cover are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorem is Dilworth's and the matching route Fulkerson's; the Konig duality is pr-192's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical theorem; no P-versus-NP consequence is claimed. Posets are given as an irreflexive transitive decidable relation on a finite type, not Mathlib's PartialOrder class; blocks of a chain partition are not required to be nonempty, which only strengthens part (2), and the partition built in part (1) has nonempty blocks (fibres of the root map) although that is not stated. The chain partition is obtained by a classical existence argument through pr-192's strong duality, not by an augmenting-path algorithm, and no running time is formalized, so 'poset width is computable in polynomial time' is argued in text only. Infinite posets, Mirsky's dual theorem (minimum antichain partition equals maximum chain), the Greene-Kleitman generalisation, weighted matching, LP duality, Menger's theorem and edge-disjoint paths are not treated."
+}
