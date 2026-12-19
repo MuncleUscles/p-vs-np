@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Certificate (√n) lower bound for zero-error randomized trees on pr-199's AND-OR tree: ≥ 2^⌈h/2⌉ expected queries vs pr-199's (43/16)(27/16)^h; not tight",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-207-df78fa96539c-08ca6a19caee.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50503484191",
-      "updatedAt": "2026-12-19T15:28:04.580Z",
+      "updatedAt": "2026-12-19T15:28:09.410Z",
       "commentId": 7869452170,
       "needsResume": true
     },
