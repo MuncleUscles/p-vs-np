@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-207-df78fa96539c-08ca6a19caee",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-199-face44f287c0-86fdab0fd723",
+            "points": "26",
+            "reason": "Concrete useful infrastructure reuse is demonstrated: the downstream averaging proof unfolds tot and uses the per-tree correctness component of RComputes; its certificate recursion works directly with ao and gop. The final proof also extracts the earlier verified upper bound to pair with the new lower bound on the same model. These are substantive uses, not merely citations or imports. However, the model and function definitions are replaceable known infrastructure, and the upper bound is carried forward rather than used to derive the certificate lower bound. This supports modest infrastructure impact, not discovery credit or a higher band."
+          }
+        ],
+        "reason": "Award one band, paying 26 points from the existing 80-point reserve. The downstream certificate recursion and lower-bound argument are distinct from the earlier upper-bound development; the evidence does not establish artificial splitting or circular attribution. Repeated upper-bound statements and re-proved locality and constant-input lemmas receive no separate credit. The demonstrated impact does not justify additional bands. The remaining 54 reserve points return to the downstream contributor; the upfront payout and fixed total budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-199-face44f287c0-86fdab0fd723"
       ],
       "report": "reports/pr-207-df78fa96539c-08ca6a19caee.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50503484191",
-      "updatedAt": "2026-12-19T15:32:25.307Z",
+      "updatedAt": "2026-12-19T15:32:30.721Z",
       "commentId": 7869452170,
       "needsResume": true
     },
