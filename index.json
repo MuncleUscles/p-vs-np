@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-218-28f5b6c6d8c5-a3f9980f6003",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-101-c8af4b7dd10c-a84ca89b7532",
+            "points": "26",
+            "reason": "Substantive use is demonstrated: the downstream conversions operate on the earlier formula and protocol types and their evaluation, size, monotonicity and game semantics. More importantly, the parity-leaf conclusion applies the earlier proved parity formula-size bound to the formula extracted from a protocol. This is useful reuse of established mathematical infrastructure, not merely an import or citation. Band1 is appropriate because the mathematics is classical, the leaf-count conversions are reproved downstream, and the parity application is a direct corollary; the evidence does not justify stronger impact."
+          }
+        ],
+        "reason": "Award one band, paying 26 points from the existing 80-point reserve. The genuine application of the parity bound supports credit independently of the redundant discarded dependency-result occurrence in the root proof. The leaf-count correspondence is distinct from the earlier depth correspondence, but their close structural overlap limits the impact award. The supplied evidence does not establish circular attribution or artificial splitting warranting rejection, and overlapping uses receive only one combined award. No discovery credit is assigned. The remaining 54 reserve points return to the downstream contributor; the upfront payout and fixed total budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-101-c8af4b7dd10c-a84ca89b7532"
       ],
       "report": "reports/pr-218-28f5b6c6d8c5-a3f9980f6003.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50594442073",
-      "updatedAt": "2026-12-20T07:25:45.320Z",
+      "updatedAt": "2026-12-20T07:25:51.156Z",
       "commentId": 7882330262,
       "needsResume": true
     },
