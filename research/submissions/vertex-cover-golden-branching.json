@@ -1,0 +1,89 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Vertex-cover branching on pr-171: take v or all of N(v) when |N(v)| ≥ 2; exact, at most Fib(k+3) − 1 nodes vs 2^(k+1) − 1, tight on disjoint P₃'s",
+  "claim": "On pr-171's hitting-set model (search, nodes, treeBound over List (List α)), GoldenVC.result proves five conjuncts about a new search vcSearch with node count vcNodes (fuel-indexed run/runN over one-node functions pick/pickN). At budget k+1 with first set u::tl and w = tl.headD u: if w = u the first set lies inside {u} (for length ≤ 2) and u is taken (budget k); if w has at least two distinct neighbours N(w) (vertices other than w in sets containing w), it branches on 'w in the cover' (hit w sets, budget k) or 'all of N(w) in the cover' (hitAll N(w) sets, budget k+1−|N(w)|, only when |N(w)| ≤ k+1); otherwise N(w) = {u} and it takes w if some set lies inside {w}, else u. An empty first set rejects; an empty list accepts; budget 0 accepts iff no set remains. (1) Correctness (cites BoundedSearch.result.1 first): for every α with decidable equality, k and sets with every set of length ≤ 2, vcSearch k sets = search k sets, hence vcSearch k sets = true iff some Finset of card ≤ k meets every set. (2) Node bound, for every instance (no length hypothesis): vcNodes k sets ≤ F k. (3) F 0 = 1, F 1 = 2, F (k+2) = 1 + F (k+1) + F k. (4) For every k: F k + 1 = fib (k+3) (fib 0 = 0, fib 1 = 1), F k ≤ treeBound 2 k, F k < treeBound 2 k for k ≥ 2, and treeBound 2 k + 1 = 2^(k+1) (pr-171's vertex-cover bound). (5) Tightness: for every k < m, on paths 0 m (m disjoint paths [3i,3i+1],[3i+1,3i+2]) vcNodes k = F k exactly and vcSearch k = false. Correctness of the 'N(w)' branch uses length ≤ 2 (a set {w,x} missed by w forces x); the last case is an exchange argument (replace w by u in a cover).",
+  "novelty": "This record adds the degree-two branching rule for vertex cover (branch on a vertex w with |N(w)| ≥ 2: w, or all of N(w)) on pr-171's search, with a Fibonacci node bound F k = Fib(k+3) − 1 = O(1.619^k), closing the gap pr-171 names: \"no kernelization, reduction rules, measure-and-conquer or improved branching factor is claimed\". pr-171 branches on every element of the first set, giving 2^(k+1) − 1 nodes for d = 2 (its tight bound); here the second branch removes at least two budget units, so nodes satisfy F(k+2) = 1 + F(k+1) + F(k), proved for every instance, strictly below pr-171's treeBound 2 k for k ≥ 2, and attained exactly on disjoint P₃'s. New relative to credited records: the improved branching rule and its correctness on pr-171's list model (forced vertices, the N(w) branch, an exchange rule for the degree-one case), the Fibonacci recurrence and closed form, and the tight instance. pr-194 (sunflower kernel) and pr-211 (Buss kernel) give kernels, not branching rules. The rule is the classical vertex-cover branching (Downey–Fellows; Cygan et al., Section 3.1); no priority is claimed. The contribution is the kernel-checked formalization on pr-171's exact definitions.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-171-a0a703c9d988-3efce3f66196 (bounded-search-tree-hitting-set, PR #171), by @QdanF",
+      "relationship": "Imported formal dependency: search, nodes, treeBound, search_correct and BoundedSearch.result.1 (cited first) and treeBound_two are used. Its limitations name the gap closed here."
+    },
+    {
+      "reference": "Accepted track contribution pr-211 (buss-kernel-vertex-cover, PR #211), by @filipmm",
+      "relationship": "Prior record on pr-171: Buss kernel for vertex cover. A kernel, not a branching rule; not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-194 (sunflower-hitting-set-kernel, PR #194), by @filipmm",
+      "relationship": "Prior record on pr-171: sunflower kernel for d-Hitting Set. Not a dependency."
+    },
+    {
+      "reference": "https://doi.org/10.1007/978-3-319-21275-3",
+      "relationship": "Cygan, M. et al. (2015), Parameterized Algorithms, Springer, Section 3.1: bounded search trees for vertex cover, including branching on a vertex v of degree at least two into v or N(v) with recurrence T(k) = T(k−1) + T(k−2). No priority is claimed."
+    },
+    {
+      "reference": "https://doi.org/10.1007/978-1-4612-0515-9",
+      "relationship": "Downey, R. G. and Fellows, M. R. (1999), Parameterized Complexity, Springer: textbook bounded search trees for vertex cover."
+    }
+  ],
+  "research_direction": "Parameterized complexity: improved branching factor for vertex cover on pr-171's bounded search tree",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/978-3-319-21275-3",
+        "title": "Parameterized Algorithms",
+        "authors": [
+          "Marek Cygan",
+          "Fedor V. Fomin",
+          "Łukasz Kowalik",
+          "Daniel Lokshtanov",
+          "Dániel Marx",
+          "Marcin Pilipczuk",
+          "Michał Pilipczuk",
+          "Saket Saurabh"
+        ],
+        "relationship": "Textbook source of the degree-two vertex-cover branching and its Fibonacci recurrence formalized here.",
+        "priority_evidence": "Springer, 2015, Section 3.1."
+      },
+      {
+        "reference": "https://doi.org/10.1007/978-1-4612-0515-9",
+        "title": "Parameterized Complexity",
+        "authors": [
+          "Rodney G. Downey",
+          "Michael R. Fellows"
+        ],
+        "relationship": "Textbook source of bounded search trees for vertex cover.",
+        "priority_evidence": "Springer Monographs in Computer Science, 1999."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/171",
+        "title": "Bounded search tree for hitting set",
+        "authors": [
+          "QdanF (pr-171)"
+        ],
+        "relationship": "Supplies search, nodes, treeBound and the correctness theorem cited first; its limitations name the gap closed here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #171), 2026."
+      }
+    ],
+    "discovery_basis": "pr-171's limitations on the p-vs-np research branch name the missing improved branching factor. The proof was written against pr-171's exact list model: a fuel-indexed search whose N(w) branch drops the budget by |N(w)| ≥ 2, correctness by induction on fuel through forced-vertex, branching and exchange lemmas reduced to pr-171's search correctness, the node bound by the same induction with F monotone, and tightness by computing the search on disjoint P₃'s."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vertex-cover-golden-branching.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vertex-cover-golden-branching.json --lean (dependency pr-171 fetched by exact bundle hash; pr-171 has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-171-a0a703c9d988-3efce3f66196",
+      "use": "BoundedSearch.search, nodes and treeBound are the model; BoundedSearch.result.1 (search k sets = true iff some Finset of card ≤ k hits every set) is cited first in the correctness conjunct, search_correct gives the budget-0 case, treeBound_two the closed form 2^(k+1) − 1.",
+      "importance": "Essential: the hitting-set model, the baseline search and its correctness theorem are pr-171's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The degree-two vertex-cover branching is classical (Downey–Fellows; Cygan et al.); the search model and its correctness are pr-171's (QdanF). No third-party code was copied."
+  },
+  "limitations": "Formalization of a classical branching rule; no new mathematics and no P-versus-NP consequence is claimed. Correctness is proved only when every set has length at most 2 (vertex cover); for longer sets the search is not claimed correct, although the node bound holds for every instance. Nodes count the full search tree (both branches), as pr-171's nodes does, not the nodes visited by a short-circuiting evaluation. The degree is the number of distinct neighbours over pr-171's list model (lists may repeat elements or sets). The bound F k = Fib(k+3) − 1 is O(φ^k) with φ ≈ 1.618; no measure-and-conquer, degree-three branching (1.47^k or better), kernelization or running-time bound in a machine model is formalized, and the cost of one node (computing N(w), filtering) is not counted. The pivot is the second vertex of the first set; a degree-two vertex elsewhere is not searched for, which keeps the bound but is not the best practical rule."
+}
