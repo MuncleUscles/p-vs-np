@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Capacity scaling on pr-191: from the zero flow with caps < 2^p, every scaling run makes ≤ 2n + (p−1)·2n² ≤ 2n²(p+1) augmentations and ends at a max flow",
+  "claim": "CapacityScaling.result works on pr-191's model (V finite, n = |V|, cap : V → V → ℤ with cap ≥ 0, s ≠ t, MaxFlowMinCut.IsFlow, MaxFlowMinCut.net, MaxFlowMinCut.cutCap) and proves five conjuncts. (1) For 0 < Δ and a feasible flow f with no Δ-residual path from s to t (no DeltaReach cap f Δ s t: no path whose edges all have residual capacity cap u v - f u v ≥ Δ), every feasible flow f' has net f' s ≤ net f s + n²(Δ−1); the proof shows the Δ-reachable set S is an s–t cut with cutCap cap S ≤ net f s + n²(Δ−1) and applies pr-191's weak duality. (2) If f is feasible with no 2Δ-residual s–t path and a feasible g has net g s = net f s + kΔ, then k ≤ 2n². (3) If every cap u v < 2^p (0 < p) and a feasible g has net g s = k·2^(p−1), then k ≤ 2n. (4) Every ScalingRun cap s t Δ f g k ends at a feasible flow g that is maximum (no feasible flow has larger net). ScalingRun is an inductive relation counting augmentations k: aug moves from f to a feasible f' with net f' s = net f s + Δ when a Δ-residual s–t path exists in f; halve replaces Δ > 1 by Δ/2 only when no Δ-residual path exists; stop ends at Δ = 1 when no 1-residual path exists. (5) Run length, proved by induction over ScalingRun: for 0 < p and every cap u v < 2^p, every ScalingRun cap s t 2^(p−1) 0 g k from the zero flow has k ≤ 2n + (p−1)·2n² and k ≤ 2n²(p+1). The induction carries the invariant that at Δ = 2^j at most m·Δ of value remains, giving k ≤ m + j·2n²; each halving resets m to 2n² by (1) applied at the saturated scale Δ, and the first phase starts with m = 2n since every flow has value ≤ n(2^p−1).",
+  "novelty": "The Δ-reachable cut bound and the polynomial run length of capacity scaling: when no Δ-augmenting s–t path exists, the vertices Δ-reachable from s form an s–t cut whose residual leaving edges are all < Δ, so (by pr-191's weak duality, cited first) maxflow − value(f) ≤ n²(Δ−1); an induction over the ScalingRun relation turns this into at most 2n + (p−1)·2n² ≤ 2n²(p+1) augmentations from the zero flow when all capacities are < 2^p, polynomial in n and log U. This closes pr-191 (pr-191-e74f551b7af8-8c2fd81b6c47) gap: \"no iteration count, capacity-scaling, shortest-augmenting-path (Edmonds-Karp) or Dinic bound is proved, and with large capacities unit steps are only pseudo-polynomial\" for the capacity-scaling case. The new parts are the Δ-reachable residual cut, the per-phase counting and the run-length induction; max-flow/min-cut is reused from pr-191, not re-proved.",
+  "prior_art": [
+    {
+      "reference": "J. Edmonds, R. M. Karp, Theoretical improvements in algorithmic efficiency for network flow problems, J. ACM 19(2) (1972) 248-264, https://doi.org/10.1145/321694.321699",
+      "relationship": "Classical source for polynomial augmenting-path/iteration bounds for max flow; the scaling/phase-counting perspective used here follows this line."
+    },
+    {
+      "reference": "R. K. Ahuja, J. B. Orlin, Distance-directed augmenting path algorithms for maximum flow and parametric maximum flow problems, Naval Research Logistics 38(3) (1991) 413-430, https://doi.org/10.1002/1520-6750(199106)38:3<413::AID-NAV3220380310>3.0.CO;2-J",
+      "relationship": "Capacity-scaling max-flow method whose polynomial-in-log(U) phase bound is the one formalized (Δ-reachable cut gap and halving phases)."
+    },
+    {
+      "reference": "L. R. Ford Jr., D. R. Fulkerson, Maximal flow through a network, Canadian Journal of Mathematics 8 (1956) 399-404, https://doi.org/10.4153/CJM-1956-045-5",
+      "relationship": "Max-flow/min-cut; the underlying optimality/duality used here comes through pr-191."
+    },
+    {
+      "reference": "Accepted track contribution pr-191-e74f551b7af8-8c2fd81b6c47 (max-flow-min-cut-integral, PR #191)",
+      "relationship": "Imported formal dependency: provides the flow model (IsFlow, net, cutCap, Reach) and MaxFlowMinCut.result (weak duality and max-flow/min-cut optimality) cited first; its limitations name the capacity-scaling/iteration-bound gap closed here."
+    }
+  ],
+  "research_direction": "Capacity-scaling iteration bound for max flow on pr-191's integral model",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/321694.321699",
+        "title": "Theoretical Improvements in Algorithmic Efficiency for Network Flow Problems",
+        "authors": [
+          "Jack Edmonds",
+          "Richard M. Karp"
+        ],
+        "relationship": "Source of the augmenting-path/iteration-bound perspective for max flow; the capacity-scaling polynomial bound formalized here follows this tradition (scaling/phase counting).",
+        "priority_evidence": "Published in Journal of the ACM 19(2), 1972."
+      },
+      {
+        "reference": "https://doi.org/10.1002/1520-6750(199106)38:3<413::AID-NAV3220380310>3.0.CO;2-J",
+        "title": "Distance-directed augmenting path algorithms for maximum flow and parametric maximum flow problems",
+        "authors": [
+          "Ravindra K. Ahuja",
+          "James B. Orlin"
+        ],
+        "relationship": "Capacity-scaling max-flow algorithm; the Δ-phase / polynomial-in-log(U) bound is this method's guarantee.",
+        "priority_evidence": "Published in Naval Research Logistics 38(3), 1991."
+      }
+    ],
+    "discovery_basis": "On 2026-12-20 the credited records on the research branch of MuncleUscles/p-vs-np were read; pr-191 (pr-191-e74f551b7af8-8c2fd81b6c47) names as open \"no iteration count, capacity-scaling, shortest-augmenting-path (Edmonds-Karp) or Dinic bound is proved, and with large capacities unit steps are only pseudo-polynomial\". A search of all PR titles for capacity scaling, Edmonds-Karp, Dinic, augmenting path, iteration bound, scaling and 191 found only merged #214 (Menger on pr-191) and no capacity-scaling/iteration-bound PR. No search for external proof-assistant formalizations was made. The proof was checked in the pinned Lean 4.36 image and with the track's pinned verifier (b02a481) locally."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/capacity-scaling-maxflow.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/capacity-scaling-maxflow.json --lean (dependency pr-191 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-191-e74f551b7af8-8c2fd81b6c47",
+      "use": "Cited first: (MaxFlowMinCut.result).1 weak duality (net f' s ≤ cutCap cap S for any feasible flow and cut) is used in delta_gap to turn the Δ-reachable cut residual bound into maxflow − value(f) ≤ n²(Δ−1), which also drives the per-phase reset in the run-length induction. MaxFlowMinCut.IsFlow/net/cutCap/Reach define the flow model; (MaxFlowMinCut.result).2.2.2.1 gives optimality of a 1-saturated (no augmenting path) flow used to show ScalingRun ends at a maximum flow.",
+      "importance": "Essential: weak duality and the max-flow model/optimality are pr-191's; the Δ-reachable cut bound, phase counting and run-length induction are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI assistance under the contributor's direction, who chose the direction: the original build by Iceman Free (opencode/iceman-free), and the run-length induction over ScalingRun plus the record revision by Claude (Anthropic). The capacity-scaling argument follows Edmonds–Karp/Ahuja–Orlin; the max-flow/min-cut model and theorem are pr-191's. No third-party code was copied."
+  },
+  "limitations": "Proves the Δ-reachable residual cut gap, the per-phase step bounds, that every ScalingRun ends at a maximum flow, and the total augmentation count k ≤ 2n + (p−1)·2n² ≤ 2n²(p+1) by induction over ScalingRun from the zero flow at Δ = 2^(p−1) with capacities < 2^p. ScalingRun is a relation, not an executable algorithm: an aug step only requires that a Δ-residual s–t path exists and that the next flow is feasible with value larger by exactly Δ; it does not construct the path or the augmented flow (the bound therefore holds for any such successor). k counts augmentations only; halving steps are not counted (Δ goes from 2^(p−1) to 1, so there are p−1 of them, but this is not stated as a conjunct). Path-search cost per step is not modelled. No shortest-augmenting-path (Edmonds-Karp) or Dinic bound is proved. No P-vs-NP consequence is claimed."
+}
