@@ -1,0 +1,78 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Hoffman's circulation theorem on pr-191: integer bounds 0 ≤ l ≤ u admit an integral circulation l ≤ g ≤ u iff cutCap l (Sᶜ) ≤ cutCap u S for every S",
+  "claim": "HoffmanCirculation.result works on pr-191's model: a finite vertex type V, integer edge functions V → V → ℤ, and pr-191's cut capacity MaxFlowMinCut.cutCap cap S = ∑_{a ∈ S} ∑_{b ∉ S} cap a b. Let l, u : V → V → ℤ be lower and upper bounds with l a b ≤ u a b and 0 ≤ l a b for all a, b. A circulation within the bounds is g : V → V → ℤ with l a b ≤ g a b ≤ u a b for all a, b and ∑_w g v w = ∑_w g w v (outflow equals inflow) at every vertex v. Part (1): if every vertex set S satisfies MaxFlowMinCut.cutCap l (Sᶜ) ≤ MaxFlowMinCut.cutCap u S (the lower bounds on edges entering S are at most the upper bounds on edges leaving S), then an integral circulation within the bounds exists. Part (2): conversely, if such a circulation exists then every S satisfies that cut condition. Method for part (1): build the augmented network on V ⊕ Bool with source s = inr false and sink t = inr true and capacities u a b − l a b on original edges, ∑_w l w v on s → v and ∑_w l v w on v → t; apply MaxFlowMinCut.result to get a maximum flow, a minimum s–t cut and pr-191's nonnegative capacity-bounded edge flow with the same net values. The cut-translation identity rewrites the capacity of any s–t cut with original part A as D + cutCap u A − cutCap l (Aᶜ), where D = ∑ l is the capacity of the cut {s}; so Hoffman's condition makes every s–t cut at least D and the minimum cut equals D. The flow of value D then saturates every source and sink edge (sum of bounded terms equal to the sum of their bounds), and g a b = l a b + (flow on inl a → inl b) is a circulation within the bounds by conservation at inl v. Part (2) sums conservation over S: the flow leaving S equals the flow entering S, which lies between cutCap l (Sᶜ) and cutCap u S.",
+  "novelty": "The new argument is the lower-bound reduction of Hoffman's circulation problem to pr-191's integral max-flow on an augmented source/sink network (residual capacities u − l, source edges carrying each vertex's lower-bound inflow, sink edges its lower-bound outflow) together with the cut translation cutCap(augmented, S) = D + cutCap u A − cutCap l (Aᶜ), which turns Hoffman's condition into \"every s–t cut has capacity at least the total lower bound D\"; this closes part of the gap named by pr-191 (pr-191-e74f551b7af8-8c2fd81b6c47): \"real or rational capacities, lower bounds, costs, multi-commodity flow and general linear-program duality are not formalized\". Lower bounds on edge flows are the part closed here; real or rational capacities, costs, multi-commodity flow and LP duality remain open. pr-191's theorem is cited, not re-proved: the maximum flow, the minimum cut and the nonnegative edge flow come from MaxFlowMinCut.result, and the new work is the augmented capacity, the cut-capacity computation for cuts of V ⊕ Bool, the saturation argument and the extraction of the circulation. Credited #214 (Menger's edge theorem) uses the same dependency for edge-disjoint paths, not for lower bounds or circulations; no PR on the track mentions Hoffman, circulations or lower-bound flows. Hoffman's theorem (1960) is classical; provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "A. J. Hoffman, Some recent applications of the theory of linear inequalities to extremal combinatorial analysis, in Combinatorial Analysis, Proceedings of Symposia in Applied Mathematics 10 (1960) 113–127, https://doi.org/10.1090/psapm/010/0114759",
+      "relationship": "Source of the circulation feasibility theorem formalized here (integral form, nonnegative integer lower bounds)."
+    },
+    {
+      "reference": "L. R. Ford Jr., D. R. Fulkerson, Maximal flow through a network, Canadian Journal of Mathematics 8 (1956) 399–404, https://doi.org/10.4153/CJM-1956-045-5",
+      "relationship": "Max-flow min-cut; the reduction of flows with lower bounds to an ordinary maximum flow on an augmented network is the classical route followed here."
+    },
+    {
+      "reference": "Accepted track contribution pr-191-e74f551b7af8-8c2fd81b6c47 (max-flow-min-cut-integral, PR #191)",
+      "relationship": "Imported formal dependency: cutCap and MaxFlowMinCut.result; its limitations name lower bounds as not formalized."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/214",
+      "relationship": "Credited Menger edge theorem on the same dependency (flow decomposition); different theorem, not imported."
+    }
+  ],
+  "research_direction": "Applications of pr-191's integral max-flow min-cut: flows with lower bounds, circulations and feasibility theorems",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1090/psapm/010/0114759",
+        "title": "Some recent applications of the theory of linear inequalities to extremal combinatorial analysis",
+        "authors": [
+          "Alan J. Hoffman"
+        ],
+        "relationship": "Source of the theorem formalized here.",
+        "priority_evidence": "Published in Combinatorial Analysis, Proceedings of Symposia in Applied Mathematics 10, AMS, 1960, pp. 113–127."
+      },
+      {
+        "reference": "https://doi.org/10.4153/CJM-1956-045-5",
+        "title": "Maximal Flow Through a Network",
+        "authors": [
+          "L. R. Ford Jr.",
+          "D. R. Fulkerson"
+        ],
+        "relationship": "Max-flow min-cut, the tool the reduction uses.",
+        "priority_evidence": "Published in Canadian Journal of Mathematics 8, 1956."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/191",
+        "title": "Integral max-flow min-cut with the augmenting-path criterion, exactly",
+        "authors": [
+          "QdanF (pr-191)"
+        ],
+        "relationship": "Supplies cutCap and the maximum flow / minimum cut used in part (1).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #191), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-20 the credited records on the research branch of MuncleUscles/p-vs-np were read; pr-191's limitations name lower bounds as not formalized. A search of all PR titles (state all, 400) for Hoffman, circulation, lower bound, demand and feasible flow found no PR on circulations or lower-bound flows (only #214, Menger, on the same dependency). No search for external proof-assistant formalizations was made. The proof was checked in the pinned Lean image and with the track's pinned verifier locally."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hoffman-circulation-via-maxflow.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/hoffman-circulation-via-maxflow.json --lean (dependency pr-191 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-191-e74f551b7af8-8c2fd81b6c47",
+      "use": "Part (1) applies MaxFlowMinCut.result part (2) to the augmented network to obtain a maximum flow, a minimum s–t cut and a nonnegative capacity-bounded edge flow with the same net values; Hoffman's condition is stated with pr-191's cutCap.",
+      "importance": "Essential: the maximum flow and minimum cut are pr-191's; the lower-bound reduction and cut translation are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorem is Hoffman's and max-flow min-cut is Ford and Fulkerson's; the flow model and max-flow/min-cut are pr-191's. No third-party code was copied."
+  },
+  "limitations": "Only integer bounds with 0 ≤ l ≤ u on a complete finite vertex set are covered (absent edges have l = u = 0); negative lower bounds, real or rational bounds, costs (minimum-cost circulation), multi-commodity flow and general LP duality are not formalized. Self-loops are allowed and carry g v v within [l v v, u v v] without affecting conservation. The circulation is an edge function, not a skew-symmetric flow in pr-191's IsFlow sense. Gale's supply–demand theorem and flows with lower bounds between a fixed source and sink are not derived as separate conjuncts. No algorithm or running time is formalized, and no P-versus-NP consequence is claimed."
+}
