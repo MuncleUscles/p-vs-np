@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-220-7feccd15cedb-3edc5b0e0581",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-191-e74f551b7af8-8c2fd81b6c47",
+            "points": "26",
+            "reason": "The downstream proof applies the earlier integral max-flow/min-cut result to its augmented network, using the attained minimum cut and capacity-bounded nonnegative edge flow with matching net values. These outputs support the value-D argument, edge saturation and circulation construction; this is substantive use, not a citation or import alone. However, the reused mathematics is classical infrastructure, replaceable by an equivalent integral max-flow theorem and directed-flow conversion, so modest infrastructure credit rather than discovery credit is warranted."
+          }
+        ],
+        "reason": "Award one band (26 points) from the existing 80-point reserve. The downstream contribution supplies its own lower-bound reduction, cut translation, saturation argument and circulation extraction, so the evidence supports a genuine extension rather than artificial splitting or duplicate attribution. No circular dependency is shown. The demonstrated reuse does not justify additional bands. The remaining 54 points return to the downstream contributor; the 320-point upfront payout and fixed 400-point total remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-191-e74f551b7af8-8c2fd81b6c47"
       ],
       "report": "reports/pr-220-7feccd15cedb-3edc5b0e0581.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50602261900",
-      "updatedAt": "2026-12-20T08:51:53.100Z",
+      "updatedAt": "2026-12-20T08:51:58.761Z",
       "commentId": 7883414475,
       "needsResume": true
     },
