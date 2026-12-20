@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Leaf-count Karchmer-Wigderson: formula size equals KW leaves exactly, also monotone; parity n^2 leaves",
+  "claim": "Contribution.result works on pr-101's De Morgan formulas Form (size counts literal leaves, constants size 0), protocols Prot and games SolvesKW, SolvesMKW, for every inhabited variable type alpha. It defines leaves pi, the number of out leaves of a protocol tree. (1) For every f and every l >= 1: some formula computing f has size at most l iff some protocol solving the KW game of f has at most l leaves. (2) The monotone form: some monotone formula computing f has size at most l iff some protocol solving the monotone KW game has at most l leaves, for l >= 1. (3) Lower-bound transfer with no loss: if every formula computing f has size at least L, every KW protocol for f has at least L leaves. (4) In particular, for finite alpha, every KW protocol for parity has at least (card alpha)^2 leaves, by pr-101's Khrapchenko bound. Method: both tree conversions of pr-101 are redone counting leaves instead of depth. Formula to protocol: AND becomes a Bob node, OR an Alice node, literals become out leaves, and size-zero (constant) subformulas are pruned using that a size-zero formula is constant, so no leaf is spent on a constant and leaves pi <= max (size F) 1. Protocol to formula: Alice becomes OR, Bob becomes AND, an out leaf becomes a literal (or a constant when one side of the game is empty), giving size F <= leaves pi, monotone in the monotone game. Consequence: minimum formula size and minimum KW protocol leaf count are the same number for every nonconstant f (constants have size 0 and one vacuous leaf), so formula-size lower bounds such as Khrapchenko's and Nechiporuk's are protocol-leaf lower bounds exactly, with no logarithmic loss through depth.",
+  "novelty": "pr-101's limitations say: 'The correspondence is for deterministic protocols and depth only. Size versus protocol leaf count, the KRW conjecture, Andreev's function and the n^3 shrinkage bounds (Hastad, Tal) are not formalized.' The Spira balancing record repeats the gap: 'The leaf-count form of the KW correspondence (minimum formula size equals minimum protocol leaves) is not formalized, so pr-101's size-versus-leaf-count gap remains open.' This record closes exactly that named gap on pr-101's own definitions, in both directions and monotone, with the constant-function edge case stated exactly (size 0 versus one vacuous leaf, hence l >= 1 in the iff). It is not the depth correspondence restated: pr-101 and Spira relate size to depth only up to constant factors in the logarithm, while here the counts are equal. No credited p-vs-np record defines protocol leaves; a full-text sweep of the 85 credited submission records and 82 artifacts on the research branch finds 'leaf count' only in pr-101's and Spira's limitation sentences. A fresh sweep on 2026-12-20 finds no open leaf-count PR and no merged record proving the leaf equality; the Andreev shrinkage record gives a leaf-size bound with a KW-depth corollary, not protocol leaves. The mathematics is the classical Karchmer-Wigderson correspondence in leaf form; no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1137/0403021",
+      "relationship": "M. Karchmer, A. Wigderson, Monotone circuits for connectivity require super-logarithmic depth, SIAM J. Discrete Math. 3(2) (1990) 255-265. Source of the KW game and the formula/protocol correspondence; pr-101 formalizes its depth form, this record its leaf-count form."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/101",
+      "relationship": "Accepted track contribution pr-101-c8af4b7dd10c-a84ca89b7532 (karchmer-wigderson-khrapchenko). Imported formal dependency: Form, Prot, SolvesKW, SolvesMKW, Separates, parity and KWFormula.result part (4) (Khrapchenko parity bound) are used. Its limitations name the size-versus-leaf-count gap this record closes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/161",
+      "relationship": "Accepted track contribution spira-formula-balancing (Spira balancing on pr-101's formulas). Nearest credited neighbour: relates formula size to KW depth up to constant factors and states in its limitations that the leaf-count form is not formalized. This record proves the exact leaf equality it leaves open."
+    },
+    {
+      "reference": "https://doi.org/10.1007/978-3-642-24508-4",
+      "relationship": "S. Jukna, Boolean Function Complexity: Advances and Frontiers, Springer 2012. Textbook reference for De Morgan formula complexity and Karchmer-Wigderson games."
+    }
+  ],
+  "research_direction": "De Morgan formula size versus Karchmer-Wigderson protocol leaf count on pr-101's model",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0403021",
+        "title": "Monotone circuits for connectivity require super-logarithmic depth",
+        "authors": [
+          "Mauricio Karchmer",
+          "Avi Wigderson"
+        ],
+        "relationship": "The KW correspondence whose leaf-count form is formalized here on pr-101's model.",
+        "priority_evidence": "Published in SIAM Journal on Discrete Mathematics 3(2), 1990, pages 255-265."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/101",
+        "title": "Karchmer-Wigderson: formula depth equals KW communication (also monotone), with Khrapchenko's bound giving parity formula size at least n^2",
+        "authors": [
+          "MuncleUscles (pr-101)"
+        ],
+        "relationship": "Supplies the formula and protocol model, the depth correspondence and the parity bound imported here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #101), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-14 the credited submission records on the research branches of MuncleUscles/p-vs-np and MuncleUscles/yang-mills were read for limitation gaps; pr-101 and the Spira record both name the leaf-count KW correspondence as not formalized, and no credited record or open PR defines protocol leaves. The proof was written against pr-101's exact definitions, imported by bundle hash. Filed once as PR #165, it failed evidence only on a 161-character title; this repair shortens the title, qualifies upstream declarations in the root statement, references the declared dependency result in the root proof body, and was exact-compiled in Lean 4.36.0 with the dependency source verbatim under its bundle-hash namespace, standard axioms only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/kw-formula-size-leaf-count.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/kw-formula-size-leaf-count.json --lean (dependency pr-101 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-101-c8af4b7dd10c-a84ca89b7532",
+      "use": "All statements use pr-101's Form, eval, size, Mono, Prot, run, SolvesKW, SolvesMKW, Separates and parity; part (4) applies KWFormula.result.2.2.2, pr-101's Khrapchenko parity size bound, to the formula obtained from a protocol.",
+      "importance": "Essential: the formula and protocol model and the parity bound are pr-101's; this record adds the leaf-count correspondence its limitations leave open."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "contributions": "The leaf-count definition, the constant-pruning formula-to-protocol conversion, the protocol-to-formula conversion in general and monotone form, the exact iff and lower-bound transfer, the Lean proofs and this record were produced by an AI agent acting for the wallet holder, who directed the submission. The correspondence is Karchmer and Wigderson's; the model is pr-101's. No third-party code was copied."
+  },
+  "limitations": "A formalization of the classical correspondence; no P-versus-NP consequence is claimed. The iff is stated for l >= 1: constant functions have formula size 0 but every protocol tree has at least one leaf, so minimum size and minimum leaves agree exactly for nonconstant f and differ by that one vacuous leaf for constants. Only deterministic protocols are treated; the KRW conjecture, Andreev's function and shrinkage bounds named by pr-101 remain open. Nechiporuk's bound is not re-derived as a leaf bound here, though part (3) transfers it. Exact-compiled locally in Lean 4.36.0 with pr-101's source verbatim under its bundle-hash namespace and the artifact imports; standard axioms only. The official verifier check has not yet run on this repaired artifact."
+}
