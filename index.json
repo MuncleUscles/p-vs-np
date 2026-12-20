@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-221-a6401caae841-d13b31a5422d",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-191-e74f551b7af8-8c2fd81b6c47",
+            "points": "40",
+            "reason": "Substantive infrastructure reuse is demonstrated: the downstream proof applies the earlier weak-duality theorem to the Delta-reachable cut in delta_gap, which supplies the remaining-value bound used at halving steps in the run-length induction. It also uses the earlier residual stopping criterion to establish final-flow optimality and retains the earlier flow model. Band1 is appropriate because these are classical, replaceable foundations, not a mathematical discovery. The cut-conservation identity is re-proved downstream, and final optimality also follows from the downstream gap bound at Delta = 1; these do not justify additional credit."
+          }
+        ],
+        "reason": "The evidence supports useful reuse of a coherent earlier max-flow package, rather than citation-only use. No circular dependency or artificial splitting is demonstrated: the earlier package proves flow duality and unit augmentation, while the downstream contribution adds scale-dependent gap estimates and phase-counting induction. Those downstream additions are not attributed to the earlier artifact, and overlapping classical arguments receive no separate award. Allocate one band, paying 40 points from the existing 120-point reserve; return the remaining 80 points to the downstream contributor. The 480-point upfront payout and fixed 600-point total remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-191-e74f551b7af8-8c2fd81b6c47"
       ],
       "report": "reports/pr-221-a6401caae841-d13b31a5422d.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50604177233",
-      "updatedAt": "2026-12-20T09:17:43.776Z",
+      "updatedAt": "2026-12-20T09:17:49.542Z",
       "commentId": 7883739158,
       "needsResume": true
     },
