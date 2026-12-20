@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-219-c21606c14d40-5fd37659f7a7",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-171-a0a703c9d988-3efce3f66196",
+            "points": "40",
+            "reason": "Concrete proof-body reuse supplies the baseline search and its hitting-set correctness equivalence, used to establish agreement with the improved vertex-cover search; search_correct also handles the zero-budget case. The earlier treeBound definition and treeBound_two theorem support the explicit comparison with the previous exponential bound. This is useful, replaceable formal infrastructure for classical mathematics, not discovery credit. The improved branching correctness, Fibonacci bound and tightness are proved downstream rather than inherited, so a higher band is not justified."
+          }
+        ],
+        "reason": "Award one band, paying 40 points from the existing 120-point reserve. The evidence demonstrates meaningful theorem reuse beyond citation or import alone, but its role remains known infrastructure. The distinct baseline and improved algorithms provide no demonstrated artificial splitting, circular attribution or duplicate award. Leave the remaining two bands unallocated: 80 reserve points return to the downstream contributor, with the 480-point upfront payout unchanged and no additional or recursive issuance."
+      },
       "dependencies": [
         "pr-171-a0a703c9d988-3efce3f66196"
       ],
       "report": "reports/pr-219-c21606c14d40-5fd37659f7a7.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/50598153788",
-      "updatedAt": "2026-12-20T08:05:37.975Z",
+      "updatedAt": "2026-12-20T08:05:44.033Z",
       "commentId": 7882842613,
       "needsResume": true
     },
