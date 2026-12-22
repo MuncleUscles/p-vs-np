@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "König's edge-colouring theorem on pr-192's model: regular bipartite multigraphs split into perfect matchings, max degree Δ gives Δ colours",
+  "research_direction": "Bipartite edge colouring and integer Birkhoff decomposition via Hall's perfect-matching criterion",
+  "claim": "KonigColour.result is stated for all finite types α, β with decidable equality and every bipartite multigraph M : α → β → ℕ (M a b is the multiplicity of edge ab). A matching is pr-192's IsMatching applied to the support r a b = decide (0 < M a b): a finset of pairs that are edges and pairwise disjoint in both coordinates; it is perfect when every a and every b lies in some pair. 'M is a sum of matchings C j' means M a b = ∑ j [(a,b) ∈ C j] for all a, b. Five conjuncts. (1) Perfect matching: if every row sum and every column sum of M equals k with 0 < k, there is a perfect matching inside the support. (2) Integer Birkhoff decomposition: if every row and column sum equals k, there are P : Fin k → Finset (α × β), each a perfect matching of the support, with M the sum of the P j. (3) König's line colouring for multigraphs: if every row and column sum is at most Δ, there are C : Fin Δ → Finset (α × β), each a matching of the support, with M the sum of the C j. (4) Optimality: if M is the sum of K matchings C : Fin K → Finset (α × β), every row and column sum is at most K, so Δ in (3) cannot be lowered. (5) Simple graphs on pr-192's Boolean model: for r : α → β → Bool whose every vertex has at most Δ neighbours, there is c : α → β → ℕ with c a b < Δ on every edge and c injective on the edges at each a and at each b, i.e. a proper edge colouring with Δ colours. Proof: (1) the sides have equal size by double counting, and Hall's condition follows from k|S| = ∑_{a∈S} ∑_{b∈N(S)} M a b ≤ ∑_{b∈N(S)} ∑_a M a b = k|N(S)|; pr-192's perfect-matching conjunct (equal sides and Hall give a matching saturating both sides) then applies. (2) Induction on k: peel one perfect matching from (1); subtracting it leaves a (k−1)-regular multigraph. (3) The Δ-regular multigraph on α⊕β versus β⊕α with blocks M, the transpose of M, and the deficiencies Δ − deg on the two diagonals is decomposed by (2), and each matching is restricted to the α × β block. (4) Each matching meets a vertex at most once. (5) Apply (3) to the 0/1 matrix of r and colour each edge by its matching index. KonigHall.result is cited, not re-proved.",
+  "novelty": "No credited record names this gap, so none is quoted. pr-192 (konig-hall-bipartite-matching) lists later Menger or Dilworth arguments among what can build on it but does not name edge colouring. The other credited records built on pr-192, #213 (Dilworth), #216 (Nemhauser–Trotter) and #217 (Egerváry), all reduce to its König cover/matching duality. This record uses no cover duality: it uses pr-192's perfect-matching conjunct (Hall's criterion with equal sides) on multigraphs, which pr-192 does not treat, and adds three steps not on the ledger: Hall's condition from regularity by double counting, the peeling induction on k that keeps regularity, and the explicit Δ-regular embedding of a max-degree-Δ multigraph on α⊕β versus β⊕α, which needs no padding induction. It is the first edge-colouring and the first Birkhoff-type decomposition on the ledger. We searched on 2026-12-22: the 138 submissions on the research branch at 00200c0 for edge colouring, line colouring, Birkhoff and regular bipartite, and all pull requests in every state for colouring, coloring, Birkhoff and regular, with no matching record. The theorem is König's (1916); provenance is formalization and no priority is claimed. It is not a port: no credited record has a decomposition or colouring argument.",
+  "prior_art": [
+    {
+      "reference": "D. König, Über Graphen und ihre Anwendung auf Determinantentheorie und Mengenlehre, Mathematische Annalen 77(4) (1916) 453-465, https://doi.org/10.1007/BF01456961",
+      "relationship": "Source of the theorem: a bipartite (multi)graph of maximum degree Δ has a proper edge colouring with Δ colours, and a regular bipartite graph has a perfect matching; formalized here."
+    },
+    {
+      "reference": "Accepted track contribution pr-192-18893b82a549-521cc880a3cd (konig-hall-bipartite-matching, PR #192)",
+      "relationship": "Imported formal dependency: its perfect-matching conjunct and the definitions IsMatching and nbr."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/213",
+      "relationship": "Credited Dilworth record on pr-192; uses König cover duality on a split graph, not perfect matchings or colourings. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/216",
+      "relationship": "Credited Nemhauser–Trotter record on pr-192; uses König cover duality on the double cover. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/217",
+      "relationship": "Credited Egerváry record on pr-192; uses König cover duality on the equality graph. Not imported."
+    },
+    {
+      "reference": "Mathlib, Mathlib/Analysis/Convex/Birkhoff.lean: doublyStochastic_eq_convexHull_permMatrix (Birkhoff–von Neumann over ℝ), present in the pinned image but not imported here",
+      "relationship": "Real-valued Birkhoff–von Neumann: doubly stochastic matrices are convex combinations of permutation matrices. Conjunct (2) is the integer, multigraph form (a k-regular multigraph is a sum of k perfect matchings), proved here from pr-192's Hall theorem; Mathlib's theorem is neither imported nor used."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/BF01456961",
+        "title": "Über Graphen und ihre Anwendung auf Determinantentheorie und Mengenlehre",
+        "authors": [
+          "Dénes König"
+        ],
+        "relationship": "Origin of the bipartite edge-colouring theorem and the regular-graph perfect-matching argument formalized here.",
+        "priority_evidence": "Mathematische Annalen 77(4), 453-465, 1916."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/192",
+        "title": "Konig and Hall: bipartite matching equals vertex cover",
+        "authors": [
+          "QdanF (pr-192)"
+        ],
+        "relationship": "Supplies the perfect-matching criterion that conjunct (1) applies.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #192), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the credited records on the research branch of MuncleUscles/p-vs-np were read and searched for edge colouring, Birkhoff and regular bipartite decompositions, with no hit. The proof follows König's regular-embedding route; the double-counting Hall lemma, the peeling induction and the explicit padding matrix were written for this formalization. The proof was checked in the pinned Lean 4.36 image with axioms propext, Classical.choice and Quot.sound only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/konig-edge-colouring-regular-decomposition.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/konig-edge-colouring-regular-decomposition.json --lean (dependency pr-192 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-192-18893b82a549-521cc880a3cd",
+      "use": "Conjunct (1) applies KonigHall.result to the support r a b = decide (0 < M a b) and uses its perfect-matching conjunct (equal side sizes and Hall's condition give a matching saturating both sides); conjuncts (2), (3) and (5) reach it through (1), and all matchings are pr-192's IsMatching.",
+      "importance": "Essential: the Hall perfect-matching theorem is pr-192's; regularity-to-Hall, the peeling decomposition, the Δ-regular embedding and the colouring are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorem is König's; the Hall perfect-matching criterion is pr-192's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical theorem; no P-versus-NP consequence is claimed and no algorithm or running time is formalized: the matchings come from pr-192's existential Hall argument, not from an augmenting-path or alternating-path colouring algorithm. Matchings, including the perfect matchings of (1) and (2), are finsets of pairs (pr-192's IsMatching saturating both sides), not bijections α ≃ β. Only bipartite graphs are treated: Vizing's theorem (Δ+1 colours for general simple graphs), Shannon's bound for multigraphs and the real doubly stochastic Birkhoff–von Neumann theorem are not formalized. The colours in conjunct (5) are natural numbers below Δ rather than elements of Fin Δ, so that Δ = 0 with no edges needs no special case. The official pnp check --lean has not yet been run on this record. Mathlib has the real-valued Birkhoff–von Neumann theorem; the integer decomposition here is proved separately from pr-192 and does not use it."
+}
