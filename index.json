@@ -15,15 +15,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Saks–Wigderson lower bound on pr-199's AND-OR tree: zero-error randomized cost ≥ ab h / 2^h ≥ (42/25)^h, so the directional algorithm is exactly optimal",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "400",
+      "awardBudget": "500",
+      "initialPaid": "400",
+      "impactReserve": "100",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-199-face44f287c0-86fdab0fd723"
       ],
       "report": "reports/pr-225-c187755e2dd2-e8cf8e9c9aa1.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51059482178",
-      "updatedAt": "2026-12-22T13:13:58.157Z",
+      "updatedAt": "2026-12-22T13:14:04.483Z",
       "commentId": 7951165054,
       "needsResume": true
     },
