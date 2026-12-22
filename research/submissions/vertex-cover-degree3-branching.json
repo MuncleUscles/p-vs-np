@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "algorithm",
+  "title": "Degree-3 vertex-cover branching with a cycle rule on pr-219's model: exact, at most T(k) = 1 + T(k−1) + T(k−3) ≤ 3·1.4656^k nodes",
+  "claim": "On pr-219's list model (nbrs, hit, Cov, vcSearch, F), VC3.result proves six conjuncts for a new search vc3Search with full-tree node count vc3Nodes. At budget k+1 the search takes a forced vertex (a set inside {x}); else branches on v or all of N(v) for |N(v)| ≥ 3; else takes the neighbour of a degree-1 vertex; else takes the first vertex u. (1) If every set has length ≤ 2, vc3Search k G = vcSearch k G (cites GoldenVC.result.1), so it decides Cov k G. (2) Cycle rule: if every set has length ≤ 2, no set lies inside one vertex and every vertex has exactly 2 neighbours, then Cov (k+1) G ↔ Cov k (hit u G) for every vertex u. (3) vc3Nodes k G ≤ T k on every instance. (4) T 0 = 1, T 1 = 2, T 2 = 3, T (k+3) = 1 + T (k+2) + T k. (5) (T k + 1)·625^k ≤ 3·916^k. (6) T k ≤ F k, strictly for k ≥ 2.",
+  "novelty": "Closes the gap in pr-219's limitations: \"no measure-and-conquer, degree-three branching (1.47^k or better), kernelization or running-time bound in a machine model is formalized\". New relative to pr-219: the cycle rule, proved without a component notion by walking the cycle from u, proving the walk injective until it returns, and swapping the alternating cover vertices along it; the four-rule search with its exactness proof; and the 1 + T(k−1) + T(k−3) node recursion with the 1.4656^k bound. The forced, branch and leaf-exchange lemmas are pr-219's and are reused, not re-proved. The algorithm is the textbook one (Cygan et al., Section 3.1); no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-219-c21606c14d40-5fd37659f7a7 (vertex-cover-golden-branching, PR #219)",
+      "relationship": "Imported formal dependency: model, vcSearch, F and the forced/branch/exchange lemmas; its limitations name the gap closed here."
+    },
+    {
+      "reference": "Accepted track contribution pr-171-a0a703c9d988-3efce3f66196 (bounded-search-tree-hitting-set, PR #171), by @QdanF",
+      "relationship": "pr-219's dependency: search and search_correct (hitting-set model)."
+    },
+    {
+      "reference": "https://doi.org/10.1007/978-3-319-21275-3",
+      "relationship": "Cygan et al. (2015), Parameterized Algorithms, Section 3.1: the 1.4656^k degree-3 vertex-cover branching formalized here."
+    },
+    {
+      "reference": "https://doi.org/10.1006/jagm.2001.1186",
+      "relationship": "Chen, Kanj and Jia (2001), J. Algorithms 41(2), 280-301: a later and better 1.2852^k algorithm; not formalized here."
+    }
+  ],
+  "research_direction": "Parameterized vertex cover: degree-3 branching on pr-219's model",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/978-3-319-21275-3",
+        "title": "Parameterized Algorithms",
+        "authors": [
+          "Marek Cygan",
+          "Fedor V. Fomin",
+          "Łukasz Kowalik",
+          "Daniel Lokshtanov",
+          "Dániel Marx",
+          "Marcin Pilipczuk",
+          "Michał Pilipczuk",
+          "Saket Saurabh"
+        ],
+        "relationship": "Textbook source of the algorithm.",
+        "priority_evidence": "Springer, 2015, Section 3.1."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/219",
+        "title": "Vertex-cover branching on pr-171",
+        "authors": [
+          "filipmm (pr-219)"
+        ],
+        "relationship": "Model and reused lemmas; names the gap.",
+        "priority_evidence": "Credited contribution on the P vs NP ledger (PR #219), 2026."
+      }
+    ],
+    "discovery_basis": "pr-219's limitations name degree-three branching. Written against pr-219's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vertex-cover-degree3-branching.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vertex-cover-degree3-branching.json --lean (dependency pr-219 and its dependency pr-171 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-219-c21606c14d40-5fd37659f7a7",
+      "use": "GoldenVC.result.1 is cited first in conjunct (1); nbrs, hit, hitAll, Cov, vcSearch and F are the model; forced, branch and exchange give the unit, degree-3 and leaf rules; F_succ_succ and F_mono give (6).",
+      "importance": "Essential: the model, the baseline search and the reused rule lemmas are pr-219's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The algorithm is classical (Cygan et al.); the model is pr-219's and pr-171's. No third-party code was copied."
+  },
+  "limitations": "Formalization of a classical algorithm; no P-versus-NP consequence is claimed. Exactness is proved only when every set has length at most 2; the node bound holds for every instance. Nodes count the full tree, not a short-circuit evaluation, and the cost of one node is not counted; no machine-model time. No tightness instance is proved. Measure-and-conquer and the better bounds of Chen–Kanj–Jia (1.2852^k) stay open. Conjunct (6) compares with pr-219's F, whose closed form Fib(k+3) − 1 is pr-219's result. The official worker check has not yet run."
+}
