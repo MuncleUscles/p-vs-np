@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-233-28631762bbe7-11e5f0f977e8",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-100-f00890bc0bec-518c92bf74e1",
+            "points": "26",
+            "reason": "The downstream proof meaningfully reuses sgZ and coefZ: Fourier inversion unfolds coefZ, the block-composition formula factors its character sums, and the degree bounds and exact-degree theorem are proved on that same model. This is useful shared formal infrastructure, not merely an import or citation. However, these standard definitions are readily replaceable, and the downstream contribution supplies its own inversion and composition arguments. The direct application of Huang's bound is confined to a restated conjunct and does not establish degree multiplicativity, so it warrants no additional band or discovery credit."
+          }
+        ],
+        "reason": "Award one band, paying 26 points from the existing 80-point reserve. The evidence supports modest infrastructure impact, not substantive reuse beyond routine infrastructure. Multiple uses of the same model are counted once; the appended Huang-bound specialization does not justify inflating the award. No circular attribution or separately awardable split is demonstrated. The remaining 54 reserve points return to the downstream contributor; the existing 320-point upfront payout and fixed 400-point total remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-100-f00890bc0bec-518c92bf74e1"
       ],
       "report": "reports/pr-233-28631762bbe7-11e5f0f977e8.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51133102214",
-      "updatedAt": "2026-12-22T18:57:23.436Z",
+      "updatedAt": "2026-12-22T18:57:30.207Z",
       "commentId": 7962292503,
       "needsResume": true
     },
