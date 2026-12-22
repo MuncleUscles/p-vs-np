@@ -1,0 +1,78 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Exact 2^q subset-construction blowup on pr-187's model: a q-state ternary NFA whose minimal DFA has exactly 2^q states",
+  "claim": "ExactBlowup.result works in pr-187's automata model (AutomataBlowup: run, Reach, asRel, subsetStep, subsetAcc) and gives, for every q = n+1 ≥ 1, a q-state nondeterministic automaton over the three-letter alphabet Fin 3 whose subset construction is exactly tight. New definitions: bstep n : Fin (n+1) → Fin 3 → Fin (n+1) → Bool, where letter 0 rotates the states, i ↦ i+1 mod n+1; letter 1 deletes state 0 and fixes every other state; letter 2 fixes every state and also sends state 0 to state 1 (mod n+1). bacc n accepts state 0 only, and the start state is 0. Let L_n be the words w with ∃ r, Reach (asRel (bstep n)) 0 w r ∧ bacc n r = true. For every n the theorem proves six conjuncts. (1) Every deterministic automaton step : Q → Fin 3 → Q on any finite state type Q, with any start q0 and acceptance acc, that decides L_n has at least 2^(n+1) states. (2) Every subset S : Fin (n+1) → Bool is reached from {0} by pr-187's subset automaton run (subsetStep (bstep n)) on some word. (3) Any two distinct subsets S ≠ T are separated by some continuation z under subsetAcc (bacc n). (4) The subset automaton started at {0} decides L_n. (5) It has Fintype.card (Fin (n+1) → Bool) = 2^(n+1) states, and (6) the nondeterministic automaton has n+1 states. So the minimal deterministic automaton for L_n has exactly 2^q states for q = n+1. This matches pr-187's subset-construction upper bound 2^q exactly, for every q ≥ 1.",
+  "novelty": "pr-187's limitations say its binary witness has n+2 nondeterministic states against 2^(n+1) deterministic ones and state: \"the exact worst case 2^q for q-state automata is not proved\". This record proves that exact worst case for every q, over a three-letter alphabet, on pr-187's own definitions. What is new relative to pr-187: a new automaton family (rotation, deletion of state 0, copying 0 to 1) and a proof that all 2^q subsets are reachable. pr-187 never proves reachability of subsets; its upper bound is a separate shift register. Reachability is proved by closure lemmas: the reachable sets are closed under every rotation, hence under deleting any single state (rotate it to 0, delete, rotate back) and under adding the successor of a member (rotate, copy, rotate back). This grows {0} to every initial segment and to the full set, and Finset induction by erasure then reaches every subset. Distinguishability rotates a state where two subsets differ onto the accepting state 0. pr-187's distinguishability engine (result.1) and its subset construction (result.2.1) are applied as tools and are not re-proved. No pull request or record on the track (searched 2026-12-22) gives a witness for the exact 2^q value. The fact that 2^q is attained is classical (Moore 1971 gives a binary witness); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1109/T-C.1971.223108",
+      "relationship": "Moore, F. R. (1971), On the bounds for state-set size in the proofs of equivalence between deterministic, nondeterministic, and two-way finite automata, IEEE Transactions on Computers C-20(10), 1211-1214: n-state nondeterministic automata whose minimal deterministic automaton has 2^n states, with a binary alphabet; this record formalizes a ternary witness, not Moore's."
+    },
+    {
+      "reference": "https://doi.org/10.1109/SWAT.1971.11",
+      "relationship": "Meyer, A. R. and Fischer, M. J. (1971), Economy of description by automata, grammars, and formal systems, SWAT 1971, 188-191: exponential state cost of removing nondeterminism."
+    },
+    {
+      "reference": "https://doi.org/10.1147/rd.32.0114",
+      "relationship": "Rabin, M. O. and Scott, D. (1959), Finite automata and their decision problems, IBM Journal of Research and Development 3(2), 114-125: the subset construction whose 2^q bound is shown to be attained."
+    },
+    {
+      "reference": "Accepted track contribution pr-187-1f08d400a4c4-2d52340497a5 (subset-construction-exponential-dfa-blowup, PR #187)",
+      "relationship": "Imported formal dependency: run, Reach, asRel, subsetStep, subsetAcc, the distinguishability engine (result.1) and the subset construction (result.2.1) are pr-187's."
+    }
+  ],
+  "research_direction": "Finite automata on pr-187's model: the exact worst case of the subset construction",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/T-C.1971.223108",
+        "title": "On the Bounds for State-Set Size in the Proofs of Equivalence Between Deterministic, Nondeterministic, and Two-Way Finite Automata",
+        "authors": [
+          "F. R. Moore"
+        ],
+        "relationship": "Classical proof that the subset construction's 2^n bound is attained (binary witness).",
+        "priority_evidence": "IEEE Transactions on Computers C-20(10), 1211-1214, 1971."
+      },
+      {
+        "reference": "https://doi.org/10.1109/SWAT.1971.11",
+        "title": "Economy of description by automata, grammars, and formal systems",
+        "authors": [
+          "Albert R. Meyer",
+          "Michael J. Fischer"
+        ],
+        "relationship": "Exponential state blowup between nondeterministic and deterministic finite automata.",
+        "priority_evidence": "12th Annual Symposium on Switching and Automata Theory (SWAT 1971), 188-191, IEEE, 1971."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/187",
+        "title": "Subset construction and exponential DFA blowup",
+        "authors": [
+          "QdanF (pr-187)"
+        ],
+        "relationship": "Supplies the automata model, the distinguishability engine and the subset construction; names the gap closed here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #187), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the records on the research branch of MuncleUscles/p-vs-np and all pull requests were searched for subset construction, state complexity, DFA, NFA, automaton, determinization and Moore; the only related work is QdanF's pr-187 (merged) and its earlier closed version #178. Method: the witness is a rotation plus two letters acting at state 0 (delete it; copy it to state 1). Conjugating by rotations turns these into deletion of any state and copying of any member to its successor, so the reachable sets are closed under both. That grows {0} to the full set and then, by Finset induction, erases down to any subset. A rotation by -i moves a differing state i onto the accepting state 0, which separates any two distinct subsets. The lower bound applies pr-187's engine to a chosen word for each subset. Arithmetic on Fin (n+1) is done with small local lemmas from Fin.val_add and Fin.val_sub, because pr-187's imports give Fin (n+1) no group instance. A search over binary families of the form 'rotation plus one letter acting on states 0, 1, 2' found no witness for q = 3..9, so the alphabet was made ternary. The proof was written against pr-187's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/exact-subset-blowup-2q.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/exact-subset-blowup-2q.json --lean (dependency pr-187 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-187-1f08d400a4c4-2d52340497a5",
+      "use": "Conjunct (1) applies AutomataBlowup.result.1, the distinguishability engine, to the language L_n and the 2^(n+1) words reaching the 2^(n+1) subsets. Conjunct (4) and the separation of those words use AutomataBlowup.result.2.1, the correctness of the subset construction; run, Reach, asRel, subsetStep and subsetAcc are pr-187's definitions.",
+      "importance": "Essential: the model, the lower-bound engine and the subset construction are pr-187's; the witness, the reachability of every subset and the separation of distinct subsets are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The exactness of the 2^q bound is classical (Moore 1971); the model, the subset construction and the lower-bound engine are pr-187's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical fact; no P-versus-NP consequence is claimed. The alphabet is ternary: Moore's binary witness is not formalized, so the exact 2^q worst case over a binary alphabet, pr-187's own setting, stays open on the track. It is one witness family with start state 0 and accepting set {0}; there is no characterization of worst-case automata and no minimization algorithm. For q = 1 the witness is degenerate: letters 0 and 2 act as the identity, and the language is the words without letter 1. The deterministic lower bound (1) quantifies over state types in one universe u, which is universe-polymorphic, as in pr-187. State counts are cardinalities of state types, including unreachable states. Under pr-187's imports Fin (n+1) has no group instance, so the source proves small local lemmas on Fin addition and subtraction. The result refines a credited record's witness by a factor of two and may be judged a tightness example. The pinned isolated verifier passes locally: it reports proof_body_uses = [pr-187], and ExactBlowup.result depends only on propext, Classical.choice and Quot.sound. The official worker check has not yet run."
+}
