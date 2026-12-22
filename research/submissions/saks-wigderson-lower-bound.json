@@ -1,0 +1,91 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Saks–Wigderson lower bound on pr-199's AND-OR tree: zero-error randomized cost ≥ ab h / 2^h ≥ (42/25)^h, so the directional algorithm is exactly optimal",
+  "claim": "SaksWig.result works on pr-70's decision trees (DTree, evalT, queriesT) and pr-199's zero-error randomized model: RComputes L f (L a nonempty list of DTrees drawn uniformly, each computing f), tot x L (total length of the evaluation paths queriesT t x over L, so the expected cost on x is tot x L / |L|), ao h c 0 (the complete alternating binary AND-OR tree of height h on leaves 0, …, 2^h − 1, n = 2^h, top gate OR for c = true and AND for c = false) and ab, pr-199's two-state cost recursion ab 0 = (1, 1), ab (h+1) = ((ab h).1 + 2·(ab h).2, 4·(ab h).1). Write ab_v h for (ab h).1 if v = c and (ab h).2 otherwise. The theorem proves four things for every h and c. (1) pr-199's upper bound, restated: some L with RComputes L (ao h c 0) has 16·16^h·tot x L ≤ 43·27^h·|L| for every x (RandAndOrRV.result, cited). (2) Value-by-value lower bound: for every L with RComputes L (ao h c 0) and each root value v there is an input x with ao h c 0 x = v and ab_v h·|L| ≤ 2^h·tot x L, i.e. expected cost at least ab_v h / 2^h on some input of value v. (3) The directional algorithm attains this exactly: some L with RComputes L (ao h c 0) has 2^h·tot x L ≤ ab_{ao h c 0 x} h·|L| for every x (pr-199's rand, rand_computes and key). (4) Closed form: every L with RComputes L (ao h c 0) has an input x with 42^h·|L| ≤ 25^h·tot x L, i.e. expected cost ≥ (42/25)^h ≈ n^0.7485, against pr-207's 2^⌈h/2⌉ ≈ n^0.5. The true exponent, log₂((1+√33)/4) ≈ 0.7537, is the growth of ab h / 2^h. Part (2) is Saks and Wigderson's method of generalized costs: Main is proved for every leaf-cost vector κ on a hard distribution SD over inputs of value v. Each induction step contracts all bottom pairs: a choice vector b picks the live leaf of each pair, the dead leaf is answered with the non-controlling value, and a pair lemma built on first_hit shows that no step increases the summed cost; pairs are handled one at a time through hybrid weights after repeated queries are removed by a normalization. The averaging over SD is the easy direction of Yao's principle. All arithmetic is in ℕ with no imports.",
+  "novelty": "pr-199 (saks-wigderson-on-pr155, PR #199) says in its limitations: \"The matching randomized lower bound and the optimality of the directional algorithm (Saks–Wigderson), Yao's minimax principle for queries, the Heiman–Newman–Wigderson bounds and general read-once formulas are not formalized.\" pr-207 (zero-error-randomized-lower-bound-andor, PR #207) says in its limitations: \"The gap between √n and n^0.754 stays open here.\" This record closes both gaps on pr-199's model. Parts (2) and (3) together show that pr-199's directional algorithm is exactly optimal, value by value, among zero-error randomized trees for ao h c 0, and part (4) raises pr-207's √n lower bound to (42/25)^h ≈ n^0.7485. It is the first distributional, generalized-cost query lower bound on the ledger: pr-207's certificate argument works at a single input and stops at √n, and no credited record bounds the expected query cost under a distribution or with weighted leaf costs (the credited distributional bounds are for communication, not queries). Not claimed as new: part (1) is pr-199's RandAndOrRV.result and part (3) is pr-199's key lemma, both cited. The mathematics is Saks and Wigderson's (FOCS 1986); the proof follows their method of generalized costs as restated by Leonardos (arXiv 2203.17168, §3), re-derived for pr-199's ao. Provenance is formalization; no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "M. Saks, A. Wigderson, Probabilistic Boolean decision trees and the complexity of evaluating game trees, 27th FOCS (1986) 29–38, https://doi.org/10.1109/SFCS.1986.44",
+      "relationship": "Proves the directional algorithm optimal for AND-OR trees by the method of generalized costs; that lower bound is formalized here on pr-199's model."
+    },
+    {
+      "reference": "N. Leonardos, Lower bounds for uniform read-once threshold formulae in the randomized decision tree model, arXiv:2203.17168, https://arxiv.org/abs/2203.17168",
+      "relationship": "Restates the Saks–Wigderson method of generalized costs (§3) for threshold trees; the proof here follows that outline for binary AND-OR trees."
+    },
+    {
+      "reference": "Accepted track contribution pr-199-face44f287c0-86fdab0fd723 (saks-wigderson-on-pr155, PR #199)",
+      "relationship": "Imported formal dependency: the randomized model (RComputes, tot), the AND-OR tree ao, the recursion ab, the upper bound RandAndOrRV.result (part (1)) and the directional algorithm with its exact cost lemma key (part (3)). Its limitations name the matching lower bound as not formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-207-df78fa96539c-08ca6a19caee (zero-error-randomized-lower-bound-andor, PR #207)",
+      "relationship": "Certificate lower bound 2^⌈h/2⌉ ≈ √n on the same model; its limitations leave the gap to n^0.754 open, and part (4) improves it. Not imported."
+    },
+    {
+      "reference": "Accepted track contribution pr-70-2c32e5cd026a-e3bacd5c12a6 (decision-tree-complexity, PR #70)",
+      "relationship": "Decision-tree model (DTree, evalT, queriesT) and agree_eval, reached through pr-199's closure."
+    }
+  ],
+  "research_direction": "Randomized decision-tree complexity on the track's model: tight zero-error randomized query bounds for AND-OR trees",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/SFCS.1986.44",
+        "title": "Probabilistic Boolean decision trees and the complexity of evaluating game trees",
+        "authors": [
+          "Michael Saks",
+          "Avi Wigderson"
+        ],
+        "relationship": "Source of the lower bound and the method of generalized costs formalized here.",
+        "priority_evidence": "Published in the 27th Annual Symposium on Foundations of Computer Science, 1986, pages 29–38."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2203.17168",
+        "title": "Lower bounds for uniform read-once threshold formulae in the randomized decision tree model",
+        "authors": [
+          "Nikos Leonardos"
+        ],
+        "relationship": "Restatement of the method of generalized costs (§3) that the proof outline follows.",
+        "priority_evidence": "arXiv preprint, first version 31 March 2022."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/199",
+        "title": "Snir's randomized AND-OR tree evaluation on pr-70's model",
+        "authors": [
+          "filipmm (pr-199)"
+        ],
+        "relationship": "Supplies the randomized model, the AND-OR tree, ab and the directional algorithm; names the lower bound as not formalized.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #199), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/207",
+        "title": "Certificate (√n) lower bound for zero-error randomized trees on pr-199's AND-OR tree",
+        "authors": [
+          "filipmm (pr-207)"
+        ],
+        "relationship": "Prior √n lower bound on the same model; leaves the gap to n^0.754 open.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #207), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the credited records on the research branch of MuncleUscles/p-vs-np were read; pr-199's limitations name the matching randomized lower bound as not formalized and pr-207's leave the gap between √n and n^0.754 open. The generalized-cost argument was re-derived from arXiv 2203.17168 §3 for pr-199's ao and checked numerically by a small script before formalization. No search for external proof-assistant formalizations was made. The proof was checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/saks-wigderson-lower-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/saks-wigderson-lower-bound.json --lean (dependency pr-199 and its closure pr-155, pr-70 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-199-face44f287c0-86fdab0fd723",
+      "use": "Part (1) cites RandAndOrRV.result part (4); part (3) uses pr-199's rand, rand_computes and key; RComputes, tot, ao and ab appear in the statement, and the lower bound is proved for exactly pr-199's randomized model.",
+      "importance": "Essential: the model, the function, ab and the algorithm are pr-199's; the lower bound and its generalized-cost proof are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The lower bound and the method of generalized costs are Saks and Wigderson's; the model, ab and the directional algorithm are pr-199's, the decision trees pr-70's. The helper lemma first_hit is reused from our own earlier scout code. No third-party code was copied."
+  },
+  "limitations": "Only the complete binary alternating AND-OR tree ao h c 0 of pr-199's model is treated; general read-once formulas, threshold trees and the Heiman–Newman–Wigderson bounds are not formalized. Yao's minimax principle is used only in its easy, averaging direction (a distributional lower bound implies a worst-case one); the converse is not proved. The closed form (42/25)^h (exponent ≈ 0.7485) is below the true constant (1+√33)/4 per level (exponent ≈ 0.7537); the exact bound is the one in parts (2) and (3), stated through pr-199's ab. Randomized trees are pr-199's uniform finite lists, so only rational distributions are covered. The helper first_hit is reused from our own scout code. The official check --lean (trusted-declaration equality and proof_body_uses) and the evidence-size probe have not yet been run. No P-versus-NP consequence is claimed."
+}
