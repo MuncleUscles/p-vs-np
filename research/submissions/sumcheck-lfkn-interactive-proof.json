@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Sum-check protocol (Lund–Fortnow–Karloff–Nisan): completeness, soundness n·d/|F| against every prover strategy, and CNF arithmetization for #SAT",
+  "claim": "SumCheck.result is standalone and quantifies over every finite field F (conjunct 4: every field). LowDeg d g says g : (Fin n → F) → F has degree at most d in each variable: for every i and x some p : F[X] with natDegree p ≤ d has p.eval t = g (update x i t) for all t. bit b ∈ {0,1}ⁿ ⊆ Fⁿ is the Boolean point of b : Fin n → Bool. A prover strategy is P : List F → F[X], the next message as a function of the challenges sent so far. Accept d n g c P r, defined by Nat.rec on n, is the verifier on the random string r : Fin n → F. With n + 1 variables it checks natDegree (P []) ≤ d and (P []).eval 0 + (P []).eval 1 = c, then runs on g (r 0, ·) with claim (P []).eval (r 0), prover l ↦ P (r 0 :: l) and the remaining challenges. With 0 variables it checks g r = c. So round i's message is P [r₀, …, rᵢ₋₁]: the prover sees exactly the past challenges. For every n, d and every g with LowDeg d g the theorem proves four conjuncts. (1) Completeness: some prover makes Accept true on every r for the true sum c = Σ_{b ∈ {0,1}ⁿ} g (bit b). (2) Soundness: for every c ≠ that sum and every P, at most n·d·|F|^(n−1) random strings r are accepted. (3) The same bound as a probability in ℚ: #accepting r / |F|ⁿ ≤ n·d/|F|. (4) Arithmetization: a CNF φ is a list of clauses, each a list of literals (v, b) : Fin n × Bool, and Sat φ x says every clause has a literal with x v = b. The literal (v, true) is x_v and (v, false) is 1 − x_v, and arith φ x = ∏_C (1 − ∏_{ℓ ∈ C} (1 − ℓ(x))). If every clause has at most k literals, arith φ has LowDeg (k·m) with m = φ.length, and Σ_b arith φ (bit b) is the number of satisfying assignments cast into F. With (1)–(3) over ZMod p this verifies #SAT mod p.",
+  "novelty": "No record on the ledger names this gap. The ledger has no interactive proof, verifier–prover protocol, arithmetization or polynomial-identity argument: a search of credited records and notes found no sum-check, interactive proof, arithmetization, LFKN or Schwartz–Zippel, and no PR title mentions them. The only provers on the ledger are Prover–Delayer games for tree-like resolution. pr-103 and pr-156 treat two-party communication protocols, a different model with no algebra. pr-224 gives a SAT search on the same CNF shape and does not count assignments. The model here is new: a soundness statement quantified over every adaptive prover strategy, proved by induction on the variables with the root bound for P₀ − s, where s is the honest round polynomial. This is the classical argument of Lund, Fortnow, Karloff and Nisan, and the record is a formalization. No priority is claimed. What is new on the ledger is the kernel-checked statement: completeness, the standard n·d/|F| soundness bound against every prover, and the CNF arithmetization whose Boolean sum is #SAT, which together give a sum-check proof for #SAT mod p.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1145/146585.146605",
+      "relationship": "Lund, C., Fortnow, L., Karloff, H. and Nisan, N. (1992), Algebraic methods for interactive proof systems, Journal of the ACM 39(4), 859–868 (conference version FOCS 1990). Source of the sum-check protocol and the arithmetization of #SAT, formalized here. The class consequences (P^#P ⊆ IP) are not formalized."
+    },
+    {
+      "reference": "https://doi.org/10.1145/146585.146609",
+      "relationship": "Shamir, A. (1992), IP = PSPACE, Journal of the ACM 39(4), 869–877. Extends sum-check to quantified formulas. Not formalized here."
+    },
+    {
+      "reference": "Accepted track contribution pr-224-d4f49be98162-b175ec5242cc (monien-speckenmeyer-ksat-branching, PR #224), by @filipmm",
+      "relationship": "SAT search on the same CNF shape (List (List (Fin n × Bool))). It decides satisfiability and does not count assignments or use algebra. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-19-d5d340c74a44-86222c3e7d40 (finite-truth-table-certificates, PR #19)",
+      "relationship": "Encoding note: Sat φ x is pr-19's evalCNF with evalClause a c = c.any (fun l => a l.1 == l.2) on clauses List (Fin n × Bool). Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-103-5ae3b3c97a12-3f724b34f141 (PR #103)",
+      "relationship": "Deterministic two-party communication protocols. A different model: no prover, no verifier randomness, no low-degree polynomials. Not a dependency."
+    }
+  ],
+  "research_direction": "Interactive proofs and arithmetization: sum-check soundness against every prover, and #SAT verification",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/146585.146605",
+        "title": "Algebraic methods for interactive proof systems",
+        "authors": [
+          "Carsten Lund",
+          "Lance Fortnow",
+          "Howard Karloff",
+          "Noam Nisan"
+        ],
+        "relationship": "Source of the sum-check protocol, its soundness bound and the arithmetization of CNF formulas for #SAT, formalized here.",
+        "priority_evidence": "Journal of the ACM 39(4) (1992) 859–868; conference version in Proceedings of the 31st Annual Symposium on Foundations of Computer Science (FOCS 1990), 2–10, doi 10.1109/FSCS.1990.89518."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found no interactive proof or arithmetization, so the sum-check protocol was formalized on a function-level individual-degree model. The verifier is written with Nat.rec so that the canonical statement stays under the size limit. The honest round polynomial s is the sum over Boolean points of the first-variable LowDeg witnesses. Soundness goes by induction on n. If P₀ = s, the sum check fails because the claim is false. Otherwise P₀ − s ≠ 0 has at most d roots, each accounting for at most |F|ⁿ strings, and on every other challenge the residual claim is false, so the induction hypothesis applies. This gives d·|F|ⁿ + |F|·n·d·|F|^(n−1) = (n+1)·d·|F|ⁿ. The arithmetization uses closure of LowDeg under products and 1 − ·."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sumcheck-lfkn-interactive-proof.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sumcheck-lfkn-interactive-proof.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The sum-check protocol and the arithmetization of #SAT are classical (Lund, Fortnow, Karloff and Nisan, 1990/1992). No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical protocol. It claims no new mathematics and no P-versus-NP consequence. Prover strategies are deterministic functions of the past challenges. A randomized prover is a mixture of these, so the worst-case bound covers it, but that is not stated. The verifier evaluates g once as an oracle. There is no IP class, no verifier running time or message-size accounting, and neither P^#P ⊆ IP nor IP = PSPACE. The honest prover is obtained by choice, not as an explicit algorithm with a cost. LowDeg is a function-level notion. Over a finite field every g has LowDeg (|F| − 1), and for d ≥ |F| the bound is trivial. The #SAT degree bound is k·m (literals per clause times clauses), not the sharper per-variable occurrence count. Conjunct 4 gives #SAT cast into F, so over ZMod p it is #SAT mod p. An exact count needs p > 2ⁿ, which is not stated. The official verifier check has not yet been run on this bundle."
+}
