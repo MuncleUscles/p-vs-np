@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "algorithm",
+  "title": "Strassen's algorithm: every 2×2 scheme satisfying Brent's equations multiplies 2ᵏ×2ᵏ matrices over any ring with rᵏ products; r = 7 exists",
+  "claim": "Strassen.result is standalone. Ix k is defined by Nat.rec (Ix 0 = Unit, Ix (k+1) = Fin 2 × Ix k), and Mat R k = Matrix (Ix k) (Ix k) R, so a level-(k+1) matrix is literally a 2×2 block matrix of level-k blocks. A Scheme r is three integer tables u v w : Fin r → Fin 2 × Fin 2 → ℤ: product t is Mₜ = (Σₓ u_{t,x} A_x)(Σ_y v_{t,y} B_y), and output block C_z = Σₜ w_{t,z} Mₜ. Brent s states Brent's equations Σₜ u_{t,(i,j)} v_{t,(p,q)} w_{t,(a,b)} = 1 if j = p ∧ i = a ∧ q = b, else 0. run s k A B applies the scheme recursively over a ring R and returns (output, ring multiplications, ring additions). Its only ring multiplication is the entry product of the 1×1 base case, counted 1. Each level sums the counts of its r recursive calls and adds adds s · 4ᵏ additions. Here adds s charges every linear form (2r input forms, 4 output forms) its number of nonzero coefficients minus 1. Integer scalars are free. The theorem has five conjuncts. (1) Fintype.card (Ix k) = 2ᵏ. (2) For every r, every s : Scheme r with Brent s, every ring R (commutative or not), every k and all A B : Mat R k: (run s k A B).1 = A * B, the multiplication count is rᵏ, and the addition count a satisfies (r − 4) · a = adds s · (rᵏ − 4ᵏ). (3) Strassen: ∃ s : Scheme 7, Brent s ∧ adds s = 18. By (2) this gives 7ᵏ multiplications and 6·7ᵏ − 6·4ᵏ additions. (4) Naive: ∃ s : Scheme 8, Brent s ∧ adds s = 4, which gives 8ᵏ = n³ multiplications and 8ᵏ − 4ᵏ additions. (5) For every k: 8ᵏ = (2ᵏ)³, 4ᵏ = (2ᵏ)², 7ᵏ < 8ᵏ when k > 0, and (7ᵏ)¹⁰⁰ ≤ (2ᵏ)²⁸¹, so Strassen uses at most n^2.81 multiplications for n = 2ᵏ.",
+  "novelty": "No record on the ledger names this gap: there is no algebraic or arithmetic complexity model on the ledger, and no record about matrix multiplication, bilinear algorithms or Brent's equations. This is the first algebraic-algorithm object on the ledger. Conjunct (2) is a general theorem for every 2×2 bilinear scheme: Brent's equations, a finite condition on the integer coefficients, make the recursive algorithm correct over every ring, with an exact multiplication count rᵏ and a closed-form addition count. The key lemma proves the 2×2 identity in an arbitrary non-unital ring and applies it to the ring of blocks. The index type Ix makes 2ᵏ⁺¹ matrices literally 2×2 block matrices, so no reindexing is needed. Strassen's 7-product scheme (with 18 additions) and the naive 8-product scheme are certified as instances by kernel decision. Other schemes (for example Winograd's 15-addition variant) or lower bounds on r can be stated on the same model. Provenance: a formalization of Strassen (1969), with the scheme condition in Brent's (1970) form. No priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1007/BF02165411",
+      "relationship": "Strassen, V. (1969), Gaussian elimination is not optimal, Numerische Mathematik 13(4), 354–356: the 7-product recursive 2×2 block algorithm formalized here (M₁…M₇ and C₁₁…C₂₂ appear verbatim in the source as strassenScheme)."
+    },
+    {
+      "reference": "https://doi.org/10.21236/ad0705509",
+      "relationship": "Brent, R. P. (1970), Algorithms for matrix multiplication (report, March 1970): the trilinear equations on the coefficients of a bilinear 2×2 scheme, used here as the hypothesis Brent s."
+    }
+  ],
+  "research_direction": "Algebraic complexity: bilinear algorithms for matrix multiplication with exact multiplication and addition counts",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/BF02165411",
+        "title": "Gaussian elimination is not optimal",
+        "authors": [
+          "V. Strassen"
+        ],
+        "relationship": "Source of the 7-multiplication 2×2 block scheme and its recursive application, formalized here.",
+        "priority_evidence": "Numerische Mathematik 13(4) (1969) 354–356."
+      },
+      {
+        "reference": "https://doi.org/10.21236/ad0705509",
+        "title": "Algorithms for matrix multiplication",
+        "authors": [
+          "R. P. Brent"
+        ],
+        "relationship": "Source of the equations characterizing correct bilinear schemes (Brent's equations), stated here as Brent s.",
+        "priority_evidence": "Technical report, March 1970 (DTIC AD0705509)."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found no algebraic complexity record, so Strassen's algorithm was formalized in a bilinear cost model. Stating a 7-call recursion directly rendered to about 186 KB of statement, so the result is stated for every scheme satisfying Brent's equations, with Strassen's scheme as a witness. Correctness: in any non-unital ring, Brent's equations turn Σₜ w_{t,z} (Σ u X)(Σ v Y) into Σⱼ X_{z₁,j} Y_{j,z₂} by expanding, swapping sums and collapsing the Kronecker deltas. Induction on k through Ix (k+1) = Fin 2 × Ix k finishes it. The counts come from the same induction. Brent's equations and adds for both witnesses are checked by decide +kernel."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/strassen-matrix-multiplication.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/strassen-matrix-multiplication.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. Strassen's algorithm (1969) and Brent's equations (1970) are classical. No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical algorithm. It claims no new mathematics and no P-versus-NP consequence. Strassen's coefficients appear in result only existentially (∃ s : Scheme 7, Brent s ∧ adds s = 18). The explicit scheme is in the source (strassenScheme) and in Strassen's paper. Only sizes n = 2ᵏ are covered. There is no padding corollary for arbitrary n. The multiplication count is exact for the fixed evaluator run, whose only ring product is the base-case entry product. The addition count is a cost formula in the standard model: each linear form is charged (nonzero coefficients − 1) block additions, although the evaluator sums all four terms, zeros included. Multiplication by integer scalars is free. The formula is stated as (r − 4)·a = adds·(rᵏ − 4ᵏ), which is trivially 0 = 0 for r ≤ 4 (no Brent scheme has r ≤ 4). Only sufficiency of Brent's equations is proved, not necessity. No lower bound is proved: neither rank ≥ 7 for 2×2 nor Winograd's addition bound. Conjunct (5) is elementary arithmetic. The rendered statement is 28,203 B of the 32,768 B limit (offline official verifier). The official verifier check has run offline only, not through the hosted check."
+}
