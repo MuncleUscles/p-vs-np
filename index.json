@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-222-c98c71179334-c23793063119",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-191-e74f551b7af8-8c2fd81b6c47",
+            "points": "26",
+            "reason": "Concrete reuse goes beyond an import: the downstream maximum-flow conclusion directly applies the earlier no-augmenting-path optimality theorem to the terminal flow. Its flow, net-value and residual-reachability definitions provide the shared model, and its simple-path framework supports progress. This is useful but replaceable infrastructure formalizing classical mathematics, warranting modest impact rather than discovery credit. The copied private helper arguments receive no separate credit."
+          }
+        ],
+        "reason": "Award one band, paying 26 points from the existing 80-point reserve. The downstream shortest-path, distance-monotonicity and decreasing-potential analysis is a meaningful extension, not merely a restatement or artificial split of the earlier optimality theorem. The dependency is one-way; no circular attribution is evidenced. Multiple uses of the same infrastructure are assessed together, not duplicated. Evidence does not justify a higher band. The remaining 54 points return to the downstream contributor; the upfront payout and fixed total budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-191-e74f551b7af8-8c2fd81b6c47"
       ],
       "report": "reports/pr-222-c98c71179334-c23793063119.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51042716220",
-      "updatedAt": "2026-12-22T11:34:39.861Z",
+      "updatedAt": "2026-12-22T11:34:46.656Z",
       "commentId": 7948477196,
       "needsResume": true
     },
