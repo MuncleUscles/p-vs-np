@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Monien–Speckenmeyer clause branching for k-SAT: a correct search whose tree has at most T(n) nodes for any tribonacci-type T, under 3·1.84ⁿ for 3-SAT",
+  "claim": "KSat.result is standalone. Literals are Lit n = Fin n × Bool, clauses Clause n = List (Lit n), formulas CNF n = List (Clause n), partial assignments Asg n = Fin n → Option Bool, and Sat x F says every clause of F has a literal (v, b) with x v = b. The search takes the first clause of F with no literal made true by the partial assignment ρ (children F ρ is none when there is no such clause). If that clause's unset literals are l₁, …, lⱼ, it branches j ways (branches ρ u), branch i setting l₁, …, lᵢ₋₁ false and lᵢ true. solve F f ρ and nodes F f ρ are defined by Nat.rec on the fuel f over the same children: solve returns the first leaf with no open clause, or none, and nodes counts every node of the full tree. The theorem proves three conjuncts, all from the empty assignment with fuel n + 1. (1) Correctness, for every n and F: if solve returns some τ, then the total assignment that reads unset variables as false satisfies F; and solve returns some assignment iff ∃ x, Sat x F. (2) Node bound for general k: suppose every clause has at most k literals on pairwise distinct variables ((c.map Prod.fst).Nodup). Then for every T : ℕ → ℕ with 1 + Σ_{i < min(k, m)} T(m − 1 − i) ≤ T(m) for all m, nodes ≤ T(n). (3) 3-SAT: if every clause has at most 3 literals on distinct variables, then nodes · 25ⁿ < 3 · 46ⁿ, so the tree has fewer than 3 · 1.84ⁿ nodes. The proofs carry the invariant 'unset variables < fuel', so fuel n + 1 never cuts the tree. The bound (3) comes from (2) with a tribonacci-type T₃, where 2T₃ + 1 obeys S(m) = S(m−1) + S(m−2) + S(m−3) and 25³ + 46·25² + 46²·25 = 97275 ≤ 97336 = 46³.",
+  "novelty": "No record on the ledger names this gap. This is the first SAT-solving algorithm on the ledger with proved correctness and a node bound below 2ⁿ. pr-19 gives an exhaustive truth-table certificate checker and says it is 'not a new SAT algorithm'. pr-131's splitting tree serves a resolution size bound, not a decision procedure with a node count. The nearest credited search trees, pr-171 (hitting set) and #219 (vertex-cover branching on pr-171), branch on a budget k: each branch spends budget, giving 1 + d + … + dᵏ or Fib(k+3) − 1 nodes in k. Here there is no budget. Branch i also sets the earlier literals l₁, …, lᵢ₋₁ of the clause false, so on clauses with distinct variables it fixes exactly i new variables. That turns the count into a tribonacci-type recursion on the number of unset variables, proved for every T obeying the recursion and in closed form for k = 3. The naive rule (branch on each literal alone) would only give the trivial 3ⁿ-type bound. Provenance: a formalization of the clause-branching algorithm of Monien and Speckenmeyer (1985). No priority is claimed. What is new is the kernel-checked statement: correctness in both directions, plus the general-k recurrence bound and the explicit 3·1.84ⁿ bound for 3-SAT.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0166-218X(85)90050-2",
+      "relationship": "Monien, B. and Speckenmeyer, E. (1985), Solving satisfiability in less than 2^n steps, Discrete Applied Mathematics 10(3), 287–295: the clause-branching search formalized here (branch i sets the first i−1 literals false) and its refinement with autark assignments. Only the basic branching and its tribonacci-type bound are formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-171-a0a703c9d988-3efce3f66196 (bounded-search-tree-hitting-set, PR #171), by @QdanF",
+      "relationship": "Bounded search tree for hitting set: branches on each element of the first set and spends one budget unit per branch. Here the branch also fixes the earlier literals false and the measure is the number of unset variables, not a budget. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-219-c21606c14d40-5fd37659f7a7 (vertex-cover-golden-branching, PR #219), by @filipmm",
+      "relationship": "Improved vertex-cover branching on pr-171 by vertex degree, with a Fibonacci bound in the budget k. A different problem and a different measure. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-131-32a1d9e099de-3d52bb5536fe (resolution-completeness-php-window, PR #131), by @filipmm",
+      "relationship": "Builds a Davis–Putnam splitting tree on one variable at a time to prove resolution completeness within 3·2^|E| lines. A proof-system upper bound, not a SAT search with a node bound below 2ⁿ. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-19-d5d340c74a44-86222c3e7d40 (finite-truth-table-certificates, PR #19)",
+      "relationship": "Encoding note: our clause type Clause n is pr-19's List (Fin n × Bool), and Sat x F ↔ evalCNF x F.get = true, where pr-19's evalClause a c = c.any (fun l => a l.1 == l.2) and evalCNF a f says every clause f j evaluates to true. pr-19 is an exhaustive certificate checker, not a SAT algorithm. Not a dependency."
+    }
+  ],
+  "research_direction": "Exact exponential algorithms for SAT: branching search for k-SAT with proved correctness and node bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0166-218X(85)90050-2",
+        "title": "Solving satisfiability in less than 2^n steps",
+        "authors": [
+          "B. Monien",
+          "E. Speckenmeyer"
+        ],
+        "relationship": "Source of the clause-branching search for k-SAT and its recurrence on the number of variables, formalized here.",
+        "priority_evidence": "Discrete Applied Mathematics 10(3) (1985) 287–295."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found no exponential SAT algorithm, so the classical Monien–Speckenmeyer branching was formalized on a fresh Fin-indexed CNF model matching pr-19's clause type. Correctness is proved by induction on fuel: a returned leaf satisfies F, and a satisfying x extending ρ makes the first true unset literal lᵢ of the open clause put x into branch i. The node bound uses the same induction, with the invariant 'unset variables < fuel' and the count of variables each branch fixes. The 3-SAT constant comes from the homogeneous tribonacci recursion and 25³ + 46·25² + 46²·25 ≤ 46³."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/monien-speckenmeyer-ksat-branching.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/monien-speckenmeyer-ksat-branching.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The clause-branching algorithm and its recurrence are classical (Monien and Speckenmeyer, 1985). No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical algorithm. It claims no new mathematics and no P-versus-NP consequence. The node bounds (2) and (3) assume every clause has pairwise distinct variables; correctness (1) holds for every CNF. nodes counts the full search tree, every branch of every node, not a tree cut short at the first success, as with pr-171's nodes. The fuel is fixed at n + 1 in the statement. The proofs' invariant 'unset variables < fuel' makes that the full tree, but the statement does not say so on its face, and fuel-independence for larger fuel is not stated. Only search-tree nodes are bounded: there is no machine model, and the cost of one node (finding the open clause, filtering) is not counted. Not formalized: unit propagation, pure-literal elimination, Monien and Speckenmeyer's autark-assignment refinement (about 1.618ⁿ for 3-SAT), later improvements, and a closed-form base for general k (the root of xᵏ = xᵏ⁻¹ + … + 1). General k is covered only through the recurrence conjunct. The official verifier check has not yet been run on this bundle."
+}
