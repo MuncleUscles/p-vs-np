@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Edmonds–Karp on pr-191: shortest-augmenting-path runs end at a max flow after ≤ n²(2n+1) steps, independent of the capacities",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-222-c98c71179334-c23793063119.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51042716220",
-      "updatedAt": "2026-12-22T11:30:15.000Z",
+      "updatedAt": "2026-12-22T11:30:22.161Z",
       "commentId": 7948477196,
       "needsResume": true
     },
