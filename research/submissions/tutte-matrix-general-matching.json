@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Tutte matrix on pr-232's Edmonds model: a general graph has a perfect matching iff its skew-symmetric Tutte determinant is nonzero, over any nontrivial ring",
+  "claim": "Tutte.result builds on pr-232's Edmonds matrix edm (X(i,j) at each edge of a Boolean adjacency on Fin n, entries in MvPolynomial (Fin n × Fin n) R). New definition: for E : Fin n → Fin n → Bool, tutte E = edm F − (edm F)ᵀ with F i j = E i j ∧ i < j. For symmetric E the entry is X(i,j) for an edge with i < j, −X(j,i) for an edge with j < i, and 0 otherwise (including the diagonal). This is Tutte's skew-symmetric matrix of the general graph E. A perfect matching is a permutation σ with σ(σ i) = i, σ i ≠ i and E i (σ i) for every i. Four conjuncts are proved. (1) Over every integral domain R and every symmetric E, det(tutte E) ≠ 0 implies det(edm E) ≠ 0, which is pr-232's bipartite Edmonds test on the double cover. (2) Over every nontrivial commutative ring R, including characteristic 2, and every symmetric E, det(tutte E) ≠ 0 iff E has a perfect matching. (3) Odd-cycle cancellation: let A be any n×n matrix over any commutative ring with A i j = −A j i for i ≠ j; the diagonal is arbitrary. Then the sum of sign(τ)·∏ A(τ i, i) over the permutations τ whose cycleType contains an odd number vanishes. cycleType omits fixed points, so the odd cycle has length ≥ 3. (4) For symmetric E, totalDegree det(tutte E) ≤ n.",
+  "novelty": "Closes the gap that our own pr-232 names verbatim: \"The Tutte matrix for general graphs (skew-symmetric, Pfaffian) is not formalized.\" Closing it needs new structure, not a reduction. pr-232's argument is that distinct permutations give distinct Leibniz monomials, so nothing cancels. That fails for the Tutte matrix, where terms do cancel. Four parts are new here. (a) The cycle-reversal involution revC, which replaces τ by τ⁻¹ on one cycle. It preserves the sign, since it equals τ·c⁻¹·c⁻¹, and it keeps every cycle set. Applied at the least vertex on an odd cycle, it negates the term and has no fixed points, so every matrix that is skew off the diagonal satisfies the odd-cycle cancellation (3). (b) The extraction of a perfect matching from a fixed-point-free cycle cover with only even cycles, using the parity of the τ²-orbit of each cycle's minimum. (c) The ⇐ direction, by evaluation at the matching's 0/1 point, where only σ survives and each entry is ±1. This works in characteristic 2. (d) The comparison (1) with pr-232's bipartite test. No ledger record or PR formalizes Tutte matrices, Pfaffians or the cancellation; #257 (Berge, open) is a combinatorial augmenting-path result. The theorem is classical (Tutte 1947; Lovász 1979). Provenance is formalization, and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1112/jlms/s1-22.2.107",
+      "relationship": "Tutte, W. T. (1947), The factorization of linear graphs, J. London Math. Soc. s1-22(2), 107-111: introduces the skew-symmetric matrix of a graph and proves that its determinant is nonzero iff a perfect matching exists. This is formalized here as (2)."
+    },
+    {
+      "reference": "Lovász, L. (1979), On determinants, matchings and random algorithms, in L. Budach (ed.), Fundamentals of Computation Theory (FCT '79), Akademie-Verlag, Berlin, 565-574",
+      "relationship": "Randomized matching test: substitute random values into the Tutte matrix and compute one numeric determinant. Only the degree bound (4) is stated here; the error bound and the algorithm are not."
+    },
+    {
+      "reference": "Accepted track contribution pr-232-b2be95b38920-98ac10f19d67 (edmonds-matrix-matching-rp, PR #232)",
+      "relationship": "Imported formal dependency. Its edm builds tutte, and its result.1 (the bipartite Edmonds criterion) is applied in (1). Its limitation sentence on the Tutte matrix is the gap closed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/257",
+      "relationship": "Open PR, ours: Berge's augmenting-path theorem for general graphs. It is combinatorial, has no determinants and does not overlap."
+    }
+  ],
+  "research_direction": "Algebraic matching tests for general graphs: Tutte's skew-symmetric matrix and odd-cycle cancellation on pr-232's model",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1112/jlms/s1-22.2.107",
+        "title": "The Factorization of Linear Graphs",
+        "authors": [
+          "W. T. Tutte"
+        ],
+        "relationship": "Origin of the Tutte matrix and the determinant criterion formalized in (2).",
+        "priority_evidence": "Journal of the London Mathematical Society s1-22(2), 107-111, 1947."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/232",
+        "title": "Edmonds matrix test for bipartite perfect matching",
+        "authors": [
+          "filipmm (pr-232)"
+        ],
+        "relationship": "Supplies the Edmonds matrix model edm and the bipartite criterion used in (1).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #232), December 2026."
+      }
+    ],
+    "discovery_basis": "pr-232's limitations name the Tutte matrix as not formalized. On 2026-12-23 the research-branch records and all pull requests of MuncleUscles/p-vs-np were searched for Tutte, Pfaffian, skew-symmetric and perfect matching. The only related items are our pr-232 (bipartite) and our open #257 (Berge). Mathlib has no Pfaffian, so the proof avoids one. It splits the Leibniz sum by whether τ has an odd cycle. It cancels the odd part with a sign-preserving cycle reversal and Finset.sum_involution, using Mathlib's cycleOf, cycleFactorsFinset and IsCycle.orderOf. It turns each surviving even cycle cover into a matching by τ²-orbit parity. The converse is proved by evaluating at the matching's 0/1 point. No search for external proof-assistant formalizations was made. The proof was checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tutte-matrix-general-matching.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/tutte-matrix-general-matching.json --lean (dependency pr-232 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-232-b2be95b38920-98ac10f19d67",
+      "use": "tutte is built from pr-232's edm as edm F − (edm F)ᵀ on the upper-triangular orientation F. Conjunct (1) applies EdmondsMatrix.result.1 to the perfect matching that (2) extracts, which gives det(edm E) ≠ 0 for the bipartite double cover.",
+      "importance": "Model and comparison: the Edmonds matrix definition and the bipartite criterion are pr-232's. The cancellation involution, the cycle-cover extraction and the general-graph criterion are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The criterion is Tutte's and the randomized test is Lovász's; the Edmonds matrix model is pr-232's. No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical result; no P-versus-NP consequence is claimed. Conjunct (1) is a citation of our own pr-232: on its own it adds little, and its converse fails (the triangle) and is not stated. (4) is only the degree bound. The Schwartz-Zippel error bound n/|S| for a random evaluation and the evaluation identity are not stated; they follow as in pr-232 from Mathlib but were cut for statement size. Also cut: the triangle separation example and the even-cover lemma as a separate conjunct (it is proved and used inside (2)). Pfaffians and det = Pf² are not formalized. There is no running time, no search for the matching (isolation, RNC) and no derandomization. Graphs are a symmetric Bool adjacency on Fin n, and loops are ignored because the diagonal is 0. In (3), odd means an odd cycle of length at least 3, since cycleType omits fixed points. The odd-cycle filter uses classical decidability. The bundle passes the pinned isolated Lean check locally: Tutte.result depends only on propext, Classical.choice and Quot.sound, and proof_body_uses lists pr-232. The official check is pending."
+}
