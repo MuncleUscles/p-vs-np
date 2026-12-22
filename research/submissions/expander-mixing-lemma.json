@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Expander mixing lemma for d-regular graphs: |e(S,T) − d|S||T|/n| ≤ λ√(|S|(1−|S|/n)|T|(1−|T|/n)), with a Hoffman-type independence bound",
+  "claim": "ExpanderMixing.result is standalone and has two parts. Part (1) holds for every finite vertex type V with n = Fintype.card V, every SimpleGraph G on V that is d-regular (G.IsRegularOfDegree d) and every real λ. Write xᵀAy = Σ_u Σ_v [G.Adj u v]·x u·y v for the adjacency bilinear form. The hypothesis is the Rayleigh form of the second-largest absolute eigenvalue: |xᵀAx| ≤ λ·Σ x_i² for every x : V → ℝ with Σ x_i = 0. Under it the theorem proves three conjuncts. (a) Bilinear bound: |xᵀAy| ≤ λ·√(Σ x_i²)·√(Σ y_i²) for all x, y with zero sum. (b) Expander mixing lemma, sharp form: for all S, T : Finset V, |e(S,T) − d·|S|·|T|/n| ≤ λ·√(|S|(1 − |S|/n))·√(|T|(1 − |T|/n)). Here e(S,T) is the number of ordered pairs (u, v) ∈ S ×ˢ T with G.Adj u v, so an edge inside S ∩ T counts twice. (c) Hoffman-type ratio bound: if λ ≥ 0, every independent set S (no u, v ∈ S adjacent) has |S|·(d + λ) ≤ λ·n, i.e. α(G) ≤ λn/(d + λ). All quantities are real, and d, |S|, |T|, n are cast to ℝ before dividing. Part (2) is non-vacuity: for every n ≥ 3 the complete graph ⊤ on Fin n is (n − 1)-regular, satisfies the hypothesis with λ = 1, and 1 < n − 1.",
+  "novelty": "No record on the ledger names this gap, and no credited record proves an expander-mixing or quadratic-form bound for regular graphs. The Tseitin records use expansion only combinatorially. pr-85 (tseitin-hypercube-size) says 'no explicit constant-degree expander family is formalized'. This record does not close that gap: it gives no family and its only witness, K_n, has degree n − 1. The one credited spectral record, pr-100 (huang-sensitivity), uses an exact operator identity A² = nI on the signed hypercube and eigenspace dimensions. That is a different technique, with no bound on 1⊥ and no mixing statement. The proof here avoids the spectral theorem. Polarization, 4xᵀAy = Q(x+y) − Q(x−y), gives the AM–GM form, and rescaling the pair gives the product form. Regularity makes the shifted indicators 1_S − (|S|/n)·1 orthogonal to 1, with bilinear form e(S,T) − d|S||T|/n and squared norm |S|(1 − |S|/n). The ratio bound follows from mixing with S = T. Provenance: a formalization of the Alon–Chung mixing lemma (1988) in the form of the Hoory–Linial–Wigderson survey. No priority is claimed. What is new on the ledger is a reusable, kernel-checked pseudorandomness tool for regular graphs.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0012-365X(88)90189-6",
+      "relationship": "Alon, N. and Chung, F. R. K. (1988), Explicit construction of linear sized tolerant networks, Discrete Mathematics 72, 15–19: the expander mixing lemma for d-regular graphs, formalized here in its sharp two-sided form."
+    },
+    {
+      "reference": "https://doi.org/10.1090/S0273-0979-06-01126-8",
+      "relationship": "Hoory, S., Linial, N. and Wigderson, A. (2006), Expander graphs and their applications, Bull. AMS 43(4), 439–561: survey statement of the mixing lemma (Lemma 2.5) with λ the second-largest absolute eigenvalue, and the ratio bound on independent sets. This record states λ in Rayleigh form."
+    },
+    {
+      "reference": "Accepted track contribution pr-85-da8ed4324705-be63be8d54d0 (tseitin-hypercube-size, PR #85)",
+      "relationship": "Names the missing constant-degree expander family in its limitations. That gap stays open: this record proves a tool about expanders, not a family. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-100-f00890bc0bec-518c92bf74e1 (huang-sensitivity, PR #100)",
+      "relationship": "The only credited spectral argument on the ledger: Huang's signed adjacency operator with A² = nI and an eigenspace-dimension count. Different technique and different statement. Not a dependency."
+    }
+  ],
+  "research_direction": "Pseudorandomness of regular graphs: spectral expansion bounds used in derandomization and proof-complexity lower bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0012-365X(88)90189-6",
+        "title": "Explicit construction of linear sized tolerant networks",
+        "authors": [
+          "N. Alon",
+          "F. R. K. Chung"
+        ],
+        "relationship": "Source of the expander mixing lemma formalized here.",
+        "priority_evidence": "Discrete Mathematics 72(1–3) (1988) 15–19."
+      },
+      {
+        "reference": "https://doi.org/10.1090/S0273-0979-06-01126-8",
+        "title": "Expander graphs and their applications",
+        "authors": [
+          "Shlomo Hoory",
+          "Nathan Linial",
+          "Avi Wigderson"
+        ],
+        "relationship": "Standard statement of the sharp mixing lemma and the independence-number bound followed here.",
+        "priority_evidence": "Bulletin of the American Mathematical Society 43(4) (2006) 439–561."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found no expander-mixing or Rayleigh-quotient argument for graphs, and the pinned Mathlib has none either, so the classical lemma was formalized on Mathlib's SimpleGraph with a d-regularity hypothesis. λ is taken as a hypothesis on the quadratic form over 1⊥, so no spectral theorem is needed. The bilinear bound comes from polarization plus rescaling, mixing from shifted indicator vectors, and the ratio bound from mixing with S = T and e(S,S) = 0. K_n shows the hypothesis is satisfiable with λ < d."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/expander-mixing-lemma.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/expander-mixing-lemma.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The expander mixing lemma is classical (Alon and Chung, 1988). No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical lemma. It claims no new mathematics and no P-versus-NP consequence. λ enters as a Rayleigh-quotient hypothesis on vectors orthogonal to 1. For symmetric A this equals max(|λ₂|, |λₙ|), but the link to eigenvalues through the spectral theorem is not formalized, and no eigenvalue of any graph is computed. No explicit expander family (constant d with λ ≤ c·d for every n) is constructed. The only witness is K_n, of degree n − 1, so pr-85's gap stays open. The edge-existence corollary (|S||T| > (λn/d)² implies e(S,T) > 0) is not stated separately; it follows directly from conjunct (b). The ratio bound uses the two-sided λ, so it is weaker than Hoffman's one-sided bound with the least eigenvalue, hence 'Hoffman-type'. Only simple graphs are covered: no multigraphs, loops or irregular graphs. e(S,T) counts ordered pairs, so edges inside S ∩ T count twice. The official verifier check has not yet been run on this bundle."
+}
