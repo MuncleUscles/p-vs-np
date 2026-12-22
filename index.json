@@ -22,13 +22,29 @@
       "impactReserve": "160",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-226-f47682eaa748-7c6f2daf1a5f",
+        "status": "provisional",
+        "budget": 160,
+        "band_points": 53,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-192-18893b82a549-521cc880a3cd",
+            "points": "53",
+            "reason": "The downstream proof directly applies the earlier perfect-matching criterion to the positive-multiplicity support after proving equal side cardinalities and Hall's condition from regularity. This supplies the perfect matching peeled in the decomposition induction, which in turn supports the padded multigraph decomposition and edge colouring. Its matching definitions are also used substantively throughout. This is useful classical infrastructure, replaceable by an established Hall theorem with representation adapters, rather than discovery or unusually strong impact."
+          }
+        ],
+        "reason": "Award one band for demonstrated mathematical reuse, not merely an import or citation. The downstream regularity argument, peeling induction and padding construction are distinct additional work; the evidence does not establish artificial splitting, circular attribution or duplicate impact awards. The unused cover-duality and deficiency results receive no credit. The allocation pays 53 points from the existing 160-point reserve; the remaining 107 points return to the downstream contributor. The existing 640-point upfront payout and fixed 800-point total remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-192-18893b82a549-521cc880a3cd"
       ],
       "report": "reports/pr-226-f47682eaa748-7c6f2daf1a5f.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51066707062",
-      "updatedAt": "2026-12-22T13:59:17.878Z",
+      "updatedAt": "2026-12-22T13:59:25.899Z",
       "commentId": 7952280838,
       "needsResume": true
     },
