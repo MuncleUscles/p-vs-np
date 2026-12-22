@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Fourier degree is multiplicative under block composition on pr-100's model: deg(f∘g) = deg(f)·deg(g) exactly, for every f and g",
+  "claim": "DegComp.result works on pr-100's Fourier model: sgZ b = ±1, the unnormalized integer coefficient coefZ h S = Σ_x sgZ(h x)·Π_{i∈S} sgZ(x i), and sens. All conjuncts range over finite linearly ordered types ι, κ and an arbitrary [LinearOrder (ι × κ)], which pr-100's coefZ and sens require on the index type. comp f g x = f(i ↦ g(j ↦ x(i, j))) is block composition of f : (ι → Bool) → Bool with g : (κ → Bool) → Bool. IsDeg h d says some S has coefZ h S ≠ 0 and |S| = d, and every S with coefZ h S ≠ 0 has |S| ≤ d, i.e. the Fourier degree of h is exactly d. Write S_i = {j | (i, j) ∈ S} for block i of S. (1) pr-100's Huang bound for the composed function: coefZ (comp f g) S ≠ 0 gives an x with |S| ≤ sens (comp f g) x²; this is pr-100's HuangSens.result.2 at ι × κ, cited first. (2) Composition formula: 2^|ι|·coefZ (comp f g) S = Σ_A coefZ f A · Π_i c_i, with c_i = coefZ g S_i for i ∈ A, and for i ∉ A, c_i = 2^|κ| if S_i = ∅ and 0 otherwise. The proof expands f by integer Fourier inversion, 2^n·sgZ(f y) = Σ_A f̂(A)·χ_A(y), substitutes y_i = g(x_i), curries the sum over ι × κ → Bool into a product over blocks, and evaluates the character sums. (3) Upper bound: if every nonzero coefficient of f has size ≤ a and every nonzero coefficient of g has size ≤ b, then every nonzero coefficient of comp f g has size ≤ a·b. (4) Top coefficient: if A has maximum size among the sets that can carry a nonzero coefficient of f and B is nonempty, then 2^|ι|·coefZ (comp f g) (A ×ˢ B) = coefZ f A · (coefZ g B)^|A| · (2^|κ|)^(|ι| − |A|). In (2) a term A′ survives at A × B only if A ⊆ A′, since otherwise block i ∈ A∖A′ is B ≠ ∅ and its factor is 0; maximality then forces A′ = A. (5) Every h has an exact degree: ∃ d, IsDeg h d (some coefficient is nonzero by inversion at one point). (6) Exact degrees multiply: IsDeg f a → IsDeg g b → IsDeg (comp f g) (a·b). The case b = 0 uses (3) and (5); for b > 0 the coefficient in (4) is a product of nonzero integers. The theorem uses pr-100's seven imports and depends on the axioms propext, Classical.choice and Quot.sound.",
+  "novelty": "Two credited records name degree composition as unformalized. pr-183 (tal-bs-le-deg-squared, PR #183) says: \"Tal's general composition results (e.g. bs and deg under Boolean composition) are not formalized\". pr-223 (decision-tree-composition, PR #223) says: \"Only deterministic depth is composed: block sensitivity, degree, certificate complexity, randomized, quantum, size and leaf-count composition are not formalized\". This record closes the degree part of both gaps: deg(f∘g) = deg(f)·deg(g) for all f and g, with both bounds, and with the composed coefficients given explicitly by an exact formula. It is not a port of #223. #223 composes decision-tree depth on pr-70's tree model by an adversary argument with restrictions and deficits. Here the measure is the polynomial degree on pr-100's Fourier model. The argument is algebraic: Fourier inversion, factorization of the curried character sum over blocks, and survival of the single top term at A × B. No credited record contains a Fourier composition formula. #183 composes only univariate polynomials (its coeff_one_comp). #152 computes the degree of the single instance OR∘AND by direct expansion. pr-100, #154, #174, #202 and #208 relate deg to s, bs, C and D for one function at a time. The theorem is classical (folklore since Nisan–Szegedy; stated by Tal 2013): provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "N. Nisan and M. Szegedy, On the degree of Boolean functions as real polynomials, Computational Complexity 4(4) (1994), 301–313, https://doi.org/10.1007/BF01263419",
+      "relationship": "Introduces the polynomial degree of Boolean functions and its relations to sensitivity and block sensitivity. Degree under composition is the standard tool for amplifying such separations; conjuncts 2–6 formalize that fact on pr-100's model."
+    },
+    {
+      "reference": "A. Tal, Properties and applications of Boolean function composition, ITCS 2013, 441–454, https://doi.org/10.1145/2422436.2422485",
+      "relationship": "Studies how complexity measures behave under Boolean composition, degree among them. pr-183 names its composition results as unformalized; this record formalizes the degree case only."
+    },
+    {
+      "reference": "Accepted track contribution pr-100-f00890bc0bec-518c92bf74e1 (huang-sensitivity, PR #100)",
+      "relationship": "Imported formal dependency: sgZ, coefZ and sens, and HuangSens.result.2 (cited first in conjunct 1)."
+    },
+    {
+      "reference": "Accepted track contribution pr-223-024b53d7a291-f028b7307f78 (decision-tree-composition, PR #223)",
+      "relationship": "Composes deterministic depth on pr-70's model and names degree composition as not formalized; this record proves that degree case by a different, algebraic argument. Not imported."
+    },
+    {
+      "reference": "Accepted track contribution pr-183-a094f64aa9b4-2251db0591f7 (tal-bs-le-deg-squared, PR #183)",
+      "relationship": "Its limitations name Tal's deg composition as not formalized; closed here for degree (bs composition stays open). Not imported."
+    }
+  ],
+  "research_direction": "Composition theorems for Boolean function measures on pr-100's Fourier model: exact polynomial degree under block composition",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/BF01263419",
+        "title": "On the degree of Boolean functions as real polynomials",
+        "authors": [
+          "Noam Nisan",
+          "Mario Szegedy"
+        ],
+        "relationship": "Classical source on the polynomial degree of Boolean functions; degree multiplicativity under composition is the folklore fact formalized here.",
+        "priority_evidence": "Published in Computational Complexity 4(4), 301–313, December 1994."
+      },
+      {
+        "reference": "https://doi.org/10.1145/2422436.2422485",
+        "title": "Properties and applications of Boolean function composition",
+        "authors": [
+          "Avishay Tal"
+        ],
+        "relationship": "Treats measures under composition, including degree; the degree case is the statement formalized in conjunct 6.",
+        "priority_evidence": "Published in the Proceedings of the 4th Conference on Innovations in Theoretical Computer Science (ITCS 2013), pages 441–454."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/100",
+        "title": "Huang's sensitivity theorem: every nonzero Fourier coefficient f̂(S) forces sensitivity at least √|S|, so deg f ≤ s(f)²",
+        "authors": [
+          "MuncleUscles (pr-100)"
+        ],
+        "relationship": "Supplies the Fourier model (sgZ, coefZ, sens) and the Huang bound cited in conjunct 1.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #100, merged 2026-12-05)."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the credited records on the research branch of MuncleUscles/p-vs-np were read. pr-183 and pr-223 name degree composition as not formalized (quoted verbatim). Every artifact using coefZ was searched for a composition formula and none was found; PR titles (all states) were searched for composition, degree and Fourier with no overlap. Both references were checked on Crossref. No search for external proof-assistant formalizations was made. The proof was compiled in the pinned Lean 4.36 image, assembled like the verifier."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fourier-degree-composition.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/fourier-degree-composition.json --lean (dependency pr-100 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-100-f00890bc0bec-518c92bf74e1",
+      "use": "Cited first: conjunct 1 applies HuangSens.result.2 to comp f g on ι × κ. sgZ and coefZ are the Fourier model in which IsDeg, the composition formula, the upper bound, the top coefficient and the exact degree are stated and proved; sens appears in conjunct 1.",
+      "importance": "Essential: the Fourier model and the Huang bound are pr-100's; the composition formula, the inversion-based product argument and the exact degree of composed functions are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. Degree multiplicativity under composition is classical (Nisan–Szegedy; Tal); the Fourier model and the Huang bound are pr-100's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a known theorem; no P-versus-NP consequence is claimed. Only block composition with a single inner function g is covered: block i of the input is x(i, ·) on ι × κ. Different inner functions per block and arbitrary variable maps are not treated. Only degree is composed: block sensitivity, certificate complexity, approximate degree and other measures are not, so the bs part of pr-183's gap and the remaining measures of pr-223's gap stay open. Degree is expressed through the predicate IsDeg on pr-100's unnormalized integer coefficients, not as a minimized function. No concrete instance is stated (e.g. deg(OR_k∘AND_k) = k², which #152 proves directly), and iterated composition deg(f^(k)) = deg(f)^k is not stated although it follows from conjunct 6. The instance [LinearOrder (ι × κ)] is arbitrary and independent of the orders on ι and κ; it is required only by the signatures of pr-100's coefZ and sens, and the results hold for every such order. Conjunct 1 restates pr-100's Huang bound for the composed function and adds no mathematics; conjuncts 2–6 use only pr-100's definitions. The official verifier check has not yet run on the submitted artifact; it compiled locally in the pinned Lean 4.36 image, and DegComp.result depends only on propext, Classical.choice and Quot.sound."
+}
