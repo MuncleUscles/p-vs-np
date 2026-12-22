@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "GF(2) polynomial calculus refutes odd-charge Tseitin formulas in degree Δ: on Q_d, n² lines against pr-85's 2^Ω(n/log n) resolution bound",
+  "claim": "PCTseitin.result (pr-71's TAx, pr-57's Lits/Holds). PCP Ax P is dag-like polynomial calculus over GF(2) on multilinear polynomials Poly E = Finset E → Bool in a line set P, as pr-82's RP: clause polynomials cp C (zero exactly where C holds), sums, products with a variable. Refutes Ax D N: a refutation with lines of degree ≤ D and ≤ N lines. (1) On pr-85's hypercube Q_d (d = f + 4, f ≥ 2, odd charge χ): every dag-like resolution refutation has ≥ 2^⌊2^f/(32(f+4))⌋ lines (pr-85, cited), but Refutes TAx d (4^d), n² lines for n = 2^d. (2) PCP Ax P one implies no assignment satisfies Ax (finite E). (3) Every finite graph (pr-84's incidence nb with involution), degrees ≤ D, odd charge: Refutes (TAx nb χ) D (2·Σ_v 2^dg v).",
+  "novelty": "No algebraic proof system exists on the ledger: the only calculus besides resolution is cutting planes (pr-92), and pr-134's limitations state: \"Tree-like size, regular resolution, the weak pigeonhole principle and other calculi are not treated.\" This record adds the first one, polynomial calculus over GF(2), with a general soundness theorem, and the first exponential separation of resolution from an algebraic system on the ledger: on pr-85's own hypercube formulas, pr-85's credited 2^Ω(n/log n) dag-like resolution bound stands against a degree-d refutation with n² lines. New on the ledger are the calculus and clause encoding, soundness, the evaluation-injectivity lemma for multilinear GF(2) polynomials and the identity Σ cp C = 1 for every odd-charge Tseitin formula on any graph. No credited argument is re-run; pr-85's bound is only cited. The mathematics is folklore (Clegg–Edmonds–Impagliazzo 1996; Buss–Grigoriev–Impagliazzo–Pitassi 2001; Grigoriev 1998): this is a formalization and claims to be first on the ledger, not priority.",
+  "prior_art": [
+    {
+      "reference": "M. Clegg, J. Edmonds, R. Impagliazzo, Using the Groebner basis algorithm to find proofs of unsatisfiability, STOC 1996, 174–183, https://doi.org/10.1145/237814.237860",
+      "relationship": "Introduces polynomial calculus, the proof system defined here (over GF(2), multilinear)."
+    },
+    {
+      "reference": "S. Buss, D. Grigoriev, R. Impagliazzo, T. Pitassi, Linear gaps between degrees for the polynomial calculus modulo distinct primes, J. Comput. Syst. Sci. 62(2) (2001) 267–289, https://doi.org/10.1006/jcss.2000.1726",
+      "relationship": "Tseitin (mod-2 counting) formulas have low-degree polynomial-calculus refutations in characteristic 2; the degree-Δ refutation formalized here."
+    },
+    {
+      "reference": "D. Grigoriev, Tseitin's tautologies and lower bounds for Nullstellensatz proofs, FOCS 1998, 648–652, https://doi.org/10.1109/SFCS.1998.743515",
+      "relationship": "Tseitin formulas are easy over GF(2) but hard in other characteristics; context, the lower bound is not formalized."
+    },
+    {
+      "reference": "E. Ben-Sasson, A. Wigderson, Short proofs are narrow — resolution made simple, J. ACM 48(2) (2001) 149–169, https://doi.org/10.1145/375827.375835",
+      "relationship": "Width-based resolution size lower bounds behind pr-85's hypercube bound, which is cited, not re-proved."
+    },
+    {
+      "reference": "Accepted track contribution pr-85-da8ed4324705-be63be8d54d0 (tseitin-hypercube-size, PR #85)",
+      "relationship": "Imported formal dependency: the hypercube Tseitin model and the dag-like resolution size lower bound cited in conjunct (1)."
+    },
+    {
+      "reference": "Accepted track contribution pr-92-baf379318a6c-b92600943915 (PR #92)",
+      "relationship": "Cutting planes, the only other non-resolution proof system on the ledger; not used here."
+    }
+  ],
+  "research_direction": "Algebraic proof systems: GF(2) polynomial calculus versus resolution",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1006/jcss.2000.1726",
+        "title": "Linear Gaps between Degrees for the Polynomial Calculus Modulo Distinct Primes",
+        "authors": [
+          "Sam Buss",
+          "Dima Grigoriev",
+          "Russell Impagliazzo",
+          "Toniann Pitassi"
+        ],
+        "relationship": "Source of polynomial calculus' low-degree GF(2) refutation of Tseitin formulas, formalized here.",
+        "priority_evidence": "J. Comput. Syst. Sci. 62(2) (2001) 267–289."
+      }
+    ],
+    "discovery_basis": "2026-12-22: the p-vs-np research branch has no algebraic proof system (pr-92's cutting planes is the only non-resolution calculus). External formalizations not searched."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/polynomial-calculus-f2-tseitin-separation.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/polynomial-calculus-f2-tseitin-separation.json --lean (dependency pr-85 fetched by exact bundle hash, with its closure pr-84, pr-82, pr-71, pr-57)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-85-da8ed4324705-be63be8d54d0",
+      "use": "TseitinHypercube.result part 3 (dag-like resolution size ≥ 2^⌊2^f/(32(f+4))⌋ on Q_d) is cited directly as the first half of conjunct (1); Vx, Ex, hnb and hsig give the hypercube, and flp_flp, flp_ne, clr_flp verify pr-84's involution hypotheses for it. Reached through pr-85's closure and not declared: pr-71's TAx and holds_map, pr-82's RP, pr-84's hs_gen (handshake parity), pr-57's Lits, Holds, par, exclude, pt, pt_tail, par_pt, holds_exclude and card_cube.",
+      "importance": "Essential: the resolution side of the separation and the hypercube model are pr-85's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The mathematics is Clegg–Edmonds–Impagliazzo's and Buss–Grigoriev–Impagliazzo–Pitassi's; the model and lemmas are pr-85's, pr-84's and pr-71's (@acastellana), pr-82's and pr-57's. No third-party code was copied."
+  },
+  "limitations": "The separation is one-way: resolution is not simulated by this polynomial calculus, and no polynomial-calculus lower bound (e.g. PHP or Tseitin mod 3) is proved. The constructed refutations use only the axiom and sum rules (degree-Δ Nullstellensatz with multipliers 1); multiplication by a variable appears only in soundness. Size counts distinct lines (Q.card); the bound 4^d is crude, and monomial or bit size (at most n² monomials per line) is not formalized. Polynomials are full coefficient functions on Finset E, so soundness needs a finite variable type; coefficients are Bool, with ZMod 2 used only in proofs. pr-85's bound is nontrivial only from d = 13. Odd-charge unsatisfiability follows again as a corollary (already credited). The mathematics is folklore; no discovery or priority is claimed. Dependencies other than pr-85 are used through its closure without being declared. This bundle has closure depth 4 (pr-85, pr-84, pr-71, pr-57), the verifier's limit, so no future bundle can declare it as a dependency. Compiled locally in the pinned Lean image and statement size checked offline with the verifier's renderer (25,825 of 32,768 bytes). No P-versus-NP consequence is claimed."
+}
