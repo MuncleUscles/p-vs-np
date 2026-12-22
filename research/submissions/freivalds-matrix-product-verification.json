@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Freivalds' check of A·B = C over any ring: one random 0/1 vector costs 3n² multiplications and errs with probability ≤ 1/2, k rounds ≤ 2⁻ᵏ, tight",
+  "claim": "Freivalds.result is standalone. For a ring R (not necessarily commutative) with decidable equality and n × n matrices over R, bv r : Fin n → R is the 0/1 vector of a bit vector r : Fin n → Bool, and pass A B C is the finset of r with A *ᵥ (B *ᵥ bv r) = C *ᵥ bv r. The cost model has one charged primitive, mulC a b = (a * b, 1). dotC u v folds mulC over List.finRange n, adding values and counts. mvC M v returns the vector of the row dot products and the sum of their counts. check A B C r computes mvC B (bv r), applies mvC A to its value, computes mvC C (bv r), and returns the Boolean comparison of the two vectors with the sum of the three counts. The theorem proves two conjuncts. (1) For every R, n, A, B, C: (a) if A * B ≠ C then 2·|pass A B C| ≤ 2ⁿ, and for every k the number of k-tuples rs : Fin k → Fin n → Bool with every rs t in pass A B C, times 2ᵏ, is at most 2^(n·k), so k independent uniform rounds all pass with probability ≤ 2⁻ᵏ; (b) if A * B = C then |pass A B C| = 2ⁿ, so a correct product always passes; (c) for every r, the Boolean output of check A B C r is true iff r ∈ pass A B C, and its multiplication count is exactly 3·n². (2) Tightness: for every nontrivial ring R and every n there are (n+1) × (n+1) matrices A, B, C with A * B ≠ C and 2·|pass A B C| = 2^(n+1), so the bound 1/2 for 0/1 test vectors cannot be improved. The proof writes the test as (A·B − C)·bv r = 0. If D = A·B − C has a nonzero entry D i j, toggling bit j of r changes (D·bv r) i by ±D i j, so of each pair {r, flip j r} at most one passes, and flip j is an involution, giving 2|pass| ≤ 2ⁿ. The k-fold set is Fintype.piFinset of pass, of size |pass|ᵏ. Tightness uses A = B = 0 and C with first column all ones, where r passes iff r 0 = false.",
+  "novelty": "No record on the ledger names this gap. This is the first matrix-product verification on the ledger, and the first randomized algorithm that checks an algebraic identity faster than computing it: 3n² ring multiplications per round, against the n³ of naive multiplication (which is not stated here). The nearest credited randomized records are pr-156, a public-coin fingerprint protocol for EQ in pr-103's communication model, and pr-227, Valiant–Vazirani isolation with a GF(2) hash family; neither verifies a matrix identity, and both live in other models. Our open PRs #239 (Strassen's recursion) and #232 (Edmonds' determinant test for perfect matching) concern matrix multiplication and a Schwartz–Zippel test, respectively, and share no lemma with this proof. The statement works over any ring, commutative or not, with no field or integral-domain assumption, and adds a tightness witness for every nontrivial ring and every size, plus an explicit multiplication-count model in which the checking procedure's Boolean output is proved to decide the test set. Provenance: a formalization of Freivalds' 1977 algorithm. No priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://dblp.uni-trier.de/db/conf/ifip/ifip1977.html#Freivalds77",
+      "relationship": "Freivalds, R. (1977), Probabilistic machines can use less running time, IFIP Congress 1977, pp. 839–842: the randomized matrix-product verification formalized here."
+    },
+    {
+      "reference": "https://doi.org/10.1017/CBO9780511814075",
+      "relationship": "Motwani, R. and Raghavan, P. (1995), Randomized Algorithms, Cambridge University Press: textbook treatment of Freivalds' technique with 0/1 test vectors and error 1/2 per round."
+    },
+    {
+      "reference": "Accepted track contribution pr-156-9ec45ad7fea5-ffb08a84f9a5 (randomized-communication-yao-eq, PR #156), by @filipmm",
+      "relationship": "A randomized fingerprint protocol for equality in pr-103's communication model. A different model and problem (string equality, not a matrix identity). Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-227-62de3b20ebb8-bda4c7a1a05a (valiant-vazirani-isolation, PR #227), by @filipmm",
+      "relationship": "A randomized GF(2) hashing argument counted over all seeds, as here. A different object (isolating one element of a set). Not a dependency."
+    }
+  ],
+  "research_direction": "Randomized algorithms: verifying algebraic identities faster than computing them",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://dblp.uni-trier.de/db/conf/ifip/ifip1977.html#Freivalds77",
+        "title": "Probabilistic Machines Can Use Less Running Time",
+        "authors": [
+          "R. Freivalds"
+        ],
+        "relationship": "Source of the randomized check A(Br) = Cr for a matrix product, formalized here.",
+        "priority_evidence": "IFIP Congress 1977, pp. 839–842 (no DOI)."
+      },
+      {
+        "reference": "https://doi.org/10.1017/CBO9780511814075",
+        "title": "Randomized Algorithms",
+        "authors": [
+          "R. Motwani",
+          "P. Raghavan"
+        ],
+        "relationship": "Textbook account of Freivalds' technique and the 1/2 error bound for 0/1 vectors.",
+        "priority_evidence": "Cambridge University Press, 1995."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found no matrix-product verification and no randomized algorithm that checks an identity below the cost of computing it, so Freivalds' algorithm was formalized on a fresh model over an arbitrary ring. Soundness reduces the test to (AB − C)·bv r = 0 and pairs each bit vector with its flip at a column holding a nonzero entry of AB − C. The k-round bound is the product set over k rounds. The cost is proved by induction over the dot-product fold, and tightness by an explicit rank-one witness."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/freivalds-matrix-product-verification.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/freivalds-matrix-product-verification.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The verification algorithm is classical (Freivalds, 1977). No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical algorithm. It claims no new mathematics and no P-versus-NP consequence. Test vectors come only from {0,1}ⁿ, so the error per round is 1/2; the field version with vectors from a finite set S (error 1/|S|) is not stated. Probabilities are stated as counts (2·|pass| ≤ 2ⁿ and the k-tuple count times 2ᵏ ≤ 2^(n·k)); there is no probability-space formalism, and the k-round bound is the direct product |pass|ᵏ, not a new argument. The cost model charges ring multiplications only: additions and comparisons are free, the count is a fixed number carried beside the value rather than an operational semantics, and multiplications by the 0/1 entries of bv r are charged although a real implementation needs only additions for B·r and C·r. The n³ cost of naive multiplication is not stated for comparison. R ranges over Type (universe 0) with decidable equality. The official verifier check has not yet been run on this bundle."
+}
