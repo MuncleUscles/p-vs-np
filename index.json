@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Valiant–Vazirani isolation on pr-173's model: m pairwise-independent hash rows isolate a single element of any S with probability at least 1/8",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-173-2abc7b78a009-0a00b69c16b3"
+      ],
       "report": "reports/pr-227-62de3b20ebb8-bda4c7a1a05a.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51075346147",
-      "updatedAt": "2026-12-22T14:24:18.687Z",
+      "updatedAt": "2026-12-22T14:24:24.263Z",
       "commentId": 7953599607,
       "needsResume": true
     },
