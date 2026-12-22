@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Mirsky's theorem and Erdős–Szekeres via pr-213's Dilworth: rs+1 distinct values have an increasing run of r+1 or a decreasing one of s+1, tight at rs",
+  "claim": "ESM.result uses pr-213's Dilworth.IsChain and Dilworth.IsAntichain (relation-based chains and antichains of a finite type) and Mathlib's StrictMonoOn and StrictAntiOn, and proves three conjuncts. (1) Erdős–Szekeres: for every linear order α, all r, s, n and every injective a : Fin n → α with r·s < n, there is a set S of indices with |S| = r + 1 on which a is strictly increasing, or one with |S| = s + 1 on which a is strictly decreasing. (2) Mirsky's theorem, for every finite type P with decidable equality and every irreflexive transitive relation lt: (attainment) there are a chain L and a finset A of antichains that covers every element, has pairwise disjoint distinct blocks and has exactly |L| blocks; (weak duality) every chain L and every finset A of antichains covering P satisfy |L| ≤ |A|. Together: the fewest antichains partitioning P equals the longest chain. (3) Tightness: for all r and s there is an injective a : Fin (r·s) → ℕ all of whose strictly increasing index sets have at most r elements and all of whose strictly decreasing ones at most s, so r·s < n cannot be weakened. Proof of (1): apply pr-213's Dilworth.result to the index order i ≺ j :⇔ i < j ∧ a i < a j (irreflexive, transitive). Its chains are increasing index sets and, as a is injective, its antichains are decreasing ones. Dilworth gives a chain partition C and an antichain of size |C|; if that antichain has at least s + 1 elements a subset of size s + 1 is decreasing, otherwise |C| ≤ s and n ≤ Σ_{B ∈ C} |B| forces a block of at least r + 1 elements. Proof of (2): the height h(x) is the size of the largest chain that contains x and whose other elements lie below x; x ≺ y gives h x < h y, so the nonempty level sets of h are antichains, pairwise disjoint and covering P, and they number at most |L| for a longest chain L. Weak duality maps each chain element to an antichain containing it, injectively. Proof of (3): a(i) = ⌊i/s⌋·s + (s − 1 − i mod s), r increasing blocks of s decreasing values; s = 0 is handled separately.",
+  "novelty": "pr-213 (dilworth-via-konig, PR #213) says in its limitations: \"Infinite posets, Mirsky's dual theorem (minimum antichain partition equals maximum chain), the Greene-Kleitman generalisation, weighted matching, LP duality, Menger's theorem and edge-disjoint paths are not treated.\" This record closes \"Mirsky's dual theorem (minimum antichain partition equals maximum chain)\" by the height-function argument, which does not use Dilworth's König route, and adds Erdős–Szekeres as an application of Dilworth.result to the index order of a sequence. Infinite posets, Greene-Kleitman, weighted matching, LP duality, Menger's theorem and edge-disjoint paths stay open. The weak-duality half of (2) is the routine dual of pr-213's antichain-versus-chain-partition bound. The track was searched on 2026-12-22 (records on the research branch and all pull requests in every state, for Mirsky, Erdős–Szekeres, monotone or increasing subsequence, antichain, Dilworth, longest chain and height): no record or PR has either theorem. Pinned Mathlib proper has neither a finite Erdős–Szekeres theorem nor Mirsky's theorem; Mathlib's Archive has an independent erdos_szekeres (Bhavik Mehta, 2020) by the pigeonhole labelling proof, which is not importable under the track policy and is not used. Both theorems are classical (Erdős and Szekeres 1935, Mirsky 1971); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://www.numdam.org/item/CM_1935__2__463_0/",
+      "relationship": "Erdős, P. and Szekeres, G. (1935), A combinatorial problem in geometry, Compositio Mathematica 2, 463-470: source of the monotone subsequence theorem formalized in (1) and its tightness (3)."
+    },
+    {
+      "reference": "https://doi.org/10.1080/00029890.1971.11992886",
+      "relationship": "Mirsky, L. (1971), A dual of Dilworth's decomposition theorem, American Mathematical Monthly 78(8), 876-877 (also doi 10.2307/2316481): source of the theorem and of the height argument formalized in (2)."
+    },
+    {
+      "reference": "https://doi.org/10.1112/jlms/s1-34.3.352",
+      "relationship": "Seidenberg, A. (1959), A simple proof of a theorem of Erdős and Szekeres, Journal of the London Mathematical Society s1-34(3), 352: the labelling proof of (1), a different route from the Dilworth one used here."
+    },
+    {
+      "reference": "https://github.com/leanprover-community/mathlib4/blob/master/Archive/Wiedijk100Theorems/AscendingDescendingSequences.lean",
+      "relationship": "Mathlib Archive theorem erdos_szekeres (Bhavik Mehta, 2020): an independent Lean proof of (1) by the labelling argument on a Fintype domain. The Archive is not part of Mathlib and is not importable under the track policy; not used."
+    },
+    {
+      "reference": "Accepted track contribution pr-213-da374c276d43-25ba752e9151 (dilworth-via-konig, PR #213)",
+      "relationship": "Imported formal dependency: Dilworth.result, IsChain, IsAntichain and IsChainPartition; its limitations name Mirsky's dual theorem as not treated."
+    }
+  ],
+  "research_direction": "Chain and antichain duality on pr-213's posets: Mirsky's theorem and Erdős–Szekeres as a Dilworth application",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://www.numdam.org/item/CM_1935__2__463_0/",
+        "title": "A combinatorial problem in geometry",
+        "authors": [
+          "P. Erdős",
+          "G. Szekeres"
+        ],
+        "relationship": "Origin of the monotone subsequence theorem in (1) and of the bound shown tight in (3).",
+        "priority_evidence": "Compositio Mathematica 2, 463-470, 1935."
+      },
+      {
+        "reference": "https://doi.org/10.1080/00029890.1971.11992886",
+        "title": "A Dual of Dilworth's Decomposition Theorem",
+        "authors": [
+          "L. Mirsky"
+        ],
+        "relationship": "Origin of the theorem in (2): fewest antichains partitioning a finite poset equals its longest chain.",
+        "priority_evidence": "American Mathematical Monthly 78(8), 876-877, 1971."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/213",
+        "title": "Dilworth's theorem via pr-192's König duality",
+        "authors": [
+          "filipmm (pr-213)"
+        ],
+        "relationship": "Supplies Dilworth.result, applied in (1), and the chain and antichain definitions used in (2).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #213), December 2026."
+      }
+    ],
+    "discovery_basis": "pr-213's limitations name Mirsky's dual theorem as untreated, and Erdős–Szekeres is the textbook application of Dilworth's theorem, so both were formalized on pr-213's relation-based posets. On 2026-12-22 the records on the research branch of MuncleUscles/p-vs-np and all pull requests were searched (see novelty); none has either theorem. The pinned Mathlib was grepped for erdos_szekeres, Szekeres, Mirsky and Dilworth: only the infinitary lemma in Mathlib/Order/OrderIsoNat.lean and the Archive's erdos_szekeres were found. Method: (1) applies Dilworth.result once to the index order and finishes by pigeonhole over the chain blocks; (2) defines the height as a sup over the finset of chains topped by x and takes its level sets; (3) is an explicit block sequence. Small cases were checked by brute force (2000 random sequences, tightness for r, s ≤ 5, Mirsky on 500 random posets). The proof was checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/erdos-szekeres-mirsky-via-dilworth.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/erdos-szekeres-mirsky-via-dilworth.json --lean (dependency pr-213 fetched by exact bundle hash; its closure adds pr-192)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-213-da374c276d43-25ba752e9151",
+      "use": "Conjunct (1) applies Dilworth.result (Fin n) to the index order i < j ∧ a i < a j and uses its attainment part, a chain partition with an antichain of the same size; (2) and (3) state chains and antichains with pr-213's IsChain and IsAntichain.",
+      "importance": "Essential for (1): the chain partition is Dilworth's and is not re-proved. Mirsky's height argument in (2) and the tightness sequence in (3) are new here and do not use Dilworth's proof."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorems are Erdős and Szekeres's and Mirsky's; Dilworth's theorem and the poset definitions are pr-213's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed. (1) is stated for sequences indexed by Fin n, not an arbitrary finite linear order as in the Mathlib Archive's erdos_szekeres. Posets are pr-213's irreflexive transitive relations on a finite type, not Mathlib's PartialOrder class. The antichain partition in (2) has nonempty blocks (level sets of the height) but this is not stated; weak duality is stated for any antichain cover, disjoint or not, and is the routine dual of pr-213's own weak-duality bound. No algorithm or running time for computing a longest chain or a minimum antichain partition is formalized. Infinite posets, Greene-Kleitman, weighted matching, LP duality, Menger's theorem and edge-disjoint paths remain open. The proof passes the pinned isolated Lean check and the pinned verifier locally (ESM.result depends only on propext, Classical.choice and Quot.sound; proof_body_uses lists pr-213); the official check is pending."
+}
