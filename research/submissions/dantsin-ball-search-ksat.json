@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Dantsin et al. Hamming-ball local search for k-SAT on pr-224's CNF model: correct for every covering of {0,1}ⁿ, under 3·1.74ⁿ nodes for 3-SAT",
+  "claim": "BallSat.result depends on pr-224 and uses its CNF model: KSat.Clause n = List (Fin n × Bool), KSat.CNF n, and KSat.Sat x F (every clause has a literal (v, b) with x v = b). New definitions: hd x y is the Hamming distance of two total assignments. flips F x is none if x satisfies F; otherwise it takes the first clause of F with no true literal and lists, for each literal (v, b) of it, the assignment x with v set to b. Every literal of that clause is false, so each is a single flip. ball F r x is defined by Nat.rec on the radius r. It returns x if flips F x = none. At r = 0 it fails otherwise. At r + 1 it returns the first success of ball F r over the flips. nodes F r x counts every node of the same tree (1 at r = 0, 1 + the sum over the flips at r + 1), not a tree cut short at the first success. cover F C r returns the first success of ball F r over the list of centres C. The theorem has six conjuncts, for every n and every CNF F. (1) Link to pr-224: KSat.solve F (n + 1) ∅ succeeds iff cover F [0ⁿ, 1ⁿ] ⌊n/2⌋ succeeds. (2) Soundness: ball F r x = some z implies Sat z F and hd x z ≤ r. (3) Completeness: if Sat y F and hd x y ≤ r, then ball F r x succeeds. (4) Node bound: if every clause has at most k literals, nodes F r x ≤ 1 + k + … + kʳ. (5) Covering form: suppose every y lies within distance r of some centre in C. Then every output of cover F C r satisfies F, cover F C r succeeds iff ∃ x, Sat x F, and the nodes summed over C are at most |C| · (1 + k + … + kʳ). (6) 3-SAT: if every clause has at most 3 literals, cover F [0ⁿ, 1ⁿ] ⌊n/2⌋ is sound and succeeds iff F is satisfiable. Its two trees together have fewer than 3^(⌊n/2⌋+1) nodes, and (nodes)·100ⁿ < 3·174ⁿ and (nodes)·25ⁿ < 3·46ⁿ for every n. The last inequality is pr-224's own bound form. No hypothesis that a clause's variables are distinct is needed. Completeness uses the invariant distance to a fixed model y: some literal of the falsified clause agrees with y, so that flip is one step closer (hd_update_eq). A flip moves the distance by at most one (hd_update_le), which gives the radius bound in (2). The two centres work because hd(0ⁿ, y) + hd(1ⁿ, y) = n. Then 2·(1 + 3 + … + 3^m) = 3^(m+1) − 1, and 3·100² = 30000 ≤ 30276 = 174².",
+  "novelty": "pr-224 (ours) lists among its limitations: 'Not formalized: unit propagation, pure-literal elimination, Monien and Speckenmeyer's autark-assignment refinement (about 1.618ⁿ for 3-SAT), later improvements'. This record addresses the last item only in part. It is a later deterministic algorithm, Dantsin et al.'s Hamming-ball local search. With the trivial two-word code its base is √3 ≈ 1.732, so its 3-SAT bound 3·1.74ⁿ beats pr-224's proved 3·1.84ⁿ. It does not reach the autark 1.618ⁿ, which is still not formalized, nor Dantsin et al.'s own 1.5ⁿ and 1.481ⁿ. The algorithm and the analysis differ from pr-224's. pr-224 branches on partial assignments and counts unset variables, which gives a tribonacci recursion. Here the search runs over total assignments, the measure is a radius, and completeness comes from the distance to a model, together with a covering argument that holds for any list of centres. The node count 1 + k + … + kʳ is the same geometric recursion as pr-171's bounded search tree for hitting set, and that part is not new. The correctness argument is new. A flip can falsify clauses that were true before, so pr-171's 'discard the hit sets' argument does not apply, and completeness needs the distance step. Provenance: a formalization of Dantsin et al. (2002). No priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/S0304-3975(01)00174-8",
+      "relationship": "Dantsin, Goerdt, Hirsch, Kannan, Kleinberg, Papadimitriou, Raghavan, Schöning (2002), A deterministic (2 − 2/(k+1))ⁿ algorithm for k-SAT based on local search, Theoretical Computer Science 289(1), 69–83. Source of the ball search, its kʳ bound and the covering-code method. Only the search, its correctness, the general covering form and the trivial code {0ⁿ, 1ⁿ} are formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-224-d4f49be98162-b175ec5242cc (monien-speckenmeyer-ksat-branching, PR #224), by @filipmm",
+      "relationship": "Dependency. It supplies the CNF model and the clause-branching solver KSat.solve with its correctness, which conjunct (1) cites. Its 3-SAT bound 3·1.84ⁿ is the one improved here."
+    },
+    {
+      "reference": "Accepted track contribution pr-171-a0a703c9d988-3efce3f66196 (bounded-search-tree-hitting-set, PR #171), by @QdanF",
+      "relationship": "Bounded search tree for hitting set: it branches on each element of the first unhit set and has the same 1 + d + … + dᵏ node recursion as conjunct (4). The correctness argument differs, since flips can falsify new clauses. Not a dependency."
+    }
+  ],
+  "research_direction": "Exact exponential algorithms for SAT: deterministic local search for k-SAT with proved correctness and node bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/S0304-3975(01)00174-8",
+        "title": "A deterministic (2−2/(k+1))ⁿ algorithm for k-SAT based on local search",
+        "authors": [
+          "E. Dantsin",
+          "A. Goerdt",
+          "E. A. Hirsch",
+          "R. Kannan",
+          "J. Kleinberg",
+          "C. Papadimitriou",
+          "P. Raghavan",
+          "U. Schöning"
+        ],
+        "relationship": "Source of the Hamming-ball local search, its node recursion and the covering-code reduction, formalized here with the trivial two-word code.",
+        "priority_evidence": "Theoretical Computer Science 289(1) (2002) 69–83."
+      }
+    ],
+    "discovery_basis": "pr-224 named later improvements over its clause branching as not formalized. Dantsin et al.'s local search is the next deterministic method and needs no new model, so it was built on pr-224's CNF definitions. Soundness and completeness are proved by induction on the radius, with the Hamming distance to a fixed model as the invariant. The node bound uses the same induction. The 3-SAT case uses the two-centre cover from hd(0ⁿ, y) + hd(1ⁿ, y) = n."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/dantsin-ball-search-ksat.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/dantsin-ball-search-ksat.json --lean (dependency pr-224 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-224-d4f49be98162-b175ec5242cc",
+      "use": "Cited first: conjunct (1) is (KSat.result.1 n F).2, solve succeeds iff F is satisfiable, chained with the new cover_iff. KSat.Clause, KSat.CNF and KSat.Sat define the formula model of every conjunct.",
+      "importance": "Essential for the model: the CNF definitions and the solver linked in (1) are pr-224's. The ball search, the distance invariant, the soundness and completeness proofs, the covering theorem and the 1.74ⁿ bound are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The local-search algorithm and its analysis are classical (Dantsin et al., 2002). No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical algorithm. It claims no new mathematics and no P-versus-NP consequence. Only the trivial covering code {0ⁿ, 1ⁿ} is instantiated, and it beats 2ⁿ only for k = 3. For k ≥ 4 it gives k^(n/2) ≥ 2ⁿ. Not formalized: covering codes of size about 2ⁿ/V(n, r) and their construction, the (2k/(k+1))ⁿ ≈ 1.5ⁿ bound for 3-SAT, the refined ball search behind 1.481ⁿ, Schöning's randomized walk, and Monien and Speckenmeyer's autark 1.618ⁿ, which the 1.74ⁿ here does not reach. nodes counts the full search tree, every child of every node, not a tree cut short at the first success, as with pr-224's nodes. Only search-tree nodes are bounded. There is no machine model, and the cost of one node (finding the falsified clause, building the flips) is not counted. Conjunct (1) only links this search to pr-224's solver: both are correct, so they agree. It is not an independent result. The node recursion in (4) is the geometric one of pr-171's bounded search tree. The official verifier check has not yet been run on this bundle."
+}
