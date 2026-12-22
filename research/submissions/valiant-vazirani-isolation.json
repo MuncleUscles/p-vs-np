@@ -1,0 +1,93 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Valiant–Vazirani isolation on pr-173's model: m pairwise-independent hash rows isolate a single element of any S with probability at least 1/8",
+  "claim": "ValiantVazirani.result works with pr-173's PairwiseSample definitions (V k = Fin k → ZMod 2, the inner-product bit, fibre, signSum) and proves the Valiant–Vazirani isolation lemma for an affine GF(2) hash family. New definitions: emb x = Fin.cons 1 x : V (n+1) (the point x ∈ {0,1}^n written as (1, x), nonzero and injective); hash R x = (bit (emb x) (R j))_j for a seed R : Fin m → V (n+1), that is m bits ⟨(1, x), r_j⟩; and iso m S, the number of seeds R under which exactly one element of S hashes to 0 (∃! x, x ∈ S ∧ hash R x = 0). With N = 2^((n+1)m) seeds, for every n it proves five conjuncts. (1) Pairwise independence: for distinct x, y ∈ V n and any a, b : Fin m → ZMod 2, 4^m times the number of seeds with hash R x = a and hash R y = b equals N. (2) Uniformity: for every x and a, 2^m times the number of seeds with hash R x = a equals N. (3) Second-moment bound: for every m and finite S ⊆ V n, 2^m·|S|·N ≤ 4^m·iso m S + |S|(|S|−1)·N, i.e. Pr[isolate] ≥ |S|·2^(−m) − |S|(|S|−1)·4^(−m). (4) If 2^m ≤ 4|S| and 2|S| ≤ 2^m then N ≤ 8·iso m S: at least 1/8 of the seeds isolate S. (5) Every nonempty S ⊆ V n has some m ≤ n+1 with N ≤ 8·iso m S.",
+  "novelty": "pr-173's limitations say \"no complexity class (BPP, RP, P) is formalized\"; no record on the track names isolation or Unique-SAT, so this closes no gap a record names. It gives the counting core of Valiant–Vazirani's reduction of SAT to Unique-SAT (NP ⊆ RP^UP) on pr-173's exact inner-product model, without formalizing any class. New relative to credited records: pr-173, kwise-independence-max3sat (pr-184) and pr-189 use these sample spaces only for averaging (MAX-CUT, MAX-SAT); none takes a product of m independent hash rows, counts isolating seeds, or uses a second-moment (Bonferroni) argument. Distinct from PASdeco's open PR #143, the Mulmuley–Vazirani–Vazirani isolation lemma: that result isolates a unique minimum-weight set under random integer weights in {1..2n} by a critical-coordinate argument with no dependencies, while this one isolates a single element of S by pairwise-independent linear hashing over GF(2), built on pr-173's fibre counts, with a second-moment count of the isolating seeds. Also distinct from PASdeco's open PR #163 (leftover hash lemma, extraction rather than isolation). The theorem is classical (Valiant and Vazirani 1986); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0304-3975(86)90135-0",
+      "relationship": "Valiant, L. G. and Vazirani, V. V. (1986), NP is as easy as detecting unique solutions, Theoretical Computer Science 47, 85-93: source of the isolation lemma formalized in (3)-(5)."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0022-0000(79)90044-8",
+      "relationship": "Carter, J. L. and Wegman, M. N. (1979), Universal classes of hash functions, Journal of Computer and System Sciences 18(2), 143-154: universal and pairwise-independent hash families of the kind used here, (1)-(2)."
+    },
+    {
+      "reference": "https://doi.org/10.1007/BF02579206",
+      "relationship": "Mulmuley, K., Vazirani, U. V. and Vazirani, V. V. (1987), Matching is as easy as matrix inversion, Combinatorica 7(1), 105-113: the weight-based isolation lemma (open PR #143), a different isolation technique; not used here."
+    },
+    {
+      "reference": "https://doi.org/10.1561/0400000009",
+      "relationship": "Luby, M. and Wigderson, A. (2006), Pairwise independence and derandomization, Foundations and Trends in Theoretical Computer Science 1(4), 237-301: survey of pairwise-independent hashing and its uses, including isolation."
+    },
+    {
+      "reference": "Accepted track contribution pr-173-2abc7b78a009-0a00b69c16b3 (optimal-pairwise-independent-sample-space, PR #173)",
+      "relationship": "Imported formal dependency: V, bit, fibre, signSum and the exact fibre counts and fairness in result.2 are pr-173's."
+    }
+  ],
+  "research_direction": "Isolation by pairwise-independent hashing on pr-173's model: the Valiant–Vazirani counting core of Unique-SAT hardness",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0304-3975(86)90135-0",
+        "title": "NP is as easy as detecting unique solutions",
+        "authors": [
+          "Leslie G. Valiant",
+          "Vijay V. Vazirani"
+        ],
+        "relationship": "Origin of the isolation lemma formalized in (3)-(5).",
+        "priority_evidence": "Theoretical Computer Science 47, 85-93, 1986."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0022-0000(79)90044-8",
+        "title": "Universal classes of hash functions",
+        "authors": [
+          "J. Lawrence Carter",
+          "Mark N. Wegman"
+        ],
+        "relationship": "Origin of universal hash families such as the affine family in (1)-(2).",
+        "priority_evidence": "Journal of Computer and System Sciences 18(2), 143-154, 1979."
+      },
+      {
+        "reference": "https://doi.org/10.1561/0400000009",
+        "title": "Pairwise Independence and Derandomization",
+        "authors": [
+          "Michael Luby",
+          "Avi Wigderson"
+        ],
+        "relationship": "Survey treatment of pairwise-independent hashing and isolation.",
+        "priority_evidence": "Foundations and Trends in Theoretical Computer Science 1(4), 237-301, 2006."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/173",
+        "title": "Optimal pairwise-independent sample space",
+        "authors": [
+          "QdanF (pr-173)"
+        ],
+        "relationship": "Supplies the model and the exact per-row fibre counts and fairness used in (1) and (2).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #173), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the records on the research branch of MuncleUscles/p-vs-np, its evidence reports and all pull requests were searched for Valiant–Vazirani, isolation and Unique-SAT; the only related work is PASdeco's open PR #143 (weight isolation, a different lemma). Method: the seed set is the product of m independent rows (Fintype.piFinset), so each joint count is the product of pr-173's per-row fibre counts, using that distinct x, y give distinct nonzero indices (1, x), (1, y). The isolation bound sums the pointwise inequality c ≤ [c = 1] + c(c−1) over seeds, with c the number of elements of S hashing to 0, and exchanges the sums over seeds with those over S and S.offDiag; (4) clears denominators with (4s − M)(M − 2s) ≥ 0 for M = 2^m, s = |S|. No search for external proof-assistant formalizations was made. The proof was written against pr-173's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/valiant-vazirani-isolation.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/valiant-vazirani-isolation.json --lean (dependency pr-173 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-173-2abc7b78a009-0a00b69c16b3",
+      "use": "Conjunct (1) applies PairwiseSample.result.2 (n+1), the exact fibre counts 4·fibre v w a b = 2^(n+1) at distinct nonzero indices, row by row to the indices (1, x) and (1, y); its fairness conjunct (signSum v = 0) gives the uniformity count (2), and both feed the second-moment bound (3).",
+      "importance": "Essential: the hash model and the per-row pairwise independence are pr-173's; the m-row product, the isolation count, the 1/8 window and the choice of m are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The isolation lemma is Valiant and Vazirani's; the model and the pairwise-independent construction are pr-173's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical result; no P-versus-NP consequence is claimed. The constant is 1/8, as in Valiant–Vazirani; the Bonferroni bound (3) gives 3/16 in the window, and sharper constants follow from (3) but are not stated. m is chosen per S by existence (5); there is no random choice of m and no 1/(8n) bound over a random m. Only the counting lemma is formalized: no complexity class (RP, UP, NP), no Unique-SAT problem, no reduction or running time. The hash family is the affine GF(2) family x ↦ (⟨(1, x), r_j⟩)_j with uniform seeds in V (n+1)^m, not a general pairwise-independent family; conjuncts (1)-(2) lift pr-173's counts and carry little on their own. The proof passes the pinned isolated Lean check locally (ValiantVazirani.result depends only on propext, Classical.choice and Quot.sound); the official worker check has not yet run, including whether pr-173's settled record still loads at registration (pnp.fun#325)."
+}
