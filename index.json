@@ -22,13 +22,29 @@
       "impactReserve": "180",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-227-62de3b20ebb8-bda4c7a1a05a",
+        "status": "provisional",
+        "budget": 180,
+        "band_points": 60,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-173-2abc7b78a009-0a00b69c16b3",
+            "points": "60",
+            "reason": "The downstream proof applies the earlier artifact's exact fibre counts at distinct nonzero embedded indices to establish multi-row pairwise independence, and uses its sign-sum fairness to establish uniformity. Both counts feed the isolation bound, demonstrating meaningful mathematical reuse rather than citation or import alone. This is useful but replaceable classical infrastructure; the product construction and isolation argument are supplied downstream. No discovery credit or additional credit for the unused optimality and Max-Cut results is warranted."
+          }
+        ],
+        "reason": "Award one band (60 points) from the existing 180-point reserve. The evidence supports genuine reuse, with no demonstrated artificial splitting, circular attribution or duplicate allocation, but does not justify a higher band for standard pairwise-independence infrastructure. The remaining 120 points return to the downstream contributor; the upfront payout remains unchanged. No extra points or recursive propagation are authorized."
+      },
       "dependencies": [
         "pr-173-2abc7b78a009-0a00b69c16b3"
       ],
       "report": "reports/pr-227-62de3b20ebb8-bda4c7a1a05a.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51075346147",
-      "updatedAt": "2026-12-22T14:38:11.341Z",
+      "updatedAt": "2026-12-22T14:38:17.792Z",
       "commentId": 7953599607,
       "needsResume": true
     },
