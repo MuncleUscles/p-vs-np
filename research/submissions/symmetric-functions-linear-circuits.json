@@ -1,0 +1,102 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "construction",
+  "title": "Every symmetric Boolean function has a circuit of ≤ 13n + 3⌊log₂n⌋ + 1 gates on pr-102's model, so majority, thresholds and MOD_m need ≤ 16n",
+  "claim": "SymLin.result works in pr-102's circuit model: Circ n s has s gates, each applying any Op (one of the 16 binary Boolean operations) to two of the n + s wires (a wire not yet computed reads false), with its wire values vals and output eval. Let |x| be the number of true inputs of x : Fin n → Bool. Four conjuncts. (1) pr-102's Shannon bound, cited as Circuits.result.2.2.1: for n ≥ 8 some f : (Fin n → Bool) → Bool has no circuit with at most 2ⁿ/(4n) gates. (2) For every n > 0 and every value table g : ℕ → Bool there are s ≤ 13n + 3⌊log₂n⌋ + 1 (Nat.log2 n) and C : Circ n s with eval C x = g |x| for all x. Every symmetric function is of this form. (3) For n > 0 there are s ≤ 5n + 3⌊log₂n⌋ + 4, gates G : Fin s → Op × Fin (n + s) × Fin (n + s) and wires w : ℕ → Fin (n + s) with Σ_{j ≤ ⌊log₂n⌋} 2^j·(vals G x s (w j)).toNat = |x| for all x: the circuit computes the binary digits of the weight. (4) For n > 0 and all k, m, r, circuits with at most 16n gates compute decide (k ≤ |x|) (every threshold, majority included) and decide (|x| % m = r). Construction: one constant-0 gate, then L = ⌊log₂n⌋ + 1 adder chains. A chain sums a list of wires into a parity bit plus ⌈len/2⌉ carry wires, with full adders of 5 gates and a final half adder of 2, and the invariant bit + 2·Σcarries = Σinputs. Feeding the carries into the next chain gives the L digits of |x| with at most 5n + 3L + 1 gates; the leftover 2^L·r vanishes because n < 2^L. A multiplexer tree on the L digits (one constant gate per leaf, 3 gates per inner node, 4·2^L − 3 ≤ 8n − 3 gates) then reads g at |x|. Gate lists with absolute wire numbers are compiled into pr-102's format by a bridge lemma relating a well-formedness predicate and a gate-by-gate satisfaction predicate (both closed under append) to vals.",
+  "novelty": "Our pr-177 (#177) says in its limitations that every symmetric function has an O(n)-size circuit (an adder tree computes the ⌊log₂n⌋+1 count bits) and that \"That optimal O(n) bound is known and is not formalized here\". pr-102's limitations also leave open \"universality of the model beyond the parity circuit\". This record proves that O(n) bound on pr-102's circuits for every value table g. Before it, the only symmetric functions with circuits on the ledger were parity (pr-102) and Th₂ⁿ (#181, #198). Majority, every threshold and every MOD_m had none. New on the track: the binary full-adder counter on pr-102's model and its correctness (the carry-save chain invariant iterated over ⌊log₂n⌋ + 1 levels). This is not a re-tightening of #177. #177 is a width-3 CNF with auxiliary variables over pr-57/pr-73's clauses, built on a sequential ripple register with Tseitin clauses, and it counts clauses. Here the model is a fan-in-2 circuit, the measure is gates, the counter is a carry-save adder cascade, and no CNF is derived. The multiplexer that reads g is Muller's selector, already used on pr-102 by our #137, and is re-implemented here, not claimed as new. The mathematics is classical (Hamming-weight method, Muller–Preparata 1975; best known 4.5n + o(n), Demenkov et al. 2010), so no priority is claimed; the contribution is the kernel-checked formalization.",
+  "prior_art": [
+    {
+      "reference": "D. E. Muller, F. P. Preparata, Bounds to complexities of networks for sorting and for switching, Journal of the ACM 22(2) (1975) 195–201, https://doi.org/10.1145/321879.321882",
+      "relationship": "Classical source of the Hamming-weight method for symmetric functions (count the ones, then compute a function of the count) formalized here with a carry-save adder counter."
+    },
+    {
+      "reference": "E. Demenkov, A. Kojevnikov, A. Kulikov, G. Yaroslavtsev, New upper bounds on the Boolean circuit complexity of symmetric functions, Information Processing Letters 110(7) (2010) 264–267, https://doi.org/10.1016/j.ipl.2010.01.007",
+      "relationship": "Best known general bound, 4.5n + o(n) gates for every symmetric function (and 3n for MOD3). Not formalized; our constant 13 is far from it."
+    },
+    {
+      "reference": "D. E. Muller, Complexity in electronic switching circuits, IRE Transactions on Electronic Computers EC-5(1) (1956) 15–19, https://doi.org/10.1109/tec.1956.5219786",
+      "relationship": "The multiplexer (selector) tree that reads the value table g at the binary count."
+    },
+    {
+      "reference": "Accepted track contribution pr-102-6b353c2e9a37-8d90174531b5 (shannon-circuit-counting, PR #102), by @MuncleUscles",
+      "relationship": "Imported formal dependency: the circuit model Op, Circ, vals, eval, the lemmas vals_succ and vals_input, and the Shannon bound cited as conjunct (1). Its limitations leave universality of the model beyond parity open."
+    },
+    {
+      "reference": "Accepted track contribution pr-177-e6b4ed5b991c-ed1196e634b3 (symmetric-linear-aux-cnf, PR #177), ours",
+      "relationship": "Not imported. O(n log n) binary-counter CNF for symmetric functions; its limitations name the O(n) circuit bound proved here as not formalized."
+    },
+    {
+      "reference": "Accepted track contributions pr-181-50043f9bb986-4bf613048db4 (schnorr-gate-elimination-th2, PR #181) and pr-198-461a64acb2d1-0f08290921d2 (th2-circuit-grid-2n-sqrt, PR #198), ours",
+      "relationship": "Not imported. Circuits for Th₂ⁿ only (3n and 2n + O(√n)) with the 2n − 3 lower bound; the local helper lemmas vals_stable and gate_val follow #181."
+    },
+    {
+      "reference": "Accepted track contribution pr-137-e6d2ef41d24b-3cffcc3f2a71 (circuit-upper-bound-2n-over-n, PR #137), ours",
+      "relationship": "Not imported. Uses the same 3-gates-per-node multiplexer on pr-102 for arbitrary functions; the selector here is re-implemented on wires."
+    }
+  ],
+  "research_direction": "Boolean circuit size of explicit functions on pr-102's model: symmetric functions and counting",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/321879.321882",
+        "title": "Bounds to Complexities of Networks for Sorting and for Switching",
+        "authors": [
+          "David E. Muller",
+          "Franco P. Preparata"
+        ],
+        "relationship": "Source of the count-then-select (Hamming-weight) method for symmetric functions formalized here.",
+        "priority_evidence": "Published in Journal of the ACM 22(2), April 1975, pages 195–201."
+      },
+      {
+        "reference": "https://doi.org/10.1016/j.ipl.2010.01.007",
+        "title": "New upper bounds on the Boolean circuit complexity of symmetric functions",
+        "authors": [
+          "Evgeny Demenkov",
+          "Arist Kojevnikov",
+          "Alexander S. Kulikov",
+          "Grigory Yaroslavtsev"
+        ],
+        "relationship": "Best known constant (4.5n + o(n)); context for how far the constant 13 here is from the optimum.",
+        "priority_evidence": "Published in Information Processing Letters 110(7), 2010, pages 264–267."
+      },
+      {
+        "reference": "https://doi.org/10.1109/tec.1956.5219786",
+        "title": "Complexity in Electronic Switching Circuits",
+        "authors": [
+          "David E. Muller"
+        ],
+        "relationship": "Source of the multiplexer tree used to read the value table.",
+        "priority_evidence": "Published in IRE Transactions on Electronic Computers EC-5(1), 1956, pages 15–19."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/177",
+        "title": "Symmetric functions: a width-3 binary-counter CNF with ≤ 8(n+1)(⌊log₂n⌋+2) clauses projects onto every one, improving pr-73's (n+1)(4n+3)",
+        "authors": [
+          "filipmm (pr-177)"
+        ],
+        "relationship": "Names the gap closed here: \"That optimal O(n) bound is known and is not formalized here\".",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #177), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the records on the research branch of MuncleUscles/p-vs-np (tip 00200c00) and all 226 pull requests (open, merged and closed) were read. pr-177's limitations name the O(n) circuit bound for symmetric functions as known but not formalized, and pr-102's leave universality beyond parity open. No record or PR gives a circuit for majority, a general threshold, MOD_m or an arbitrary symmetric function; #181 and #198 treat Th₂ⁿ only. The construction was taken from the literature. No search for external proof-assistant formalizations was made. The proof was written against pr-102's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/symmetric-functions-linear-circuits.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/symmetric-functions-linear-circuits.json --lean (dependency pr-102 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-102-6b353c2e9a37-8d90174531b5",
+      "use": "Circuits.result.2.2.1 (Shannon's 2ⁿ/(4n) bound) is cited first, as conjunct (1). Conjuncts (2)–(4) are stated in pr-102's Op, Circ, vals and eval, and the bridge lemma from gate lists to pr-102's circuits steps through the gates with its vals_succ and vals_input.",
+      "importance": "Essential: the circuit model of the whole statement and conjunct (1) are pr-102's; the counter, the multiplexer and their correctness are proved here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The count-then-select method is classical (Muller–Preparata 1975; the selector is Muller's 1956); the circuit model and the Shannon bound are pr-102's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical construction; no new mathematics and no P-versus-NP consequence is claimed. Conjunct (1) restates pr-102 and (4) is a corollary of (2). The constants are not optimized: 13n + 3⌊log₂n⌋ + 1 (16n for the threshold and MOD corollaries) against the known 4.5n + o(n) of Demenkov et al. The multiplexer costs one constant gate per leaf, and the adder chains start from a constant 0 at each level. No lower bound for symmetric functions beyond pr-102's counting bound and #181's 2n − 3 for Th₂ⁿ is given. Depth is not bounded. The statements need n ≥ 1 (the constant gate reads input wire 0); for n = 0 every function is constant. The multiplexer is Muller's selector, as in #137, re-implemented on wires. The helper lemmas vals_stable and gate_val are re-proved locally in #181/#198 style, because only pr-102 is declared. The circuits come from existence proofs. The official verifier check has not yet run on the submitted artifact; it compiled locally in the pinned Lean 4.36 image with no errors or warnings, and SymLin.result depends only on propext, Classical.choice and Quot.sound."
+}
