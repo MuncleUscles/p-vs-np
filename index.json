@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "König's edge-colouring theorem on pr-192's model: regular bipartite multigraphs split into perfect matchings, max degree Δ gives Δ colours",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-192-18893b82a549-521cc880a3cd"
+      ],
       "report": "reports/pr-226-f47682eaa748-7c6f2daf1a5f.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51066707062",
-      "updatedAt": "2026-12-22T13:44:51.441Z",
+      "updatedAt": "2026-12-22T13:44:57.803Z",
       "commentId": 7952280838,
       "needsResume": true
     },
