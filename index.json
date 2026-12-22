@@ -15,15 +15,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "GF(2) polynomial calculus refutes odd-charge Tseitin formulas in degree Δ: on Q_d, n² lines against pr-85's 2^Ω(n/log n) resolution bound",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "400",
+      "awardBudget": "500",
+      "initialPaid": "400",
+      "impactReserve": "100",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-85-da8ed4324705-be63be8d54d0"
       ],
       "report": "reports/pr-238-38e788c6878c-e9ed321421e0.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51174876627",
-      "updatedAt": "2026-12-22T22:10:16.778Z",
+      "updatedAt": "2026-12-22T22:10:22.900Z",
       "commentId": 7968415082,
       "needsResume": true
     },
