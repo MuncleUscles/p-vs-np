@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Alon–Yuster–Zwick colour coding for k-PATH: a colour-set DP that is exact, one-sided, and succeeds for at least k!/k^k ≥ e^(−k) of all colourings",
+  "claim": "ColorCoding.result is standalone. A digraph on Fin n is a Boolean adjacency adj; IsPath adj P says the list P has distinct vertices, each adjacent to the next; a colouring c : Fin n → Fin k makes P Colourful when P.map c has no repeats. The DP keeps states (T, v), a colour set and a first vertex: layer 0 = {({c v}, v)}, and step turns each state (T, u) and each v with adj v u and c v ∉ T into (insert (c v) T, v). Accepts adj c says layer (k − 1) is nonempty, and work adj c = Σ_{i < k−1} |layer i| · n counts the (state, vertex) pairs the steps inspect. For all n, k, adj and c the theorem proves eight conjuncts. (1) DP invariant: (S, v) ∈ layer j iff some list P with head v and j + 1 vertices is an adj-chain, is colourful and has colour set exactly S. (2) For 0 < k: Accepts iff a colourful simple path on k vertices exists; colourful walks are simple. (3) For every S with |S| = k, exactly k! · k^(n−k) colourings are injective on S. (4) For 0 < k: if a k-vertex path exists, k! · k^n ≤ k^k · #{c | Accepts adj c}, so a uniformly random colouring succeeds with probability at least k!/k^k. (5) For 0 < k: if no k-vertex path exists, no colouring accepts (one-sided error). (6) |layer j| ≤ 2^k · n. (7) work ≤ k · 2^k · n². (8) For 0 < k: e^(−k) ≤ k!/k^k. Paths are directed; undirected graphs are the symmetric case.",
+  "novelty": "No record on the ledger names this gap. It is the first path problem, the first colouring-based randomized FPT technique and the first subset (colour-set) DP on the ledger. pr-171's limitations say \"no machine model, cost model or complexity class (FPT, W-hierarchy) is formalized\"; this record does not formalize FPT either, but it gives a second fixed-parameter technique beside pr-171's bounded search tree and the kernels on it (#194 sunflower, #211 Buss), and a different one: random colouring plus a 2^k · n-state DP in place of branching or reduction rules. The proof is self-contained: an exact iff invariant for the DP by induction on the layer, simplicity of colourful walks via Nodup.of_map, an explicit equivalence {c injective on S} ≃ (S ↪ Fin k) × (Sᶜ → Fin k) for the exact count k! · k^(n−k), and Real.pow_div_factorial_le_exp for e^(−k). Provenance: a formalization of Alon, Yuster and Zwick (1995). No priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1145/210332.210337",
+      "relationship": "Alon, N., Yuster, R. and Zwick, U. (1995), Color-coding, Journal of the ACM 42(4), 844–856: the colour-coding method and the colourful-path DP formalized here. Only the randomized k-path case is formalized: no derandomization by perfect hash families and no extension to other bounded-treewidth patterns."
+    },
+    {
+      "reference": "Accepted track contribution pr-171-a0a703c9d988-3efce3f66196 (bounded-search-tree-hitting-set, PR #171), by @QdanF",
+      "relationship": "Bounded search tree for hitting set, with a node bound in the budget k. A deterministic branching technique; here the parameter enters through 2^k colour sets and a random colouring. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-211-99d0919adb97-07f4e042b57b (buss-kernel-vertex-cover, PR #211), by @filipmm",
+      "relationship": "Buss kernel for vertex cover (k² edges) on pr-171. Kernelization, not colour coding. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-194-0fe44599b3fa-73747fcd9d1a (sunflower-hitting-set-kernel, PR #194), by @filipmm",
+      "relationship": "Sunflower kernel for d-hitting set on pr-171. Kernelization, not colour coding. Not a dependency."
+    }
+  ],
+  "research_direction": "Parameterized algorithms: colour coding and subset dynamic programming for k-PATH with exact correctness and success bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/210332.210337",
+        "title": "Color-coding",
+        "authors": [
+          "Noga Alon",
+          "Raphael Yuster",
+          "Uri Zwick"
+        ],
+        "relationship": "Source of the colour-coding method, the colourful-path dynamic program and the k!/k^k ≥ e^(−k) success bound, formalized here.",
+        "priority_evidence": "Journal of the ACM 42(4) (1995) 844–856."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found no path problem, colour coding or subset DP, so the Alon–Yuster–Zwick algorithm was formalized on a fresh Fin-indexed digraph model. The DP invariant is proved by induction on the layer, prepending the new vertex. Distinct colours force distinct vertices, so acceptance is equivalent to a colourful k-path. The count of colourings injective on a k-set comes from an explicit equivalence, and every such colouring of a fixed path's vertex set accepts."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/color-coding-k-path.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/color-coding-k-path.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The colour-coding method is classical (Alon, Yuster and Zwick, 1995). No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical algorithm. It claims no new mathematics and no P-versus-NP consequence. work counts (state, vertex) pairs inspected and is defined next to the DP: there is no machine model, and set operations and the cost of building the image are not counted. The state bound (6) is only the size of the state space. The success bound is a count over all k^n colourings, not a probability space, and (8) is a separate inequality, not chained into (4). Not formalized: derandomization by perfect hash families, amplification by repeating with fresh colourings (only one run's success fraction is bounded), recovering the path from the DP, cycles and other patterns, and FPT as a complexity class. A k-path here has k vertices (k − 1 edges). Conjuncts (2), (4), (5) and (8) assume 0 < k. The official verifier check has not yet been run on this bundle."
+}
