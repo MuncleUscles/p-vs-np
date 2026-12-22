@@ -1,0 +1,94 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Thresholds k ≥ 3 on pr-157's De Morgan formulas: L(Th_kⁿ) ≥ k(n−k+1) by Khrapchenko, and ≥ g(n−k+2) and g(k+1) by restriction and duality",
+  "claim": "ThK.result works on pr-101's De Morgan formulas (KWFormula.Form with literals x_i and ¬x_i, eval, size = number of literal leaves), pr-157's psize (number of positive leaves) and pr-105's g(m) = m(⌊log₂m⌋+2) − 2^(⌊log₂m⌋+1). New definition: Th k x = [k ≤ |{i : x_i = 1}|] on Fin n → Bool (Th 2 is pr-105's Th2). It proves five conjuncts. (1) Restriction of Krichevskii's bound: for all n, k, t with 2 ≤ k ≤ n and every formula F computing Th_k on n variables, (n−k+2)(t+2) ≤ psize F + 2^(t+1). (2) Restriction lemma: for any α, β and any σ : α → β ⊕ Bool (each variable renamed or fixed to a constant) and every F : Form α there is G : Form β with G(y) = F(i ↦ σ-substitution of y) for all y, size G ≤ size F and psize G ≤ psize F. (3) Khrapchenko for thresholds: for 1 ≤ k ≤ n, every F computing Th_k has k(n−k+1) ≤ size F. (4) Duality: for all n, k, every F computing Th_k yields G computing Th_(n+1−k) with size G = size F and psize G = psize F. (5) Summary for 2 ≤ k ≤ n: k(n−k+1) ≤ size F, g(n−k+2) ≤ size F and (n−k+2)·⌊log₂(n−k+2)⌋ ≤ psize F; and if k < n also g(k+1) ≤ size F and (k+1)·⌊log₂(k+1)⌋ ≤ psize F. Hence L(Th_kⁿ) ≥ max(k(n−k+1), g(n−k+2), g(k+1)) and the positive-leaf count alone is at least (m)⌊log₂ m⌋ for m = max(n−k+2, k+1).",
+  "novelty": "pr-157's limitations say \"Thresholds k ≥ 3 are not treated.\" and pr-105's say \"Non-monotone formulas (where Krichevskii's lemma also gives n log n) and thresholds k ≥ 3 are not treated.\"; pr-157 closed the non-monotone half for Th₂. This record treats thresholds k ≥ 3 on the same model. New on the ledger: the weight-shift identity that fixing k−2 variables to 1 turns Th_kⁿ into Th₂^(n−k+2), with a general substitution lemma that keeps evaluation exact and does not increase size or positive leaves; the De Morgan dual Th_k ↔ Th_(n+1−k) preserving size and positive leaves, which gives the second bound g(k+1); and the layer edge count k·C(n,k) = (n−k+1)·C(n,k−1) that feeds Khrapchenko's measure for thresholds. pr-101 applies Khrapchenko only to parity, and pr-175's restriction (single-variable restriction with constant propagation for Andreev's function) does not track positive leaves or rename variables. pr-157's biclique-cover argument and pr-105's Hansel bound are used as black boxes. The bounds are classical (Khrapchenko 1971; Krichevskii 1963 via restriction); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1007/bf01747074",
+      "relationship": "V. M. Khrapchenko (1971), Method of determining lower bounds for the complexity of P-schemes, Mathematical Notes of the Academy of Sciences of the USSR 10, 474-479: the |E(A,B)|²/(|A||B|) measure, applied here to adjacent weight layers in (3)."
+    },
+    {
+      "reference": "https://www.mathnet.ru/eng/dan28382",
+      "relationship": "R. E. Krichevskii (1963), Complexity of contact circuits realizing a function of logical algebra, Dokl. Akad. Nauk SSSR 151(4), 803-806: the n log n bound for Th₂ over {∧, ∨, ¬}, formalized by pr-157 and restricted here in (1) and (5)."
+    },
+    {
+      "reference": "Accepted track contribution pr-157-0066451534f6-cd89292579d3 (krichevskii-nonmonotone-th2, PR #157)",
+      "relationship": "Imported formal dependency: psize, psize_le and KrichevskiiDM.result.1 (the positive-leaf Krichevskii bound for Th₂). Its limitations name thresholds k ≥ 3 as not treated."
+    },
+    {
+      "reference": "Accepted track contribution pr-105-c1bc62661f56-b94d97dd390b (monotone-threshold2-exact, PR #105)",
+      "relationship": "In the closure: e, e2, Th2, Th2_e, Th2_e2 and g are used. Its limitations name thresholds k ≥ 3 as not treated."
+    },
+    {
+      "reference": "Accepted track contribution pr-101-c8af4b7dd10c-a84ca89b7532 (karchmer-wigderson-khrapchenko, PR #101)",
+      "relationship": "In the closure: the Form model, Separates, edges, flip and its khrapchenko lemma are used for (3). It applies Khrapchenko only to parity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/175",
+      "relationship": "Andreev's function on pr-101's formulas: a different restriction operator (single-variable restriction with constant propagation, shrinkage). Not used here."
+    }
+  ],
+  "research_direction": "De Morgan formula lower bounds on pr-157's model: threshold functions Th_k for every k by restriction, duality and Khrapchenko",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/bf01747074",
+        "title": "Method of determining lower bounds for the complexity of P-schemes",
+        "authors": [
+          "V. M. Khrapchenko"
+        ],
+        "relationship": "Origin of the measure applied in (3).",
+        "priority_evidence": "Mathematical Notes of the Academy of Sciences of the USSR 10, 474-479, 1971."
+      },
+      {
+        "reference": "https://www.mathnet.ru/eng/dan28382",
+        "title": "Complexity of contact circuits realizing a function of logical algebra",
+        "authors": [
+          "R. E. Krichevskii"
+        ],
+        "relationship": "Origin of the n log n bound for Th₂ that (1) restricts to Th_k.",
+        "priority_evidence": "Doklady Akademii Nauk SSSR 151(4), 803-806, 1963."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/157",
+        "title": "Krichevskii's bound on pr-101's De Morgan formulas: negations allowed, only positive leaves count, so L(Th₂ⁿ) = g(n); non-monotone KW corollary",
+        "authors": [
+          "filipmm (pr-157)"
+        ],
+        "relationship": "Supplies psize and the positive-leaf Th₂ bound, and names the gap.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #157), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/101",
+        "title": "Karchmer–Wigderson (general and monotone) and Khrapchenko's bound: parity formulas need n² leaves",
+        "authors": [
+          "MuncleUscles (pr-101)"
+        ],
+        "relationship": "Supplies the formula model and Khrapchenko's lemma used in (3).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #101), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the records on the research branch of MuncleUscles/p-vs-np, their limitations and all pull requests (all states) were searched for threshold, Khrapchenko, Krichevskii, majority and restriction; pr-157 and pr-105 name thresholds k ≥ 3 as not treated, and no record or PR gives a formula bound for Th_k with k ≥ 3 (pr-228 gives circuit upper bounds for symmetric functions on another model). Method: write k = d+2 and n = m+d; the substitution keeping the first m variables and fixing the last d to 1 adds exactly d to the Hamming weight (induction on d), so the restricted formula rejects unit vectors and accepts weight-two vectors, and pr-157's theorem applies to it; positive leaves do not increase under substitution. Duality swaps ∧/∨ and the constants, keeps literals, and uses wt(¬x) + wt(x) = n. Khrapchenko's measure on the weight-k and weight-(k−1) layers uses |{wt = w}| = C(n,w) and C(n,k)·k = C(n,k−1)·(n−k+1). No search for external proof-assistant formalizations was made. The proof was written against the exact sources of pr-101, pr-105 and pr-157 and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/threshold-k-formula-lower-bounds.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/threshold-k-formula-lower-bounds.json --lean (dependency pr-157 fetched by exact bundle hash, with its closure pr-105 and pr-101)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-157-0066451534f6-cd89292579d3",
+      "use": "Conjunct (1) applies KrichevskiiDM.result.1 (m(t+2) ≤ psize + 2^(t+1) for formulas rejecting unit vectors and accepting weight-two vectors) to the restricted formula, then bounds its psize by the original's; (5) uses it twice, directly and on the dual formula, with t = ⌊log₂ m⌋. psize and psize_le are pr-157's; pr-105's Th2, e, e2 and g and pr-101's model and khrapchenko lemma come through its closure.",
+      "importance": "Essential: the Th₂ lower bound and the positive-leaf measure are pr-157's; the restriction, duality and threshold Khrapchenko count are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The bounds are Khrapchenko's and Krichevskii's; the model and the Th₂ bound are pr-101's, pr-105's and pr-157's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical bounds; no P-versus-NP consequence is claimed. For k near n/2 Khrapchenko's k(n−k+1) ≈ n²/4 dominates; the restricted Krichevskii bounds win only when k or n−k is below about log₂ n. No sharper bound for Th_k is given (for example Ω(k·n·log(n/k))-type bounds for fixed k), no upper bound and no exact value, so the Th_k part of the named gap is treated only by these lower bounds. Conjunct (5) is a corollary of (1), (3) and (4) and adds no argument; g(n−k+2) ≤ size also follows from pr-157's result.2 applied to the restricted formula. Conjunct (3) uses pr-101's internal khrapchenko lemma through the closure; pr-101 is not declared because its imports differ from pr-157's. The KW-depth corollary for Th_k is not stated. The substitution lemma does not propagate constants, so it does not shrink formulas. The proof passes the pinned isolated Lean check and the pinned verifier locally (ThK.result depends only on propext, Classical.choice and Quot.sound); the official worker check has not yet run."
+}
