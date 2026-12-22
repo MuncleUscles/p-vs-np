@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Private-coin interactive proof for graph non-isomorphism (GMW): perfect completeness, and every prover wins exactly half, (n!)^k of (2·n!)^k over k rounds",
+  "claim": "GNI.result is standalone. Graphs on Fin n are adjacency functions Gr n = Fin n → Fin n → Bool (directed, loops allowed). A permutation σ acts by act σ G u v = G (σ⁻¹ u) (σ⁻¹ v), and Iso G H says ∃ σ, act σ G = H. The verifier's coins are (i, π) : Bool × Perm (Fin n), and it sends the message act π (bif i then G₁ else G₀). A one-round prover is any function P : Gr n → Bool. A k-round prover is any P : (Fin k → Gr n) → Fin k → Bool that sees all k messages at once, which covers parallel and sequential repetition. The theorem has four conjuncts, for every n, k, G₀ and G₁. (1) Completeness: if ¬ Iso G₀ G₁, the honest prover H ↦ decide (∃ σ, act σ G₁ = H) answers i on every coin outcome (i, π). (2) Soundness: if Iso G₀ G₁, every prover P is correct (P(message) = i) on exactly n! of the 2·n! outcomes. Its success probability is exactly 1/2. (3) k-fold soundness: if Iso G₀ G₁, every k-round prover answers all k rounds correctly on exactly (n!)^k of the (2·n!)^k outcomes of the coin tuple x : Fin k → Bool × Perm (Fin n). Its success probability is exactly 2^−k. (4) A prover that is correct on every outcome exists iff ¬ Iso G₀ G₁. This is a corollary of (1) and (2). The proof shows a general fibre lemma: if any fibre of g : X → β can be carried onto any other by a bijection of X, then |β| · |g⁻¹(c)| = |X|. If σ • G₀ = G₁, the involution (false, π) ↦ (true, π σ⁻¹), (true, π) ↦ (false, π σ) keeps the message and flips i. Applying it on the coordinates where two target answer patterns differ fixes the whole message tuple. So every pattern of (P's answer xor i) has the same count.",
+  "novelty": "No record on the ledger contains a graph-isomorphism protocol or an interactive proof against a verifier's private coins. The credited 'private-coin' records (pr-176, pr-180) are communication protocols, not prover-verifier proofs, and the AKR records use graph relabelling only for evasiveness. Our open PR #231 (sum-check, LFKN) is a public-coin protocol with an algebraic soundness argument through low-degree polynomials. Here soundness is a combinatorial counting argument over the permutation group. Provenance: a formalization of the Goldreich–Micali–Wigderson protocol for graph non-isomorphism. No priority is claimed. What is new on the ledger is the kernel-checked statement. Soundness is an exact count, not just a bound: exactly half of the outcomes for every deterministic prover, and exactly (n!)^k of (2·n!)^k against provers that see all k messages jointly. It rests on a reusable fibre-equalisation counting lemma and the coordinatewise swap involution.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1145/116825.116852",
+      "relationship": "Goldreich, O., Micali, S. and Wigderson, A. (1991), Proofs that yield nothing but their validity or all languages in NP have zero-knowledge proof systems, Journal of the ACM 38(3), 690–728: source of the interactive proof for graph non-isomorphism formalized here (conference version FOCS 1986). Their zero-knowledge results are not formalized."
+    },
+    {
+      "reference": "https://doi.org/10.1137/0218012",
+      "relationship": "Goldwasser, S., Micali, S. and Rackoff, C. (1989), The Knowledge Complexity of Interactive Proof Systems, SIAM Journal on Computing 18(1), 186–208: defines interactive proof systems with completeness and soundness. Only the counting content of completeness and soundness for one protocol is formalized here, with no IP class."
+    },
+    {
+      "reference": "Accepted track contributions pr-176-cc2468b6a9b3-ddc18e0ddd7b (private-coin-eq-newman, PR #176) and pr-180-37043c6b8b49-a87b3d0af95a (private-coin-lower-bound-eq, PR #180), by @filipmm",
+      "relationship": "Private versus public coins in two-party communication complexity (Newman's theorem, a depth lower bound for private-coin EQ). A different model: no prover and no verifier. Not a dependency."
+    }
+  ],
+  "research_direction": "Interactive proofs: private-coin protocols with exact soundness counts against all prover strategies",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/116825.116852",
+        "title": "Proofs that yield nothing but their validity or all languages in NP have zero-knowledge proof systems",
+        "authors": [
+          "O. Goldreich",
+          "S. Micali",
+          "A. Wigderson"
+        ],
+        "relationship": "Source of the private-coin interactive proof for graph non-isomorphism formalized here: the verifier sends a random relabelling of a random G_i, and the prover must name i.",
+        "priority_evidence": "Journal of the ACM 38(3) (1991) 690–728. Conference version: Proofs that yield nothing but their validity and a methodology of cryptographic protocol design, FOCS 1986, https://doi.org/10.1109/sfcs.1986.47."
+      },
+      {
+        "reference": "https://doi.org/10.1137/0218012",
+        "title": "The Knowledge Complexity of Interactive Proof Systems",
+        "authors": [
+          "S. Goldwasser",
+          "S. Micali",
+          "C. Rackoff"
+        ],
+        "relationship": "Source of the interactive proof system model (completeness and soundness against every prover) used for the statement's shape.",
+        "priority_evidence": "SIAM Journal on Computing 18(1) (1989) 186–208."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found no interactive proof with private coins and no graph-isomorphism protocol, so the classical GMW protocol was formalized on a fresh adjacency-function model. Completeness: if the honest prover wrongly answers 1 for i = 0, composing the relabellings gives G₀ ≅ G₁. Soundness comes from a general fibre-equalisation lemma (proved by card_eq_sum_card_fiberwise) applied to g = P's answer xor i. A swap involution that keeps the message and flips i moves fibres onto each other. For k rounds the swap is applied coordinatewise on the coordinates where two target patterns differ, which fixes the whole message tuple and hence P's answer."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/gni-private-coin-interactive-proof.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/gni-private-coin-interactive-proof.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The protocol and its analysis are classical (Goldreich, Micali and Wigderson, 1986/1991). No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical protocol. It claims no new mathematics and no P-versus-NP consequence. There is no complexity accounting: the verifier's polynomial running time is not modelled, and the honest prover is a brute-force decision procedure whose power is not bounded or analysed. Soundness is stated as exact counts over the uniform coin space for deterministic provers. Probabilities are those counts divided by (2·n!)^k and are not stated separately. Randomized provers, which are averages of deterministic ones, are not stated. Graphs are arbitrary directed graphs with loops. Undirected graphs are the symmetric instances, and relabelling preserves symmetry, so the statements apply to them directly, but no symmetric version is stated. Conjunct 4 is a corollary of conjuncts 1 and 2. Edge cases n = 0 and k = 0 are included and hold trivially (one graph; one empty coin tuple). Not formalized: the public-coin (Arthur–Merlin) version, the Goldwasser–Sipser set-lower-bound protocol, zero-knowledge, the class IP, and consequences such as 'GI NP-complete ⇒ the polynomial hierarchy collapses'. The official verifier check (pnp check --lean) is pending. The pinned verifier, run offline, passed with production_verified."
+}
