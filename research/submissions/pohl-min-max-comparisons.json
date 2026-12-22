@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Comparison model: finding min and max of n keys takes exactly ⌈3n/2⌉ − 2 comparisons (Pohl), and sorting takes ⌈log₂ n!⌉",
+  "claim": "PohlMinMax.result is standalone. A comparison tree CTree n α is either leaf a (a : α) or node i j l r (i, j : Fin n). eval runs it on keys x : Fin n → ℕ and goes to l iff x i < x j, so the tree reads the input only through comparisons. depth is the worst-case number of comparisons: 0 at a leaf, max(depth l, depth r) + 1 at a node. IsMinMax x o says x o.1 ≤ x k ≤ x o.2 for every k. SolvesMinMax t (t : CTree n (Fin n × Fin n)) says IsMinMax x (t.eval x) for every injective x. Sorts t (t : CTree n (Equiv.Perm (Fin n))) says k ↦ x ((t.eval x) k) is strictly increasing for every injective x. For every n, writing (3n + 1)/2 − 2 = ⌈3n/2⌉ − 2 (truncated subtraction), the theorem proves three conjuncts. (1) Upper bound, exact: if 0 < n, some t has SolvesMinMax t and t.depth = (3n + 1)/2 − 2. The witness is the pairing algorithm: compare a fresh pair, then its loser with the current minimum and its winner with the current maximum, with 2 comparisons for a final odd key. Equality follows from (2). (2) Pohl's lower bound: every t with SolvesMinMax t has (3n + 1)/2 − 2 ≤ t.depth. (3) Sorting: every t with Sorts t has n! ≤ 2^t.depth and Nat.clog 2 n! ≤ t.depth, so it needs ⌈log₂ n!⌉ comparisons.",
+  "novelty": "No record on the ledger names this gap, and the ledger has no comparison model. Every credited lower-bound adversary so far answers Boolean variable queries: pr-70 (D(OR) = D(parity) = n), and #223 (D(f∘g) = D(f)·D(g)) and #151 (read-once formulas) on that model. Here the adversary answers order comparisons between keys and must keep a consistent injective input. A key that never lost can be raised to a strict maximum, and a key that never won lowered to a strict minimum, without breaking the answers given so far. The potential Ψ = 3·#untouched + 2·#only-won + 2·#only-lost starts at 3n, drops by at most 2 per comparison, and is at most 4 at a correct leaf, which gives 3n ≤ 2·depth + 4. The matching pairing algorithm makes the bound exact. PASdeco's open PR #138 (the 0-1 principle) concerns non-adaptive comparator networks: Boolean versus integer sorting, with no depth bound. That is a different model and theorem. Provenance: a formalization of Pohl (1972) and the textbook information-theoretic sorting bound. No priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1145/361405.361423",
+      "relationship": "Pohl, I. (1972), A sorting problem and its complexity, Communications of the ACM 15(6), 462–464: the ⌈3n/2⌉ − 2 algorithm and the adversary lower bound for finding both the minimum and the maximum, formalized here."
+    },
+    {
+      "reference": "Knuth, D. E., The Art of Computer Programming, Vol. 3: Sorting and Searching, Section 5.3.1 (minimum-comparison sorting) and 5.3.3",
+      "relationship": "Textbook source of the information-theoretic lower bound ⌈log₂ n!⌉ for comparison sorting and of the min-and-max problem. Only the leaf-counting lower bound is formalized; no sorting algorithm."
+    },
+    {
+      "reference": "Accepted track contribution pr-70-2c32e5cd026a-e3bacd5c12a6 (exact decision-tree complexity of OR and parity), by @vlovichot",
+      "relationship": "Adversary lower bounds for Boolean decision trees that query input bits. Here the trees compare keys, and the adversary keeps a consistent order with a weighted potential. A different model and argument. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-223-024b53d7a291-f028b7307f78 (decision-tree-composition, PR #223), by @filipmm",
+      "relationship": "A composition adversary on pr-70's Boolean query model. A different model. Not a dependency."
+    }
+  ],
+  "research_direction": "Comparison-model complexity: exact comparison counts for selection and sorting, with algorithms and adversary lower bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/361405.361423",
+        "title": "A sorting problem and its complexity",
+        "authors": [
+          "Ira Pohl"
+        ],
+        "relationship": "Source of the pairing algorithm with ⌈3n/2⌉ − 2 comparisons and the matching adversary lower bound for simultaneous minimum and maximum, formalized here.",
+        "priority_evidence": "Communications of the ACM 15(6) (1972) 462–464."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found no comparison model, so Pohl's exact min-and-max bound and the leaf-counting sorting bound were formalized on a fresh comparison-tree inductive. The upper bound is proved by induction on the remaining key list with the invariant 'every key processed lies between the current minimum and maximum'. The lower bound is proved by induction on the tree, with a history of answers, a consistent injective input, the raise and lower lemmas, and a Boolean case check that Ψ drops by at most 2. The sorting bound counts leaves: the input π⁻¹ forces the output π, since a strictly monotone bijection of Fin n is the identity."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pohl-min-max-comparisons.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/pohl-min-max-comparisons.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The min-and-max algorithm and adversary are classical (Pohl, 1972), and the sorting bound is textbook. No third-party code was copied."
+  },
+  "limitations": "This formalizes classical results. It claims no new mathematics and no P-versus-NP consequence. The sorting part is only the leaf-counting lower bound. No sorting algorithm or upper bound is proved, and the statement exhibits no tree satisfying Sorts. The minimum-only bound n − 1 is not stated separately. Keys are natural numbers. Correctness is required, and the lower bounds hold, only for injective inputs (distinct keys). Ties are not modelled. Depth is worst-case: average-case comparison counts are not treated. Trees may compare a key with itself, which the lower bound handles. At n = 0 there is no tree with outputs in Fin 0 × Fin 0, so conjunct (2) is vacuous there and (1) assumes 0 < n. Selection (the k-th smallest, median) and merging are not covered. The official verifier check has not yet been run on this bundle."
+}
