@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "algorithm",
+  "title": "Knapsack FPTAS (Ibarra–Kim): exact min-weight profit DP, scaled profits ⌊v·nm/vmax⌋, value ≥ (1−1/(m+1))·OPT with ≤ n²m+1 levels",
+  "claim": "Knapsack.result is standalone. Items are Fin n with values v, weights w : Fin n → ℕ and capacity W; a set T is feasible when ∑_{i∈T} w i ≤ W. better a b keeps the lighter of two table entries (the first on ties). row q w B L : List (Option (ℕ × Finset (Fin n))) is the dynamic-programming table over profit levels 0..B for the items of the list L: the row for [] has only level 0 = (0, ∅), and the row for i :: L takes, cell by cell, better of entry P of the row for L (skip i) and entry P − q i of that row with i added (take i, when q i ≤ P). pick W r P scans levels P, P−1, …, 1 and returns the set of the first entry whose weight is ≤ W (∅ if none). vmax is the largest value of an item with w i ≤ W; scaled i = v i·(n·m)/vmax in ℕ (floor division) for items with w i ≤ W and 0 otherwise; levels = ∑_i scaled i; fptas v w W m = pick W (row scaled w levels (finRange n)) levels. The theorem has three conjuncts. (1) Exact DP, for all n, q, w, B ≥ ∑ q and P ≤ B: if entry P of row q w B (finRange n) is some (x, S) then q(S) = P, w(S) = x and x ≤ w(T) for every T with q(T) = P; if it is none, no T has q(T) = P. (2) Integer FPTAS, for all n, v, w, W, m with no further hypothesis: S = fptas v w W m is feasible; for every feasible T, scaled(T) ≤ scaled(S) (S is optimal for the rounded profits) and m·v(T) ≤ (m+1)·v(S), i.e. v(S) ≥ (1 − 1/(m+1))·OPT; every table row has levels + 1 cells; and levels ≤ n·(n·m). (3) Rational FPTAS: for ε : ℚ with ε > 0 and m = ⌈1/ε⌉₊, S is feasible, (1 − ε)·v(T) ≤ v(S) for every feasible T, and levels ≤ n²·(1/ε + 1). The proof of (1) is an invariant over list prefixes (each entry is sound, and every subset of profit P is dominated by the entry). The rounding gives vmax·q_i ≤ nm·v_i < vmax·(q_i + 1), and vmax ≤ v(S) because the singleton of the largest fitting item has rounded profit exactly nm; together nm·v(T) ≤ nm·v(S) + n·vmax gives (2).",
+  "novelty": "No record on the ledger names this gap. This is the first knapsack model, the first pseudo-polynomial dynamic program and the first approximation scheme (a family of algorithms with ratio 1 − ε for every ε) on the ledger. The credited approximation results use unrelated arguments: pr-166 proves the 1 − (1 − 1/k)^k factor of greedy submodular maximization (and its limitations say no knapsack constraint is treated), and pr-184 derives the exact 7/8 MAX-E3SAT bound from a 3-wise independent sample space. Neither has a table indexed by profit or a rounding of the input. Here the exact min-weight-per-profit table is proved correct in both directions for arbitrary profits, and the scaling step is analysed exactly in ℕ with floor division, with no hypothesis on the instance: items too heavy to fit alone, vmax = 0 and n = 0 are all covered by the same statement. Provenance: a formalization of the scaling FPTAS for 0/1 knapsack of Ibarra and Kim (1975), in its simplified textbook form (one rounding of all values, no split into large and small items). No priority is claimed. What is new on the ledger is the kernel-checked statement: an exact DP theorem, the hypothesis-free guarantee m·v(T) ≤ (m+1)·v(S) with an n²m-level table, and its rational (1 − ε) form.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1145/321906.321909",
+      "relationship": "Ibarra, O. H. and Kim, C. E. (1975), Fast approximation algorithms for the knapsack and sum of subset problems, Journal of the ACM 22(4), 463–468: the first fully polynomial approximation scheme for 0/1 knapsack, by rounding profits and a dynamic program over profit values. Formalized here in the simplified single-rounding form; the paper's large/small item split and its sharper running time are not."
+    },
+    {
+      "reference": "Accepted track contribution pr-166-06f323c555e1-d82f8d4935b3 (submodular-greedy-exact-factor-tightness, PR #166), by @QdanF",
+      "relationship": "Greedy submodular maximization under a cardinality constraint with the exact 1 − (1 − 1/k)^k factor; an approximation guarantee for a different problem by a different argument, and its limitations exclude knapsack constraints. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-184-ef68b991c2a8-6f730f7bf4d5 (kwise-independence-max3sat, PR #184), by @filipmm",
+      "relationship": "Exact 7/8 for MAX-E3SAT from a 3-wise independent sample space: a fixed-ratio approximation by derandomization, not an approximation scheme. Not a dependency."
+    }
+  ],
+  "research_direction": "Approximation algorithms: a fully polynomial approximation scheme for 0/1 knapsack by profit scaling and an exact DP",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/321906.321909",
+        "title": "Fast Approximation Algorithms for the Knapsack and Sum of Subset Problems",
+        "authors": [
+          "Oscar H. Ibarra",
+          "Chul E. Kim"
+        ],
+        "relationship": "Source of the profit-scaling approximation scheme for 0/1 knapsack and its dynamic program over profit values, formalized here in simplified form.",
+        "priority_evidence": "Journal of the ACM 22(4) (1975) 463–468."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found no knapsack, pseudo-polynomial algorithm or approximation scheme, so the classical scaling FPTAS was formalized on a fresh Fin-indexed model. The table is a list of rows computed from list prefixes, and its correctness is an invariant proved by induction on the list (soundness of every entry and domination of every subset). The answer scan is proved optimal for the rounded profits; the guarantee follows from the two floor-division inequalities, the count of at most n items in T and vmax ≤ v(S)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/knapsack-fptas.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/knapsack-fptas.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The scaling approximation scheme and its dynamic program are classical (Ibarra and Kim, 1975). No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical algorithm. It claims no new mathematics and no P-versus-NP consequence. Running time is argued only by cell count: the statement bounds the table to n + 1 rows of levels + 1 ≤ n²m + 1 cells, but there is no machine model or step counter, and arithmetic on numbers and Finset operations are not costed. In the definition of row the previous row appears inside the per-cell function rather than in a shared let; this is mathematically the same table, but the definition does not itself fix how a program shares it. OPT is not defined as a separate quantity; the guarantee is stated against every feasible T, which is equivalent. The integer form uses ε = 1/(m+1) (m = 0 gives the trivial bound); the rational form takes m = ⌈1/ε⌉₊. Values are scaled in ℕ by exact floor division v·(n·m)/vmax, not by rationals K = ε·vmax/n. Not formalized: the original paper's split into large and small items and its sharper running time, later FPTAS improvements (Lawler and successors) and subset sum. Conjunct (1) assumes B ≥ ∑ q, which its proof does not use. The official verifier check has not yet been run on this bundle."
+}
