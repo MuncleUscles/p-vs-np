@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Sensitivity, block sensitivity and certificates under composition on pr-129's model: s(f∘g) ≤ s(f)·s(g), C_v(f∘g) ≤ C_v(f)·C(g), bs(f∘g) ≥ bs(f)·min_v bs_v(g)",
+  "claim": "MeasComp.result works on pr-129's measures for functions (ℕ → Bool) → Bool: Sens f s (no input has more than s distinct sensitive variables), BS f b (no input has more than b disjoint sensitive blocks), BSat f v b (the same on inputs with f x = v), Dep f n (f reads only x_0, …, x_{n−1}) and flip; pr-99's CertGlobal f v c (every v-input has a certificate of at most c variables); pr-223's block composition comp f g m x = f(i ↦ g(j ↦ x(i·m + j))) and Opt (exact decision-tree depth); pr-70's parity xorFrom. Since the measures are upper-bound predicates, lower bounds are stated as negations: ∀ c < k, ¬ BS f c means bs(f) ≥ k. The theorem has six conjuncts. (1) Cited first: if Dep f n, Dep g m, Opt f a and Opt g b, then BS (comp f g m) (a·b) and Sens (comp f g m) (a·b); this combines pr-223's depth upper bound D(f∘g) ≤ D(f)·D(g) with pr-129's bs ≤ D and s ≤ bs, and is a corollary of the dependencies. (2) If Dep g m, Sens f a and Sens g b, then Sens (comp f g m) (a·b): s(f∘g) ≤ s(f)·s(g). A sensitive variable of f∘g lies in a block i that is f-sensitive at the inner vector and is g-sensitive inside block i; a counting lemma over v ↦ (v / m, v % m) bounds a nodup list with at most a first coordinates and at most b second coordinates per fibre by a·b. (3) If CertGlobal f v c and g has certificates of size at most d for both values, then CertGlobal (comp f g m) v (c·d): C_v(f∘g) ≤ C_v(f)·C(g). The certificate is an f-certificate with every variable i replaced by a g-certificate of block i, shifted to i·m. (4) If Dep g m, bs(f) ≥ k and bs_v(g) ≥ r for both values v (∀ v, ∀ c < r, ¬ BSat g v c), then bs(f∘g) ≥ k·r. From k disjoint sensitive blocks of f at y and, for each value v, an input u_v of g with r disjoint sensitive blocks, the input z(w) = u_{y(w / m)}(w % m) has k·r pairwise disjoint sensitive blocks: block (B, t) flips the t-th g-block inside every block i ∈ B. (5) The same for sensitivity: if Dep g m, s(f) ≥ k, and for each value v some u with g u = v has r distinct sensitive variables, then s(f∘g) ≥ k·r. (6) For all n, m: s(PAR_n ∘ PAR_m) = n·m exactly (Sens at n·m and ¬ Sens below), from (2), (5) and pr-70's xorFrom_flip. So s, bs and C are multiplicative whenever g's measure is the same at both values. The theorem uses only core Lean, with no imports, and depends on the axioms propext, Classical.choice and Quot.sound.",
+  "novelty": "No credited record composes sensitivity, block sensitivity or certificate complexity. pr-223 (decision-tree-composition, PR #223) composes only decision-tree depth, and its limitations say: \"block sensitivity, degree, certificate complexity, randomized, quantum, size and leaf-count composition are not formalized\". pr-183 (tal-bs-le-deg-squared, PR #183) says: \"Tal's general composition results (e.g. bs and deg under Boolean composition) are not formalized\". This record closes the sensitivity and certificate parts of pr-223's gap (upper bound s(f∘g) ≤ s(f)s(g), C_v(f∘g) ≤ C_v(f)C(g), and the matching lower bounds for s) and the block-sensitivity part as far as it is true: the lower bound bs(f∘g) ≥ bs(f)·min(bs₀(g), bs₁(g)). It does so on pr-129's model, not on pr-100's, where pr-183's gap is stated. Degree composition is our open PR #233; randomized, quantum, size and leaf-count composition remain open. pr-129 proves single-function relations (s ≤ bs ≤ C ≤ D, C ≤ s·bs) and none of its records combines two functions; the composed block construction for the lower bounds, the shifted-certificate upper bound and the fibre-counting bound for sensitivity are new on the ledger. The mathematics is classical (Gilmer–Saks–Srinivasan, Tal): provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "J. Gilmer, M. Saks, S. Srinivasan, Composition limits and separating examples for some Boolean function complexity measures, IEEE Conference on Computational Complexity (CCC) 2013, 185–196, https://doi.org/10.1109/ccc.2013.27 (Combinatorica 36(3), 2016, 265–311; arXiv:1306.0630)",
+      "relationship": "Shows that s and C are submultiplicative under composition, with equality under general conditions, and that bs is not submultiplicative. Conjuncts 2–5 formalize the submultiplicativity of s and C and the lower bounds for s and bs."
+    },
+    {
+      "reference": "A. Tal, Properties and applications of Boolean function composition, ITCS 2013, 441–454, https://doi.org/10.1145/2422436.2422485",
+      "relationship": "Studies complexity measures under Boolean composition; its bs and deg results are named in pr-183's limitations. Only the bs lower bound is formalized here; degree is not."
+    },
+    {
+      "reference": "Accepted track contribution pr-129-c2166c4b1474-07cc99703dd0 (block-sensitivity-chain, PR #129)",
+      "relationship": "Imported formal dependency: Sens, BS, BSat, Dep, flip, nodup_len and BlockSens.result (cited first in conjunct 1)."
+    },
+    {
+      "reference": "Accepted track contribution pr-223-024b53d7a291-f028b7307f78 (decision-tree-composition, PR #223)",
+      "relationship": "Imported formal dependency: comp, Opt, blk_eq, divmod, dep_par and DTComp.result (cited first in conjunct 1); its limitations name the gap closed here."
+    },
+    {
+      "reference": "Accepted track contribution pr-183-a094f64aa9b4-2251db0591f7 (tal-bs-le-deg-squared, PR #183)",
+      "relationship": "Its limitations name bs composition as not formalized; this record proves the bs lower bound on pr-129's model. Not imported."
+    }
+  ],
+  "research_direction": "Composition theorems for decision-tree measures on pr-129's model: sensitivity, block sensitivity and certificate complexity under block composition",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/ccc.2013.27",
+        "title": "Composition Limits and Separating Examples for Some Boolean Function Complexity Measures",
+        "authors": [
+          "Justin Gilmer",
+          "Michael Saks",
+          "Srikanth Srinivasan"
+        ],
+        "relationship": "States the submultiplicativity of s and C and the failure of submultiplicativity for bs; conjuncts 2–5 formalize the s and C bounds and the s and bs lower bounds.",
+        "priority_evidence": "Published in the 2013 IEEE Conference on Computational Complexity, pages 185–196; journal version Combinatorica 36(3), 2016, 265–311 (doi 10.1007/s00493-014-3189-x); preprint arXiv:1306.0630, June 2013."
+      },
+      {
+        "reference": "https://doi.org/10.1145/2422436.2422485",
+        "title": "Properties and applications of Boolean function composition",
+        "authors": [
+          "Avishay Tal"
+        ],
+        "relationship": "Context: composition of complexity measures, including the bs and deg composition named in pr-183's gap.",
+        "priority_evidence": "Published in the Proceedings of the 4th Conference on Innovations in Theoretical Computer Science (ITCS 2013), pages 441–454."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/129",
+        "title": "Block sensitivity on the track's decision trees: s ≤ bs ≤ C ≤ D, C ≤ s·bs, D ≤ C₁·bs₀, hence D ≤ s·bs² ≤ bs³",
+        "authors": [
+          "filipmm (pr-129)"
+        ],
+        "relationship": "Supplies the sensitivity and block-sensitivity predicates in which every conjunct is stated, and the chain cited in conjunct 1.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #129)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/223",
+        "title": "Decision-tree depth is multiplicative under block composition on pr-70's model: D(f∘g) = D(f)·D(g) exactly, for every f and g",
+        "authors": [
+          "filipmm (pr-223)"
+        ],
+        "relationship": "Supplies block composition comp and the depth composition theorem cited in conjunct 1; its limitations name the gap closed here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #223)."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the credited records on the research branch of MuncleUscles/p-vs-np were read. pr-223's limitations name block sensitivity and certificate composition as not formalized, and pr-183's name bs composition. A search of submission records and of all PR titles (all states and authors) for sensitivity, certificate, block and composition found no record composing s, bs or C; the only composition records are #223 (depth) and our open #233 (degree). The Gilmer–Saks–Srinivasan abstract (arXiv:1306.0630) was read to confirm which measures are submultiplicative. No search for external proof-assistant formalizations was made. The statements were checked by brute force on 198 random pairs (f, g) with n·m ≤ 8 before proving. The proof was compiled in the pinned Lean 4.36 image and passed the pinned verifier offline."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sensitivity-certificate-bs-composition.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sensitivity-certificate-bs-composition.json --lean (dependencies pr-129 and pr-223, with pr-99 and pr-70, fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-129-c2166c4b1474-07cc99703dd0",
+      "use": "Cited first: conjunct 1 applies BlockSens.result.2.2.1 (bs ≤ D) to pr-223's tree for f∘g and BlockSens.result.1 (s ≤ bs). Sens, BS, BSat, Dep and flip are the predicates in which every conjunct is stated and proved; nodup_len bounds lists of distinct sensitive variables in the sensitivity lower bound.",
+      "importance": "Essential: the sensitivity and block-sensitivity model is pr-129's (with pr-99's CertGlobal); the composition bounds for s, bs and C are new here."
+    },
+    {
+      "id": "pr-223-024b53d7a291-f028b7307f78",
+      "use": "Cited in conjunct 1: DTComp.result.2.1 gives a tree of depth at most a·b for comp f g m. comp is the composition in every conjunct; blk_eq and divmod give the block index arithmetic i·m + j, and dep_par gives Dep for parity in conjunct 6.",
+      "importance": "Essential: block composition and its index arithmetic are pr-223's; its depth bound is used only in the citing conjunct 1."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The composition bounds are classical (Gilmer–Saks–Srinivasan, Tal); the sensitivity, block-sensitivity and certificate model is pr-129's and pr-99's, and block composition is pr-223's. No third-party code was copied."
+  },
+  "limitations": "A formalization of known results; no P-versus-NP consequence is claimed. Only block composition with one inner function is covered: copy i of g reads x(i·m + j), j < m, and g must depend only on its first m variables (Dep g m) in (2), (4) and (5). No upper bound for block sensitivity under composition is stated: bs is not submultiplicative in general (Gilmer–Saks–Srinivasan). No lower bound for certificate complexity is stated. The lower bounds use the minimum over g's two values, so exact multiplicativity follows only when g's measure is the same at both values; no general equality corollary is stated beyond PAR∘PAR in (6), though it follows from (2) and (5). Sensitivity at a fixed value has no predicate in pr-129, so (5) takes explicit witnesses. Conjunct 1 only combines the dependencies' results and adds no mathematics. Measures are bound predicates, not minimized functions. Fractional certificate complexity, iterated composition, randomized, quantum and degree composition are not formalized here (degree is PR #233). The official verifier check has not yet run on the submitted artifact; the pinned verifier b02a481 passed it offline with proof_body_uses listing pr-129 and pr-223, and MeasComp.result depends only on propext, Classical.choice and Quot.sound."
+}
