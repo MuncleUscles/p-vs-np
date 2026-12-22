@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Björklund–Husfeldt–Koivisto colouring by inclusion–exclusion: k-colourable iff Σ_X (−1)^(n−|X|) i(X)^k > 0, with the i(X) table recurrence",
+  "claim": "BHK.result is standalone. For every n and every simple graph G on Fin n (Mathlib's SimpleGraph, any DecidableRel G.Adj instance), Indep G S says no edge of G has both ends in S, indepCount G X = i(X) is the number of independent sets S ⊆ X (the empty set included), and coverCount G k is the number of ordered k-tuples t : Fin k → Finset (Fin n) of independent sets with univ.sup t = univ (the sets may overlap). The theorem proves seven conjuncts. (1) Counting identity: coverCount G k = Σ_{X ⊆ V} (−1)^(n−|X|) · i(X)^k in ℤ, for every k. (2) Colourability test: Mathlib's G.Colorable k holds iff that sum is positive. (3) Chromatic number: Mathlib's G.chromaticNumber ≤ k iff that sum is positive. (4) G.Colorable n, so the chromatic number is the least k ≤ n with a positive sum. (5) The sum has Fintype.card (Finset (Fin n)) = 2ⁿ terms. (6) i(∅) = 1, and for every X and v ∈ X, i(X) = i(X ∖ {v}) + i({u ∈ X ∖ {v} | ¬ G.Adj v u}), that is i(X ∖ v) + i(X ∖ N[v]). (7) Any table T : Finset (Fin n) → ℕ with T ∅ = 1 that obeys this recurrence at v = min X for every nonempty X equals i everywhere, so the 2ⁿ entries are fixed by one addition each, filled by increasing size. Proof of (1): i(X)^k counts the k-tuples of independent sets with union inside X (Fintype.card_piFinset); exchanging the sums, a tuple with union U contributes Σ_{X ⊇ U} (−1)^(n−|X|), which complementation turns into Σ_{Y ⊆ V ∖ U} (−1)^|Y| = [U = V]. Proof of (2): colour a vertex by an index of a set containing it (choose); conversely take the colour classes. (3) follows from Mathlib's chromaticNumber_le_iff_colorable.",
+  "novelty": "No record on the ledger names this gap. This is the first record about vertex colouring or the chromatic number of graphs, and the first exact exponential algorithm for an NP-hard partition problem on the ledger: no credited record mentions colourability, chromatic number or independent-set counting (the only 'chromatic' hits are monochromatic rectangles in communication complexity). The statement is anchored to Mathlib's own SimpleGraph.Colorable and chromaticNumber, so the test cannot hold for a weakened notion of colouring. The nearest neighbour is the open, uncredited #142 (Ryser's permanent formula), which also cancels terms with Σ_{T ⊆ U} (−1)^|T| = [U = ∅]; that generic cancellation is the only shared ingredient. #142 is about matrices, row-choice functions and permanents. Here the object is covers of the vertex set by k independent sets: i(X)^k as a product count over independent subsets of X, the cover ⇔ proper colouring correspondence, the chromatic-number corollary, and the deletion recurrence i(X) = i(X ∖ v) + i(X ∖ N[v]) with its uniqueness, which carries the 2ⁿ table. Provenance: a formalization of Björklund, Husfeldt and Koivisto (2009); no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1137/070683933",
+      "relationship": "Björklund, A., Husfeldt, T. and Koivisto, M. (2009), Set partitioning via inclusion–exclusion, SIAM Journal on Computing 39(2), 546–563: the identity counting k-covers by Σ_X (−1)^(n−|X|) i(X)^k and the resulting O*(2ⁿ) chromatic-number algorithm, formalized here. Their fast zeta transform and the partition and chromatic-polynomial variants are not formalized."
+    },
+    {
+      "reference": "Open pull request #142 (Ryser's inclusion-exclusion formula for the permanent, with the perfect-matching count for 0-1 matrices), by @PASdeco",
+      "relationship": "Uses inclusion–exclusion over subsets for a different object: perm A = Σ_S (−1)^|Sᶜ| Π_j Σ_{i∈S} a_ij by cancelling non-surjective row-choice functions. Shares only the generic cancellation Σ_{T ⊆ U} (−1)^|T| = [U = ∅] (Mathlib's sum_powerset_neg_one_pow_card here). Not a dependency."
+    }
+  ],
+  "research_direction": "Exact exponential algorithms for graph colouring: inclusion–exclusion counts of independent-set covers and chromatic number",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/070683933",
+        "title": "Set Partitioning via Inclusion-Exclusion",
+        "authors": [
+          "Andreas Björklund",
+          "Thore Husfeldt",
+          "Mikko Koivisto"
+        ],
+        "relationship": "Source of the inclusion–exclusion identity for k-covers by independent sets and the colourability test derived from it, formalized here.",
+        "priority_evidence": "SIAM Journal on Computing 39(2) (2009) 546–563."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found no record on vertex colouring or the chromatic number, so the classical Björklund–Husfeldt–Koivisto inclusion–exclusion test was formalized on Mathlib's SimpleGraph on Fin n. The counting identity is proved by writing i(X)^k as a piFinset count, exchanging the sums over subsets and tuples, and evaluating the alternating sum over supersets of each tuple's union by complementation and Mathlib's sum_powerset_neg_one_pow_card. Covers and Mathlib colourings are matched by choosing a covering index per vertex and by colour classes. The table recurrence splits independent sets by whether they contain v (S ↦ S ∖ {v} onto independent subsets of X ∖ N[v]); uniqueness is strong induction on X."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/bhk-inclusion-exclusion-colouring.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/bhk-inclusion-exclusion-colouring.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The inclusion–exclusion identity and the colouring test are classical (Björklund, Husfeldt and Koivisto, 2009). No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical result. It claims no new mathematics and no P-versus-NP consequence. The 2ⁿ·poly(n) cost is carried only by the 2ⁿ term count (5), the table recurrence (6) and its uniqueness (7): there is no machine or operation-counting model, the bit sizes of the integers i(X)^k and of the alternating sum are not tracked, and the fast zeta transform is not formalized (the recurrence gives the i(X) table directly). Conjuncts (4) and (5) are short consequences of Mathlib. coverCount counts ordered k-tuples of possibly overlapping independent sets, as Björklund, Husfeldt and Koivisto do; the counts of partitions into k independent sets, the chromatic polynomial and the general set-partition and set-cover versions are not formalized, nor is the polynomial-space variant. The official verifier check has not yet been run on this bundle."
+}
