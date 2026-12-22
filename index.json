@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-223-024b53d7a291-f028b7307f78",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-70-2c32e5cd026a-e3bacd5c12a6",
+            "points": "40",
+            "reason": "Useful but replaceable known infrastructure is substantively reused: DTree, evalT and depthT supply the model for both composition bounds; exact_decision_tree_complexity supplies optimal OR and parity bounds that are passed into comp_opt for the composed examples, including OR composed with parity; xorFrom_congr establishes finite dependence for parity. This exceeds citation-only use, but the general composition proof develops its own substitution and adversary machinery rather than reusing the earlier path-query argument. The textbook bounds and standard model justify modest infrastructure credit, not discovery credit or a higher band."
+          }
+        ],
+        "reason": "Award one band, paying 40 points from the existing 120-point reserve. The restatement of the earlier bounds and the flattenable OR/OR and parity/parity examples receive no separate credit; the model and genuine application to mixed composition support the single award. The supplied proof evidence shows no circular dependency or artificial splitting requiring rejection. The remaining 80 points return to the downstream contributor; the upfront 480-point payout and fixed 600-point total budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-70-2c32e5cd026a-e3bacd5c12a6"
       ],
       "report": "reports/pr-223-024b53d7a291-f028b7307f78.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51047041899",
-      "updatedAt": "2026-12-22T11:57:47.739Z",
+      "updatedAt": "2026-12-22T11:57:54.478Z",
       "commentId": 7949140792,
       "needsResume": true
     },
