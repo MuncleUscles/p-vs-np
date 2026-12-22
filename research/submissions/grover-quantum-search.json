@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Grover search on an explicit real-amplitude query model: exact amplitudes sin((2t+1)θ), success ≥ 1 − 1/N within ⌊(π/4)√N⌋ queries",
+  "claim": "Grover.result is standalone. States on N items are real amplitude vectors State N = Fin N → ℝ, with normSq ψ = Σ ψ i². One query is oracle w ψ, which negates the amplitude of the marked item w and keeps the others. diffuse ψ i = 2·(Σ_j ψ j)/N − ψ i is the inversion about the mean, 2|s⟩⟨s| − I. A query algorithm run U ψ0 w t starts at ψ0 and applies oracle w, then the step U k, which does not see w, t times. grover w t is run with every U k = diffuse from the uniform state start N = 1/√N. Write θ = arcsin(1/√N). The theorem proves five conjuncts. (1) For every N, w : Fin N and t: grover w t w = sin((2t+1)θ), and grover w t i = cos((2t+1)θ)/√(N−1) for every i ≠ w. (2) For every N ≥ 2 and w, with T = ⌊π/(4θ)⌋₊: T ≤ ⌊(π/4)·√N⌋₊ and 1 − 1/N ≤ (grover w T w)², so the squared marked amplitude is at least 1 − 1/N. (3) For every N, w, t: grover w t = (diffuse ∘ oracle w)^[t] (start N), the standard Grover iterate, and normSq (grover w t) = 1. (4) oracle w and diffuse are ℝ-linear (f (a•ψ + φ) = a•f ψ + f φ) and preserve normSq, so both are real orthogonal maps. (5) Classical contrast: classicalAnswers q w t is the answer history of a deterministic adaptive algorithm that asks 'is q h the marked item?', where h is the history so far. If an output map out satisfies out (classicalAnswers q w t) = w for every w, then N ≤ t + 1, so N − 1 classical queries are needed against about (π/4)√N quantum ones.",
+  "novelty": "No record on the ledger names this gap. It is the first quantum model and the first quantum algorithm on the ledger. Every credited query-complexity record (pr-70's decision trees and the block-sensitivity, degree and graph-collision records built on them) is classical. pr-223 (decision-tree composition) lists quantum composition among the measures it does not formalize. The model here is new: real amplitude vectors, a reflection oracle as the only access to w, and oracle-independent steps between queries. On this model the proof derives the exact two-dimensional rotation by 2θ. It gives the closed form for every t by induction with the sin/cos addition formulas, with cos 2θ = 1 − 2/N and sin 2θ = 2√(N−1)/N. It also shows that T = ⌊π/(4θ)⌋ puts (2T+1)θ within θ of π/2, which gives success ≥ cos²θ = 1 − 1/N and T ≤ (π/4)√N through θ ≥ sin θ. The classical bound (5) is a short adversary argument on the all-'no' history. It is the promise-search relative of pr-70's D(OR_n) = n and is included only as the contrast. Provenance: a formalization of Grover (1996), with the exact amplitude formula and the choice of T as in Boyer, Brassard, Høyer and Tapp (1998). No priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1145/237814.237866",
+      "relationship": "Grover, L. K. (1996), A fast quantum mechanical algorithm for database search, STOC '96, 212–219: the oracle-reflection plus inversion-about-the-mean algorithm formalized here."
+    },
+    {
+      "reference": "https://doi.org/10.1002/(SICI)1521-3978(199806)46:4/5<493::AID-PROP493>3.0.CO;2-P",
+      "relationship": "Boyer, M., Brassard, G., Høyer, P. and Tapp, A. (1998), Tight bounds on quantum searching, Fortschritte der Physik 46(4–5), 493–505: the exact amplitudes sin((2t+1)θ) and cos((2t+1)θ)/√(N−1) and the choice T = ⌊π/(4θ)⌋ used in conjuncts (1) and (2). Only the single-marked-item case is formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-70-2c32e5cd026a-e3bacd5c12a6 (decision-tree-complexity, PR #70), by @vlovichot",
+      "relationship": "Classical decision trees with D(OR_n) = n. Conjunct (5) is the related promise-search bound (exactly one marked item, the output must name it) on a separate history model. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-223-024b53d7a291-f028b7307f78 (decision-tree-composition, PR #223), by @filipmm",
+      "relationship": "Lists quantum composition as not formalized. This record adds the first quantum query model, not a composition theorem. Not a dependency."
+    }
+  ],
+  "research_direction": "Quantum query complexity: an explicit amplitude model with Grover search as its first algorithm",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/237814.237866",
+        "title": "A fast quantum mechanical algorithm for database search",
+        "authors": [
+          "L. K. Grover"
+        ],
+        "relationship": "Source of the algorithm formalized here: an oracle reflection then inversion about the mean, iterated about (π/4)√N times from the uniform state.",
+        "priority_evidence": "Proceedings of the 28th Annual ACM Symposium on Theory of Computing (STOC '96), 1996, 212–219."
+      },
+      {
+        "reference": "https://doi.org/10.1002/(SICI)1521-3978(199806)46:4/5<493::AID-PROP493>3.0.CO;2-P",
+        "title": "Tight Bounds on Quantum Searching",
+        "authors": [
+          "M. Boyer",
+          "G. Brassard",
+          "P. Høyer",
+          "A. Tapp"
+        ],
+        "relationship": "Source of the exact closed-form amplitudes after t iterations and the iteration count ⌊π/(4θ)⌋ with success probability at least 1 − 1/N for one marked item.",
+        "priority_evidence": "Fortschritte der Physik 46(4–5) (1998) 493–505."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found no quantum object, so Grover search was formalized on a fresh real-amplitude model. The proof keeps the state in the plane spanned by e_w and the uniform vector on the other N − 1 items. One step maps (a, b) to (2(−a + (N−1)b)/N + a, 2(−a + (N−1)b)/N − b), and the sin/cos addition formulas identify this as a rotation by 2θ. Induction then gives the closed form. Floor bounds on T give |π/2 − (2T+1)θ| ≤ θ and the success bound. The classical bound picks two items that are never asked on the all-false history."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/grover-quantum-search.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/grover-quantum-search.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. Grover's algorithm and its exact analysis are classical (Grover, 1996; Boyer, Brassard, Høyer and Tapp, 1998). No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical algorithm. It claims no new mathematics and no P-versus-NP consequence. Only one marked item is treated; the k-marked case (sin θ = √(k/N)) and unknown k are not done. Amplitudes are real. That suffices for Grover, whose two steps are proved linear and norm-preserving (real orthogonal), but the model is not a complex unitary framework. run admits arbitrary oracle-independent steps U k, which need not be unitary, and no conjunct quantifies over run in general. In particular there is no quantum lower bound (the BBBV / Ω(√N) optimality of Grover). Measurement is not modelled: the success claim is about the squared marked amplitude, read as the measurement probability by the Born rule, with total normSq = 1 proved. The classical part is only the deterministic lower bound N ≤ t + 1 for promise search. Randomized classical algorithms and the matching (N − 1)-query algorithm are not stated. The official verifier check has not yet been run on this bundle."
+}
