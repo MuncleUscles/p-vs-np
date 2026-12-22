@@ -22,13 +22,29 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-238-38e788c6878c-e9ed321421e0",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-85-da8ed4324705-be63be8d54d0",
+            "points": "33",
+            "reason": "Concrete reuse exceeds citation-only use: the downstream proof applies the earlier resolution-size lower bound to establish the hard side of its proof-system separation, and uses the same hypercube encoding and bit-flip lemmas to instantiate its polynomial-calculus construction. Removing this artifact would require replacing that lower-bound proof and model integration. This merits modest impact for useful formal infrastructure implementing known mathematics, not discovery credit. The downstream general soundness and graph-level refutation construction remain distinct contributions; the evidence does not justify a higher band."
+          }
+        ],
+        "reason": "Award one band, paying 33 points from the existing 100-point reserve; return the remaining 67 points to the downstream contributor without changing the upfront payout or total budget. The evidence supports meaningful integration, with no demonstrated artificial splitting, circular attribution, or duplicate impact award. Transitive dependencies receive no separate allocation because they are not listed as eligible; no recursive propagation occurs."
+      },
       "dependencies": [
         "pr-85-da8ed4324705-be63be8d54d0"
       ],
       "report": "reports/pr-238-38e788c6878c-e9ed321421e0.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51174876627",
-      "updatedAt": "2026-12-22T22:13:55.619Z",
+      "updatedAt": "2026-12-22T22:14:03.418Z",
       "commentId": 7968415082,
       "needsResume": true
     },
