@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Edmonds–Karp on pr-191: shortest-augmenting-path runs end at a max flow after ≤ n²(2n+1) steps, independent of the capacities",
+  "claim": "EdmondsKarp.result works on pr-191's model (V finite, n = |V|, cap : V → V → ℤ with cap ≥ 0, s ≠ t; MaxFlowMinCut.IsFlow, MaxFlowMinCut.net and MaxFlowMinCut.Reach from pr-191). New definitions: Within cap f s k v (a residual walk of at most k edges, each with f u v < cap u v, leads from s to v); dist cap f s v = sInf {k | Within cap f s k v ∨ n ≤ k}, the BFS distance in the residual graph, n for unreachable vertices; augment P δ f adds δ on each consecutive pair (x,y) of the vertex list P and subtracts δ on its reverse; EKStep cap s t f f' holds when some list P runs from s to t, every consecutive pair (a,b) of P has f a b < cap a b and dist b = dist a + 1 (a shortest residual path), δ is at most every path edge's residual capacity and equal to it on some path edge (the bottleneck), and f' = augment P δ f; EKRun cap s t f g k is an inductive chain of k EKSteps from f to a g with ¬Reach cap g s t. Six conjuncts. (1) If f is a flow and EKRun cap s t f g k, then g is a flow and net f' s ≤ net g s for every flow f' (g is a maximum flow). (2) If f is a flow and EKStep cap s t f f', then f' is a flow and net f' s = net f s + δ for some δ > 0. (3) Distance monotonicity: if EKStep cap s t f f', then dist cap f s v ≤ dist cap f' s v for every v. (4) Iteration bound: every EKRun cap s t f g k has k ≤ n²(2n+1), for any start function f and any capacities. (5) Progress: if Reach cap f s t, some f' has EKStep cap s t f f'. (6) Termination: from every f there are g and k with EKRun cap s t f g k.",
+  "novelty": "The first strongly polynomial (capacity-free) max-flow iteration bound on the ledger. It closes the Edmonds-Karp part of pr-191 (pr-191-e74f551b7af8-8c2fd81b6c47) gap: \"no iteration count, capacity-scaling, shortest-augmenting-path (Edmonds-Karp) or Dinic bound is proved, and with large capacities unit steps are only pseudo-polynomial\", and the gap named in our credited capacity-scaling record pr-221 (pr-221-a6401caae841-d13b31a5422d): \"No shortest-augmenting-path (Edmonds-Karp) or Dinic bound is proved.\" for the shortest-augmenting-path case. pr-191 augments by unit steps (pseudo-polynomial) and pr-221 bounds Δ-scaling runs by a polynomial in n and log U; neither has distance labels, a shortest-path step or a potential argument. New here: BFS-distance monotonicity (dist is the largest n-bounded potential that is 0 at s and rises by at most 1 on residual edges, and every new residual edge is the reverse of a path edge, so it goes one level down); a per-pair potential q(u,v) = 2(n − d u) + 1 − [(u,v) saturated ∧ d v ≥ d u + 1] that never increases and strictly drops on the bottleneck pair, giving n²(2n+1) steps from any start; and progress and termination by strong induction on that potential. Max-flow optimality on termination is reused from pr-191, cited first, not re-proved.",
+  "prior_art": [
+    {
+      "reference": "J. Edmonds, R. M. Karp, Theoretical improvements in algorithmic efficiency for network flow problems, J. ACM 19(2) (1972) 248-264, https://doi.org/10.1145/321694.321699",
+      "relationship": "Source of the shortest-augmenting-path method and its strongly polynomial bound via monotone BFS distances; formalized here with a different counting potential and the weaker bound n²(2n+1)."
+    },
+    {
+      "reference": "L. R. Ford Jr., D. R. Fulkerson, Maximal flow through a network, Canadian Journal of Mathematics 8 (1956) 399-404, https://doi.org/10.4153/CJM-1956-045-5",
+      "relationship": "Augmenting-path method and max-flow/min-cut; the optimality used on termination comes through pr-191."
+    },
+    {
+      "reference": "Accepted track contribution pr-191-e74f551b7af8-8c2fd81b6c47 (max-flow-min-cut-integral, PR #191)",
+      "relationship": "Imported formal dependency: the flow model (IsFlow, net, Reach, PathTo) and MaxFlowMinCut.result, whose no-augmenting-path optimality is cited first; its limitations name the Edmonds-Karp gap closed here."
+    },
+    {
+      "reference": "Accepted track contribution pr-221-a6401caae841-d13b31a5422d (capacity-scaling-maxflow, PR #221)",
+      "relationship": "Capacity-scaling bound on the same model, polynomial in n and log U; not imported. Its limitations name the shortest-augmenting-path gap closed here; the present bound needs no capacity bound."
+    }
+  ],
+  "research_direction": "Strongly polynomial shortest-augmenting-path (Edmonds-Karp) bound for max flow on pr-191's integral model",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/321694.321699",
+        "title": "Theoretical Improvements in Algorithmic Efficiency for Network Flow Problems",
+        "authors": [
+          "Jack Edmonds",
+          "Richard M. Karp"
+        ],
+        "relationship": "The shortest-augmenting-path algorithm and the monotonicity of residual BFS distances formalized here.",
+        "priority_evidence": "Published in Journal of the ACM 19(2), 1972, pages 248-264."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the credited records on the research branch of MuncleUscles/p-vs-np were read; pr-191 (pr-191-e74f551b7af8-8c2fd81b6c47) names as open \"no iteration count, capacity-scaling, shortest-augmenting-path (Edmonds-Karp) or Dinic bound is proved, and with large capacities unit steps are only pseudo-polynomial\" and pr-221 (pr-221-a6401caae841-d13b31a5422d) names as open \"No shortest-augmenting-path (Edmonds-Karp) or Dinic bound is proved.\". A search of all PR titles for Edmonds-Karp, shortest augmenting, Dinic, augmenting and max flow found only #191, #201, #213, #214, #220 and #221, none with a shortest-augmenting-path or strongly polynomial bound. No search for external proof-assistant formalizations was made. The proof was built in the track's pinned Lean image with 0 errors; its axioms are propext, Classical.choice and Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/edmonds-karp-shortest-augmenting-path.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/edmonds-karp-shortest-augmenting-path.json --lean (dependency pr-191 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-191-e74f551b7af8-8c2fd81b6c47",
+      "use": "Cited first: conjunct (1) is (MaxFlowMinCut.result cap s t hst hcap).2.2.2.1, no augmenting path implies a maximum flow, applied to the end of an EKRun. MaxFlowMinCut.IsFlow, net and Reach define the flow model and the termination condition; pr-191's PathTo gives a simple s–t path, hence dist t < n, for the progress conjunct.",
+      "importance": "Essential: the flow model and max-flow optimality are pr-191's; the distance labels, shortest-path steps, distance monotonicity, potential and iteration bound are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI assistance under the contributor's direction, who chose the direction: the build and this record by Claude (Anthropic). The argument follows Edmonds–Karp 1972 with a per-pair counting potential; the max-flow/min-cut model and theorem are pr-191's. No third-party code was copied."
+  },
+  "limitations": "Proves that Edmonds-Karp runs end at a maximum flow, that each step raises the value, distance monotonicity, the iteration bound k ≤ n²(2n+1), progress and termination. The bound is n²(2n+1), not the textbook O(nm) edge-criticality count. EKStep is a relation, not an executable BFS: it accepts any level-rising residual s–t path and any exact bottleneck δ, and the bound holds for every such choice. dist is noncomputable (defined by sInf); path-search cost per step is not modelled. Dinic's blocking-flow algorithm is not covered. The iteration bound (4) and termination (6) hold for any start function; only (1) and (2) assume IsFlow. hcap is used only through pr-191's result. The official pnp check --lean has not yet been run, so proof_body_uses for pr-191 is still to be confirmed. No P-vs-NP consequence is claimed. Two helper lemmas about pr-191's PathTo (pathTo_of_mem', reach_pathTo') are near-verbatim copies of pr-191's private lemmas, which cannot be cited; they support the progress conjunct and are not part of the claimed result."
+}
