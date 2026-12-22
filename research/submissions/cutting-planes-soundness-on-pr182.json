@@ -1,0 +1,96 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Cutting planes on pr-92 are sound over 0-1 points (Chvátal–Gomory rounding) and pr-182's clause encoding is exact, so its refutation certifies PHP unsatisfiable",
+  "claim": "CpSound.result is stated on pr-92's definitions (variables X n = P n × H n, clauses as literal lists L, the PHP^{n+1}_n clause set Ax n, inequalities Ineq n read as Σ c(x)·x ≥ b, the combination add a b, the ceiling ceilDiv, the division divI, the tree-like cutting-planes system CP, the axiom inequalities AxI n) and on pr-182's clause encoding toI. The one new definition is Sat α I: the 0-1 point α : X n → Bool satisfies I, that is b ≤ Σ_x c(x)·[α x]. For every n: (1) no total assignment α satisfies every clause of Ax n (a literal (x, s) is true iff α x = s, matching pr-92's Fa); the proof applies (2) and (3) to pr-182's refutation CP (AxI n) (contr n) (n(n+1)²+1) and its bridge AxI n I ↔ ∃ C, Ax n C ∧ I = toI C, and contr n is 0 ≥ 1. (2) Soundness: for every axiom set A, every derivation CP A I s and every 0-1 point α satisfying all of A, α satisfies I. The proof is an induction over pr-92's three rules: axiom; nonnegative combination add a b (a, b natural numbers); and division divI d with d > 0 and d dividing every coefficient, where the coefficients are divided exactly and the threshold is rounded up by pr-92's ceilDiv. The division step is the Chvátal–Gomory rounding lemma: from b ≤ d·S with S an integer, ceilDiv b d ≤ S, proved for both branches of ceilDiv (b < 0 and b ≥ 0). (3) Exact encoding: for every list C (duplicates and complementary literals allowed) and every α, some literal of C is true under α iff Sat α (toI C). The proof is that Σ_x (Σ_l lit l x)·[α x] + #negative literals = Σ_l [α(l.1) = l.2] by induction on C. (4) A remark that integrality is needed: for n ≥ 2 some y : X n → ℕ with y ≤ n has n·b ≤ Σ_x c(x)·y(x) for every axiom inequality of AxI n. The witness is y ≡ 1, so the fractional point x ≡ 1/n satisfies the axioms. pr-182 derives 0 ≥ 1 from them, so (2) fails for [0,1]-points.",
+  "novelty": "pr-182-36bc17180d57-8b56cf893467 (our record) names this gap in its limitations: \"soundness of CP over 0-1 assignments is not proved\". This record closes it. Before it, pr-92 and pr-182 state only syntactic facts about CP (that a derivation exists, its size, and the clause-to-inequality bridge), and no record on the track states a semantic property of cutting planes. The new content is the general soundness theorem (2) for every axiom set, with the Chvátal–Gomory rounding lemma on pr-92's ceilDiv, and the semantic exactness (3) of pr-182's encoding. Together they make every CP refutation on pr-92's model an unsatisfiability certificate. Conjunct (1) restates a fact that is already credited: our pr-131 (resolution-completeness-php-window) proves that pr-93's PHP^{n+1}_n is unsatisfiable, by counting. Only the route through CP soundness and pr-92's encoding is new here. Conjunct (4) is the classical feasibility of the PHP LP relaxation and is a remark. Resolution soundness is credited on other models (pr-14, pr-131); this record is the cutting-planes analogue. Soundness of cutting planes is classical (Chvátal 1973; Cook, Coullard and Turán 1987). Provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0012-365X(73)90167-2",
+      "relationship": "Chvátal, V. (1973), Edmonds polytopes and a hierarchy of combinatorial problems, Discrete Mathematics 4(4), 305-337: the rounding (Chvátal–Gomory) cuts whose validity at integer points is the division step of (2)."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0166-218X(87)90039-4",
+      "relationship": "Cook, W., Coullard, C. R. and Turán, Gy. (1987), On the complexity of cutting-plane proofs, Discrete Applied Mathematics 18(1), 25-38: cutting planes as a propositional proof system, its soundness, and polynomial-size refutations of the pigeonhole principle."
+    },
+    {
+      "reference": "Accepted track contribution pr-182-36bc17180d57-8b56cf893467 (cp-explicit-size-on-pr92, PR #182), ours",
+      "relationship": "Imported formal dependency: its exact-size refutation and its clause-to-inequality bridge are used in (1), and its encoding toI is used in (3). Its limitations name the gap closed here."
+    },
+    {
+      "reference": "Accepted track contribution pr-92-baf379318a6c-b92600943915 (php-cutting-planes-separation, PR #92), by @acastellana",
+      "relationship": "Transitive dependency: every definition in the statement (Ax, Ineq, add, ceilDiv, divI, CP, AxI, contr) is pr-92's."
+    },
+    {
+      "reference": "Accepted track contribution pr-131-32a1d9e099de-3d52bb5536fe (resolution-completeness-php-window, PR #131), ours",
+      "relationship": "Already proves soundness and completeness of dag-like resolution and the unsatisfiability of pr-93's PHP^{n+1}_n. Conjunct (1) here is the same fact on pr-92's encoding. Not imported."
+    },
+    {
+      "reference": "Accepted track contribution pr-14-f176c6bf9567-7bd5213f14ba (resolution-refutation-soundness, PR #14)",
+      "relationship": "Soundness of a resolution refutation checker, the resolution analogue of (2). Not imported."
+    }
+  ],
+  "research_direction": "Semantics of the cutting-planes proof system on pr-92's model: soundness, rounding and exact clause encoding",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0012-365X(73)90167-2",
+        "title": "Edmonds polytopes and a hierarchy of combinatorial problems",
+        "authors": [
+          "Václav Chvátal"
+        ],
+        "relationship": "Origin of the rounding cuts whose validity at integer points gives the division case of (2).",
+        "priority_evidence": "Discrete Mathematics 4(4), 305-337, 1973."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0166-218X(87)90039-4",
+        "title": "On the complexity of cutting-plane proofs",
+        "authors": [
+          "William Cook",
+          "Collette R. Coullard",
+          "György Turán"
+        ],
+        "relationship": "Cutting planes as a sound propositional proof system and its polynomial-size PHP refutations.",
+        "priority_evidence": "Discrete Applied Mathematics 18(1), 25-38, 1987."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/182",
+        "title": "PR #92's cutting-planes refutation of PHP^{n+1}_n has exactly n(n+1)²+1 nodes, fewer than any tree-like resolution refutation for n ≥ 11",
+        "authors": [
+          "filipmm (pr-182)"
+        ],
+        "relationship": "Supplies the refutation, the bridge and the encoding used here, and names the gap.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #182), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/92",
+        "title": "PHP^{n+1}_n has a cutting-planes refutation, while every tree-like resolution refutation has at least 2^n nodes",
+        "authors": [
+          "acastellana (pr-92)"
+        ],
+        "relationship": "Supplies every definition of the cutting-planes system and the PHP axioms.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #92), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the records on the research branch of MuncleUscles/p-vs-np, its evidence reports and all pull requests were searched for cutting planes, soundness, Chvátal, Gomory, pigeonhole, PHP and pr-182. pr-182's limitations name the missing soundness. The related records are pr-14 and pr-131 (resolution soundness) and pr-131's unsatisfiability of pr-93's PHP. No record or pull request states soundness of cutting planes. Method: the proof is an induction on pr-92's CP derivations. The rounding step rewrites pr-92's tdiv as ediv (Int.tdiv_eq_ediv_of_nonneg) and uses Int.le_ediv_iff_mul_le and Int.ediv_lt_iff_lt_mul in the two sign branches. The encoding identity is an induction on the clause list. Finset.mul_sum and the indicator sums are not available under pr-92's six imports and are proved locally. No search for external proof-assistant formalizations was made. The proof was written against pr-92's and pr-182's exact sources and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/cutting-planes-soundness-on-pr182.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/cutting-planes-soundness-on-pr182.json --lean (dependency pr-182, with pr-92, fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-182-36bc17180d57-8b56cf893467",
+      "use": "Conjunct (1) applies soundness (2) to CpSize.result.2.1, the refutation CP (AxI n) (contr n) (n(n+1)²+1). It uses CpSize.result.2.2.2.2, the bridge AxI n I ↔ ∃ C, Ax n C ∧ I = toI C, with (3) to show that a satisfying assignment satisfies every axiom inequality. Conjunct (3) is stated on pr-182's lit and toI. All other definitions are pr-92's, reached through pr-182.",
+      "importance": "Essential: it supplies the refutation and the encoding, and it names the gap closed here. The soundness induction, the rounding lemma and the semantic encoding identity are new."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. Soundness of cutting planes is classical (Chvátal; Cook–Coullard–Turán). The cutting-planes system and the PHP axioms are pr-92's, and the refutation size and the encoding are pr-182's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical result. No new mathematics and no P-versus-NP consequence is claimed. Soundness is for pr-92's tree-like CP; its size index plays no role, and a dag-like version is not stated. Only 0-1 points are covered. The rules are also valid at all integer points, but that is not stated. Conjunct (1) is the unsatisfiability of PHP^{n+1}_n on pr-92's encoding only. The same fact is already credited on pr-93's encoding (pr-131), so (1) is a citing corollary, not new content. Conjunct (4) is a remark: it exhibits the single fractional point x ≡ 1/n for n ≥ 2 and proves no general statement about fractional soundness. For n = 1 the axioms have no fractional solution. No CP lower bound, completeness of CP, or bound on line size is proved. The artifact passes the pinned isolated Lean check locally (verify_full_lean.py at b02a481: pass, production_verified, proof_body_uses pr-182; CpSound.result depends only on propext, Classical.choice and Quot.sound). The official check is pending."
+}
