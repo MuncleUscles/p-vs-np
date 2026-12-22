@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Karp's 3-SAT to vertex cover reduction on pr-171's hitting set: the Garey–Johnson gadget has a cover of size n+2m iff F is satisfiable",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-171-a0a703c9d988-3efce3f66196"
+      ],
       "report": "reports/pr-229-ecbd254e4d10-2f09de56929b.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51094308510",
-      "updatedAt": "2026-12-22T15:47:48.781Z",
+      "updatedAt": "2026-12-22T15:47:55.096Z",
       "commentId": 7956493216,
       "needsResume": true
     },
