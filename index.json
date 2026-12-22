@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Every symmetric Boolean function has a circuit of ≤ 13n + 3⌊log₂n⌋ + 1 gates on pr-102's model, so majority, thresholds and MOD_m need ≤ 16n",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-102-6b353c2e9a37-8d90174531b5"
+      ],
       "report": "reports/pr-228-ed0afbd3dd7f-b556aa2bc6fc.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51084389617",
-      "updatedAt": "2026-12-22T15:07:51.077Z",
+      "updatedAt": "2026-12-22T15:07:59.167Z",
       "commentId": 7954991413,
       "needsResume": true
     },
