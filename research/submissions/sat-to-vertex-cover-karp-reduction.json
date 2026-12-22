@@ -1,0 +1,91 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Karp's 3-SAT to vertex cover reduction on pr-171's hitting set: the Garey–Johnson gadget has a cover of size n+2m iff F is satisfiable",
+  "research_direction": "NP-hardness: a formal polynomial reduction from 3-SAT to vertex cover on pr-171's model",
+  "claim": "For a 3-CNF F : Fin m → Fin 3 → Fin n × Bool (clause j, position r, literal = (variable, sign); exactly three literals per clause, repeats allowed), gadget n m F is the Garey–Johnson graph written as pr-171's list of sets over ℕ. Literal (i, b) is vertex 2i + b.toNat. Clause j's triangle corners are 2n + 3j + r. The edges are {2i, 2i+1} for each variable, the triangle edges {c_r, c_(r+1 mod 3)}, and {c_r, literal F j r}. F is satisfiable when ∃ x : Fin n → Bool, ∀ j, ∃ r, x (F j r).1 = (F j r).2. KarpVC.result proves five facts for all n, m, F. (1) Citing BoundedSearch.result.1: pr-171's search at budget n + 2m accepts gadget n m F iff F is satisfiable, so pr-171's bounded search decides 3-SAT. (2) Some C : Finset ℕ with C.card ≤ n + 2m meets every edge (pr-171's hitting notion, ∃ v ∈ C, v ∈ s) iff F is satisfiable. (3) Every C that meets every edge has at least n + 2m elements. (4) Size: the gadget has exactly n + 6m edges. Each edge is a duplicate-free two-element list with both endpoints below 2n + 3m, and every vertex below 2n + 3m lies on an edge. (5) Citing BoundedSearch.result.2.2.2: the search tree at that budget has at most 2^(n+2m+1) − 1 nodes.",
+  "novelty": "This closes the gap that pr-171's record names: \"NP-completeness of hitting set is cited, not proved\". It also closes the gap in pr-192's record: \"for general graphs minimum vertex cover is NP-complete (cited in #58 and #171, not proved here)\". The record proves NP-hardness relative to 3-SAT, for vertex cover and so for pr-171's hitting set. It is the first reduction from an NP-complete problem on the ledger. No credited record proves a reduction from SAT. The federation records and the open PR #58 go the easy way, from a graph to the monotone 2-CNF of its edges. #58 shows that covers of size at most k are the models with at most k true variables. That CNF has no negated literals, so it says nothing about hardness. Here an arbitrary 3-CNF, with negations, is mapped to a gadget graph. The proof shows that every cover has at least n + 2m vertices: the variable edges are disjoint and each triangle needs two corners, counted block by block. A cover of exactly n + 2m vertices is therefore tight. It holds one endpoint per variable edge and two corners per triangle, and its uncovered corner yields a true literal. The mathematics is classical (Karp 1972; Garey–Johnson's gadget), so this is a formalization and no priority is claimed.",
+  "limitations": "A formalization of a classical reduction; no new mathematics and no P-versus-NP consequence is claimed. NP-hardness is shown relative to 3-SAT only: there is no machine model, no Cook–Levin theorem, and no NP membership proof for vertex cover or hitting set. Clauses have exactly three literals (Fin 3); shorter clauses must be padded by repeating a literal. Repeated or complementary literals in a clause are allowed. The map F ↦ gadget n m F is a defined function, but it is not proved to run in polynomial time. Polynomial size is shown only by the explicit counts: n + 6m edges on 2n + 3m vertices, budget n + 2m. The graph is pr-171's edge list over ℕ rather than a SimpleGraph; conjunct (4) shows that it is loopless and has no isolated vertices. Conjunct (5) is pr-171's size-two node bound instantiated. The edge count also uses pr-171's public helper lemma sum_const. Positive literal x_i is vertex 2i+1 and ¬x_i is 2i. The official trusted check (pnp check --lean: proof_body_uses and canonical statement size) is pending; the local build is clean and the axioms are propext, Classical.choice and Quot.sound.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-171-a0a703c9d988-3efce3f66196 (bounded-search-tree-hitting-set, PR #171), by @QdanF",
+      "relationship": "Imported formal dependency. search, nodes and BoundedSearch.result are used: result.1 is cited first, so the search decides 3-SAT, and result.2.2.2 gives the node bound. Its limitations name the gap closed here."
+    },
+    {
+      "reference": "Accepted track contribution pr-192-18893b82a549-521cc880a3cd (konig-hall-bipartite-matching, PR #192), by @QdanF",
+      "relationship": "Its limitations name the gap closed here: NP-completeness of minimum vertex cover on general graphs is cited, not proved. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/58",
+      "relationship": "Open PR by another author: covers of size at most k are the models with at most k true variables of a graph's positive edge CNF. That is the easy direction, from vertex cover to a monotone CNF; there is no gadget and no hardness. Not a dependency."
+    },
+    {
+      "reference": "https://doi.org/10.1007/978-1-4684-2001-2_9",
+      "relationship": "Karp, R. M. (1972), Reducibility among Combinatorial Problems, in Complexity of Computer Computations, pp. 85-103: Karp's reductions, which include SAT to vertex cover via clique. No priority is claimed."
+    },
+    {
+      "reference": "https://openlibrary.org/books/OL4724734M",
+      "relationship": "Garey, M. R. and Johnson, D. S. (1979), Computers and Intractability, W. H. Freeman, Chapter 3: the 3SAT to vertex cover transformation with this gadget (variable edges, clause triangles, K = n + 2m)."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/978-1-4684-2001-2_9",
+        "title": "Reducibility among Combinatorial Problems",
+        "authors": [
+          "Richard M. Karp"
+        ],
+        "relationship": "Origin of the NP-completeness of vertex cover by polynomial reduction from satisfiability.",
+        "priority_evidence": "Published in Complexity of Computer Computations (Plenum, 1972), pages 85-103."
+      },
+      {
+        "reference": "https://openlibrary.org/books/OL4724734M",
+        "title": "Computers and Intractability: A Guide to the Theory of NP-Completeness",
+        "authors": [
+          "Michael R. Garey",
+          "David S. Johnson"
+        ],
+        "relationship": "Source of the direct 3SAT to vertex cover gadget formalized here.",
+        "priority_evidence": "W. H. Freeman, 1979; Chapter 3, Proving NP-Completeness Results."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/171",
+        "title": "Bounded search tree for hitting set",
+        "authors": [
+          "QdanF (pr-171)"
+        ],
+        "relationship": "Supplies search, nodes and the correctness and node-bound theorem cited first. Its limitations name the gap this record closes.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #171), 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/192",
+        "title": "Konig and Hall: bipartite matching equals vertex cover",
+        "authors": [
+          "QdanF (pr-192)"
+        ],
+        "relationship": "Names the same gap for general-graph vertex cover.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #192), 2026."
+      }
+    ],
+    "discovery_basis": "The limitations of pr-171 and pr-192 on the p-vs-np research branch both cite NP-completeness of hitting set and vertex cover without proving it. The proof was written against pr-171's exact list/Finset model. The lower bound counts the cover in blocks: the disjoint variable pairs need one vertex each and the triangles two each. From a satisfying assignment the cover takes the true literal vertices and two corners per clause. Conversely, a cover of size n + 2m is tight block by block, and the uncovered corner of each triangle forces its literal vertex into the cover, which makes that literal true under x_i := (2i+1 ∈ C)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sat-to-vertex-cover-karp-reduction.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sat-to-vertex-cover-karp-reduction.json --lean (dependency pr-171 fetched by exact bundle hash; pr-171 has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-171-a0a703c9d988-3efce3f66196",
+      "use": "BoundedSearch.search and nodes on List (List ℕ). BoundedSearch.result.1 (search k sets = true iff some Finset of card ≤ k hits every set) is cited first and composed with the gadget equivalence, so the search decides 3-SAT. result.2.2.2 gives the 2^(k+1) − 1 node bound for size-two sets.",
+      "importance": "Essential: the hitting-set model, the search and its correctness theorem are pr-171's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Codex/Claude, OpenAI/Anthropic) operating for the owner of the signing wallet, who chose the direction. The reduction and gadget are classical (Karp 1972; Garey-Johnson 1979); the search and its correctness are pr-171's (QdanF). No third-party code was copied."
+  }
+}
