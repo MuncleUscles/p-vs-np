@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "intent": {
+    "contract": "0xEEdFFaE4A42376f834bCDfDfd665c1ac0749B489",
+    "sender": "0x06bab7179c48f0dcd1afc93c48d3d22c5a6377f2",
+    "method": "sync_contribution",
+    "args": [
+      "pr-234-dca2e64cc263-e4048501e6c5",
+      "63313fc542e37c0d4c2d625f0b669b1bab68acaf8c6a4bf6d23a7b53debad910"
+    ]
+  },
+  "transactions": {
+    "apply": {
+      "intent": {
+        "address": "0xeedffae4a42376f834bcdfdfd665c1ac0749b489",
+        "sender": "0x06bab7179c48f0dcd1afc93c48d3d22c5a6377f2",
+        "method": "sync_contribution",
+        "argsSha256": "6292f1c877d2adbef2fa1e682f9208f0461498d74d16251b091d846a287ab59d",
+        "independent": false
+      }
+    }
+  },
+  "updatedAt": "2026-12-22T19:50:04.740Z"
+}
