@@ -1,0 +1,78 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Nisan–Wigderson generator on pr-189's polynomials: degree-<k graphs form a design, and an ε-distinguisher gives a predictor for f from D and (k−1)-local tables",
+  "claim": "NW.result uses pr-189's KWisePolynomial.vals, so vals (fun _ => a) c 0 = Σ_j c_j a^j is the polynomial with coefficients c : Fin k → F at a, over any finite field F with q elements. It has three conjuncts. (1) Design: the graph S_c = {(a, c(a)) : a ∈ F} ⊆ F × F of a degree-<k polynomial meets the graph of any distinct c' in at most k − 1 points. (2) Hybrid and next-bit lemma, for any finite seed set Z, any X : Z → {0,1}^m and any test D : {0,1}^m → Bool. Suppose Pr_z[D(X z)] − Pr_u[D(u)] ≥ ε > 0, with u uniform on all of {0,1}^m. Then some index i has hybrid gap #{(z,u) : D(H_{i+1})} − #{(z,u) : D(H_i)} ≥ (ε/m)·|Z|·2^m, where H_n takes coordinates j < n from X z and the rest from u. For that i some tail t : {0,1}^m makes Yao's predictor z ↦ (D(X z on j < i, t elsewhere) == t_i) equal X z i on at least (1/2 + ε/m)·|Z| seeds. (3) NW reconstruction. Take any injective p : Fin m → (Fin k → F), so m ≤ q^k distinct seeds, and any f : {0,1}^F → Bool. Let NW_f(z)_j = f(a ↦ z(a, p_j(a))) for a seed z : F × F → Bool of q² bits. Suppose |Pr_z[D(NW_f(z))] − Pr_u[D(u)]| ≥ ε > 0, with u uniform on {0,1}^m. Then there are an index i, tail bits t, a bit b and functions g_j : {0,1}^F → Bool with the following properties. Each g_j with j < i depends only on a set T_j ⊆ F with |T_j| ≤ k − 1. The predictor x ↦ (D(g_j x for j < i, t_j for j ≥ i) == b) agrees with f on at least (1/2 + ε/m)·2^q of the 2^q inputs x. So the predictor makes one call to D and reads, besides it, m lookup tables of at most 2^(k−1) entries each. All probabilities are stated as exact counts over ℚ.",
+  "novelty": "pr-189 (QdanF) states in its limitations: \"no search procedure, running time, hardness, almost k-wise or small-bias space, pseudorandom generator or error amplification is formalized\". pr-173 (QdanF) states: \"no pseudorandom generator\". This record gives the first pseudorandom generator on the ledger, built on pr-189's polynomial space. It closes the \"pseudorandom generator\" clause of both records. The hardness, running-time and error-amplification parts of pr-189's sentence stay open. No credited record or pull request contains a combinatorial design, a hybrid argument, Yao's next-bit predictor or the Nisan–Wigderson reconstruction. A search of all PRs for Nisan, Wigderson, pseudorandom, generator, hybrid, next-bit, Yao, design, hardness and randomness found none. Relative to pr-189, the design bound (1) is a short corollary of its exact fibre count at m = k, and pr-189 uses its space only for averaging. New here: the telescoping hybrid count and the pointwise flip identity behind Yao's predictor (2). Also new: the splice bijection {0,1}^F × {0,1}^(F×F) ≅ {0,1}^(F×F) × {0,1}^F, which fixes the seed outside one design set without losing agreement, together with the locality of the remaining outputs (3). The theorem is classical (Nisan and Wigderson 1994; Yao 1982 for next-bit prediction). Its provenance is formalization, and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/S0022-0000(05)80043-1",
+      "relationship": "Nisan, N. and Wigderson, A. (1994), Hardness vs randomness, Journal of Computer and System Sciences 49(2), 149-167: the generator, the polynomial-graph design and the reconstruction formalized in (1) and (3)."
+    },
+    {
+      "reference": "https://doi.org/10.1109/SFCS.1982.45",
+      "relationship": "Yao, A. C. (1982), Theory and application of trapdoor functions, FOCS 1982, 80-91: next-bit unpredictability and the hybrid argument formalized in (2)."
+    },
+    {
+      "reference": "Accepted track contribution pr-189-22d97eddfe13-51be650c3b60 (kwise-polynomial-sample-spaces, PR #189)",
+      "relationship": "Imported formal dependency: vals and the exact fibre count result.1 used for the design bound."
+    },
+    {
+      "reference": "Accepted track contribution pr-173-2abc7b78a009-0a00b69c16b3 (optimal-pairwise-independent-sample-space, PR #173)",
+      "relationship": "Names the missing pseudorandom generator; not imported."
+    }
+  ],
+  "research_direction": "Hardness versus randomness on pr-189's polynomial sample spaces: the Nisan–Wigderson design generator and its reconstruction",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/S0022-0000(05)80043-1",
+        "title": "Hardness vs randomness",
+        "authors": [
+          "Noam Nisan",
+          "Avi Wigderson"
+        ],
+        "relationship": "Origin of the design generator and the reconstruction argument in (1) and (3).",
+        "priority_evidence": "Journal of Computer and System Sciences 49(2), 149-167, 1994."
+      },
+      {
+        "reference": "https://doi.org/10.1109/SFCS.1982.45",
+        "title": "Theory and application of trapdoor functions",
+        "authors": [
+          "Andrew C. Yao"
+        ],
+        "relationship": "Origin of next-bit prediction and the hybrid argument in (2).",
+        "priority_evidence": "23rd Annual Symposium on Foundations of Computer Science (FOCS 1982), 80-91."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/189",
+        "title": "k-wise independent polynomial sample spaces for every k, with exact fibers and MAX-EkSAT",
+        "authors": [
+          "QdanF (pr-189)"
+        ],
+        "relationship": "Supplies the polynomial evaluation vals and the exact fibre count used for the design bound.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #189), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 we searched the records on the research branch of MuncleUscles/p-vs-np and all pull requests in every state for Nisan–Wigderson, pseudorandom generators, hybrid and next-bit arguments, Yao, designs and hardness versus randomness. We found none. Two QdanF records, pr-189 and pr-173, name the missing pseudorandom generator. Method, in three steps. First, the design: if two seeds agreed on k field points, an injection of Fin k into the agreement set would put both seeds in a fibre of size q^0 = 1, by pr-189's result.1. Second, the hybrids, counted over Z × {0,1}^m in ℚ, telescope from |Z|·#D to 2^m·#(D∘X), and averaging picks the index i. Flipping bit i of u is an involution; pointwise it gives pr(u) + pr(flip u) = 1 + Δ(u) + Δ(flip u), and summing gives the predictor's count. The two-sided case applies this to ¬D. Third, the splice map is a bijection that writes x on the graph of p_i and w elsewhere. It shows that some fixing w keeps the agreement. After fixing, output j reads x only where p_j = p_i, at most k − 1 points by (1). No search for external proof-assistant formalizations was made. The proof was checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/nisan-wigderson-polynomial-design-generator.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/nisan-wigderson-polynomial-design-generator.json --lean (dependency pr-189 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-189-22d97eddfe13-51be650c3b60",
+      "use": "Conjunct (1) applies KWisePolynomial.result.1 at m = k (fibres of evaluation at k distinct points have size q^0 = 1). (3) applies it again to bound by k − 1 the points where two generator seeds agree. The statement uses pr-189's vals for polynomial evaluation.",
+      "importance": "Essential for the design property. The generator, the hybrid and next-bit lemma, the splice averaging and the locality of the reconstructed predictor are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The generator and reconstruction are Nisan and Wigderson's, and the next-bit argument is Yao's. The polynomial model and its fibre counts are pr-189's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results. No P-versus-NP consequence is claimed, and no circuit model, complexity class (BPP, P) or running time is formalized. The predictor is small only through its shape: one call to D and tables on at most k − 1 bits. Circuit size is not counted. The g_j are existential functions with a locality bound. The proof builds f composed with a restriction, but the statement does not say so. The locality bound is informative only when k − 1 < q. For k > q, distinct seeds can define the same function, outputs can repeat and every g_j is allowed. If f is biased by at least ε/m, the constant predictor (i = 0) meets the conclusion, as in the original theorem. Not stated: m ≤ q^k, implied by injectivity; the choice of q, k and m; and the contrapositive \"f hard ⇒ NW_f pseudorandom\". Conjunct (2) is one-sided (signed advantage), while (3) is two-sided. (1) is a short corollary of pr-189's fibre count. The proof passes the pinned isolated Lean check locally (propext, Classical.choice and Quot.sound only, proof_body_uses pr-189). The official worker check has not run yet."
+}
