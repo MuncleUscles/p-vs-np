@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "construction",
+  "title": "Regular expressions on pr-187's automata: Antimirov partial derivatives give an NFA with letters(r)+1 states, and pr-187's subset DFA decides L(r)",
+  "claim": "Antim.result introduces regular expressions RE α (zero, eps, chr a, plus, cat, star) over any alphabet α with decidable equality, their standard inductive language Matches r w (star by starNil and starCons), letters r (the number of letter occurrences), nullable r, and Antimirov's partial derivative pd a r : List (RE α) (pd a (r·s) = (pd a r)·s ++ (pd a s if nullable r), pd a (r*) = (pd a r)·r*, no simplification of ε·s). For every r and n with letters r + 1 = n it proves four conjuncts. (1) There are step : Fin n → α → Fin n → Bool, a start q0 and an accepting set acc such that (a) pr-187's subset automaton, run (subsetStep step) from {q0} with subsetAcc acc, accepts w exactly when Matches r w; (b) the NFA itself, through pr-187's Reach (asRel step), accepts exactly Matches r; and (c) Fintype.card (Fin n → Bool) = 2^n. So every regular expression with m letter occurrences has an ε-free NFA with m + 1 states and a DFA with 2^(m+1) states. (2) Matches r [] iff nullable r = true. (3) Antimirov's derivative theorem: Matches r (a :: w) iff Matches p w for some p ∈ pd a r. (4) Antimirov's bound: some list F of length n contains r and is closed under pd a for every letter a.",
+  "novelty": "pr-187's limitations say \"there are no epsilon transitions, no two-way or alternating automata, no regular expressions, and no minimization algorithm\". This closes the regular-expression clause: it is the first regular-expression object on the ledger, with its own language semantics, and it connects regexes to pr-187's automata by Antimirov's partial-derivative NFA, whose letters(r)+1 state bound comes from a new linear-form closure argument (lin r has exactly letters r elements, contains every partial derivative of r and is closed under pd). No credited record or open PR mentions regular expressions. Our open PR #245 (exact 2^q subset blowup on pr-187) is about the factor-two tightness of the determinization cost, not regexes. Pinned Mathlib's RegularExpression (Brzozowski derivatives, rmatch) is not imported or used, and Mathlib has no regex-to-NFA construction. The construction is Antimirov's (1996); provenance is formalization and no priority is claimed. The ε-transition, two-way/alternating and minimization clauses stay open.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0304-3975(95)00182-4",
+      "relationship": "Antimirov, V. (1996), Partial derivatives of regular expressions and finite automaton constructions, Theoretical Computer Science 155(2), 291-319: source of the partial derivatives, the derivative theorem (3) and the letters+1 state bound (1b), (4)."
+    },
+    {
+      "reference": "https://doi.org/10.1145/321239.321249",
+      "relationship": "Brzozowski, J. A. (1964), Derivatives of regular expressions, Journal of the ACM 11(4), 481-494: the (deterministic) derivative and nullability test that partial derivatives refine, (2)-(3)."
+    },
+    {
+      "reference": "Accepted track contribution pr-187-1f08d400a4c4-2d52340497a5 (subset-construction-exponential-dfa-blowup, PR #187)",
+      "relationship": "Imported formal dependency: run, Reach, asRel, subsetStep, subsetAcc and the subset-construction correctness in result.2.1 are pr-187's."
+    }
+  ],
+  "research_direction": "Regular expressions on the track's automata: from regexes to NFAs and DFAs with explicit state bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0304-3975(95)00182-4",
+        "title": "Partial derivatives of regular expressions and finite automaton constructions",
+        "authors": [
+          "Valentin Antimirov"
+        ],
+        "relationship": "Origin of the partial-derivative NFA and its state bound formalized in (1), (3) and (4).",
+        "priority_evidence": "Theoretical Computer Science 155(2), 291-319, 1996."
+      },
+      {
+        "reference": "https://doi.org/10.1145/321239.321249",
+        "title": "Derivatives of Regular Expressions",
+        "authors": [
+          "Janusz A. Brzozowski"
+        ],
+        "relationship": "Origin of regex derivatives and the nullability test in (2).",
+        "priority_evidence": "Journal of the ACM 11(4), 481-494, 1964."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/187",
+        "title": "Subset construction and exponential DFA blowup",
+        "authors": [
+          "QdanF (pr-187)"
+        ],
+        "relationship": "Supplies the automata model and the subset construction used in (1a).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #187), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the records on the research branch of MuncleUscles/p-vs-np, its evidence reports and all pull requests were searched for regular expression, regex, Antimirov, Brzozowski, Glushkov, Kleene, partial derivative, automata and NFA; the only related items are pr-187 itself and our open PR #245 (a different clause). Method: Antimirov's linear forms lin a = [ε], lin (r+s) = lin r ++ lin s, lin (r·s) = (lin r)·s ++ lin s, lin (r*) = (lin r)·r* have length exactly letters r, and by structural induction pd a r ⊆ lin r and pd a t ⊆ lin r for every t ∈ lin r; so F = r :: lin r is a derivative-closed list of length letters r + 1. The NFA indexes F by Fin (letters r + 1), with i →a j iff F[j] ∈ pd a F[i] and acceptance by nullable; its correctness is an induction on the word using the derivative theorem, whose star case is an induction on the derivation that splits off the first non-empty factor. pr-187's subset theorem then gives the DFA. Small cases were checked by a script against Python's re on all words of length at most 5 for random regexes. No search for external proof-assistant formalizations was made. The proof was written against pr-187's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/regex-antimirov-nfa-on-pr187.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/regex-antimirov-nfa-on-pr187.json --lean (dependency pr-187 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-187-1f08d400a4c4-2d52340497a5",
+      "use": "Conjunct (1a) applies AutomataBlowup.result.2.1 to the Antimirov NFA (nstep r, start 0, acceptance nullable) and chains its subset-construction equivalence with the NFA correctness (1b); the NFA is stated with pr-187's Reach and asRel, and the 2^n card in (1c) is pr-187's.",
+      "importance": "Essential for the DFA conclusion and the automata model; the regex model, the partial derivatives, the derivative theorem, the linear-form closure and the letters+1 NFA are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. Partial derivatives and the state bound are Antimirov's; the automata model and the subset construction are pr-187's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical construction; no P-versus-NP consequence is claimed. The state count letters r + 1 is an upper bound counted with repetitions (F may list an expression twice), as in Antimirov's bound; the NFA is not minimized and no lower bound is proved. Partial derivatives are unsimplified (ε·s is kept), so the states are syntactic linear forms, not the simplified set of Antimirov's paper. The definitions use RE.rec directly and are noncomputable; NFA transitions are Bool-valued through a classical decision, so nothing is evaluated. Conjunct (1c) is pr-187's card fact and (1a) composes pr-187's subset theorem with (1b); neither adds content alone. Not covered: ε-NFAs, the converse (automaton to regex, Kleene's theorem), Glushkov or Thompson constructions, regex size beyond letter occurrences, and complexity of the conversion. The proof passes the pinned verifier offline (pass, production_verified, proof_body_uses pr-187; rendered statement 20,409 B) and the isolated Lean check (axioms propext, Classical.choice, Quot.sound); the official check is pending."
+}
