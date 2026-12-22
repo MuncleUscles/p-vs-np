@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Decision-tree depth is multiplicative under block composition on pr-70's model: D(f∘g) = D(f)·D(g) exactly, for every f and g",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-70-2c32e5cd026a-e3bacd5c12a6"
+      ],
       "report": "reports/pr-223-024b53d7a291-f028b7307f78.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51047041899",
-      "updatedAt": "2026-12-22T11:44:55.784Z",
+      "updatedAt": "2026-12-22T11:45:01.296Z",
       "commentId": 7949140792,
       "needsResume": true
     },
