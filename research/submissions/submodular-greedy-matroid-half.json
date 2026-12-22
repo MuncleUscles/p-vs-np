@@ -1,0 +1,77 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Greedy beyond cardinality on pr-166's model: f(O) ≤ 2f(G) − f(∅) under every matroid (tight), and (1−1/e)/2 for knapsack density greedy",
+  "claim": "MG.result uses pr-166's SubmodularGreedy definitions (IsMonotone, IsSubmodular in diminishing-returns form, marginal, greedyNext, greedySet) on a finite nonempty ground set α. New: pre g t = {g 0, …, g (t−1)}; IsMatroid I (I ∅, down-closure, augmentation: |S| < |T| gives x ∈ T \\ S with I (S + x)); IsMGreedy I f g m (each step t < m adds a new element keeping independence with maximum marginal among all such elements, and no element can be added to pre g m), which admits every tie-break; IsKGreedy f c B g m (each step t ≤ m takes an element of maximum marginal/cost among all remaining ones; c(pre g m) ≤ B < c(pre g (m+1))). Five conjuncts. (1) For 1 ≤ k ≤ |α|, pr-166's cardinality bound f O − f(greedySet f k) ≤ (1 − 1/k)^k (f O − f ∅), cited; {|S| ≤ k} is a matroid and greedySet f k is one IsMGreedy run for it. (2) For every I and f, even a non-matroid, an IsMGreedy run exists. (3) For a matroid I, every IsMGreedy run g, m and every independent O: there is π injective on O with π o < m and I (pre g (π o) + o) for each o ∈ O (assignment lemma), and if f is monotone submodular then f O ≤ 2 f(pre g m) − f ∅. (4) Tightness: on Fin 3 a partition matroid, a monotone submodular coverage f with f ∅ = 0, a legal run of length 2 with f(pre g 2) = 1 and an independent O with f O = 2. (5) Knapsack: for monotone submodular f with f ∅ = 0 and costs 0 < c e ≤ B, a run exists when B < c(α); for every run and every O with c(O) ≤ B, each step t ≤ m satisfies f O − f(pre g (t+1)) ≤ (1 − c(g t)/B)(f O − f(pre g t)), (1 − e⁻¹) f O ≤ f(pre g (m+1)), and (1 − e⁻¹)/2 · f O ≤ max(f(pre g m), f{g m}), both sets fitting in B.",
+  "novelty": "pr-166 (QdanF) proves greedy's factor under a cardinality constraint only; its limitations say \"no statement about P versus NP, maximum-coverage inapproximability, matroid or knapsack constraints, or non-monotone maximization is proved\". This record proves the matroid and knapsack clauses. The matroid bound rests on a new assignment lemma proved from augmentation alone, with no span or Hall theorem: if |A| ≤ t and at most j elements of A are infeasible at each position j ≤ t, there is an injection into positions [0, t) with every element feasible at its position; for a matroid the count holds because the infeasible part of an independent set cannot exceed the prefix. A charging sum over the injection then telescopes to f G − f ∅. The knapsack part proves a cost-weighted contraction with variable costs, generalizing pr-166's uniform (1 − 1/k) step. No credited record has matroids or a knapsack constraint for submodular f; our open PR #252 (Rado–Edmonds) treats modular weights without pr-166, and our PR #236 (knapsack FPTAS) is linear knapsack. The theorems are classical (Fisher–Nemhauser–Wolsey 1978; Khuller–Moss–Naor 1999); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1007/BFb0121195",
+      "relationship": "Fisher, M. L., Nemhauser, G. L. and Wolsey, L. A. (1978), An analysis of approximations for maximizing submodular set functions—II, Mathematical Programming Study 8, 73-87: the 1/2 bound for greedy under a matroid, formalized in (3)-(4)."
+    },
+    {
+      "reference": "https://doi.org/10.1016/S0020-0190(99)00031-9",
+      "relationship": "Khuller, S., Moss, A. and Naor, J. (1999), The budgeted maximum coverage problem, Information Processing Letters 70(1), 39-45: density greedy plus the best singleton for coverage under a budget; (5) is the same argument for monotone submodular f."
+    },
+    {
+      "reference": "Accepted track contribution pr-166-06f323c555e1-d82f8d4935b3 (submodular-greedy-exact-factor-tightness, PR #166)",
+      "relationship": "Imported formal dependency: the model, greedySet, its cardinality bound (cited in (1)) and the lemma union_gain_le_sum_marginals used in (3) and (5)."
+    }
+  ],
+  "research_direction": "Submodular maximization beyond cardinality constraints on pr-166's model: matroid and knapsack greedy guarantees",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/BFb0121195",
+        "title": "An analysis of approximations for maximizing submodular set functions—II",
+        "authors": [
+          "M. L. Fisher",
+          "G. L. Nemhauser",
+          "L. A. Wolsey"
+        ],
+        "relationship": "Origin of the matroid 1/2 bound formalized in (3)-(4).",
+        "priority_evidence": "Mathematical Programming Study 8 (Polyhedral Combinatorics), 73-87, 1978."
+      },
+      {
+        "reference": "https://doi.org/10.1016/S0020-0190(99)00031-9",
+        "title": "The budgeted maximum coverage problem",
+        "authors": [
+          "Samir Khuller",
+          "Anna Moss",
+          "Joseph (Seffi) Naor"
+        ],
+        "relationship": "Origin of the density-greedy plus best-singleton argument used in (5).",
+        "priority_evidence": "Information Processing Letters 70(1), 39-45, 1999."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/166",
+        "title": "Submodular greedy maximization: exact factor 1-(1-1/k)^k, the 1-1/e bound, and a tight example",
+        "authors": [
+          "QdanF (pr-166)"
+        ],
+        "relationship": "Supplies the model, the cardinality bound cited in (1) and union_gain_le_sum_marginals.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #166), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the records on the research branch of MuncleUscles/p-vs-np and all pull requests were searched for submodular, matroid, knapsack, Fisher, Nemhauser, Wolsey, Khuller and greedy; the related work is pr-166 (cardinality only), our open #252 (modular weights) and our PR #236 (linear knapsack). Method: the assignment lemma by induction on t; f O ≤ f(G ∪ O) ≤ f G + Σ Δ(o | G) ≤ Σ Δ(g_{π o} | G_{π o}) ≤ f G − f ∅ by submodularity and greedy maximality; for knapsack, 1 − x ≤ e^(−x) and subadditivity at the overflow element. Small cases were checked by brute force first. No search for external proof-assistant formalizations was made. The proof was checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/submodular-greedy-matroid-half.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/submodular-greedy-matroid-half.json --lean (dependency pr-166 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-166-06f323c555e1-d82f8d4935b3",
+      "use": "Conjunct (1) applies SubmodularGreedy.result for the cardinality bound; the uniform-matroid run is pr-166's greedySet, via greedyNext_spec, greedySet_card and univ_sdiff_nonempty_of_card_lt; union_gain_le_sum_marginals bounds f(G ∪ A) in (3) and (5).",
+      "importance": "Essential: the model, monotonicity, submodularity and the marginal-sum lemma are pr-166's; the matroid and knapsack definitions, the assignment lemma, the 1/2 and (1 − e⁻¹)/2 bounds and the tight example are new."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorems are Fisher, Nemhauser and Wolsey's and Khuller, Moss and Naor's; the model is pr-166's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no P-versus-NP consequence, hardness or running time. Conjunct (1) restates pr-166's cardinality bound: it holds for pr-166's greedySet, shown to be one legal run on the uniform matroid, not for every tie-break there. The matroid is an independence predicate on Finset with I ∅, down-closure and augmentation, not Mathlib's Matroid. The 1/2 bound holds for every legal run; the tight example uses a tie at the first step. Knapsack: costs positive and each ≤ B, f ∅ = 0; the run stops at the first overflow element e* = g m, and the bound is against max(f G, f{e*}), so the better of G and the best singleton inherits it. If c(α) ≤ B no run exists (everything fits), which is not stated. The constant (1 − e⁻¹)/2 is not the optimal 1 − e⁻¹ of partial enumeration, and no knapsack tightness is proved. Non-monotone maximization and inapproximability stay open. The proof passes the pinned isolated Lean check locally (MG.result depends only on propext, Classical.choice and Quot.sound; proof_body_uses lists pr-166); the official check is pending."
+}
