@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Crown reduction for vertex cover via pr-192's König: |V| > 3k with no matching > k gives a nonempty crown; crown rule iff; 3k-vertex kernel",
+  "claim": "Crown.result works with a symmetric adjacency adj : V → V → Bool on a finite type V (loops are not excluded). A graph matching is a finite set M of ordered pairs that are edges and pairwise vertex-disjoint (two pairs sharing an endpoint in any position are equal); a vertex cover S contains an end of every edge; a crown (X, H) is an independent set X with H = N(X) (v ∈ H iff some x ∈ X is adjacent to v) and an injection f : H → X along edges. It proves four conjuncts. (1) For every vertex set I, König on the bipartite graph I × N(I) via KonigHall.result: a matching M of pairs (x, v) with x ∈ I, injective in both coordinates, and a cover CI ⊆ I, CN ⊆ N(I) of every I–N(I) edge with |M| = |CI| + |CN|; moreover every v ∈ CN is matched by M to a vertex of I outside CI. (2) Crown lemma: if 3k < |V|, no vertex is isolated and every graph matching has at most k pairs, there is a crown (X, H) with X and H nonempty and |H| ≤ k. (3) Crown rule: for every crown (X, H) and every k, G has a vertex cover of size ≤ k iff |H| ≤ k and some T ⊆ V ∖ (X ∪ H) of size ≤ k − |H| covers every edge with both ends outside X ∪ H. (4) Kernel bound: if no vertex is isolated, G has a vertex cover of size ≤ k, and G has no crown with X and H nonempty, then |V| ≤ 3k.",
+  "novelty": "Three credited records name this gap: pr-194's limitations say \"no crown or LP kernel is attempted\", pr-211's say \"No crown reduction, LP kernel, or Nemhauser-Trotter kernel is formalized.\" and pr-216's say \"no crown decomposition and no weighted vertex cover are formalized\". This record formalizes the Chor–Fellows–Juedes crown lemma and crown rule. New relative to credited records: pr-216 applies pr-192's König to the bipartite double cover to obtain a half-integral LP optimum and its persistence; here König is applied to the bipartite graph between the unmatched (independent) vertices I of a maximum matching and N(I), and a new counting step on the deficiency side (cover vertices in N(I) are matched into I outside the cover) yields H = N(X) matched into X = I ∖ CI. The crown rule (3) is proved for arbitrary crowns by an injection of H into S ∩ (X ∪ H), not by LP persistence. pr-211 (Buss degree rule) and pr-194 (sunflowers) use different arguments. The König part of (1) restates pr-192 on a subgraph (for I = V it is the double-cover instance pr-216 uses); only its deficiency clause is new. As a bound, 3k is weaker than pr-216's 2k; the contribution is the crown structure, not the bound. The mathematics is classical (Chor, Fellows and Juedes 2004; Abu-Khzam, Fellows, Langston and Suters 2007); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1007/978-3-540-30559-0_22",
+      "relationship": "Chor, B., Fellows, M. and Juedes, D. (2004), Linear Kernels in Linear Time, or How to Save k Colors in O(n²) Steps, WG 2004, LNCS 3353, 257-269: source of the crown lemma and crown rule formalized in (2)-(4)."
+    },
+    {
+      "reference": "https://doi.org/10.1007/s00224-007-1328-0",
+      "relationship": "Abu-Khzam, F. N., Fellows, M. R., Langston, M. A. and Suters, W. H. (2007), Crown Structures for Vertex Cover Kernelization, Theory of Computing Systems 41(3), 411-430: crown reduction for vertex cover and its relation to the LP (Nemhauser–Trotter) kernel."
+    },
+    {
+      "reference": "Accepted track contribution pr-192-18893b82a549-521cc880a3cd (konig-hall-bipartite-matching, PR #192)",
+      "relationship": "Imported formal dependency: KonigHall.result.2.1 (bipartite matching equals vertex cover) gives the matching and cover in (1)."
+    },
+    {
+      "reference": "Accepted track contribution pr-216-f3d8e49071f0-977fbbb80b1e (nemhauser-trotter-via-konig, PR #216)",
+      "relationship": "Nemhauser–Trotter 2k kernel on the same graph encoding via König on the double cover; a different argument and a stronger bound, not used here."
+    }
+  ],
+  "research_direction": "Crown decompositions for vertex cover from pr-192's König duality: crown lemma, crown rule and the 3k kernel",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/978-3-540-30559-0_22",
+        "title": "Linear Kernels in Linear Time, or How to Save k Colors in O(n²) Steps",
+        "authors": [
+          "Benny Chor",
+          "Mike Fellows",
+          "David Juedes"
+        ],
+        "relationship": "Origin of the crown lemma and crown rule formalized in (2)-(4).",
+        "priority_evidence": "Graph-Theoretic Concepts in Computer Science (WG 2004), Lecture Notes in Computer Science 3353, 257-269, 2004."
+      },
+      {
+        "reference": "https://doi.org/10.1007/s00224-007-1328-0",
+        "title": "Crown Structures for Vertex Cover Kernelization",
+        "authors": [
+          "Faisal N. Abu-Khzam",
+          "Michael R. Fellows",
+          "Michael A. Langston",
+          "W. Henry Suters"
+        ],
+        "relationship": "Journal treatment of crown reduction for vertex cover.",
+        "priority_evidence": "Theory of Computing Systems 41(3), 411-430, 2007."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/192",
+        "title": "Konig and Hall: bipartite matching equals vertex cover",
+        "authors": [
+          "QdanF (pr-192)"
+        ],
+        "relationship": "Supplies König's theorem used in (1), and through it in (2) and (4).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #192), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the records on the research branch of MuncleUscles/p-vs-np, its evidence reports and all pull requests were searched for crown, kernel and vertex cover; pr-194, pr-211 and pr-216 name the missing crown reduction and no PR attempts it. Method: take a maximum graph matching M (|M| ≤ k); its unmatched vertices I are independent by maximality and |I| ≥ |V| − 2k > k. Apply pr-192's König to I × N(I) (on subtypes, transported to V × V); the König matching is a graph matching, so the cover part CI has |CI| ≤ k < |I| and X = I ∖ CI is nonempty. Counting the matching edges whose I-end lies in CI and those whose N(I)-end lies in CN, together with |M'| = |CI| + |CN|, shows they are disjoint and that every CN vertex is matched into X; with the cover this gives H = CN = N(X). No search for external proof-assistant formalizations was made. The proof was written against pr-192's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/crown-reduction-vertex-cover.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/crown-reduction-vertex-cover.json --lean (dependency pr-192 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-192-18893b82a549-521cc880a3cd",
+      "use": "Conjunct (1) applies KonigHall.result.2.1 (a matching and a vertex cover of equal size) to the bipartite graph between I and N(I), cited first in result; (2) applies (1) to the unmatched vertices of a maximum matching to build the crown, and (4) follows from (2).",
+      "importance": "Essential: König's duality is pr-192's; the deficiency clause, the crown construction, the crown rule and the 3k bound are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The crown lemma and rule are Chor, Fellows and Juedes's; König's theorem and its model are pr-192's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed. The kernel is existential and structural: no reduction algorithm, iteration or running time is formalized, and the crown comes from a maximum matching chosen by existence rather than a greedy maximal matching. 3k vertices is weaker than pr-216's credited 2k Nemhauser–Trotter kernel, and no LP or weighted vertex cover is formalized. (4) bounds yes-instances with no isolated vertex and no nonempty crown; it is a short corollary of (2) and does not say a crown-free no-instance is small. The König part of (1) restates pr-192 on a subgraph and carries little on its own; only its deficiency clause is new. Adjacency is a symmetric Bool relation with loops allowed: a looped vertex lies in every cover, cannot lie in X, and a loop pair (v, v) counts as a matching edge and as a neighbour, so on loopless graphs the statements are the usual ones. The proof passes the pinned isolated Lean check locally (Crown.result depends only on propext, Classical.choice and Quot.sound; proof_body_uses lists pr-192); the official worker check has not yet run."
+}
