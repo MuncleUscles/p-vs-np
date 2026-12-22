@@ -22,13 +22,29 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-225-c187755e2dd2-e8cf8e9c9aa1",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-199-face44f287c0-86fdab0fd723",
+            "points": "33",
+            "reason": "The downstream proof substantively reuses the randomized model RComputes and tot, the AND-OR function ao, and the cost recursion ab. It also uses rand, rand_computes and key to supply the attaining algorithm, making the new lower bound an exact value-by-value optimality result. This is useful verified infrastructure reuse, not citation-only use. The underlying mathematics is classical and replaceable, so modest infrastructure credit is warranted rather than discovery credit or a higher band."
+          }
+        ],
+        "reason": "Award one band, paying 33 points from the existing 100-point reserve. The downstream generalized-cost lower-bound proof is distinct substantive work; the evidence does not indicate artificial splitting or circular attribution. Restating the earlier upper bound earns no separate award, and the model, recursion and algorithm are assessed together without duplicate allocations. The remaining 67 reserve points return to the downstream contributor; the existing 400-point upfront payout remains unchanged. No additional points or recursive propagation are authorized."
+      },
       "dependencies": [
         "pr-199-face44f287c0-86fdab0fd723"
       ],
       "report": "reports/pr-225-c187755e2dd2-e8cf8e9c9aa1.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51059482178",
-      "updatedAt": "2026-12-22T13:16:11.039Z",
+      "updatedAt": "2026-12-22T13:16:17.511Z",
       "commentId": 7951165054,
       "needsResume": true
     },
