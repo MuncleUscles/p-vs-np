@@ -22,13 +22,29 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-229-ecbd254e4d10-2f09de56929b",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-171-a0a703c9d988-3efce3f66196",
+            "points": "33",
+            "reason": "Substantive infrastructure reuse is demonstrated: the downstream proof composes the earlier search-correctness theorem with the gadget equivalence to obtain a 3-SAT decision procedure, and applies its size-two node bound to the gadget. This exceeds citation-only use. However, the classical search infrastructure is replaceable, the core gadget correspondence and counting arguments are proved downstream, and the node-bound conjunct largely instantiates an existing result. One modest infrastructure band is warranted, without discovery credit or separate awards for each reused component."
+          }
+        ],
+        "reason": "Award one band, paying 33 points from the existing 100-point reserve. The evidence shows genuine integration of an independently useful earlier artifact, not artificial splitting or circular attribution. The instantiated node bound and helper lemma do not warrant additional bands or duplicate credit. Return the remaining 67 reserve points to the downstream contributor; the existing 400-point upfront payout and fixed 500-point total remain unchanged. No recursive propagation occurs."
+      },
       "dependencies": [
         "pr-171-a0a703c9d988-3efce3f66196"
       ],
       "report": "reports/pr-229-ecbd254e4d10-2f09de56929b.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51094308510",
-      "updatedAt": "2026-12-22T16:02:50.860Z",
+      "updatedAt": "2026-12-22T16:02:58.793Z",
       "commentId": 7956493216,
       "needsResume": true
     },
