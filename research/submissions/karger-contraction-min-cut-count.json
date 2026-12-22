@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "algorithm",
+  "title": "Karger's contraction: each global min cut survives n−2 random contractions with probability ≥ 2/(n(n−1)), so ≤ C(n,2) min cuts, tight on cycles",
+  "claim": "Karger.result is standalone. A multigraph is an edge list E : List (V × V) on a finite type V with n = card V. cut E S counts edges with exactly one endpoint in S. IsMinCut E S says S is nonempty, S ≠ univ, and cut E S ≤ cut E T for every nonempty T ≠ univ. Conn E says every such T has cut E T > 0. A contraction state is a labelling c : V → V whose fibres are the super-vertices. live E c lists the edges whose endpoints have different labels, with multiplicity. merge c e relabels the class of e.2 with the label of e.1. step averages f (merge c e) over the live edges e, and pr E S k c is (step E)^[k] applied to the indicator that the partition is {S, Sᶜ}. So pr E S (n − 2) id is the exact probability that Karger's algorithm outputs the cut S. The theorem proves two conjuncts. (1) For every V, E and v0 with n ≥ 2 and Conn E: (a) every min cut S has pr E S (n − 2) id ≥ 2/(n(n−1)); (b) the sum of pr E S (n − 2) id over S ∋ v0 with S ≠ univ is 1; (c) every family M of min cuts all containing v0 has |M| ≤ C(n,2). (2) For every n, the cycle cyc n on Fin (n+2), with edges (i, i+1) mod n+2, is connected and has C(n+2,2) distinct min cuts containing 0. Together with (1c), the cycle has exactly C(n+2,2) min cuts.",
+  "novelty": "No record on the ledger names this gap. This is the first randomized graph algorithm and the first global (sourceless) min cut on the ledger. The nearest credited records are about s–t flows and cuts in capacitated digraphs: pr-191 (integral max-flow min-cut) and the records built on it, pr-214 (Menger), pr-221 (capacity scaling) and pr-222 (Edmonds–Karp). This record shares neither their model nor their argument. It models the exact output distribution of the contraction process as a recursion over labellings. The proof works by survival per step: each class is a proper set, so double counting gives m·λ ≤ 2·|live|, and a fixed min cut survives a step with probability ≥ 1 − 2/m. Taking the product gives 2/(n(n−1)). The counting corollary follows from the fact that the output distribution sums to 1, and arc sets on the cycle show it is tight. Provenance: a formalization of Karger's 1993 analysis and its min-cut count. No priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "D. R. Karger, Global min-cuts in RNC, and other ramifications of a simple min-cut algorithm, Proc. 4th ACM-SIAM Symposium on Discrete Algorithms (SODA), 1993",
+      "relationship": "Introduces the random contraction algorithm and the 2/(n(n−1)) survival bound with its C(n,2) min-cut count. Both are formalized here."
+    },
+    {
+      "reference": "https://doi.org/10.1145/234533.234534",
+      "relationship": "Karger, D. R. and Stein, C. (1996), A new approach to the minimum cut problem, J. ACM 43(4), 601–640. The journal treatment of contraction, the min-cut count, and recursive contraction (Karger–Stein), which is not formalized here."
+    },
+    {
+      "reference": "Accepted track contribution pr-191-e74f551b7af8-8c2fd81b6c47 (max-flow-min-cut-integral, PR #191)",
+      "relationship": "Covers s–t cuts and flows in capacitated digraphs. Here the cuts are global cuts of undirected multigraphs with no source or sink, and the argument is probabilistic. Not a dependency."
+    }
+  ],
+  "research_direction": "Randomized graph algorithms: exact analysis of Karger's contraction and the number of global minimum cuts",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/234533.234534",
+        "title": "A new approach to the minimum cut problem",
+        "authors": [
+          "D. R. Karger",
+          "C. Stein"
+        ],
+        "relationship": "Source of the contraction analysis and the bound of at most C(n,2) minimum cuts, formalized here.",
+        "priority_evidence": "Journal of the ACM 43(4) (1996) 601–640. The contraction algorithm first appeared in Karger, SODA 1993 (Global min-cuts in RNC, and other ramifications of a simple min-cut algorithm)."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found no randomized graph algorithm and no global min cut, only s–t flow records. So Karger's contraction was formalized on a new edge-list model. The output distribution is an exact recursion over labellings. The proof runs by induction on the steps, with these lemmas: classes respecting S, the double count Σ cut(class) = 2·|live|, the class count dropping by one per merge, and connectivity guaranteeing a live edge. The sum-to-1 identity is proved by swapping the Finset sum with the edge average. Arc sets on the cycle give the tight family."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/karger-contraction-min-cut-count.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/karger-contraction-min-cut-count.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The contraction algorithm, its analysis and the min-cut count are classical (Karger 1993; Karger and Stein 1996). No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical algorithm. It claims no new mathematics and no P-versus-NP consequence. pr is the exact output distribution defined by recursion. There is no sampler, no random-bit model and no running time. The statement has no amplification conjunct (repeating the algorithm C(n,2)·ln n times), and Karger–Stein recursive contraction and the α-approximate cut count are not formalized. The per-step survival bound 1 − 2/m is proved, but only as an internal lemma, not as a conjunct. Cuts are vertex sets S. Unordered cuts are represented by their side containing v0, and the count is of cuts, not of cut edge sets. When no live edge remains, step divides by zero and gives 0 in ℚ. Under Conn this never happens within n − 2 steps from id. The official verifier check has not yet been run on this bundle. An offline run of the pinned verifier passes."
+}
