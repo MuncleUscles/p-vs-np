@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Cutting planes on pr-92 are sound over 0-1 points (Chvátal–Gomory rounding) and pr-182's clause encoding is exact, so its refutation certifies PHP unsatisfiable",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-262-bd6627148c6e-f352f1e73897.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51348872202",
-      "updatedAt": "2026-12-23T14:31:43.516Z",
+      "updatedAt": "2026-12-23T14:31:50.150Z",
       "commentId": 7995147557,
       "needsResume": true
     },
