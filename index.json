@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Monien–Speckenmeyer autarky pruning on pr-224's CNF model: exact, and fewer than 6·1.6181ⁿ search nodes for 3-SAT, against pr-224's 3·1.84ⁿ",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-251-516798bd07ed-b8db76519237.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51259710867",
-      "updatedAt": "2026-12-23T06:27:09.862Z",
+      "updatedAt": "2026-12-23T06:27:16.908Z",
       "commentId": 7981268838,
       "needsResume": true
     },
