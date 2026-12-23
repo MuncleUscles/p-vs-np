@@ -1,0 +1,91 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "pr-66's Tseitin chain is propagation complete, auxiliaries included: unit propagation (pr-76's Der) derives every entailed literal or a conflict",
+  "claim": "PC.result uses credited pr-76's unit-propagation relation Der (Der T ρ l: l ∈ ρ, or a clause of T contains l and the negations of its other literals are derived), credited pr-66's Tseitin chain tseitin n t over Var n (retained x_0..x_n, auxiliary suffix parities u_0..u_n; unit u_0 = t, u_n = x_n, gates u_j = x_j xor u_(j+1)) and pr-57's Lits and Holds. A conflict means Der derives both (v, true) and (v, false) for some variable v. For every n, t, every literal set ρ : Var n × Bool → Prop (retained and auxiliary literals alike) and every literal l it proves six conjuncts. (1) If no conflict is derived, Der (tseitin n t) ρ l holds iff every model of tseitin n t satisfying ρ satisfies l. The forward direction is pr-76's soundness (UP.result.1, cited first); the converse is new. (2) Propagation completeness: if every model of tseitin n t satisfying ρ satisfies l, then Der derives l or a conflict. (3) Refutation completeness: if tseitin n t together with ρ has no model, a conflict is derived. (4) to (6) A cyclic counterexample: the new 6-clause CNF cyc = eqCls 0 1 ++ eqCls 1 2 ++ [[(0,true),(2,true)], [(0,false),(2,false)]] over Nat is satisfied by σ exactly when σ 0 = σ 1, σ 1 = σ 2 and σ 0 = !σ 2; it has no model; and Der cyc derives no literal at all from the empty set. So on a cyclic XOR system unit propagation neither finds the conflict nor derives the entailed literals: (2) and (3) need the chain structure.",
+  "novelty": "Closes the gap that pr-76 (acastellana) names verbatim: \"Arc consistency is proved for the retained variables only (not full propagation completeness including auxiliary literals)\". pr-76 proves generalized arc consistency only for partial assignments Rho A x of retained variables, by splitting on the number of free retained coordinates (its gac, forced, fwd and back lemmas); that argument does not apply when auxiliary u_j are assigned in the middle of the chain. This record does not reuse that argument; it reuses only pr-76's Der, soundness and local gate lemmas (gy, ga, gb, qy, qa, t_gate, t_eq, t_unit) and pr-66's tseitin_iff, Chain, asg, eqCls_iff. New here: (a) a model-building lemma: when the propagation closure D of an arbitrary ρ has no conflict, a left-to-right sweep over the auxiliaries builds a chain model agreeing with D on every variable (this alone gives refutation completeness); (b) a segment-flip lemma: flipping u_a..u_c together with the boundary variables x_(a-1) and x_c maps D-consistent models to D-consistent models when all of them are free in D; (c) a free-segment invariant: every variable not fixed by D, auxiliary or retained, lies in such a flippable segment, because a fixed boundary x would propagate through its gate. Conjuncts (2) and (3) follow quickly from (1) and are stated for the standard definitions; they carry no separate content. The counterexample (4)-(6) is a small sanity instance. No other PR on the track (any state, any author) mentions propagation completeness on pr-66's chain; our open #244 is Horn unit propagation on pr-224's different model. The underlying fact is classical: tree-structured (Berge-acyclic) constraint networks are globally consistent once arc consistent (Freuder 1982), and the chain's XOR gates are each encoded propagation completely. Provenance is formalization; no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1007/978-3-642-27660-6_50",
+      "relationship": "Bordeaux, L. and Marques-Silva, J. (2012), Knowledge compilation with empowerment, SOFSEM 2012, LNCS 7147, 612-624: defines propagation-complete CNF encodings, the property proved in (2) for pr-66's chain."
+    },
+    {
+      "reference": "https://doi.org/10.1016/j.artint.2013.07.006",
+      "relationship": "Babka, M., Balyo, T., Čepek, O., Gurský, Š., Kučera, P. and Vlček, V. (2013), Complexity issues related to propagation completeness, Artificial Intelligence 203, 19-34: complexity of recognizing and compiling propagation-complete formulas."
+    },
+    {
+      "reference": "https://doi.org/10.1145/322290.322292",
+      "relationship": "Freuder, E. C. (1982), A sufficient condition for backtrack-free search, Journal of the ACM 29(1), 24-32: arc consistency makes tree-structured networks backtrack-free, the classical reason a chain of XOR gates is propagation complete."
+    },
+    {
+      "reference": "https://doi.org/10.1007/978-3-540-74970-7_12",
+      "relationship": "Bacchus, F. (2007), GAC via unit propagation, CP 2007, LNCS 4741, 133-147: CNF encodings on which unit propagation achieves generalized arc consistency, the property pr-76 proves for retained variables."
+    },
+    {
+      "reference": "Accepted track contribution pr-76-75a463c410bd-6532b342a8f7 (parity-chain-arc-consistency, PR #76)",
+      "relationship": "Imported formal dependency: Der, its soundness (cited in (1)) and the gate propagation lemmas are pr-76's; its closure supplies pr-66's chain and pr-57's CNF semantics."
+    }
+  ],
+  "research_direction": "Propagation strength of parity encodings: full propagation completeness of pr-66's Tseitin chain under pr-76's unit propagation",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/978-3-642-27660-6_50",
+        "title": "Knowledge Compilation with Empowerment",
+        "authors": [
+          "Lucas Bordeaux",
+          "Joao Marques-Silva"
+        ],
+        "relationship": "Defines propagation completeness, the property formalized in (2).",
+        "priority_evidence": "SOFSEM 2012: Theory and Practice of Computer Science, LNCS 7147, 612-624. Its complexity is studied by Babka et al., Artificial Intelligence 203 (2013) 19-34, doi 10.1016/j.artint.2013.07.006."
+      },
+      {
+        "reference": "https://doi.org/10.1145/322290.322292",
+        "title": "A Sufficient Condition for Backtrack-Free Search",
+        "authors": [
+          "Eugene C. Freuder"
+        ],
+        "relationship": "Classical source of local-to-global consistency on tree-structured networks, the fact underlying (1)-(3).",
+        "priority_evidence": "Journal of the ACM 29(1), 24-32, 1982."
+      },
+      {
+        "reference": "https://doi.org/10.1007/978-3-540-74970-7_12",
+        "title": "GAC Via Unit Propagation",
+        "authors": [
+          "Fahiem Bacchus"
+        ],
+        "relationship": "CNF encodings on which unit propagation achieves GAC.",
+        "priority_evidence": "Principles and Practice of Constraint Programming (CP 2007), LNCS 4741, 133-147."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/76",
+        "title": "pr-66's Tseitin chain is arc consistent: unit propagation derives every forced parity value and every conflict",
+        "authors": [
+          "acastellana (pr-76)"
+        ],
+        "relationship": "Supplies Der, its soundness and the gate lemmas, and names the gap closed here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #76), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the records on the research branch of MuncleUscles/p-vs-np, its evidence reports and all pull requests (all states, all authors) were searched for propagation completeness, unit propagation, arc consistency, XOR chain and Tseitin encoding; only pr-76 (the dependency) and our #244 (Horn unit propagation on pr-224's model) concern unit propagation, and none proves propagation completeness with auxiliary literals. Method: given the closure D of ρ with no conflict, build a D-consistent chain model by Fin.induction over the auxiliaries (u_0 = t; a fixed u_(j+1) keeps its value; else, if x_j is fixed, u_(j+1) = u_j xor x_j; else false), then set x_j = u_j xor u_(j+1) and x_n = u_n. For a literal entailed but not derived, its variable is free; extend it left (Fin.induction) and right (Fin.reverseInduction) to a maximal free segment whose boundary retained variables are free, and flip the segment: every gate sees an even number of flips, u_0 is fixed and u_n, x_n flip together, so the flipped model is still D-consistent and refutes the entailment. The counterexample is checked by decide and an induction on Der. A brute-force script checked all 3^(2n+2) partial assignments for n ≤ 3 before the proof. No search for external proof-assistant formalizations was made. The proof was written against pr-76's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parity-chain-propagation-complete.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/parity-chain-propagation-complete.json --lean (dependency pr-76 fetched by exact bundle hash, with its closure pr-66 and pr-57)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-76-75a463c410bd-6532b342a8f7",
+      "use": "Conjunct (1) cites UP.result.1 (soundness of Der) as a term for the derived-implies-entailed direction. The proof uses pr-76's Der and its gate lemmas gy, ga, gb, qy, qa with t_gate, t_eq and t_unit for the model construction, the segment boundaries and the head unit; pr-66's tseitin_iff, Chain and asg come through pr-76's closure.",
+      "importance": "Essential: the propagation relation, its soundness and the local gate propagation are pr-76's; the model construction, the segment-flip lemma, the free-segment invariant and the counterexample are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The unit-propagation relation and the gate lemmas are pr-76's, the chain encoding is pr-66's; the underlying fact is classical. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical fact; no resolution, circuit or P-versus-NP consequence is claimed. The result is specific to pr-66's chain: no general theorem that Berge-acyclic compositions of propagation-complete gates are propagation complete is proved. Conjunct (2) follows from (1) by case analysis on a conflict, and (3) from the model-building lemma; they restate (1) in the standard forms and add no separate mathematics. The forward half of (1) is pr-76's soundness. The counterexample is a single 6-clause, 3-variable instance over Nat, not pr-66's encoding and not an n-variable cyclic family; its non-derivation holds simply because every clause of cyc has two literals. Propagation completeness is stated with a conflict as a derived complementary pair, not as a falsified clause. No bound on the number of propagation steps is stated. The proof passes the pinned isolated Lean check locally and the pinned verifier offline (PC.result depends only on propext, Classical.choice and Quot.sound); the official check has not yet run."
+}
