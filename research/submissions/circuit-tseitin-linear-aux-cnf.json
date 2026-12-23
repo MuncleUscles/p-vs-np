@@ -1,0 +1,98 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Tseitin on pr-102's circuits: s gates give ≤ 4s+1 width-3 clauses projecting exactly onto the circuit, so every symmetric function has an O(n) auxiliary CNF",
+  "claim": "CircTseitin.result works on pr-102's circuits (Op, Circ, vals, eval: gate k reads vals at step k, so inputs, earlier gates, and the constant false for every wire not yet computed) and on list clauses Lits V = List (V × Bool) with Holds a c = ∃ l ∈ c, a l.1 = l.2, restated with the same text as pr-57's. Variables are Fin n ⊕ Fin s: the inputs and one auxiliary z_k per gate. (1) For every n ≥ 1 and every value table g : ℕ → Bool there are s ≤ 13n + 3⌊log₂n⌋ + 1 auxiliary variables and a CNF T over Fin n ⊕ Fin s with at most 52n + 12⌊log₂n⌋ + 5 clauses, each of width at most 3, such that for every x : Fin n → Bool, g(wt x) = true iff some z makes every clause hold under Sum.elim x z, and that z is unique (wt x is pr-228's weight, the number of true inputs). (2) For every n, s and C : Circ n s there is a CNF T with at most 4s + 1 clauses of width at most 3 such that for all x and z, every clause holds under Sum.elim x z iff eval C x = true and z k = vals C.1 x s (n + k) for every gate k; and (∃ x, eval C x = true) iff T is satisfiable (circuit satisfiability reduces to 3-SAT). (3) For n ≥ 32, 52n + 12⌊log₂n⌋ + 5 < 8(n+1)(⌊log₂n⌋+2), pr-177's clause bound. Method: for gate k = op(a, b) and each value u of wire a and v of wire b, the clause [wire a ≠ u] ∨ [wire b ≠ v] ∨ [z_k = op(u, v)]; a wire not yet computed is the constant false, so only u = false is used and its literal is dropped (at most 4 clauses per gate), plus the unit clause [output wire = true]. A gate block holds iff z_k equals op applied to the values read; by strong induction on k, using pr-228's vals_stable and gate_val and a new lemma that unset wires read false, all gate blocks hold iff z is the vector of gate values, which gives the iff, the unique extension and the reduction. (1) is (2) applied to the circuit of pr-228's SymLin.result.2.1, which is cited first.",
+  "novelty": "pr-177's limitations name the gap: \"That optimal O(n) bound is known and is not formalized here.\" (the sentence before it names this route, Tseitin's encoding of an O(n) circuit). pr-73 (acastellana) names the same upper bound: \"The upper bound for the auxiliary side is O(n²) clauses and auxiliary variables, not optimal (sorting networks give O(n log² n)); no auxiliary-variable lower bound is proved.\" pr-177 answered its upper half with O(n log n); (1) gives O(n) clauses and O(n) auxiliaries for the same class (every g of the weight, exact projection, list clauses), optimal in order. The lower-bound half of pr-73's sentence stays open. New on the ledger: a general circuit-to-CNF translation (2), for every circuit of pr-102's model and all 16 gate types, with exact projection and unique extension. pr-66's XOR chain, pr-73's unary counter and pr-177's ripple counter are fixed encodings and are not re-proved. With (2), every circuit upper bound on pr-102's model (pr-137, pr-145, pr-228) gives an auxiliary-variable CNF bound, every auxiliary-CNF lower bound gives a circuit lower bound, and Circuit-SAT reduces to 3-SAT. Tseitin's transformation (1968) is classical; provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1007/978-3-642-81955-1_28",
+      "relationship": "Tseitin, G. S., On the complexity of derivation in propositional calculus (1968; reprinted in Automation of Reasoning 2, Springer 1983, 466–483): origin of the gate-by-gate clause encoding formalized in (2)."
+    },
+    {
+      "reference": "Accepted track contribution pr-228-ed0afbd3dd7f-b556aa2bc6fc (symmetric-functions-linear-circuits, PR #228)",
+      "relationship": "Imported formal dependency: SymLin.result.2.1 supplies the symmetric circuits used in (1); vals_stable and gate_val are used in the induction."
+    },
+    {
+      "reference": "Accepted track contribution pr-102-6b353c2e9a37-8d90174531b5 (shannon-circuit-counting, PR #102)",
+      "relationship": "In pr-228's closure: the circuit model Op, Circ, vals, eval of the whole statement, and vals_succ, vals_input."
+    },
+    {
+      "reference": "Accepted track contribution pr-57-05a2520b66c9-e4ebd77f6bef (subcube-fooling-cnf-bounds, PR #57), by @instasamer",
+      "relationship": "Lits and Holds are restated here with the same text as pr-57's, not imported: declaring pr-57 next to pr-228 would add Linarith and Ring to pr-57's import union. No pr-57 theorem is re-proved."
+    },
+    {
+      "reference": "Accepted track contribution pr-177-e6b4ed5b991c-ed1196e634b3 (symmetric-linear-aux-cnf, PR #177)",
+      "relationship": "Names the O(n) gap closed by (1); (3) compares with its 8(n+1)(⌊log₂n⌋+2) clauses."
+    },
+    {
+      "reference": "Accepted track contribution pr-73-82eca91abeb3-7c0d2823813c (symmetric-counter-separation, PR #73), by @acastellana",
+      "relationship": "Names the O(n²) auxiliary upper bound as not optimal; (1) gives O(n) for the same function class. Its auxiliary lower-bound question stays open."
+    },
+    {
+      "reference": "Accepted track contribution pr-66-053e37c928ba-6648a3ee2966 (parity Tseitin chain, PR #66), by @acastellana",
+      "relationship": "A fixed width-3 Tseitin XOR chain for parity on the same clause shape; not used or re-proved here."
+    }
+  ],
+  "research_direction": "Circuit-to-CNF simulation on pr-102's model: Tseitin's encoding turns circuit bounds into auxiliary-variable CNF bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/978-3-642-81955-1_28",
+        "title": "On the Complexity of Derivation in Propositional Calculus",
+        "authors": [
+          "G. S. Tseitin"
+        ],
+        "relationship": "Origin of the gate-by-gate clause encoding formalized in (2).",
+        "priority_evidence": "Studies in Constructive Mathematics and Mathematical Logic, Part II, 1968; reprinted in Automation of Reasoning 2, Springer, 1983, pages 466–483."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/228",
+        "title": "Every symmetric Boolean function has a circuit of ≤ 13n + 3⌊log₂n⌋ + 1 gates on pr-102's model",
+        "authors": [
+          "filipmm (pr-228)"
+        ],
+        "relationship": "Supplies the symmetric circuits used in (1) and the wire-stability lemmas.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #228), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/102",
+        "title": "Boolean circuits and Shannon's counting bound: for n ≥ 8 some n-variable function needs more than 2^n/(4n) gates, while parity needs only n−1",
+        "authors": [
+          "MuncleUscles (pr-102)"
+        ],
+        "relationship": "Supplies the circuit model of the statement.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #102), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/73",
+        "title": "Symmetric functions: an O(n²) width-3 auxiliary-variable CNF for every one, versus C(n,k) retained clauses at each boundary layer k",
+        "authors": [
+          "acastellana (pr-73)"
+        ],
+        "relationship": "Names the auxiliary upper-bound gap and fixes the function class and projection semantics.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #73), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 the records on the research branch of MuncleUscles/p-vs-np and all pull requests (all states) were searched for Tseitin, circuit CNF, Circuit-SAT, 3-SAT, auxiliary variables, cardinality and Cook–Levin; no record or PR gives a translation of general circuits into CNF (pr-66, pr-73 and pr-177 are fixed encodings; open #62, #68 and #268 treat other questions). pr-177's and pr-73's limitations name the O(n) bound. The encoding was written against pr-102's exact vals, including its rule that a wire not yet computed reads false, and checked on 400 random circuits by a script before the proof. No search for external proof-assistant formalizations was made. The proof was checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/circuit-tseitin-linear-aux-cnf.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/circuit-tseitin-linear-aux-cnf.json --lean (dependency pr-228 and its dependency pr-102 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-228-ed0afbd3dd7f-b556aa2bc6fc",
+      "use": "Conjunct (1) applies SymLin.result.2.1 (every symmetric function has a circuit of ≤ 13n + 3⌊log₂n⌋ + 1 gates on pr-102's model) and feeds the circuit to the translation (2); its vals_stable and gate_val drive the gate-by-gate induction, and pr-102's Op, Circ, vals, eval, vals_succ and vals_input from its closure are the model.",
+      "importance": "Essential: the symmetric circuits and the circuit model are pr-228's and pr-102's; the clause encoding, its exact projection, unique extension and size bounds are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The encoding is Tseitin's; the circuit model is pr-102's, the symmetric circuits are pr-228's, and the clause type is pr-57's, restated. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical encoding; no P-versus-NP consequence is claimed. The clause type Lits/Holds is pr-57's two-line definition restated with the same text, not imported (declaring pr-57 next to pr-228 would change pr-57's import union); no pr-57 theorem is re-proved. The CNF is stated existentially; the explicit construction is in the source. 4s + 1 is not tight (gates reading a constant wire get fewer clauses), and the constants 52, 12, 5 inherit pr-228's unoptimized 13n gates. No auxiliary-variable lower bound is proved, so that half of pr-73's gap stays open; O(n) is optimal in order but no matching lower bound is stated. Nothing is claimed about unit propagation or resolution strength of the encoding. (1) needs n ≥ 1, as pr-228; (3) is an arithmetic comparison stated for n ≥ 32 (the exact crossover) and carries no content of its own; the reduction in (2) is a direct corollary of its iff. The proof passes the pinned isolated Lean check and the pinned verifier offline (proof_body_uses lists pr-228); CircTseitin.result depends only on propext, Classical.choice and Quot.sound. The official worker check has not yet run."
+}
