@@ -22,13 +22,29 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-251-516798bd07ed-b8db76519237",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-224-d4f49be98162-b175ec5242cc",
+            "points": "33",
+            "reason": "The proof body of pr-251 (MSAutark.result) genuinely uses pr-224's exact artifact. It builds on pr-224's model definitions (Lit, Clause, CNF, Asg, Sat, Ext, unset, branches). It reuses branches_cons, branches_complete, unset_branch, branches_sum and findSome_isSome in the solveA completeness proof and the nodesA bound. It also takes the correctness equivalence from KSat.result.1. This is not citation-only or artificial splitting, and the verified dependency confirms proof_body_use. However, pr-224 is itself a formalization of classical Monien-Speckenmeyer branching, and the reused pieces are routine, replaceable infrastructure: the model, the branching lemmas and the base satisfiability equivalence. The autarky lemma, the shortened-clause lemma, the shortest-clause pick and the two-state Fibonacci recursion are new in pr-251 and earn nothing for pr-224. Self-reuse is treated identically to cross-identity reuse. That supports modest infrastructure credit (band 1), not substantive impact beyond routine infrastructure (band 2) and not discovery credit."
+          }
+        ],
+        "reason": "Only one eligible upstream artifact exists, pr-224. It is verified as used in the proof body of pr-251 and is essential to the model and branching step. It is known, replaceable infrastructure, and pr-251's main new contributions are its own. One band-1 allocation is warranted. The rest of the reserve is left unspent and returns to the downstream contributor."
+      },
       "dependencies": [
         "pr-224-d4f49be98162-b175ec5242cc"
       ],
       "report": "reports/pr-251-516798bd07ed-b8db76519237.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51259710867",
-      "updatedAt": "2026-12-23T06:32:36.879Z",
+      "updatedAt": "2026-12-23T06:32:43.264Z",
       "commentId": 7981268838,
       "needsResume": true
     },
