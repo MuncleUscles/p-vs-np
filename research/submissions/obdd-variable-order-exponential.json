@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Ordered BDDs under any variable order: level j needs exactly the number of subfunctions after the first j variables; EQ_n needs 2ⁿ vs 5n+2 nodes",
+  "claim": "OBDD.result is standalone. A levelled OBDD on N variables under an order π : Equiv.Perm (Fin N) has a finite node type Q j at each level j = 0…N, a start node q0 : Q 0, transitions δ j : Q j → Bool → Q (j+1), and a labelling out of the last level. reach π Q q0 δ z is defined by Fin.induction: level j reads the bit z (π j). HasOBDD π f w says some such diagram computes f on every input and has exactly w j nodes at level j (Fintype.card (Q j) = w j). sub π f j x is the subfunction y ↦ f(x on the variables i with π.symm i < j, y elsewhere), i.e. f with the variables π 0, …, π (j−1) read so far fixed to x, and nsub π f j is the number of distinct such subfunctions over all x. The theorem proves four conjuncts. (1) Lower bound: for every N, π, f, w, if HasOBDD π f w then nsub π f j ≤ w j at every level j. (2) Tightness: for every N, π and f, HasOBDD π f (fun j => nsub π f j), so one diagram attains the bound at all levels simultaneously and the minimum levelled size under π is Σ_j nsub π f j. (3) Separated orders: EQ n z on Fin (n + n) says z i = z (n + i) for all i < n. For every π with (k < n ↔ π k < n) for all k, which says the first n levels read exactly the x variables (π = 1 qualifies), every w with HasOBDD π (EQ n) w has 2ⁿ ≤ w j at level j = n and 2ⁿ ≤ Σ_j w j. By (2) such diagrams exist, so the bound is not vacuous. (4) Interleaved order: for every n there is a permutation π with π k = ⌊k/2⌋ + n·(k mod 2), the order x₁ y₁ x₂ y₂ …, such that HasOBDD π (EQ n) (fun j => 2 + j mod 2), and Σ_{j ≤ 2n} (2 + j mod 2) = 5n + 2. So EQ_n has levelled OBDD size at least 2ⁿ under every separated order and at most 5n + 2 under the interleaved one.",
+  "novelty": "No OBDD or variable-order model is on the ledger. The closest credited records use the same residual idea in narrower settings. pr-125 (one-defect Tseitin cut width) counts the residuals of one Tseitin predicate at a single abstract prefix/suffix cut of a fixed order, via Realizes (a state map into Fin k plus a readout), and its limitations say it does not 'optimize the order'. Its credited part is the collision count for that predicate, which this record does not touch. pr-187 (subset construction) proves that pairwise distinguished prefixes need distinct DFA states; conjunct (1) is the same Myhill–Nerode idea for a different machine, a path-following diagram with a different node type at every level and an arbitrary order π. What is new on the ledger: the levelled OBDD model with arbitrary π; prefix-dependence and suffix-confluence lemmas for its paths; the lower bound at every level; the converse (2), one diagram optimal at every level at once (the subfunction characterization of minimal OBDDs, Sieling and Wegener 1993, in levelled form); and the classical exponential order dependence of EQ_n (Bryant 1986), 2ⁿ under every order that reads all x before all y against 5n + 2 under the interleaved order. Provenance: formalization. The mathematics is classical and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1109/TC.1986.1676819",
+      "relationship": "Bryant, R. E. (1986), Graph-Based Algorithms for Boolean Function Manipulation, IEEE Transactions on Computers C-35(8), 677–691: ordered binary decision diagrams, the residual-function view and the dependence of OBDD size on the variable order, with equality-type functions as the standard example. Formalized here in a levelled model."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0020-0190(93)90256-9",
+      "relationship": "Sieling, D. and Wegener, I. (1993), Reduction of OBDDs in linear time, Information Processing Letters 48(3), 139–144: the subfunction characterization of minimal OBDDs. Conjuncts (1) and (2) are its levelled form, counting all subfunctions rather than only those that essentially depend on the level's variable."
+    },
+    {
+      "reference": "Accepted track contribution pr-125-31f261091c57-815f1ade4256 (one-defect-tseitin-cut-width, PR #125), by @using-system",
+      "relationship": "Counts the residuals of the one-defect Tseitin predicate at one prefix/suffix cut of a prescribed order, with a lower bound and an attaining realization at that cut. Different scope: one cut and one predicate, no diagram paths, no arbitrary order, no order comparison. Its selected theorem is specific to that predicate, so it cannot serve this model. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-187-1f08d400a4c4-2d52340497a5 (subset-construction-exponential-dfa-blowup, PR #187), by @QdanF",
+      "relationship": "Its lower-bound engine (distinguished prefixes need distinct DFA states) is the same idea as conjunct (1) for one-state-type automata reading words left to right. There is no variable order, no level-wise node types and no counterpart of the simultaneous attainment (2) or the order separation (3)–(4). Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-188-b08646d140be-7682d753ec97 (exact-rectangle-cover-numbers, PR #188), by @QdanF",
+      "relationship": "Exact rectangle cover numbers for equality and other functions in communication complexity, a different model. Not a dependency."
+    }
+  ],
+  "research_direction": "Ordered binary decision diagrams: subfunction-counting size characterization and variable-order dependence",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/TC.1986.1676819",
+        "title": "Graph-Based Algorithms for Boolean Function Manipulation",
+        "authors": [
+          "Randal E. Bryant"
+        ],
+        "relationship": "Source of ordered BDDs and of the exponential variable-order dependence for equality-type functions formalized in conjuncts (3) and (4).",
+        "priority_evidence": "IEEE Transactions on Computers C-35(8) (1986) 677–691."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0020-0190(93)90256-9",
+        "title": "Reduction of OBDDs in linear time",
+        "authors": [
+          "Detlef Sieling",
+          "Ingo Wegener"
+        ],
+        "relationship": "Subfunction characterization of minimal OBDDs, formalized in levelled form in conjuncts (1) and (2).",
+        "priority_evidence": "Information Processing Letters 48(3) (1993) 139–144."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found no OBDD model, so the classical subfunction characterization and Bryant's EQ order separation were formalized on a fresh levelled model. The lower bound comes from two path lemmas: the node at level j depends only on the bits read before it, and two inputs that meet at level j and agree afterwards meet at the sink. Mixing a fixed prefix with any suffix then makes the level-j subfunction factor through the level-j node. Tightness takes the level-j subfunctions themselves as nodes, with g ↦ (y ↦ g(update y (π j) b)) as transition. The separated bound applies (1) to the 2ⁿ pairwise distinct subfunctions of the inputs (a, 0). The interleaved diagram uses Fin (2 + j mod 2) nodes and an arithmetic transition rule, verified by induction on pairs of levels."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/obdd-variable-order-exponential.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/obdd-variable-order-exponential.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The subfunction characterization and the equality order separation are classical (Bryant, 1986; Sieling and Wegener, 1993). No third-party code was copied."
+  },
+  "limitations": "This formalizes classical results. It claims no new mathematics and no P-versus-NP consequence. The model is levelled: every path reads every variable, there are no long edges, and every level counts all distinct subfunctions, including constant ones and ones that do not depend on the level's variable. Levelled size is therefore at least the reduced OBDD size and at most N + 1 times it. Under the interleaved order the diagram has 5n + 2 nodes, against 3n internal nodes for the reduced OBDD. Not proved: that 5n + 2 is optimal for the interleaved order (it would follow from (1) by counting subfunctions, but it is not stated); Bryant's exact reduced count 3·2ⁿ − 3 or any closed form for the separated order; and a total bound in (3) beyond the single level n (2ⁿ, not Σ_j nsub). Conjunct (1) uses the same distinguished-residual idea as pr-187's DFA engine and pr-125's single-cut count. Only EQ is treated: there are no lower bounds against every order (hidden weighted bit, multiplication) and no hardness of finding a good order. The official verifier check has not yet been run on this bundle; an offline run of the pinned verifier passed."
+}
