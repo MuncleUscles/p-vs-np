@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-259-df744ca66935-ed735e7335f8",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-214-856ec25e5e56-122efe6dc848",
+            "points": "26",
+            "reason": "The downstream proof applies MengerDecomp.result to the split digraph to obtain edge-disjoint paths and a cut whose capacity equals their number. It then substantively uses GPath in the trace correspondence and assembly of internally vertex-disjoint paths. This avoids reproving edge-path decomposition and the edge packing–cut equality. Band1 recognizes useful, replaceable classical infrastructure, not discovery: the reduction is textbook mathematics, and the downstream contribution supplies its own splitting, shortcutting, cut-to-separator charging and vertex weak duality."
+          }
+        ],
+        "reason": "The verified dependency supports meaningful mathematical reuse, not merely a citation or import. The earlier edge theorem has standalone content, while the downstream proof establishes distinct vertex-path and separator results; the supplied evidence does not indicate artificial splitting, circular attribution or duplicate awards. One band pays 26 points from the existing 80-point reserve; the remaining 54 returns to the downstream contributor. The upfront 320-point payout and fixed 400-point total remain unchanged, with no recursive propagation. The evidence does not justify spending additional bands."
+      },
       "dependencies": [
         "pr-214-856ec25e5e56-122efe6dc848"
       ],
       "report": "reports/pr-259-df744ca66935-ed735e7335f8.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51320301750",
-      "updatedAt": "2026-12-23T12:08:57.215Z",
+      "updatedAt": "2026-12-23T12:09:05.331Z",
       "commentId": 7990693432,
       "needsResume": true
     },
