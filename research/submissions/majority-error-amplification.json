@@ -1,0 +1,90 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Majority-vote error amplification on pr-168's shifting model: wrong majorities of k runs number at most (4ac)^(k/2), so 12n runs feed Lautemann's n shifts",
+  "claim": "MajorityAmplification.result proves error amplification by majority vote in exact counting form and composes it with pr-168's LautemannShifting dichotomy. Seeds of one run range uniformly over a finite type Ω; B ⊆ Ω is the set of seeds on which the run errs, a = |B|, c = |Bᶜ|, and k runs are a tuple t : Fin k → Ω. New definitions: bad B t, the number of i with t i ∈ B; tail B k s, the number of t with s ≤ 2·bad B t; and majority A k ⊆ (Fin k → G), the tuples y with 2·#{j | y j ∉ A} < k (ties count as wrong). Eight conjuncts. (1) For a finite abelian group G and A ⊆ G with 3|Aᶜ| ≤ |G|, if 4^n·8^k ≤ 9^k and |G|^k < 2^(n²), some t : Fin n → (Fin k → G) has, for every x, an i with x + t i ∈ majority A k. (2) If 3|A| ≤ |G| and 4^n·8^k ≤ 9^k, then for every such t some x has x + t i ∉ majority A k for all i. (3) Tail bound at every threshold: if a ≤ c then tail(k,s)²·c^s ≤ 4^k·a^s·c^(2k). (4) If c = a + e then tail(k,k)² ≤ (|Ω|² − e²)^k, i.e. the majority errs with probability at most (1 − 4δ²)^(k/2) when each run is correct with probability 1/2 + δ. (5) If 3a ≤ |Ω| then tail(k,k)²·9^k ≤ 8^k·|Ω|^(2k): error at most (√8/3)^k. (6) If c = a + e, m ≥ 1, |Ω|² ≤ m·e² and 2jm ≤ k, then tail(k,k)·2^j ≤ |Ω|^k: k = O(log(1/ε)/δ²) runs give error ε. (7) 4^n·8^(12n) ≤ 9^(12n) for all n. (8) If 12m < n then |Fin m → ZMod 2|^(12n) < 2^(n²). By (7) and (8), the hypotheses of (1) and (2) hold for pr-168's random strings Fin m → ZMod 2 with k = 12n runs whenever n > 12m. Method, with no probability theory or reals: splitting off the first seed (Fin.consEquiv) gives the exact recurrence tail(k+1,s) = a·tail(k,s−2) + c·tail(k,s), and induction with (u+v)² ≤ 2u² + 2v² proves (3); s = k gives (4)–(5). (6) multiplies blocks of m runs using a Bernoulli inequality proved by induction. (1) and (2) feed (5) on the group Fin k → G into pr-168's dense_cover and sparse_no_cover hypotheses.",
+  "novelty": "pr-168's limitations say: \"No complexity class, Turing machine, error amplification, or statement about P versus NP is formalized\". This record closes the error-amplification part only: from error 1/3, k = 12n majority runs reach error density 2^(−n), so pr-168's n shifts cover the amplified accepting set on yes-instances and no n shifts cover it on no-instances. No complexity class, Turing machine or class inclusion is added. No credited record bounds the error of a majority vote or counts wrong-majority tuples. The nearest credited work is pr-176 (private-coin-eq-newman), whose conjunct (4) states a Chernoff-type engine for reuse: an existence statement that some seed tuple errs on at most a p/q fraction on every input of a protocol, proved by an exact exponential-moment identity over ℚ for its Prot model. It cannot be cited here: it is stated for pr-156's RComputes protocols, gives existence rather than a count of bad tuples, and has no two-sided majority decision. The argument here is different: an exact natural-number recurrence for tail counts at every threshold with a squared invariant, giving the tight Bhattacharyya constant 4ac (the same base as the optimal exponential moment, but no moment generating function is used). Majority amplification is classical (the Chernoff and Hoeffding bounds); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1214/aoms/1177729330",
+      "relationship": "Chernoff, H. (1952), A measure of asymptotic efficiency for tests of a hypothesis based on the sum of observations, Annals of Mathematical Statistics 23(4), 493-507: the exponential tail bound whose exact counting form (with base 4ac) is proved in (3)-(4)."
+    },
+    {
+      "reference": "https://doi.org/10.1080/01621459.1963.10500830",
+      "relationship": "Hoeffding, W. (1963), Probability inequalities for sums of bounded random variables, Journal of the American Statistical Association 58(301), 13-30: the exp(−2δ²k) form; this record proves the (1 − 4δ²)^(k/2) form instead."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0020-0190(83)90044-3",
+      "relationship": "Lautemann, C. (1983), BPP and the polynomial hierarchy, Information Processing Letters 17(4), 215-217: the BPP inside Sigma_2 argument that amplifies before shifting; the shifting part is pr-168's, the amplification part is formalized here."
+    },
+    {
+      "reference": "Accepted track contribution pr-176 (private-coin-eq-newman, PR #176)",
+      "relationship": "Credited Chernoff-type existence engine for Newman's seed sampling on pr-156's protocol model; a different statement and proof (exponential-moment identity over ℚ), not used and not re-proved here."
+    },
+    {
+      "reference": "Accepted track contribution pr-168-b5d2f66d08dc-db075382c0af (sipser-gacs-lautemann-shifting, PR #168)",
+      "relationship": "Imported formal dependency: the shifting dichotomy (dense_cover, sparse_no_cover) applied in (1)-(2) to the amplified accepting set."
+    }
+  ],
+  "research_direction": "Probabilistic complexity: majority-vote error amplification feeding the Sipser-Gacs-Lautemann shifting argument for BPP inside Sigma_2",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1214/aoms/1177729330",
+        "title": "A Measure of Asymptotic Efficiency for Tests of a Hypothesis Based on the sum of Observations",
+        "authors": [
+          "Herman Chernoff"
+        ],
+        "relationship": "Origin of the exponential tail bound formalized here in exact counting form.",
+        "priority_evidence": "The Annals of Mathematical Statistics 23(4), 493-507, 1952."
+      },
+      {
+        "reference": "https://doi.org/10.1080/01621459.1963.10500830",
+        "title": "Probability Inequalities for Sums of Bounded Random Variables",
+        "authors": [
+          "Wassily Hoeffding"
+        ],
+        "relationship": "Standard additive form of the bound used for error amplification.",
+        "priority_evidence": "Journal of the American Statistical Association 58(301), 13-30, 1963."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0020-0190(83)90044-3",
+        "title": "BPP and the polynomial hierarchy",
+        "authors": [
+          "Clemens Lautemann"
+        ],
+        "relationship": "Combines amplification with shifting; the amplification step is formalized here.",
+        "priority_evidence": "Information Processing Letters 17(4), 215-217, 1983."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/168",
+        "title": "Sipser-Gacs-Lautemann shifting",
+        "authors": [
+          "QdanF (pr-168)"
+        ],
+        "relationship": "Supplies the shifting dichotomy used in (1) and (2).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #168), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the records on the research branch of MuncleUscles/p-vs-np, its evidence reports and all pull requests were searched for amplification, majority, Chernoff, Hoeffding, BPP and Lautemann. pr-168 names error amplification as unformalized; the nearest credited concentration bound is pr-176's Newman engine, a different statement. Method: the tail count obeys tail(k+1,s) = a·tail(k,s−2) + c·tail(k,s) by splitting off the first seed; induction on k with (u+v)² ≤ 2u² + 2v² keeps tail²·c^s ≤ 4^k a^s c^(2k) for all s at once, and s = k is the majority bound. The 1/3 case and k = 12n follow by integer arithmetic, and the bound is substituted into pr-168's counting hypotheses on the group Fin k → G. No search for external proof-assistant formalizations was made. The proof was written against pr-168's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/majority-error-amplification.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/majority-error-amplification.json --lean (dependency pr-168 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-168-b5d2f66d08dc-db075382c0af",
+      "use": "Conjunct (1) is LautemannShifting.result.1 applied to the group Fin k → G, n shifts and majority A k, with its counting hypothesis supplied by the amplified density bound; conjunct (2) is LautemannShifting.result.2.1 applied the same way.",
+      "importance": "Essential for (1)-(2): the shifting dichotomy is pr-168's; the majority tail bounds (3)-(6), the amplified density and the parameter facts (7)-(8) are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The tail bounds are Chernoff's and Hoeffding's in spirit, the amplification step is Lautemann's, and the shifting dichotomy is pr-168's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical result; no P-versus-NP consequence is claimed. Ties count as wrong, so the majority set is strict (more than half the runs correct); this is conservative. Seeds of each run are uniform over a finite type and the k runs are independent coordinates of Fin k → Ω; non-uniform or dependent runs are not covered. The bound is (1 − 4δ²)^(k/2), not exp(−2δ²k) with a real exponential; the two agree up to the constant in k = O(log(1/ε)/δ²). No complexity class, Turing machine, running time or class inclusion (BPP inside Sigma_2) is formalized, and the composition with pr-168's random strings is stated as two parameter facts (7)-(8) rather than one conjunct over Fin m → ZMod 2. Constants (12 runs per shift, 2^(n²)) are not optimized. (7)-(8) are integer arithmetic and carry little on their own. The proof passes the pinned isolated Lean check locally (MajorityAmplification.result depends only on propext, Classical.choice and Quot.sound); the official worker check has not yet run, including whether pr-168's settled record loads at its first registration as a dependency (pnp.fun#325)."
+}
