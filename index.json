@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-243-10bd498fc3cb-1cb1fd144c1d",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-168-b5d2f66d08dc-db075382c0af",
+            "points": "26",
+            "reason": "The downstream proof applies the earlier dense-cover and sparse-no-cover results to the group of k-tuples and the majority accepting set, using newly established density bounds to discharge their hypotheses. These applications supply the covering and non-covering conclusions in conjuncts (1)–(2), so reuse is substantive rather than citation-only. Band1 is appropriate because the reused shifting argument is classical, replaceable exact-counting infrastructure, not a new discovery."
+          }
+        ],
+        "reason": "Award one band, paying 26 points from the existing 80-point reserve; return the remaining 54 points to the downstream contributor without changing the 320-point upfront payout or the fixed 400-point total. The earlier shifting dichotomy and the downstream majority-tail bounds have distinct mathematical content, supporting genuine composition rather than artificial splitting or duplication. The supplied dependency structure shows no circular attribution. The two applications constitute one infrastructure award, not separate awards, and do not justify a higher band."
+      },
       "dependencies": [
         "pr-168-b5d2f66d08dc-db075382c0af"
       ],
       "report": "reports/pr-243-10bd498fc3cb-1cb1fd144c1d.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51208551058",
-      "updatedAt": "2026-12-23T01:06:58.775Z",
+      "updatedAt": "2026-12-23T01:07:06.271Z",
       "commentId": 7973426324,
       "needsResume": true
     },
