@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Covering codes for pr-234's ball search: size ≤ n·2ⁿ/V(n,r) + n + 1 for every radius, and 3-SAT within 4(n+1)²·1.5ⁿ nodes at r = ⌊n/4⌋",
+  "claim": "CovCode.result depends on pr-234 and uses its definitions BallSat.hd (Hamming distance), BallSat.nodes (full search-tree size) and BallSat.cover (ball search of radius r around a list of centres), on pr-224's KSat.CNF and KSat.Sat. New definition: vol n r is the number of y : Fin n → Bool with hd 0ⁿ y ≤ r, the Hamming ball volume V(n, r). There are two conjuncts. (1) Covering codes: for all n, r, k there is a list C of words such that every y is within distance r of some centre and |C|·V(n, r) ≤ n·2ⁿ + (n+1)·V(n, r), so |C| ≤ n·2ⁿ/V(n, r) + n + 1. For every CNF F whose clauses have at most k literals, pr-234's search with C is sound (every output satisfies F), succeeds iff F is satisfiable, and the trees over C have at most |C|·(1 + k + … + kʳ) nodes. (2) 3-SAT: for every n there is a code of radius ⌊n/4⌋ on which, for every CNF with clauses of at most 3 literals, the search is sound and complete, its node total satisfies nodes·2ⁿ ≤ 4(n+1)²·3ⁿ, that is nodes ≤ 4(n+1)²·1.5ⁿ, and for n ≥ 57 nodes·100ⁿ < 3·174ⁿ, the form of pr-234's 3·1.74ⁿ bound. The code is built greedily. Averaging: summed over all 2ⁿ centres, the points of a set U inside the ball around the centre total |U|·V, by translation invariance of the ball (an xor bijection) and symmetry of hd. So some centre covers at least |U|·V/2ⁿ points of U. Halving: if k·V ≥ 2ⁿ, at most k greedy centres leave at most half of any U uncovered. Iteration: n halvings leave at most one uncovered word, which is added as a centre, so |C| ≤ n·k + 1 with k = ⌊2ⁿ/V⌋ + 1. For (2), V(n, ⌊n/4⌋) ≥ C(4m, m) with m = ⌊n/4⌋, and 256ᵐ ≤ (4m+1)·27ᵐ·C(4m, m) is proved by induction from the exact ratio C(4m+4, m+1)/C(4m, m). The remaining arithmetic is in ℕ with n = 4m + s, s < 4.",
+  "novelty": "pr-234 (ours) lists as not formalized: \"covering codes of size about 2ⁿ/V(n, r) and their construction, the (2k/(k+1))ⁿ ≈ 1.5ⁿ bound for 3-SAT\". This record closes both, up to a factor n in the code size and a factor 4(n+1)² in the node bound. The new mathematics is the covering-code existence theorem for every n and r (averaging, halving and iteration); pr-234 instantiated only the two-word code {0ⁿ, 1ⁿ}. No ledger record bounds covering codes of full radius. pr-169 comes closest: its maximal code of minimum distance 2t+1 covers within radius 2t, and its Hamming bound gives |C|·V(n, t) ≤ 2ⁿ, so radius-ρ codes of size 2ⁿ/V(n, ⌊ρ/2⌋) follow. In this search that half radius gives a 3-SAT base of only about 1.80 (best at ρ ≈ n/5), worse than pr-234's √3. The bound in V(n, r) itself is what gives 1.5. pr-254 (ours) proves the greedy H(D)·OPT bound for hitting sets on pr-171; it bounds greedy against the optimum, not the size of a covering code. On the ledger, the best proved 3-SAT node bound is pr-251's 6·1.6181ⁿ (ours, autarky pruning, clauses on distinct variables). The 4(n+1)²·1.5ⁿ here falls below it only from n ≈ 122, which is not proved in Lean. The algorithm and the bound are Dantsin et al.'s (2002); provenance is formalization.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/S0304-3975(01)00174-8",
+      "relationship": "Dantsin, Goerdt, Hirsch, Kannan, Kleinberg, Papadimitriou, Raghavan, Schöning (2002), A deterministic (2 − 2/(k+1))ⁿ algorithm for k-SAT based on local search, Theoretical Computer Science 289(1), 69–83. Source of the covering-code construction and the (2k/(k+1))ⁿ bound, here at k = 3 with a greedy code."
+    },
+    {
+      "reference": "Accepted track contribution pr-234-dca2e64cc263-e4048501e6c5 (dantsin-ball-search-ksat, PR #234), by @filipmm",
+      "relationship": "Dependency. The ball search, its covering-form correctness and node bound (conjunct 5) are applied to the new codes. Its 3·1.74ⁿ bound is the one compared in (2)."
+    },
+    {
+      "reference": "Accepted track contribution pr-169-a4d76492e6a8-4496b627be94 (binary-coding-bounds-gilbert-varshamov-hamming-singleton, PR #169), by @QdanF",
+      "relationship": "Proves the exact Hamming-ball volume around every centre (re-proved here internally as ball_card, translation invariance on pr-234's identical distance) and, combined with its Hamming bound, half-radius covering codes; not a dependency because its imports differ from pr-234's."
+    },
+    {
+      "reference": "Accepted track contribution pr-215-b1465e65c2f1-059a5e522bec (hamming-ball-entropy-gv, PR #215), by @filipmm",
+      "relationship": "Its conjunct 3, n^n ≤ (n+1)·C(n,k)·k^k(n−k)^(n−k), contains at n = 4m, k = m the helper choose_lower used here. It cannot be cited: its import list (Finset.Powerset, Finset.Max, Fintype.BigOperators, …) differs from pr-234's, and a dependency's imports must be kept exactly. The special case is re-derived by a different ratio induction, only as a helper."
+    },
+    {
+      "reference": "Accepted track contribution pr-251-516798bd07ed-b8db76519237 (monien-speckenmeyer-autarky-golden-ratio, PR #251), by @filipmm",
+      "relationship": "Best 3-SAT node bound on the ledger, 6·1.6181ⁿ for clauses on distinct variables. Not a dependency; the bound here is smaller only from about n = 122 (not proved)."
+    },
+    {
+      "reference": "Accepted track contribution pr-254-c36d7e23e35c-a022d1d2d773 (greedy-hitting-set-harmonic, PR #254), by @filipmm",
+      "relationship": "Greedy covering by maximum-degree choice on pr-171's set systems, with an H(D)·OPT bound. A related greedy argument; it gives no size bound for codes. Not a dependency."
+    }
+  ],
+  "research_direction": "Exact exponential algorithms for SAT: covering codes for deterministic Hamming-ball local search",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/S0304-3975(01)00174-8",
+        "title": "A deterministic (2−2/(k+1))ⁿ algorithm for k-SAT based on local search",
+        "authors": [
+          "E. Dantsin",
+          "A. Goerdt",
+          "E. A. Hirsch",
+          "R. Kannan",
+          "J. Kleinberg",
+          "C. Papadimitriou",
+          "P. Raghavan",
+          "U. Schöning"
+        ],
+        "relationship": "Source of the covering-code method and the 1.5ⁿ bound for 3-SAT formalized here.",
+        "priority_evidence": "Theoretical Computer Science 289(1) (2002) 69–83."
+      }
+    ],
+    "discovery_basis": "pr-234's limitations name covering codes of size about 2ⁿ/V(n, r) and the 1.5ⁿ bound as not formalized. On 2026-12-23 the records on the research branch of MuncleUscles/p-vs-np and all pull requests were searched for covering codes, Hamming balls, Dantsin and 3-SAT bounds; only pr-169, pr-206, pr-215, pr-234, pr-251 and pr-254 are related, and none bounds a full-radius covering code. The code is a greedy one (averaging over centres, halving, iteration) instead of Dantsin et al.'s random code, so that the proof stays in ℕ on pr-234's finite model. The binomial estimate avoids real logarithms by a ratio induction. The proof was checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/covering-code-dantsin-three-halves.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/covering-code-dantsin-three-halves.json --lean (dependency pr-234 and its dependency pr-224 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-234-dca2e64cc263-e4048501e6c5",
+      "use": "Cited first: conjunct (1) opens with BallSat.result.2.2.2.2.1, pr-234's covering-form theorem (soundness, completeness and the |C|·Σkⁱ node bound for any code of radius r), applied to the new greedy code; (2) applies it at k = 3, r = ⌊n/4⌋ with BallSat.geom3. hd, nodes and cover, and pr-224's CNF and Sat, define the statement.",
+      "importance": "Essential: the search and its correctness are pr-234's; the covering-code existence theorem, its size bound and the 1.5ⁿ arithmetic are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The covering-code method and the 1.5ⁿ bound are classical (Dantsin et al., 2002). No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical result; no P-versus-NP consequence is claimed. The code size carries the usual extra factor n (n·2ⁿ/V + n + 1); for small n it is no better than all 2ⁿ words (n = 4, r = 1 gives 17). The code is greedy and existential; no random code, no construction time and no 1.481ⁿ refinement. The 3-SAT bound has the factor 4(n+1)², and the n ≥ 57 clause compares two proved upper bounds (this one against pr-234's 3·1.74ⁿ), not actual node counts of the two searches; it is not compared in Lean with pr-251's 6·1.6181ⁿ, which it beats only from about n = 122. Only k = 3 is instantiated; for general k, (1) gives the nodes bound but no (2k/(k+1))ⁿ arithmetic. As in pr-224 and pr-234 only search-tree nodes are counted, with no machine model. Ball translation invariance and V ≥ C(n, r) are proved internally on pr-234's distance (pr-169's facts), and the binomial helper re-derives a special case of pr-215 because of the import clash. The proof passes the pinned isolated Lean check locally (propext, Classical.choice, Quot.sound); the official check is pending."
+}
