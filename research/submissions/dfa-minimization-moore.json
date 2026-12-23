@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Moore's DFA minimization on pr-187's model: refinement stabilises within |Q|−2 rounds, the quotient is minimal, and minimum-size DFAs are isomorphic to it",
+  "claim": "Moore.result works with pr-187's run (List.foldl of a transition function) and Distinguished. New definitions: refine step R p q := R p q ∧ ∀ a, R (step p a) (step q a); Moore's round i, moore step acc i := (refine step)^[i] applied to equal acceptance; Rch, the states reachable from q0; rel, round |Q|−2 restricted to Rch; Cls, the quotient Quot rel (with a classical Fintype instance); cls x, the class of the state reached on word x. It proves five conjuncts. (1) Minimality: every DFA (step', q0', acc') on any finite state type with the same language as (step, q0, acc) has at least |Cls| states. (2) moore step acc i p q holds iff p and q agree on acceptance after every word of length ≤ i (any state type, finite or not). (3) If round i+1 equals round i, every later round equals round i. (4) For finite Q: some s ≤ |Q|−2 has round s+1 = round s; every round i ≥ |Q|−2 equals round |Q|−2; and round |Q|−2 holds of p, q iff they agree after every word. (5) For finite Q and any start q0 there are a transition map st and acceptance macc on Cls and words pw indexed by Cls such that run st (cls []) x = cls x and macc (cls x) = acc (run step q0 x) for every word x (so the quotient accepts the same language), pw is a pr-187 Distinguished family for that language, and every DFA with the same language and exactly |Cls| states admits an equivalence e : Q' ≃ Cls with e q0' = cls [], e (step' q a) = st (e q) a and acc' q = macc (e q).",
+  "novelty": "pr-187's limitations say \"there are no epsilon transitions, no two-way or alternating automata, no regular expressions, and no minimization algorithm\"; our credited exact-subset-blowup-2q record (#245) repeats \"no minimization algorithm\". This item takes that clause. New on the ledger: Moore's partition refinement as an explicit iterate, its bounded-word characterisation (2), the |Q|−2 round bound (4) by a class-count argument (each strict round adds a class to at least two at round 0, capped by |Q|), the quotient automaton of the reachable part, its minimality through pr-187's distinguishing engine (cited, not re-proved), and uniqueness of minimum-size DFAs up to isomorphism, including the fact that such a DFA has no unreachable state. The other pr-187 items (#245 a 2^q witness, #255 regular expressions, #273 alternating automata) contain no refinement, quotient or uniqueness argument. Mathlib's Computability.MyhillNerode builds the left-quotient DFA of a language; it is not in pr-187's imports and is not used. The mathematics is classical (Moore 1956, Nerode 1958); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1515/9781400882618-006",
+      "relationship": "Moore, E. F. (1956), Gedanken-experiments on sequential machines, Automata Studies (Annals of Mathematics Studies 34), Princeton University Press, 129-154: the partition-refinement minimization formalized in (2)-(5)."
+    },
+    {
+      "reference": "https://doi.org/10.1090/S0002-9939-1958-0135681-9",
+      "relationship": "Nerode, A. (1958), Linear automaton transformations, Proceedings of the American Mathematical Society 9(4), 541-544: the right-congruence quotient behind the minimal automaton and its uniqueness."
+    },
+    {
+      "reference": "https://doi.org/10.1016/B978-0-12-417750-5.50022-1",
+      "relationship": "Hopcroft, J. (1971), An n log n algorithm for minimizing states in a finite automaton, Theory of Machines and Computations, Academic Press, 189-196: the faster refinement; not formalized here."
+    },
+    {
+      "reference": "https://doi.org/10.1147/rd.32.0114",
+      "relationship": "Rabin, M. O. and Scott, D. (1959), Finite automata and their decision problems, IBM Journal of Research and Development 3(2), 114-125: the deterministic automaton model and the equivalence of automata."
+    },
+    {
+      "reference": "Accepted track contribution pr-187-1f08d400a4c4-2d52340497a5 (subset-construction-exponential-dfa-blowup, PR #187)",
+      "relationship": "Imported formal dependency: run, Distinguished and the distinguishability lower bound (result.1) are pr-187's."
+    }
+  ],
+  "research_direction": "DFA minimization on pr-187's model: Moore's refinement rounds, the minimal quotient and its uniqueness",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1515/9781400882618-006",
+        "title": "Gedanken-Experiments on Sequential Machines",
+        "authors": [
+          "Edward F. Moore"
+        ],
+        "relationship": "Origin of the partition-refinement minimization and its round bound.",
+        "priority_evidence": "Automata Studies (Annals of Mathematics Studies 34), Princeton University Press, 129-154, 1956."
+      },
+      {
+        "reference": "https://doi.org/10.1090/S0002-9939-1958-0135681-9",
+        "title": "Linear automaton transformations",
+        "authors": [
+          "A. Nerode"
+        ],
+        "relationship": "Origin of the right-congruence quotient and the uniqueness of the minimal automaton.",
+        "priority_evidence": "Proceedings of the American Mathematical Society 9(4), 541-544, 1958."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/187",
+        "title": "Subset construction and exponential DFA blowup",
+        "authors": [
+          "QdanF (pr-187)"
+        ],
+        "relationship": "Supplies the automata model and the distinguishability engine; names the gap taken here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #187), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 the records on the research branch of MuncleUscles/p-vs-np and all pull requests were searched for minimization, Moore, Myhill, Nerode, DFA and automata; the related work is pr-187 and our #245, #255 and #273 on its model, none of which minimizes. Method: (2) by induction on i, unfolding one refine step. For (4), the round-i signature of a state is its acceptance on words of length ≤ i; the round-i signatures are restrictions of the round-(i+1) ones, so a strict refinement makes the restriction non-injective on the image and the number of classes grows strictly (Finset.card_image_iff). If acceptance is constant round 0 is stable; otherwise round 0 has two classes, and |Q|−1 strict rounds would exceed |Q| classes. The quotient's transitions and acceptance are Quot.lift through the full-indistinguishability characterisation; choosing a word per class gives a Distinguished family, and pr-187's result.1 gives minimality. For uniqueness, a DFA with |Cls| states has every state reachable (its reachable sub-DFA would otherwise beat the lower bound), the map run x ↦ cls x is well defined and surjective, hence bijective by cardinality. A Python check of 1500 random DFAs with up to 7 states agreed with (2), (4) and (5). The proof was written against pr-187's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/dfa-minimization-moore.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/dfa-minimization-moore.json --lean (dependency pr-187 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-187-1f08d400a4c4-2d52340497a5",
+      "use": "Conjunct (1) applies AutomataBlowup.result.1, the distinguishability engine, to the language of (step, q0, acc) and the Distinguished family of one word per quotient class; the same bound, applied to a DFA's reachable part, shows in (5) that a DFA with |Cls| states has no unreachable state. run and Distinguished are pr-187's definitions.",
+      "importance": "Essential: the model and the lower-bound engine are pr-187's; the refinement, its round bound, the quotient automaton and the uniqueness argument are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. Minimization by partition refinement is Moore's and the quotient construction Nerode's; the model and the distinguishability engine are pr-187's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed. The refinement is a Prop-valued relation, not a computable partition algorithm: the bound counts refinement rounds only, with no running time, and Hopcroft's n log n algorithm is not formalized. The bound |Q|−2 uses natural subtraction, so automata with at most two states stabilise at round 0; it is attained (a unary three-state automaton accepting words of length ≥ 2 first stabilises at round 1) but tightness is not stated. Conjunct (3) is a direct consequence of the definition, and (2) a short induction; the weight is in (4) and (5). The quotient is counted with Fintype.card through a classical Fintype instance on Quot (Nat.card is not in pr-187's imports); the cardinality does not depend on the instance. Uniqueness is stated for DFAs with exactly |Cls| states, the minimum by (1). State counts are cardinalities of state types, including unreachable states, as in pr-187. The pinned isolated verifier passes locally: it reports proof_body_uses = [pr-187], and Moore.result depends only on propext, Classical.choice and Quot.sound; the official worker check has not yet run."
+}
