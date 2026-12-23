@@ -1,0 +1,77 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "algorithm",
+  "title": "Williams' MAX-2-SAT via triangles on pr-239: weight-W assignment counts are weighted triangle counts with (m+1)²·rᵏ products; CNF-SAT to orthogonal vectors",
+  "claim": "Williams.result uses pr-239's Strassen model (Ix k with 2ᵏ elements, Mat R k, Scheme r, Brent, the recursive evaluator run and its multiplication count) and proves three conjuncts. New definitions: a 2-clause Cl n is a pair of literals (v, b) : Fin n × Bool, a literal holding where x v = b, and sat2 x c says some literal of c holds. For n = 3k, variable v lies in block v / k at position v % k; bit k y j is the j-th bit of a block assignment y : Ix k. pr sends a clause with literal blocks (i, j) to pair 0 (blocks 0,1) if i, j ≤ 1, to pair 1 (blocks 1,2) if i, j ≥ 1 and otherwise to pair 2 (blocks 2,0), so every clause, including one with both literals in a single block or a repeated variable, is in exactly one pair. wt k F t y z counts the clauses of pair t satisfied when the first block of the pair has assignment y and the second has z; M k F t p is the 0/1 matrix over Ix k × Ix k marking weight exactly p; tri s k F W = Σ_{p ≤ W} Σ_{q ≤ W−p} trace(run(M₀ₚ, M₁_q) · M₂,W−p−q). (1) Restated from pr-239: Fintype.card (Ix k) = 2ᵏ for every k, and a 7-product scheme satisfying Brent's equations exists. (2) For every r, every scheme s : Scheme r with Brent s, every k, n = 3k and every list F of 2-clauses on n variables: for every W, the number of x : Fin n → Bool satisfying exactly W clauses of F (counted with multiplicity) equals tri s k F W, the weighted triangle count of the tripartite graph on three copies of {0,1}ᵏ with the matrix products computed by pr-239's run over ℤ; and the (m+1)² products run(M₀ₚ, M₁_q), p, q ≤ m = |F|, use exactly (m+1)²·rᵏ ring multiplications. With Strassen's r = 7 this is (m+1)²·7^(n/3) ≈ (m+1)²·2^(0.936n) multiplications, against 2ⁿ assignments; the optimum of MAX-2-SAT is the largest W with tri ≠ 0. (3) Split and list: for n = 2k and every CNF F (a list of clauses, each a list of literals Fin n × Bool), F is satisfiable iff some pair (a, b) : Ix k × Ix k of half-assignments has Σ_C u_a[C]·v_b[C] = 0, where u_a[C] = 1 iff no literal of C on the left half (v < k) is true under a and v_b[C] = 1 iff no literal of C on the right half is true under b: an orthogonal-vectors instance with 2^(n/2) 0/1 vectors of dimension m on each side.",
+  "novelty": "No record on the ledger names this gap. pr-239 (ours) proves Strassen's algorithm with no application; no record or pull request in any state mentions MAX-2-SAT, weighted triangle counting, split-and-list or orthogonal vectors (searched 2026-12-23). This is the first exponential-time algorithm on the ledger that beats exhaustive search by fast matrix multiplication, and the first fine-grained reduction (CNF-SAT to orthogonal vectors). The new lemmas are the block bijection {0,1}^(3k) ≅ Ix k³ through pr-239's index type (bit injectivity plus pr-239's card_Ix), the split of the satisfied-clause count into three block-pair weights under the fixed pair assignment pr, and the indicator decomposition [x+y+z = W] = Σ_{p+q+r'=W} [x=p][y=q][z=r'], which together turn the count into traces of products computed by pr-239's run; (2) holds for every Brent scheme, so a future scheme with fewer products improves the bound with no new proof. Conjunct (1) restates pr-239 and carries nothing new. The literal and CNF shape (Fin n × Bool, lists) is pr-224's (ours), written inline; none of pr-224's theorems is used or reproved. The theorems are Williams' (2005); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/j.tcs.2005.09.023",
+      "relationship": "Williams, R. (2005), A new algorithm for optimal 2-constraint satisfaction and its implications, Theoretical Computer Science 348(2-3), 357-365: the MAX-2-SAT algorithm by weighted triangle counting formalized in (2) and the split-and-list reduction to orthogonal pairs in (3)."
+    },
+    {
+      "reference": "https://doi.org/10.1007/978-3-540-27836-8_101",
+      "relationship": "Williams, R. (2004), A new algorithm for optimal constraint satisfaction and its implications, ICALP 2004, LNCS 3142: conference version of the same results."
+    },
+    {
+      "reference": "https://doi.org/10.1007/BF02165411",
+      "relationship": "Strassen, V. (1969), Gaussian elimination is not optimal, Numerische Mathematik 13, 354-356: the 7-product scheme supplied by pr-239 and used for the 7^(n/3) count."
+    },
+    {
+      "reference": "Accepted track contribution pr-239-847e82e7d8af-ebc6e8e07525 (strassen-matrix-multiplication, PR #239)",
+      "relationship": "Imported formal dependency: Ix, Mat, Scheme, Brent, run, its correctness run_mul and its multiplication count run_mults are pr-239's."
+    }
+  ],
+  "research_direction": "Exponential algorithms from fast matrix multiplication: MAX-2-SAT by triangle counting on pr-239's Strassen model, and SAT to orthogonal vectors",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/j.tcs.2005.09.023",
+        "title": "A new algorithm for optimal 2-constraint satisfaction and its implications",
+        "authors": [
+          "Ryan Williams"
+        ],
+        "relationship": "Origin of the triangle-counting algorithm for MAX-2-SAT formalized in (2) and of the reduction in (3).",
+        "priority_evidence": "Theoretical Computer Science 348(2-3), 357-365, 2005; conference version ICALP 2004, LNCS 3142 (doi:10.1007/978-3-540-27836-8_101)."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF02165411",
+        "title": "Gaussian elimination is not optimal",
+        "authors": [
+          "Volker Strassen"
+        ],
+        "relationship": "Origin of the 7-product scheme behind the 7^(n/3) multiplication count.",
+        "priority_evidence": "Numerische Mathematik 13, 354-356, 1969."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/239",
+        "title": "Strassen's algorithm: every 2×2 scheme satisfying Brent's equations multiplies 2ᵏ×2ᵏ matrices over any ring with rᵏ products",
+        "authors": [
+          "filipmm (pr-239)"
+        ],
+        "relationship": "Supplies the index type, the evaluator run, its correctness and its exact multiplication count used in (1) and (2).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #239), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 the records on the research branch of MuncleUscles/p-vs-np and all pull requests in every state were searched for MAX-2-SAT, Williams, triangle counting, split and list, orthogonal vectors, fine-grained, SETH, 2-CSP, Strassen and matrix multiplication; only pr-239 and unrelated matrix records (Freivalds #247, Valiant's determinant #291) appeared. Method: an assignment of n = 3k variables is a triple of block assignments in Ix k, bijectively because bit is injective and both sides have 2^(3k) elements by pr-239's card_Ix; the satisfied-clause count splits over the three classes of pr, each class reading only its two blocks (List.countP_congr); the indicator of x+y+z = W expands into a double sum of products of indicators, and after exchanging sums each term is a trace of M₀ₚ·M₁_q·M₂,W−p−q, with M₀ₚ·M₁_q replaced by run via pr-239's run_mul. The cost is pr-239's run_mults summed over p, q. For (3) a clause is satisfied by (a, b) iff a literal on one half is true there, and a sum of products of 0/1 values is zero iff every product is. A small-case script checked (2) and (3) against brute force before the proof. No search for external proof-assistant formalizations was made; the proof was checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/williams-max2sat-strassen-triangles.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/williams-max2sat-strassen-triangles.json --lean (dependency pr-239 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-239-847e82e7d8af-ebc6e8e07525",
+      "use": "The proof opens with obtain … := Strassen.result.{0}, whose card_Ix conjunct and Strassen scheme give (1); pr-239's card_Ix gives the block bijection, its run_mul replaces each matrix product in the counting identity (2) by run, and its run_mults gives the exact (m+1)²·rᵏ multiplication count.",
+      "importance": "Essential: the matrix model, the recursive evaluator, its correctness and its multiplication count are pr-239's; the block encoding, the clause split, the triangle identity and the orthogonal-vectors reduction are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The algorithm and the reduction are Williams'; the matrix model and Strassen's algorithm are pr-239's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical result; no P-versus-NP consequence is claimed. Only the ring multiplications inside the (m+1)² products run(M₀ₚ, M₁_q) are counted, as in pr-239's model. Not counted: building the matrix entries ((m+1)·3·4ᵏ weights), the additions, the final products with M₂ inside the traces, and the outer sums over p and q; these cost poly(m)·4ᵏ = poly(m)·2^(2n/3) in a standard model, but no machine model is formalized, so the 2^(0.936n) figure is a multiplication count, not a running time. The integers are unbounded ring elements; entry sizes are not tracked. n must be a multiple of 3 for (2) and of 2 for (3); no padding corollary is stated. The pair assignment pr is one fixed choice. Clauses are counted with multiplicity as list entries. Only the count of assignments of each weight is proved; no procedure returning an optimal assignment is stated. Williams' bound 2^(ωn/3) for the best exponent ω is not stated; only rᵏ for 2×2 schemes, via pr-239. (3) states the reduction only: no orthogonal-vectors algorithm, no SETH statement, no running time of the reduction. Conjunct (1) restates pr-239. The literal and CNF shapes are pr-224's, written inline rather than imported. The proof passes the pinned isolated Lean check locally (Williams.result depends only on propext, Classical.choice and Quot.sound, and the dependency is reached by the proof walk); the official worker check has not yet run, including whether pr-239's settled record loads at registration (pnp.fun#325)."
+}
