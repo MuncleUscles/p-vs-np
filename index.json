@@ -22,13 +22,29 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-256-2a93ed128004-e76cd43d21f9",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-157-0066451534f6-cd89292579d3",
+            "points": "33",
+            "reason": "The downstream proof's c1 directly applies KrichevskiiDM.result.1 to the substituted formula, using rs_psize to transfer the positive-leaf bound to the original formula. restrict_bound and the final summary then reuse this bound directly and through duality. This is meaningful mathematical use, not merely an import or citation. Replacing it requires supplying an equivalent non-monotone positive-leaf theorem and proof; the imported monotone bound alone does not suffice. Nevertheless, the reused bound is classical infrastructure applied by standard restriction, warranting modest infrastructure impact rather than discovery credit or a higher band."
+          }
+        ],
+        "reason": "Award one band, paying 33 points from the existing 100-point reserve; return the remaining 67 points to the downstream contributor. The evidence supports a genuine reusable earlier theorem, with no demonstrated artificial splitting or circular attribution. Repeated applications and summary corollaries are not separate impacts, and dependencies inherited through the earlier artifact receive no recursive allocation. The downstream contribution's restriction, duality and threshold-layer arguments are not attributed to the earlier artifact. The existing upfront payout remains unchanged."
+      },
       "dependencies": [
         "pr-157-0066451534f6-cd89292579d3"
       ],
       "report": "reports/pr-256-2a93ed128004-e76cd43d21f9.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51295250245",
-      "updatedAt": "2026-12-23T09:54:32.234Z",
+      "updatedAt": "2026-12-23T09:54:39.211Z",
       "commentId": 7986816281,
       "needsResume": true
     },
