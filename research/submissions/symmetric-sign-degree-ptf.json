@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Sign-degree of symmetric functions: a real PTF for g(|x|) needs degree ≥ the number of sign changes of g, which suffices; parity needs n, thresholds 1",
+  "claim": "SymPTF.result is standalone. Inputs are x : Fin n → Bool with weight wt x = |{i : x i = true}|. A real multilinear polynomial is a coefficient map c : Finset (Fin n) → ℝ evaluated as peval c x = Σ_S c S · ∏_{i∈S} [x i] (0/1 inputs); DegLE c d says c S = 0 whenever |S| > d (multilinear degree ≤ d). SignRep c f is strict sign-representation: f x = true → peval c x > 0 and f x = false → peval c x < 0. For g : ℕ → Bool, changes n g counts the j < n with g j ≠ g (j + 1). Six conjuncts. (1) Minsky–Papert symmetrization, with no sign assumption: for every c with DegLE c d there is Q : ℝ[X] with natDegree Q ≤ d and Σ_{wt x = j} peval c x = C(n, j) · Q(j) for every j ≤ n. (2) Lower bound: for every n, g, c and d, if DegLE c d and c sign-represents the symmetric function x ↦ g(wt x), then changes n g ≤ d. (3) Matching upper bound: for every n and g some c with DegLE c (changes n g) sign-represents g(wt x). Hence the sign-degree of every symmetric Boolean function is exactly its number of sign changes on 0..n. (4) Parity (wt x odd): sign-represented at degree n and at no degree below n. (5) Every threshold k ≤ wt x with 1 ≤ k ≤ n: degree exactly 1. (6) Majority n < 2 · wt x, n ≥ 1: degree exactly 1. Method: (1) takes Q = Σ_S c_S/n^(|S|) · descPochhammer |S| (falling factorials), using #{T : |T| = j, S ⊆ T} = C(n − |S|, n − j) and C(n − k, n − j) · n^(k) = C(n, j) · j^(k). (2) The layer sum on layer j is nonempty and every term has the sign of g(j), so Q(j) has that sign for j = 0..n; each change j gives a root of Q in (j, j + 1) by the intermediate value theorem, the roots are distinct and Q ≠ 0, so changes ≤ #roots ≤ natDegree Q ≤ d. (3) A closure lemma (sums, scalars, monomials, and multiplication by |x| − a raising the degree by one) shows that ±∏_{changes j}(|x| − j − 1/2) has degree ≤ changes n g; its sign profile matches g by downward induction from |x| = n. (4)–(6) count changes and apply (2) and (3).",
+  "novelty": "No record on the ledger names this gap. No credited record or open PR has polynomial threshold functions, sign-representation or a sign-degree model; this is the first. The nearest records are different models. pr-100 and its successors (#154, #174, #183, #233) work with exact Fourier degree of ±1 functions; #174's 'block symmetrization' averages over independent block flips with probability u to get a polynomial in u, not the Hamming-layer identity Σ_{|x|=j} p(x) = C(n, j) · Q(j) proved here, and none of them bounds sign-representing (threshold) degree. pr-242 bounds agreement of F₃ polynomials with parity. #283 (open, ours) is depth-2 threshold circuits on pr-130, not polynomial sign-representation. Provenance: a formalization of Minsky and Papert's symmetrization and of the classical characterization of the sign-degree of symmetric functions (Aspnes, Beigel, Furst and Rudich, 1994, and Minsky–Papert for parity); no priority is claimed. The lower bound uses root counting via the intermediate value theorem instead of a divided-difference certificate. What is new on the ledger is the kernel-checked model and the exact characterization for every symmetric function.",
+  "prior_art": [
+    {
+      "reference": "M. Minsky and S. Papert, Perceptrons: An Introduction to Computational Geometry, MIT Press, 1969 (expanded edition reissued 2017, https://doi.org/10.7551/mitpress/11301.001.0001)",
+      "relationship": "Source of the symmetrization (averaging a polynomial over permutations gives a univariate polynomial in |x| of no larger degree) and of the parity lower bound for perceptrons (order n). Conjuncts (1), (2) and (4) formalize these."
+    },
+    {
+      "reference": "https://doi.org/10.1007/BF01215346",
+      "relationship": "Aspnes, J., Beigel, R., Furst, M. and Rudich, S. (1994), The expressive power of voting polynomials, Combinatorica 14(2), 135–148: the sign-degree (strong degree) of a symmetric function equals its number of sign changes. Conjuncts (2) and (3) formalize this characterization; their weight and approximation results are not."
+    },
+    {
+      "reference": "Accepted track contribution pr-174-f9008388b389-1fbcf93a7bb9 (nisan-szegedy-bs-deg, PR #174), by @filipmm",
+      "relationship": "Uses a probabilistic block symmetrization (blocks flipped with probability u) on pr-100's Fourier model to bound block sensitivity by degree. A different symmetrization on a different model; nothing is reused or re-proved. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-100-f00890bc0bec-518c92bf74e1 (huang-sensitivity, PR #100), by @MuncleUscles",
+      "relationship": "Exact Fourier degree of ±1 functions and its relation to sensitivity. Exact degree, not sign-representing degree, and a different polynomial model. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-242-1b3405945613-60b0ff87c2b7 (PR #242), by @filipmm",
+      "relationship": "Smolensky's agreement bound for F₃ polynomials and parity: approximation over a finite field, not sign-representation over ℝ. Not a dependency."
+    }
+  ],
+  "research_direction": "Polynomial threshold functions: sign-degree lower and upper bounds, starting with symmetric Boolean functions",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/BF01215346",
+        "title": "The expressive power of voting polynomials",
+        "authors": [
+          "J. Aspnes",
+          "R. Beigel",
+          "M. Furst",
+          "S. Rudich"
+        ],
+        "relationship": "Source of the characterization of the sign-degree of symmetric functions by sign changes, formalized in conjuncts (2) and (3).",
+        "priority_evidence": "Combinatorica 14(2) (1994) 135–148."
+      },
+      {
+        "reference": "https://doi.org/10.7551/mitpress/11301.001.0001",
+        "title": "Perceptrons: An Introduction to Computational Geometry",
+        "authors": [
+          "M. Minsky",
+          "S. Papert"
+        ],
+        "relationship": "Source of the symmetrization (conjunct 1) and the parity order bound (conjunct 4).",
+        "priority_evidence": "First edition MIT Press 1969; the DOI is the 2017 reissue of the expanded edition."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found no polynomial-threshold or sign-representation model, so the symmetric case was formalized on a fresh real multilinear model over 0/1 inputs. Symmetrization is an exact layer-sum identity with falling-factorial polynomials; the lower bound counts roots of the symmetrized polynomial between consecutive layers of opposite sign; the upper bound is the product of (|x| − j − 1/2) over the change points, built through a closure lemma for multilinear degree. A Python check (all nonconstant symmetric value tables for n ≤ 8) confirmed both directions before the build."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/symmetric-sign-degree-ptf.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/symmetric-sign-degree-ptf.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The symmetrization and the sign-degree characterization are classical (Minsky and Papert, 1969; Aspnes, Beigel, Furst and Rudich, 1994). No third-party code was copied."
+  },
+  "limitations": "This formalizes classical results. It claims no new mathematics and no P-versus-NP consequence, and no AC⁰, perceptron-size or threshold-circuit lower bound. Only symmetric functions g(|x|) are treated: sign-degree of non-symmetric functions, PTF weight bounds, approximate degree and threshold-degree lower bounds for AC⁰ (Minsky–Papert's one-in-a-box, Beigel's ODD-MAX-BIT) are not formalized. Polynomials are real and multilinear in the 0/1 basis (equivalent to the ±1 basis for degree); the representation is strict on both sides. Conjunct (1) uses Mathlib's ℝ[X] and holds for every polynomial, with no sign assumption. Conjuncts (5) and (6) (degree exactly 1 for thresholds and majority) are direct instances of (2) and (3); (4) is too. The official verifier check has not yet been run on this bundle."
+}
