@@ -1,0 +1,90 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Greedy hitting set on pr-171 (Johnson–Lovász–Chvátal): picking a vertex in the most un-hit sets uses ≤ H(D)·|C| vertices for every hitting set C",
+  "research_direction": "Approximation for hitting set on pr-171's model: the greedy H(D) guarantee by a harmonic potential",
+  "claim": "GreedyHS.result works on pr-171's hitting-set instances (sets : List (List α), α with decidable equality) and its BoundedSearch.search. New definitions: deg sets v, the number of sets in the list containing v; pick, the first vertex of maximum deg among the vertices occurring in the remaining sets; greedy n rs, which (with fuel n) stops when no vertex occurs, otherwise emits b = pick and recurses on the sets not containing b; G = greedy |sets| sets; D = maxDeg sets, the largest deg over the vertices occurring in sets (the instance's maximum number of sets through one vertex); H(n) = Σ_{i<n} 1/(i+1) in ℚ. Five conjuncts, for every α and sets: (1) if search k sets = true then |G| ≤ H(D)·k, so whenever pr-171's search accepts budget k, greedy is within H(D) of it; (2) if every set is nonempty, G hits every set and search |G| sets = true (so OPT ≤ |G| ≤ H(D)·OPT, OPT the least budget the search accepts); (3) for every Finset C hitting every set, |G| ≤ H(D)·|C|; (4) the same bound in ℕ: D!·|G| ≤ |C|·Σ_{i<D} D!/(i+1), where each division is exact; (5) deg sets v ≤ D for every v, and if some set is nonempty some occurring vertex has deg exactly D.",
+  "novelty": "pr-171's record names no approximation gap (its limitations say \"NP-completeness of hitting set is cited, not proved\", which #229 addresses), so this closes no gap a record names. It is the first approximation guarantee for a covering problem on the ledger. New relative to credited records: pr-171, #194, #211, #219 and #229 decide or kernelize hitting set and vertex cover exactly; none bounds a polynomial heuristic against the optimum. pr-166 (submodular greedy, 1 − (1 − 1/k)^k) is cardinality-constrained maximisation proved by geometric decay of f(OPT) − f(S_i); this is minimum covering proved by a per-vertex harmonic potential Φ = Σ_{c∈C} h(deg c), h(n) = Σ_{i<n} D!/(i+1), which drops by at least D! per greedy step because C hits each of the t sets removed and every remaining degree is at most t. No step re-runs pr-166's argument and pr-171's mathematics is used only through its credited correctness theorem. The bound is classical (Johnson 1974; Lovász 1975; Chvátal 1979); provenance is formalization and no priority is claimed.",
+  "limitations": "A formalization of a classical result; no P-versus-NP consequence is claimed. The bound is H(D) with D the maximum number of sets through one vertex (the hitting-set, i.e. dual set-cover, form), not H(maximum set size). The statement is about one deterministic greedy (ties broken toward the first maximiser in flatten order); the proof uses only that the pick has maximum degree. No running time, no tightness family (the ln n lower bound for greedy) and no inapproximability (Feige; Dinur–Steurer) is proved. Conjunct (1) is conjunct (3) composed with pr-171's correctness, the search clause of (2) is pr-171's backward direction, and (5) is a sanity lemma; the content is (3), (4) and the hitting part of (2). Sets are lists, as in pr-171. The proof passes the pinned isolated Lean check locally (GreedyHS.result depends only on propext, Classical.choice and Quot.sound, and the verifier reports proof-body use of pr-171); the official worker check is pending.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-171-a0a703c9d988-3efce3f66196 (bounded-search-tree-hitting-set, PR #171), by @QdanF",
+      "relationship": "Imported formal dependency: the instance model and search are pr-171's; BoundedSearch.result.1 (search k sets = true iff some Finset of card ≤ k hits every set) is cited first in (1) and backwards in (2)."
+    },
+    {
+      "reference": "https://doi.org/10.1016/S0022-0000(74)80044-9",
+      "relationship": "Johnson, D. S. (1974), Approximation algorithms for combinatorial problems, Journal of Computer and System Sciences 9(3), 256-278: the greedy set-cover H(n) bound."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0012-365X(75)90058-8",
+      "relationship": "Lovász, L. (1975), On the ratio of optimal integral and fractional covers, Discrete Mathematics 13(4), 383-390: the greedy cover within 1 + ln of the maximum degree."
+    },
+    {
+      "reference": "https://doi.org/10.1287/moor.4.3.233",
+      "relationship": "Chvátal, V. (1979), A Greedy Heuristic for the Set-Covering Problem, Mathematics of Operations Research 4(3), 233-235: the weighted H(d) bound by a pricing/charging argument, the template of the potential used here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/166",
+      "relationship": "Credited submodular greedy maximisation (pr-166): a different problem (maximisation under a cardinality constraint) and technique. Not a dependency."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/S0022-0000(74)80044-9",
+        "title": "Approximation algorithms for combinatorial problems",
+        "authors": [
+          "David S. Johnson"
+        ],
+        "relationship": "Origin of the greedy H(n) guarantee for set cover formalized in (3).",
+        "priority_evidence": "Journal of Computer and System Sciences 9(3), 256-278, 1974."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0012-365X(75)90058-8",
+        "title": "On the ratio of optimal integral and fractional covers",
+        "authors": [
+          "László Lovász"
+        ],
+        "relationship": "Independent greedy bound in terms of the maximum degree.",
+        "priority_evidence": "Discrete Mathematics 13(4), 383-390, 1975."
+      },
+      {
+        "reference": "https://doi.org/10.1287/moor.4.3.233",
+        "title": "A Greedy Heuristic for the Set-Covering Problem",
+        "authors": [
+          "V. Chvátal"
+        ],
+        "relationship": "Charging argument adapted as the integer potential in (3)-(4).",
+        "priority_evidence": "Mathematics of Operations Research 4(3), 233-235, 1979."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/171",
+        "title": "Bounded search tree for hitting set",
+        "authors": [
+          "QdanF (pr-171)"
+        ],
+        "relationship": "Supplies the instance model and the search whose correctness is used in (1) and (2).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #171), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the records on the research branch of MuncleUscles/p-vs-np and all pull requests (all states) were searched for set cover, hitting set, greedy, harmonic, Chvátal, Johnson and approximation; no greedy covering guarantee exists (pr-166 is submodular maximisation; #236 is a knapsack FPTAS). Method: fix a hitting set C as a nodup list and L = D!; the potential Σ_{c∈C} Σ_{i<deg c} L/(i+1) loses at least L per greedy step (degree split over the removed sets, the harmonic gap at maximum degree t, and t ∣ D!), giving D!·|G| ≤ |C|·Σ_{i<D} D!/(i+1), cast to ℚ for H(D). Everything is done with List sums under pr-171's two imports. No search for external proof-assistant formalizations was made. The proof was written against pr-171's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/greedy-hitting-set-harmonic.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/greedy-hitting-set-harmonic.json --lean (dependency pr-171 fetched by exact bundle hash; pr-171 has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-171-a0a703c9d988-3efce3f66196",
+      "use": "BoundedSearch.search on List (List α). BoundedSearch.result.1 (search k sets = true iff some Finset of card ≤ k hits every set) is cited first: its forward direction turns an accepted budget k into a hitting set C with |C| ≤ k for (1), and its backward direction gives search |G| sets = true in (2).",
+      "importance": "Essential: the hitting-set model, the search and its correctness theorem are pr-171's; the greedy, the potential argument and the H(D) bound are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The greedy bound is Johnson's, Lovász's and Chvátal's; the model and the search are pr-171's (QdanF). No third-party code was copied."
+  }
+}
