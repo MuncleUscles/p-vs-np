@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Bounded-error randomized decision trees on pr-129's model: expected queries ≥ (1 − 2ε)·bs(f), so D(f) ≤ (R_ε(f)/(1 − 2ε))³ (Nisan)",
+  "claim": "NisanBE.result works with pr-70's decision trees (DTree, evalT, queriesT, depthT) and pr-129's block sensitivity (flip, Blocks, BS, Dep) and adds no definition. A randomized tree is a finite list L of DTrees drawn uniformly. It errs on at most e members per input when (L.filter fun t => evalT t y != f y).length ≤ e for every y, so the error is ε = e/|L|, two-sided and worst case over inputs, and ε < 1/2 is 2e < |L|. Its cost bound is Σ_{t∈L} |queriesT t y| ≤ C for every y, so the expected number of queries is at most C/|L| on every input; this sum is pr-199's tot, and e = 0 is pr-199's zero-error RComputes. With k = C/(|L| − 2e) (natural-number division) it proves four conjuncts. (1) If f depends only on x_0, …, x_{n−1} (Dep f n), at most e members err on each input, 2e < |L| and the cost bound holds, then some DTree of depth ≤ k·(k·k) computes f: D(f) ≤ (R_ε(f)/(1 − 2ε))³. This is a corollary of (3) and pr-129's D ≤ bs³, cited as a term. (2) Nisan's lemma: if at most e members err on each input and Bs is a list of b pairwise-disjoint sensitive blocks at x (Blocks f [] x Bs), then |L|·b ≤ Σ_{t∈L} |queriesT t x| + 2e·b, i.e. the expected cost at x is at least (1 − 2ε)·b. (3) Under the error and cost hypotheses with 2e < |L|, BS f k: bs(f) ≤ C/(|L| − 2e), with no Dep assumption. (4) Non-vacuity: a list of three trees for f = x_0 (two query x_0, one is the constant true) errs on at most one member per input, has 2·1 < 3, and errs on exactly one member at some input.",
+  "novelty": "No record on the track names bounded-error query complexity or the relation between R(f) and D(f), so this closes no named gap. The randomized query records are zero-error: pr-199 (Snir's AND-OR algorithm), #207 and #225 (lower bounds on pr-199's AND-OR tree), all with every member of the list computing f. The deterministic chain pr-129 (D ≤ bs³), #154, #174 and #202 has no randomized model. New here: the bounded-error model on pr-70's trees, generalizing pr-199's uniform lists and its cost tot to e erring members per input, and Nisan's lemma (2) proved on it: a tree that queries no variable of a sensitive block B on x agrees on x and on x with B flipped (pr-70's agree_eval), so it errs on one of them; at most 2e trees do, so at least |L| − 2e trees query inside each block, and disjoint blocks are counted by distinct queries. Conjunct (3) turns this into pr-129's BS, and (1) composes it with pr-129's D ≤ bs³; (1) carries no new argument of its own. The theorem is classical (Nisan 1989/1991); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "N. Nisan, CREW PRAMs and decision trees, SIAM Journal on Computing 20(6), 999–1007, 1991, https://doi.org/10.1137/0220062",
+      "relationship": "Source of the bound R_ε(f) ≥ (1 − 2ε)·bs(f) formalized in (2)–(3), and of the polynomial relation between bounded-error randomized and deterministic query complexity stated in (1)."
+    },
+    {
+      "reference": "H. Buhrman, R. de Wolf, Complexity measures and decision tree complexity: a survey, Theoretical Computer Science 288(1), 21–43, 2002, https://doi.org/10.1016/s0304-3975(01)00144-x",
+      "relationship": "Standard presentation of R_ε ≥ (1 − 2ε)·bs and D ≤ bs³ followed here."
+    },
+    {
+      "reference": "Accepted track contribution pr-129-c2166c4b1474-07cc99703dd0 (block-sensitivity-chain, PR #129)",
+      "relationship": "Imported formal dependency: flip, Blocks, BS and Dep are pr-129's; (1) applies BlockSens.result's D ≤ bs³ and s ≤ bs."
+    },
+    {
+      "reference": "Accepted track contribution pr-70-2c32e5cd026a-e3bacd5c12a6 (decision-tree-complexity, PR #70)",
+      "relationship": "Transitive dependency through pr-99 and pr-129: DTree, evalT, queriesT, depthT and agree_eval are pr-70's."
+    },
+    {
+      "reference": "Accepted track contribution pr-199-face44f287c0-86fdab0fd723 (saks-wigderson-on-pr155, PR #199)",
+      "relationship": "Not imported. Its zero-error uniform-list model RComputes and cost tot are the e = 0 case of the model here."
+    }
+  ],
+  "research_direction": "Randomized versus deterministic query complexity on the track's decision trees: bounded error, toward D ≤ R³",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0220062",
+        "title": "CREW PRAMs and Decision Trees",
+        "authors": [
+          "Noam Nisan"
+        ],
+        "relationship": "Origin of the bounded-error lower bound R_ε ≥ (1 − 2ε)·bs and of D ≤ bs³ applied to it.",
+        "priority_evidence": "SIAM Journal on Computing 20(6), 999–1007, 1991; conference version in STOC 1989, 327–335, https://doi.org/10.1145/73007.73038."
+      },
+      {
+        "reference": "https://doi.org/10.1016/s0304-3975(01)00144-x",
+        "title": "Complexity measures and decision tree complexity: a survey",
+        "authors": [
+          "Harry Buhrman",
+          "Ronald de Wolf"
+        ],
+        "relationship": "Survey presentation of the relations formalized here.",
+        "priority_evidence": "Theoretical Computer Science 288(1), 21–43, 2002."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/129",
+        "title": "Block sensitivity on the track's decision trees",
+        "authors": [
+          "filipmm (pr-129)"
+        ],
+        "relationship": "Supplies block sensitivity (Blocks, BS, Dep) and D ≤ bs³ used in (1) and (3).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #129), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 the records on the research branch of MuncleUscles/p-vs-np (head 76654fc), its evidence reports and all pull requests in every state were searched for bounded-error, two-sided, Nisan, randomized decision and query trees and block sensitivity; only zero-error randomized query records (pr-199, #207, #225) and deterministic relations were found. Method: path invariance through pr-70's agree_eval, a three-way counting cover (each tree queries the block, errs on x, or errs on x with the block flipped), a sum over blocks, and the fact that each queried variable lies in at most one disjoint block; Nat division by Nat.le_div_iff_mul_le. No search for external proof-assistant formalizations was made. The proof was written against pr-129's, pr-99's and pr-70's exact sources and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/nisan-bounded-error-query-cubic.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/nisan-bounded-error-query-cubic.json --lean (dependency pr-129 and its closure pr-99, pr-70 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-129-c2166c4b1474-07cc99703dd0",
+      "use": "Conjunct (1) applies BlockSens.result's last part (D ≤ bs³ for Dep f n) and its first part (s ≤ bs) as terms to the bound BS f k of (3); Blocks, BS, flip and Dep appear in the statement, and (2)–(3) are proved for exactly pr-129's block sensitivity.",
+      "importance": "Essential: block sensitivity and D ≤ bs³ are pr-129's; the bounded-error model, Nisan's lemma (2) and the bound (3) are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorem is Nisan's; the decision-tree model is pr-70's and block sensitivity and D ≤ bs³ are pr-129's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical result; no P-versus-NP consequence is claimed. Randomized trees are uniform finite lists of deterministic trees, as in pr-199, so only rational distributions are covered. Error is counted per input (worst case over inputs); cost is the expected number of queries (total over L), which is at most the usual worst-case depth, so the depth form of R_ε follows. The bound uses natural-number division k = ⌊C/(|L| − 2e)⌋; the cleared-denominator form is (2). (1) needs f to depend on finitely many variables (pr-129's Dep); (2) and (3) do not. Only the cubic relation through pr-129's D ≤ bs³ is given: sharper relations between R and D are not formalized, nor is any separation of R from D or lower bound for R on a specific function; the witness (4) only shows e > 0 is satisfiable and carries no cost bound. (1) is a corollary of (3) and pr-129. This record sits at closure depth 4 (pr-70, pr-99, pr-129), so no record can depend on it. NisanBE.result depends only on propext, Classical.choice and Quot.sound and passes the pinned verifier offline; the official worker check is pending."
+}
