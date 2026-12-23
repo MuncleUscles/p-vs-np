@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Binary-order prefix cuts of Q_d are exactly Σ_{j=1..d} dist(k, 2^j ℤ), maximum ⌊2^(d+1)/3⌋; hypercube Tseitin width ≤ ⌊2^(d+1)/3⌋ + d",
+  "claim": "HcCut.result works on pr-71's resolution and Tseitin encoding (Res, TAx, bd) on the hypercube Q_d, d = m + 1, in pr-204's encoding (Vx, Ex, hnb: slot i of vertex v is the edge (i, v with bit i cleared), restated because pr-204 cannot be declared). tb m k is the binary order: coordinate i of vertex k is bit d−1−i of k. cut m k is the number of boundary edges of the prefix {tb m 0, …, tb m (k−1)}. (1) For every charge with odd total, the Tseitin formula on Q_d has a resolution refutation of width ⌊2^(d+1)/3⌋ + d (pr-204: 2^d − 1 + d). (2) For every m: tb lists each vertex of Q_d exactly once below 2^d; for every k ≤ 2^d, cut m k = Σ_{j<d} min(k mod 2^(j+1), 2^(j+1) − k mod 2^(j+1)) and cut m k ≤ ⌊2^(d+1)/3⌋; and the maximum is attained: cut m ⌊(2^d+1)/3⌋ = ⌊2^(d+1)/3⌋. Proof: the two-slice recursion of pr-204 (an upper bound) is made an equality by a disjoint injection of the slice boundaries and the direction-0 edges into the boundary; induction on d then gives the exact formula. The maximum follows from cw(d+1, 2a) = 2·cw(d, a) and cw(d+1, 2a+1) = 1 + cw(d, a) + cw(d, a+1) with the joint invariant cw(d, k) ≤ ⌊2^(d+1)/3⌋, cw(d, k) + cw(d, k+1) + 1 ≤ ⌊2^(d+2)/3⌋; attainment from K(d+1) = 2^d − K(d) and the reflection cw(d, 2^d − k) = cw(d, k). (1) applies pr-87's sweep theorem to tb with this bound; odd-charge unsatisfiability is pr-84's handshake theorem, as in pr-204.",
+  "novelty": "pr-204's limitations say: \"The binary order is not an optimal layout (the cutwidth of Q_d is known to be about 2^(d+1)/3), so the constant is not optimal\". This record shows the premise is wrong for the order and right for the constant: the binary order's maximum prefix cut is exactly ⌊2^(d+1)/3⌋, the value cited there as the cutwidth of Q_d, so only pr-204's 2^d − 1 estimate was loose. The constant in the width bound improves from 2^d − 1 + d to ⌊2^(d+1)/3⌋ + d, and the gap to pr-164's lower bound n/2 = 2^(d−1) narrows from a factor 2 to 4/3 (plus d). New against credited records: the equality form of the slice recursion (bd_ge, bd_eq), the exact prefix-cut formula, the maximum with its attainment, and the improved width. No credited record states any exact cut value of the hypercube. The value is classical (lexicographic layouts of Q_d); provenance is formalization. Copied, earning nothing: pr-204's encoding, ordV/dec and its bijection lemmas, inc_iff, Sb, lift, bd_split, bd_empty, bd_univ, bd_zero, pre_lo, pre_hi, card_pre and unsat; conjunct (2)'s bijection part restates pr-204 and only pins tb as an ordering.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1137/0112012",
+      "relationship": "Harper, L. H. (1964), Optimal assignments of numbers to vertices, J. SIAM 12(1), 131-135: the binary numbering of Q_d is optimal for total edge length; source of the layout used here."
+    },
+    {
+      "reference": "https://doi.org/10.1007/3-540-57899-4_66",
+      "relationship": "Nakano, K. (1994), Linear layouts of generalized hypercubes, WG '93, LNCS 790, 364-375: cutwidth of hypercubes; the ⌊2^(d+1)/3⌋ value. No lower bound over all orders is formalized here."
+    },
+    {
+      "reference": "Accepted track contribution pr-87-49108d909fc5-fee5c09757f4 (tseitin-cutwidth-complete-upper, PR #87)",
+      "relationship": "Imported formal dependency: TseitinCut.result part (1), width = prefix cut + degree, is applied to the binary order."
+    },
+    {
+      "reference": "Accepted track contribution pr-204-3ec58e9ae7cd-0a83f4747b7b (hypercube-tseitin-width-upper, PR #204)",
+      "relationship": "Names the gap closed here; its 2^d − 1 cut bound and 2^d + d − 1 width are superseded. Not declarable (depth limit); its infrastructure is restated."
+    },
+    {
+      "reference": "Accepted track contribution harper-edge-isoperimetry (PR #164)",
+      "relationship": "Width lower bound n/2 on the same encoding; not imported."
+    }
+  ],
+  "research_direction": "Exact cuts of the binary layout of Q_d and the hypercube Tseitin resolution width",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0112012",
+        "title": "Optimal Assignments of Numbers to Vertices",
+        "authors": [
+          "L. H. Harper"
+        ],
+        "relationship": "The binary layout of Q_d and its optimality for total edge length.",
+        "priority_evidence": "J. SIAM 12(1), 131-135, 1964."
+      },
+      {
+        "reference": "https://doi.org/10.1007/3-540-57899-4_66",
+        "title": "Linear layouts of generalized hypercubes",
+        "authors": [
+          "Koji Nakano"
+        ],
+        "relationship": "Cutwidth of hypercubes and their linear layouts.",
+        "priority_evidence": "WG '93, LNCS 790, 364-375, 1994."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/204",
+        "title": "Hypercube Tseitin formulas have resolution width at most 2^d + d − 1",
+        "authors": [
+          "filipmm (pr-204)"
+        ],
+        "relationship": "Encoding, binary order and the one-sided slice recursion made exact here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #204), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the research-branch records, evidence reports and all pull requests of MuncleUscles/p-vs-np were searched for hypercube, cutwidth, binary order, Harper and Tseitin width; no record or PR gives an exact cut of Q_d. The formula and maximum were checked by brute force for d ≤ 10 and the formula for d ≤ 14 before the proof was written in the pinned Lean 4 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hypercube-binary-order-cutwidth-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/hypercube-binary-order-cutwidth-exact.json --lean (dependency pr-87 fetched by exact bundle hash, with its closure pr-84, pr-71, pr-57)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-87-49108d909fc5-fee5c09757f4",
+      "use": "Conjunct (1) applies TseitinCut.result.1 (width w when every prefix boundary plus the d incidence slots is at most w) to the binary order tb with w = ⌊2^(d+1)/3⌋ + d, using the cut bound of (2); pr-71's Res, TAx, bd and pr-84's handshake theorem come through its closure.",
+      "importance": "Essential: the sweep theorem is pr-87's; the exact cut formula, its maximum and attainment are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The cut value is classical; the sweep theorem is pr-87's; the restated infrastructure is the signer's own pr-204. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical value; no P-versus-NP consequence is claimed. The result is about one layout, the binary order: no lower bound on the cutwidth of Q_d over all orders is proved (that needs Harper-type isoperimetry, and pr-164 cannot share this closure), so optimality of ⌊2^(d+1)/3⌋ is cited, not formalized. The width bound is an upper bound; the resolution width of hypercube Tseitin formulas remains between 2^(d−1) (pr-164) and ⌊2^(d+1)/3⌋ + d, and the factor 4/3 gap stays open. Stated for d ≥ 1. About 10 KB of the source restates pr-204 (listed in the novelty) because pr-204's closure is at the depth limit; that part earns nothing. This bundle also sits at depth 4 (pr-87, pr-84, pr-71, pr-57), so nothing can declare it. The proof passes the pinned full-Lean verifier locally (HcCut.result depends only on propext, Classical.choice and Quot.sound); the official check is pending."
+}
