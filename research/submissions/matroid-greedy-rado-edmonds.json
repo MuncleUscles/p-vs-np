@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Rado–Edmonds greedy theorem: a down-closed family is a matroid iff greedy finds a max-weight member for every ℕ-weight; equal bases; Kruskal",
+  "claim": "MatroidGreedy.result is standalone. E is a type with decidable equality, I : Finset E → Prop a decidable family, greedy I L = L.foldl (fun S e => if I (insert e S) then insert e S else S) ∅, Exch I says that for all A, B with I A, I B and |A| < |B| some e ∈ B \\ A has I (insert e A), and Base I A says I A and no e ∉ A has I (insert e A). The theorem proves four conjuncts. (1) Rado–Edmonds: for finite E and I with I ∅ and down-closed (A ⊆ B → I B → I A), Exch I holds iff for every weight w : E → ℕ and every duplicate-free list L containing every element and sorted by non-increasing weight (L.Pairwise (fun a b => w b ≤ w a), ties in any order), I (greedy I L) and Σ_{e∈S} w e ≤ Σ_{e∈greedy I L} w e for every S with I S. (2) For every I with Exch I, any two bases have the same cardinality (no down-closure or I ∅ needed). (3) For I with I ∅ and down-closed, greedy over any list containing every element returns a base (no exchange needed). (4) Kruskal-style corollary: for finite E, I with I ∅, down-closed and Exch I, every w : E → ℕ and every list L containing every element sorted by non-decreasing weight, greedy I L is a base and its weight is at most that of every base.",
+  "novelty": "No record on the ledger names this gap, and none defines a matroid, the exchange axiom or bases. The nearest credited record, pr-166 (submodular greedy, 1 − (1 − 1/k)^k), analyses greedy for monotone submodular maximization under a cardinality constraint and lists matroid constraints as out of scope; no pr-166 definition or argument is used. This record adds the first matroid object on the ledger: an exact characterization (greedy is optimal for every nonnegative weight and every sorted order iff the down-closed family satisfies the exchange axiom), equal-size bases, greedy maximality for any order, and the minimum-weight-base (Kruskal) corollary. The (⇒) proof is a threshold argument: for each t, sortedness makes greedy's restriction to {w > t} the greedy run on the list prefix of weight > t, exchange gives |S ∩ {w > t}| ≤ |G ∩ {w > t}|, and a layer-cake identity sums the levels. (⇐) builds an explicit ℕ-valued counterweight. Provenance: a formalization of Rado (1957), Gale (1968) and Edmonds (1971); no priority is claimed. The pinned Mathlib has a Matroid structure but no greedy theorem; it is not used.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1112/plms/s3-7.1.300",
+      "relationship": "Rado, R. (1957), Note on independence functions, Proc. London Math. Soc. (3) 7, 300–320: the greedy characterization of independence structures formalized in conjunct (1)."
+    },
+    {
+      "reference": "https://doi.org/10.1016/S0021-9800(68)80039-0",
+      "relationship": "Gale, D. (1968), Optimal assignments in an ordered set: an application of matroid theory, J. Combinatorial Theory 4(2), 176–180: greedy optimality for matroids, the (⇒) direction of conjunct (1)."
+    },
+    {
+      "reference": "https://doi.org/10.1007/BF01584082",
+      "relationship": "Edmonds, J. (1971), Matroids and the greedy algorithm, Mathematical Programming 1, 127–136: greedy is optimal for all weights iff the independence system is a matroid; conjunct (1) is this theorem with ℕ weights."
+    },
+    {
+      "reference": "https://doi.org/10.1090/S0002-9939-1956-0078686-7",
+      "relationship": "Kruskal, J. B. (1956), On the shortest spanning subtree of a graph and the traveling salesman problem, Proc. AMS 7(1), 48–50: the minimum spanning tree algorithm; conjunct (4) is its matroid form. No graph or graphic matroid is formalized here."
+    },
+    {
+      "reference": "Accepted track contribution pr-166-06f323c555e1-d82f8d4935b3 (submodular-greedy-exact-factor-tightness, PR #166), by @QdanF",
+      "relationship": "Greedy for monotone submodular maximization under a cardinality constraint with the 1 − 1/e factor; matroid constraints are named there as out of scope. Different objective and argument. Not a dependency."
+    }
+  ],
+  "research_direction": "Matroids and greedy algorithms: exact characterizations of when greedy is optimal",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/BF01584082",
+        "title": "Matroids and the greedy algorithm",
+        "authors": [
+          "J. Edmonds"
+        ],
+        "relationship": "Source of the characterization 'greedy optimal for every weight iff matroid', formalized in conjunct (1).",
+        "priority_evidence": "Mathematical Programming 1(1) (1971) 127–136."
+      },
+      {
+        "reference": "https://doi.org/10.1112/plms/s3-7.1.300",
+        "title": "Note on independence functions",
+        "authors": [
+          "R. Rado"
+        ],
+        "relationship": "Earlier greedy characterization of independence structures (matroids).",
+        "priority_evidence": "Proceedings of the London Mathematical Society (3) 7(1) (1957) 300–320."
+      },
+      {
+        "reference": "https://doi.org/10.1016/S0021-9800(68)80039-0",
+        "title": "Optimal assignments in an ordered set: An application of matroid theory",
+        "authors": [
+          "D. Gale"
+        ],
+        "relationship": "Greedy optimality for matroids (the (⇒) direction).",
+        "priority_evidence": "Journal of Combinatorial Theory 4(2) (1968) 176–180."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found no matroid, exchange axiom or greedy-optimality theorem (only pr-166's submodular greedy), so the classical Rado–Edmonds theorem was formalized on a self-contained Finset predicate model with down-closure and I ∅ as separate hypotheses. Fold lemmas give independence, monotonicity and maximality of greedy from any start set. (⇒) splits the sorted list at each weight threshold with takeWhile/dropWhile, applies exchange per level and sums by a layer-cake identity. (⇐) puts weight |B|+1 on A, |B| on B \\ A and 0 elsewhere, so greedy returns A and loses to B. Kruskal follows from (⇒) with weights M − w and equal base sizes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/matroid-greedy-rado-edmonds.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/matroid-greedy-rado-edmonds.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The greedy characterization of matroids is classical (Rado 1957, Gale 1968, Edmonds 1971). No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical theorem. It claims no new mathematics and no P-versus-NP consequence. Weights are ℕ-valued: real or negative weights are not covered (with negative weights greedy would also have to stop early). The (⇐) direction of (1) assumes greedy is optimal for every sorted order of each weight; the variant assuming one sorted order per weight is not stated. (⇒) does not use L.Nodup, which is kept on the right side to make (⇐) stronger. Conjunct (2) (equal base sizes) also holds in Mathlib for its Matroid structure; it is included as a tool for (4). Conjunct (4) bounds the weight among bases only, not among all independent sets. Only the greedy output is bounded: no running time or oracle-call count is stated. Not formalized: rank functions, circuits, duality, matroid intersection, graphic matroids and spanning trees. The pinned verifier passed offline on the draft bundle (production_verified); the official check on this bundle has not yet been run."
+}
