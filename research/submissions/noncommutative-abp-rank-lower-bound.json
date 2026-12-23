@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Nisan's noncommutative ABP lower bound: layer k needs ≥ rank M_k(f) vertices, so the palindrome needs Σ_k 2^min(k,d−k) and the m×m permanent 2^m",
+  "claim": "NisanABP.result is standalone. A homogeneous degree-d noncommutative polynomial over ℚ in letters X is its coefficient map f : (Fin d → X) → ℚ (one coefficient per word). An ABP X d has layer widths w : ℕ → ℕ, layer matrices T i : X → Matrix (Fin (w i)) (Fin (w (i+1))) ℚ (T i a p q is the coefficient of letter a in the linear form on the edge p→q), a source vector s and a sink vector t; eval on x : ℕ → X is s · T 0 (x 0) ⋯ T (d−1) (x (d−1)) · t, Computes A f means eval x = f (first d letters of x) for every x, and size = Σ_{k ≤ d} w k. coef f k is Nisan's matrix M_k(u, v) = f(u ++ v), rows Fin k → X, columns Fin (d−k) → X. Six conjuncts. (1) For nonempty finite X and every ABP computing f: rank M_k(f) ≤ w k for every k ≤ d, and Σ_{k ≤ d} rank M_k(f) ≤ size. (2) Every f has an ABP computing it, so (1) is never vacuous. (3) For the palindrome pal d over {0,1} (coefficient 1 on words with x_i = x_j whenever i + j + 1 = d, else 0): rank M_k = 2^min(k, d−k) exactly for every k ≤ d. (4) Every ABP over Fin 2 computing pal d has size ≥ Σ_{k ≤ d} 2^min(k, d−k) ≥ 2^⌊d/2⌋. (5) For the noncommutative permanent perm m over letters Fin m × Fin m (coefficient 1 on words x_1σ(1) ⋯ x_mσ(m) with σ injective, else 0): rank M_k = C(m, k) exactly for every k ≤ m. (6) For m ≥ 1, every ABP computing perm m has size ≥ 2^m. The proofs: the prefix/suffix split of the matrix product factors M_k = P·Q through Fin (w k); identity submatrices give the lower ranks (column reverse(u) padded with zeros for the palindrome; rows and columns indexed by k-subsets S and their complements for the permanent), and the permanent's upper rank factors through k-subsets of columns.",
+  "novelty": "No ledger record names this gap: no record bounds the size of an algebraic circuit, formula or branching program. pr-239 (Strassen) says: \"No lower bound is proved: neither rank ≥ 7 for 2×2 nor Winograd's addition bound.\" This is the first lower bound for an algebraic model of computation on the ledger, and the first object there with noncommutative polynomials or algebraic branching programs. It proves an exponential lower bound in Nisan's model for an explicit polynomial, the noncommutative permanent (Nisan shows the determinant needs the same, which is not formalized here). The rank method resembles pr-103's log-rank bound, but there the matrix is a two-party communication matrix and the model a protocol tree. Here M_k splits a word at position k and the bound is on ABP width, through a matrix-product factorization that pr-103 does not have. Provenance: a formalization of Nisan (STOC 1991). No priority is claimed. What is new is the kernel-checked statement: the width bound for every ABP, universality, and the exact ranks for the palindrome and the permanent.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1145/103418.103462",
+      "relationship": "Nisan, N. (1991), Lower bounds for non-commutative computation, STOC '91, 410–418: the partial-derivative matrices M_k, the bound rank M_k ≤ layer width for homogeneous ABPs, and the exponential bounds for the palindrome and the noncommutative permanent and determinant formalized here (the converse, that rank M_k is achievable, and the determinant are not)."
+    },
+    {
+      "reference": "Accepted track contribution pr-103-5ae3b3c97a12-3f724b34f141 (communication-rank-fooling, PR #103), by @MuncleUscles",
+      "relationship": "Log-rank lower bound for deterministic communication protocols. Also a rank lower bound, but for a communication matrix and protocol trees, not for word-split coefficient matrices and ABP width. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-239-847e82e7d8af-ebc6e8e07525 (strassen-matrix-multiplication, PR #239), by @filipmm",
+      "relationship": "Algebraic upper bound (bilinear schemes) whose record notes the ledger has no algebraic lower bound. A different model. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-232-b2be95b38920-98ac10f19d67 (edmonds-matrix-matching-rp, PR #232), by @filipmm",
+      "relationship": "Commutative determinant test for perfect matchings. No ABPs and no lower bound. Not a dependency."
+    }
+  ],
+  "research_direction": "Algebraic complexity lower bounds: partial-derivative rank bounds for noncommutative algebraic branching programs",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/103418.103462",
+        "title": "Lower bounds for non-commutative computation",
+        "authors": [
+          "N. Nisan"
+        ],
+        "relationship": "Source of the rank method for noncommutative ABPs and the palindrome and permanent bounds formalized here.",
+        "priority_evidence": "Proceedings of the 23rd Annual ACM Symposium on Theory of Computing (STOC '91), 410–418."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found no algebraic lower bound and no ABP model, so Nisan's homogeneous ABP was formalized on a fresh model: layer matrices indexed by letters, with a prefix product defined by Nat.rec. The width bound comes from pre(k + n) = pre(k) · suf(k, n) and the fact that prefix and suffix products depend only on their own letters, so M_k = P·Q with inner dimension w k. The ranks come from explicit identity submatrices and, for the permanent's upper bound, a factorization through k-subsets of columns, using that a split word is a permutation word iff both halves are valid and their column sets are disjoint."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/noncommutative-abp-rank-lower-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/noncommutative-abp-rank-lower-bound.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The rank method and the palindrome and permanent bounds are classical (Nisan, 1991). No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical theorem. It claims no new mathematics and no P-versus-NP consequence. The model is the homogeneous layered ABP over ℚ: edges carry homogeneous linear forms, with no constants and no non-layered edges; Nisan's homogenization of general ABPs is not formalized, and the field is fixed to ℚ. Source and sink are vectors, which generalizes w 0 = w d = 1, and size counts every layer including 0 and d. Not formalized: Nisan's converse (some ABP has width exactly rank M_k in every layer), the matching upper bound for the palindrome, the noncommutative determinant, and formula or circuit lower bounds. Conjunct (1) assumes a nonempty alphabet and (6) assumes m ≥ 1: with no letters Computes is vacuous. Words are read from x : ℕ → X, and only the first d letters matter. Conjunct (2) is a non-vacuity witness with |X|^d parallel paths. The official verifier check has not yet been run on this bundle."
+}
