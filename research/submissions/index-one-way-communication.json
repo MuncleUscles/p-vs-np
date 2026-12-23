@@ -1,0 +1,92 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "One-way communication of INDEX on pr-215's Hamming balls: c-bit public-coin protocols with error ε need 2^(n−1) ≤ 2^c·V(n,⌊2εn⌋), so c ≥ n(1 − H(2ε)) − 1",
+  "claim": "OneWayIndex.result models a one-way public-coin protocol for INDEX: a seed ω uniform on a finite nonempty type Ω is shared by both players, Alice sends msg ω x ∈ Fin 2^c (c bits) for x ∈ {0,1}^n, and Bob outputs out ω m i ∈ Bool for his index i. Error ε = p/q is worst case: for every (x, i), q·#{ω : out ω (msg ω x) i ≠ x i} ≤ p·|Ω|. With vol n r = Σ_{i≤r} C(n, i) from pr-169 and k = ⌊2pn/q⌋, it proves five conjuncts. (1) Entropy form: if 0 < q, 2k ≤ n and the error hypothesis holds, then 2^(n−1)·k^k·(n−k)^(n−k) ≤ 2^c·n^n, i.e. c ≥ n(1 − H(k/n)) − 1; this composes (3) with pr-215's ball estimate vol n k·k^k(n−k)^(n−k) ≤ n^n. (2) Deterministic, average error: for every msg and out, if q·Σ_x #{i : out (msg x) i ≠ x i} ≤ p·n·2^n then 2^(n−1) ≤ 2^c·vol n k. (3) Averaging over coins: under (1)'s error hypothesis some seed ω gives a deterministic protocol meeting (2)'s hypothesis, and so 2^(n−1) ≤ 2^c·vol n k. (4) Alice sending x itself (c = n) has zero error. (5) In the other direction, any c with n ≤ 2^c suffices: Bob sends i and Alice outputs x_i with zero error. Everything is stated in ℕ; no logarithm or H appears in Lean.",
+  "novelty": "No record on the ledger has a one-way protocol, the INDEX function or a streaming-style lower bound, and none names this gap. pr-215's limitations say \"Everything is a finite inequality in ℕ: no real logarithm or binary entropy function H appears\"; this item uses exactly that ℕ form outside coding theory. New here: the one-way protocol model and the protocol-to-codebook reduction (each message m gives a codeword out m; a Markov count in ℕ shows at least 2^(n−1) inputs lie within distance ⌊2εn⌋ of their message's codeword, and splitting them by message bounds them by 2^c balls). Not new: the ball volume (pr-169's card_ball and vol) and the entropy estimate (pr-215's result.2.1) are cited, not re-proved; the coin averaging in (3) is Yao's easy direction, credited in pr-156 (randomized-communication-yao-eq) for two-way protocol trees with rational weights, re-proved here in two lines of sum exchange for the one-way ℕ model, which cannot share pr-156's closure. Conjuncts (4) and (5) are trivial protocols included as the contrast. The theorem is classical (Kremer, Nisan and Ron 1999; Ablayev 1996); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1007/s000370050018",
+      "relationship": "Kremer, I., Nisan, N. and Ron, D. (1999), On randomized one-round communication complexity, Computational Complexity 8(1), 21-49: one-way randomized complexity of INDEX via VC dimension; the bound formalized here is a counting version."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0304-3975(95)00157-3",
+      "relationship": "Ablayev, F. (1996), Lower bounds for one-way probabilistic communication complexity and their application to space complexity, Theoretical Computer Science 157(2), 139-159: one-way probabilistic lower bounds by information arguments and their use for space bounds."
+    },
+    {
+      "reference": "Accepted track contribution pr-215-b1465e65c2f1-059a5e522bec (hamming-ball-entropy-gv, PR #215)",
+      "relationship": "Imported formal dependency: the ball estimate vol n k·k^k(n−k)^(n−k) ≤ n^n used in (1), and helper sum lemmas."
+    },
+    {
+      "reference": "Accepted track contribution pr-169-a4d76492e6a8-4496b627be94 (binary-coding-bounds-gilbert-varshamov-hamming-singleton, PR #169)",
+      "relationship": "In pr-215's closure: vol, card_ball and card_words, used for the ball covering in (2)."
+    },
+    {
+      "reference": "Accepted track contribution pr-156-9ec45ad7fea5-ffb08a84f9a5 (randomized-communication-yao-eq, PR #156)",
+      "relationship": "Two-way public-coin communication model and Yao's easy direction; the averaging step (3) is that argument for the one-way model. Not a formal dependency."
+    }
+  ],
+  "research_direction": "One-way communication lower bounds on the ledger's Hamming-ball counts: INDEX needs about n(1 − H(2ε)) bits from Alice",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/s000370050018",
+        "title": "On Randomized One-round Communication Complexity",
+        "authors": [
+          "Ilan Kremer",
+          "Noam Nisan",
+          "Dana Ron"
+        ],
+        "relationship": "Classical source of the one-way randomized lower bound for INDEX that (1)-(3) formalize in counting form.",
+        "priority_evidence": "Computational Complexity 8(1), 21-49, 1999."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0304-3975(95)00157-3",
+        "title": "Lower bounds for one-way probabilistic communication complexity and their application to space complexity",
+        "authors": [
+          "Farid Ablayev"
+        ],
+        "relationship": "Earlier one-way probabilistic lower bounds of the same kind.",
+        "priority_evidence": "Theoretical Computer Science 157(2), 139-159, 1996."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/215",
+        "title": "Hamming balls in entropy form on pr-206",
+        "authors": [
+          "filipmm (pr-215)"
+        ],
+        "relationship": "Supplies the entropy estimate of the Hamming ball used in (1).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #215), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/169",
+        "title": "Binary Gilbert-Varshamov, Hamming and Singleton bounds",
+        "authors": [
+          "QdanF (pr-169)"
+        ],
+        "relationship": "Supplies vol, card_ball and card_words for the ball covering in (2).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #169), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 the records on the research branch of MuncleUscles/p-vs-np, its evidence reports and all pull requests in all states were searched for INDEX, one-way, communication, streaming, Kremer, Ablayev and public coin; no one-way protocol or INDEX result exists, and the nearest work is pr-156 (two-way public-coin protocols, Yao's easy direction), pr-176/pr-180 (Newman, private-coin EQ) and pr-130 (inner product). Method: for a deterministic protocol, each message m defines the word out m; with r = ⌊2pn/q⌋ the inputs farther than r from their message's word number fewer than 2^(n−1) because (r+1)q > 2pn, and the rest lie in 2^c balls of radius r (pr-169's card_ball). For public coins, two Finset.sum_comm exchanges turn the per-(x, i) error bound into a seed whose total error is at most εn2^n. All arithmetic is ℕ (omega, Nat lemmas): the closure has no linarith or ring. Small cases were checked by enumerating all 14,947 codebooks for n ≤ 4, c ≤ 3. No search for external proof-assistant formalizations was made. The proof was checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/index-one-way-communication.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/index-one-way-communication.json --lean (dependency pr-215 fetched by exact bundle hash, with its closure pr-206 and pr-169)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-215-b1465e65c2f1-059a5e522bec",
+      "use": "The proof opens with have dep := HammingBallEntropy.result.2.1, the upper ball estimate vol n k·k^k(n−k)^(n−k) ≤ n^n for 2k ≤ n, and conjunct (1) multiplies (3)'s bound 2^(n−1) ≤ 2^c·vol n k by k^k(n−k)^(n−k) and applies it. From the closure, pr-169's vol, card_ball and card_words give the ball covering in (2), and pr-215's sum_le_sum' and mul_sum the sum manipulations.",
+      "importance": "Essential for the entropy form (1) and the ball volume in (2)-(3); the one-way model, the codebook reduction, the ℕ Markov step and the averaging are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The INDEX lower bound is classical (Kremer, Nisan and Ron; Ablayev); the ball counts are pr-169's and the entropy estimate pr-215's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical result; no P-versus-NP consequence is claimed. The radius ⌊2εn⌋ comes from a Markov step, so the bound c ≥ n(1 − H(2ε)) − 1 is weaker than the tight one-way bound n(1 − H(ε)) proved by information-theoretic arguments; (1) needs 2⌊2εn⌋ ≤ n, so it says nothing for ε ≥ 1/4. Everything is in ℕ: the logarithmic and H readings are not proved limits. Error is worst case per (x, i) in (1) and (3) and average over uniform (x, i) in (2); other input distributions (distributional complexity) are not covered. Messages have exactly c bits. Only one-round Alice-to-Bob protocols are modelled; there is no general two-way or multi-round protocol model here, no quantum protocols, and (4)-(5) are trivial protocols that only show the contrast with the Bob-to-Alice direction. The averaging in (3) is Yao's easy direction, already credited in pr-156 for two-way protocols. No streaming or space lower bound for a machine model is formalized; those follow only informally by the usual reduction. The record sits at closure depth 4, so nothing can build on it. The proof passes the pinned isolated verifier locally with proof_body_uses = [pr-215]; the official check has not run, including whether pr-215's record loads at registration (pnp.fun#325)."
+}
