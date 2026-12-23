@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Binary-order prefix cuts of Q_d are exactly Σ_{j=1..d} dist(k, 2^j ℤ), maximum ⌊2^(d+1)/3⌋; hypercube Tseitin width ≤ ⌊2^(d+1)/3⌋ + d",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-87-49108d909fc5-fee5c09757f4"
+      ],
       "report": "reports/pr-258-925d854ba1cb-9150219f536c.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51311068494",
-      "updatedAt": "2026-12-23T11:08:21.966Z",
+      "updatedAt": "2026-12-23T11:08:28.544Z",
       "commentId": 7989276537,
       "needsResume": true
     },
