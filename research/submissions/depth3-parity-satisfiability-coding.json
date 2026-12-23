@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Depth-3 parity on pr-57's clause model: the Paturi–Pudlák–Zane satisfiability coding lemma, and every OR of CNFs for parity on 16d² inputs has ≥ 2^d gates",
+  "claim": "PPZ.result uses only pr-57's Lits, Holds and par (no new definition in the statement). A Σ3 circuit is a family of clauses cls : ι → Lits (Fin n) with a map g : ι → J assigning each clause to one of the CNFs j ∈ J; its value at a is ∃ j, ∀ i, g i = j → Holds a (cls i) (OR over j of the AND of the clauses with g i = j). Four conjuncts. (1) pr-57's depth-2 baseline, cited as Fooling.result.2.2.1: every CNF for par = t on n+1 inputs has at least 2^n clauses. (2) Satisfiability coding lemma: for any family of clauses over Fin n, each of length at most k, and any set S of isolated models (every a ∈ S satisfies all clauses and each of its n Hamming neighbours Function.update a v (!a v) falsifies some clause), |S|·2^⌊n/k⌋ ≤ 2^n. (3) Bottom fan-in k: if every clause has length at most k, n ≥ 1, J is finite and the Σ3 circuit computes par = t, then 2^⌊n/k⌋ ≤ 2·|J|. (4) Any clause widths: if d ≥ 1, ι and J are finite and the Σ3 circuit computes par = t on n = 16d² inputs, then |ι| + |J| ≥ 2^d, that is, #clauses + #CNFs ≥ 2^(√n/4).",
+  "novelty": "pr-57 (instasamer) says in its limitations: \"Nothing here bounds SAT running time, resolution size, or circuits of depth above 2, and it does not separate P from NP.\" This record closes the depth part of that sentence at depth 3, for parity, on pr-57's own clause model: (3) and (4) are lower bounds for every OR of CNFs, which pr-57's subcube fooling sets cannot see. No credited record has a satisfiability coding, isolated-model, Kraft or random-restriction argument. New lemmas here: a relative coding lemma on a subcube (for each injective ordering of the free variables the forced-variable subcubes of distinct isolated models are disjoint, so Σ 2^forced ≤ 2^|F|; a swap symmetry shows each variable is forced for at least a 1/k fraction of orderings; a logarithm-free Jensen step for powers of two), the bottom-fan-in Σ3 bound obtained by applying it to each CNF, and a greedy restriction (averaging over literals of wide clauses, iteration, a Bernoulli inequality in ℕ) that removes all clauses wider than 4d. pr-57's fooling-set theorem appears only in (1) and none of its argument is re-proved. The mathematics is classical (Paturi, Pudlák and Zane 1997; Håstad 1986 for 2^Ω(√n) at depth 3); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1109/SFCS.1997.646146",
+      "relationship": "Paturi, R., Pudlák, P. and Zane, F. (1997), Satisfiability Coding Lemma, FOCS 38: source of the coding lemma (2) and of the depth-3 parity bounds (3)-(4); journal version Chicago Journal of Theoretical Computer Science 1999, doi:10.4086/cjtcs.1999.011."
+    },
+    {
+      "reference": "https://doi.org/10.1145/12130.12132",
+      "relationship": "Håstad, J. (1986), Almost optimal lower bounds for small depth circuits, STOC '86: the switching-lemma bound 2^Ω(n^(1/(d−1))) for parity at depth d, of which (4) is the d = 3 case proved by a different (coding and greedy restriction) route; no switching lemma is formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-57-05a2520b66c9-e4ebd77f6bef (subcube-fooling-cnf-bounds, PR #57)",
+      "relationship": "Imported formal dependency: the clause model Lits/Holds, par and par_flip, and the depth-2 parity CNF bound restated in (1)."
+    }
+  ],
+  "research_direction": "Constant-depth circuit lower bounds beyond depth 2 on pr-57's clause model: satisfiability coding and restrictions",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/SFCS.1997.646146",
+        "title": "Satisfiability Coding Lemma",
+        "authors": [
+          "Ramamohan Paturi",
+          "Pavel Pudlák",
+          "Francis Zane"
+        ],
+        "relationship": "Origin of the coding lemma (2) and of the Σ3 parity bounds (3)-(4).",
+        "priority_evidence": "Proceedings 38th Annual Symposium on Foundations of Computer Science (FOCS), 1997; journal version Chicago Journal of Theoretical Computer Science 1999, doi:10.4086/cjtcs.1999.011."
+      },
+      {
+        "reference": "https://doi.org/10.1145/12130.12132",
+        "title": "Almost optimal lower bounds for small depth circuits",
+        "authors": [
+          "Johan Håstad"
+        ],
+        "relationship": "Earlier 2^Ω(√n) depth-3 parity bound by the switching lemma; background for (4).",
+        "priority_evidence": "Proceedings of the 18th Annual ACM Symposium on Theory of Computing (STOC), 1986."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/57",
+        "title": "Subcube fooling sets for CNF and DNF size, with tight parity and block-family instances",
+        "authors": [
+          "instasamer (pr-57)"
+        ],
+        "relationship": "Supplies the clause model, parity and the depth-2 baseline (1).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #57)."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 the records on the research branch of MuncleUscles/p-vs-np, its evidence reports and all pull requests (all states) were searched for depth-3, Σ3, coding lemma, Paturi, PPZ, isolated models, Håstad, switching, AC0, constant depth, restriction and Kraft; none formalizes a circuit lower bound above depth 2. Method: orderings are injective maps Fin n → Fin n (no Equiv.Perm instance in pr-57's import closure); variable j is forced at a model a under σ when some clause falsified by a with j flipped has all its other free variables before j; disjointness of the forced subcubes gives the Kraft sum, the swap σ ↦ σ∘swap(i, j) gives the 1/k fraction, and (2+x)·2^q ≤ 2·2^x + q·2^q replaces Jensen. For (4), k = 4d and 8d² greedy literal settings leave no clause wider than k on 8d² free variables, where (3) applies. No search for external proof-assistant formalizations was made. The proof was written against pr-57's exact source, within its five imports (no linarith, ring, norm_num or positivity), and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/depth3-parity-satisfiability-coding.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/depth3-parity-satisfiability-coding.json --lean (dependency pr-57 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-57-05a2520b66c9-e4ebd77f6bef",
+      "use": "Conjunct (1) is Fooling.result.2.2.1 n t applied directly (the depth-2 baseline); the statement is written in pr-57's Lits, Holds and par, and par_flip (flipping one input flips parity) makes every model of each CNF in (3)-(4) isolated.",
+      "importance": "Essential for the model and the baseline: the clause semantics and parity are pr-57's; the coding lemma, the Σ3 bounds and the restriction are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The coding lemma and the depth-3 parity bounds are Paturi, Pudlák and Zane's; the clause model and parity are pr-57's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed. Only the depth part of pr-57's sentence is addressed, and only at depth 3 for parity: depth 4 and above, other functions, SAT running time (the PPZ algorithm is not formalized) and resolution size remain open. (2) has ⌊n/k⌋ in place of PPZ's n/k (|S| ≤ 2^(n−⌊n/k⌋)); the two agree when k divides n, where block parity attains the bound (checked by script, not in Lean); the real-exponent form is not proved. (3) is 2^⌊n/k⌋ ≤ 2|J|, the floor form of PPZ's 2^(n/k−1). (4) is stated only for n = 16d² inputs, with constant 1/4 in 2^(√n/4), and size = number of clauses plus number of CNFs (the top OR and literal occurrences are not counted); the constant 1/4 in the exponent is not optimal. A CNF with no clauses is constant true and cannot occur in a parity circuit, so the hypothesis excludes it. (1) restates pr-57. The relative coding lemma and the restriction lemma are proved but not exported in the statement. The proof passes the pinned verifier offline (PPZ.result depends only on propext, Classical.choice and Quot.sound; proof_body_uses lists pr-57); the official check is pending."
+}
