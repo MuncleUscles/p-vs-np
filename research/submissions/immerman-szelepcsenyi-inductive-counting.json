@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Immerman–Szelepcsényi inductive counting on pr-170's walk model: a one-pass checker with registers ≤ n accepts some walk stream iff t is unreachable",
+  "claim": "IS.result uses pr-170's Savitch definitions (Walk, Reach, ball) for a graph e : Fin n → Fin n → Bool, with R_i = ball s i, the vertices within i edges of s. New definitions: a register record Reg n (round rd, candidate v : Fin n, count c, next count c', member counter k, order bound lo, bit hit, open walk end cur : Option (Fin n), walk length len), tokens Tok n = Fin n ⊕ Bool, and the checker run = List.foldlM step from init s, which reads the stream once, left to right. In round rd < n, for each candidate v = 0, 1, …, n−1 in turn, the stream lists members u in strictly increasing order, each as a walk from s of at most rd edges (one vertex per token, edges checked against e), closed by false; true ends the candidate, requires exactly c members, and adds 1 to c' if a listed u equals v or has an edge to v; after v = n−1, c := c' and the next round starts. In the last round the checker rejects if t was hit. Accepts means some run ends with rd = n. The counts are computed by the checker, never supplied by the prover. For every n, e, s, t, four conjuncts: (1) some stream is accepted iff ¬ Reach n s t, pr-170's Savitch recursion at level n; (2) soundness for every stream: every state the run reaches has c = |R_rd|, and a state with rd = n implies no walk of any length from s to t; (3) completeness: if no walk goes from s to t, a stream of at most n²(n(n+1)+1) tokens is accepted; (4) every reachable state has rd, c, c', k, lo, len ≤ n, so besides two vertex registers and one bit the checker holds only counters bounded by n.",
+  "novelty": "pr-170 (QdanF) proves Savitch's deterministic midpoint recursion; its limitations say \"No machine model, tape, configuration graph or space class is formalized\". This item does not close that gap: it still has no machine or space class. It adds the other half of space-bounded reachability, the Immerman–Szelepcsényi certificate for NON-reachability, on pr-170's own Walk and ball. The new lemma is inductive counting: a strictly increasing list of members, each carried by a walk, whose length equals the computed count |R_i| must be all of R_i, so the next count the checker computes is again exact; induction over the stream keeps every count true. No pr-170 argument is re-proved; its walk and ball lemmas are cited. A search of all track pull requests and records on 2026-12-23 found no nondeterministic-space, co-nondeterministic certificate or inductive-counting result. The theorem is classical (Immerman 1988, Szelepcsényi 1988); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1137/0217058",
+      "relationship": "Immerman, N. (1988), Nondeterministic space is closed under complementation, SIAM Journal on Computing 17(5), 935-938: source of inductive counting formalized here; NL = coNL itself is not formalized."
+    },
+    {
+      "reference": "https://doi.org/10.1007/BF00299636",
+      "relationship": "Szelepcsényi, R. (1988), The method of forced enumeration for nondeterministic automata, Acta Informatica 26(3), 279-284: independent source of the same counting method."
+    },
+    {
+      "reference": "Accepted track contribution pr-170-abd1922430a3-984de0c09564 (savitch-midpoint-reachability, PR #170)",
+      "relationship": "Imported formal dependency: Walk, Reach, ball, the n-1 walk bound and Savitch.result.2.1 are pr-170's."
+    }
+  ],
+  "research_direction": "Space-bounded reachability on pr-170's walk model: inductive counting certificates for non-reachability",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0217058",
+        "title": "Nondeterministic Space is Closed under Complementation",
+        "authors": [
+          "Neil Immerman"
+        ],
+        "relationship": "Origin of the inductive counting argument formalized here.",
+        "priority_evidence": "SIAM Journal on Computing 17(5), 935-938, 1988."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF00299636",
+        "title": "The method of forced enumeration for nondeterministic automata",
+        "authors": [
+          "Róbert Szelepcsényi"
+        ],
+        "relationship": "Independent origin of the counting method.",
+        "priority_evidence": "Acta Informatica 26(3), 279-284, 1988."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/170",
+        "title": "Savitch midpoint recursion for reachability",
+        "authors": [
+          "QdanF (pr-170)"
+        ],
+        "relationship": "Supplies the walk model, the balls R_i and the link to Savitch's Reach used in (1).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #170), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 all pull requests of MuncleUscles/p-vs-np (all states) and the records on its research branch were searched for Immerman, Szelepcsényi, inductive counting, coNL, nondeterministic, non-reachability, Savitch and pr-170; only pr-170 itself is related. Method: an invariant on the register record, preserved by every step, ties c to |R_rd|, c' to the members of R_(rd+1) below v, and the listed members to a ghost set L ⊆ R_rd with |L| = k; at the end of a candidate |L| = c = |R_rd| forces L = R_rd (Finset.eq_of_subset_of_card_le), so hit is exactly v ∈ R_(rd+1). Soundness ends with t ∉ R_n and pr-170's n-1 walk bound; completeness builds the honest stream by induction on the candidates still to come, tracking its length. No search for external proof-assistant formalizations was made. Checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/immerman-szelepcsenyi-inductive-counting.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/immerman-szelepcsenyi-inductive-counting.json --lean (dependency pr-170 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-170-abd1922430a3-984de0c09564",
+      "use": "Conjunct (1) applies Savitch.result.2.1 on Fin n at level n (card − 1 ≤ 2^n) to turn walk reachability into Reach n s t; the proof also uses pr-170's Walk, ball, mem_ball, ball_mono and the exact n-1 walk bound walk_le_card_sub_one.",
+      "importance": "Essential: the graph model, the balls R_i and the n-1 bound are pr-170's; the checker, the counting invariant, soundness, completeness and the register bound are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. Inductive counting is Immerman's and Szelepcsényi's; the walk model is pr-170's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical result; no P-versus-NP consequence is claimed. The checker is a Lean fold over a fixed register record whose counters are bounded by n (conjunct 4), so O(log n) bits each; there is no Turing machine, tape, configuration graph or space class, NL = coNL is not stated, and the space claim is only that register bound. The certificate repeats a whole walk for every listed member, so it has O(n^4) tokens; only the bound n²(n(n+1)+1) is proved. Only vertex type Fin n with a Boolean edge relation is covered. Conjunct (1) is (2) and (3) rewritten through pr-170's Savitch.result and carries little on its own. The proof passes the pinned isolated Lean check locally (IS.result depends only on propext, Classical.choice and Quot.sound); the official worker check has not yet run."
+}
