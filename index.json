@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Mirsky's theorem and Erdős–Szekeres via pr-213's Dilworth: rs+1 distinct values have an increasing run of r+1 or a decreasing one of s+1, tight at rs",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-213-da374c276d43-25ba752e9151"
+      ],
       "report": "reports/pr-260-d636e543f2b9-fe11c312de54.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51327524036",
-      "updatedAt": "2026-12-23T12:36:13.796Z",
+      "updatedAt": "2026-12-23T12:36:20.285Z",
       "commentId": 7991813487,
       "needsResume": true
     },
