@@ -1,0 +1,86 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Depth-2 threshold circuits for inner product on pr-130: weighted votes of r-rectangle or depth-c protocol gates need top weight 2^(n/2)/√r or 2^((n−c)/2)",
+  "claim": "ThrIP.result works on pr-103's protocol model (Prot, run, depth) and inner product IP on n-bit strings, with pr-130's sign sgn (false ↦ 1, true ↦ −1). gcorr g = Σ_{x,y} sgn(IP x y)·sgn(g x y) is the correlation of a gate g with IP. thr a b θ is the linear threshold gate [θ ≤ Σ_{x_i} a_i + Σ_{y_j} b_j] with integer weights. Rep w g says the integer-weighted vote of the gates g_i has the sign of (−1)^IP everywhere: sgn(IP x y)·Σ_i w_i·sgn(g_i x y) > 0. Part A B c g says the rectangles A_j × B_j (j < r) partition all input pairs and g equals c_j on the j-th one; wt w = Σ|w_i|. Seven conjuncts. (1) Partition gates: Part A B c g gives gcorr(g)² ≤ r·8ⁿ, by pr-130's Lindsey lemma on each block, Cauchy–Schwarz over the blocks and Σ_j |A_j||B_j| = 4ⁿ. (2) Discriminator lemma: Rep w g gives 4ⁿ ≤ Σ_i |w_i|·|gcorr(g_i)|, since integer weights force margin ≥ 1 at every input; so some gate has |gcorr(g_i)| ≥ 4ⁿ/wt w. (3) A weighted threshold of r-block partition gates computing IP has 2ⁿ ≤ (wt w)²·r. (4) A weighted threshold of pr-103 protocols of depth ≤ c computing IP has 2ⁿ ≤ (wt w)²·2^c, using pr-130's bound (4ⁿ − 2·err π)² ≤ 2^depth·8ⁿ. (5) Gate simulation: a threshold gate with |a_i| ≤ w and 2nw + 1 ≤ 2^k has an explicit pr-103 protocol of depth k + 1 computing it: Alice sends her shifted partial sum bit by bit, then Bob announces the output (no bound on b is needed). (6) Depth-2 threshold circuits: if bottom gates thr(a_i, b_i, θ_i) with |a_i j| ≤ w and 2nw + 1 ≤ 2^k, under integer top weights v, represent IP, then 2ⁿ ≤ (wt v)²·2^(k+1). In words, as a corollary not stated in Lean: with m gates and top weights at most V, wt v ≤ m·V, so m ≥ 2^(n/2)/(V·√(2^(k+1))), and MAJ∘THR circuits with polynomial weights need 2^(n/2)/poly(n) gates. (7) Non-vacuity: for every n, IP_n has such a representation with bottom weights in {−1, 0, 1} and |v_i| ≤ 4ⁿ (one point-indicator gate per input pair plus a constant gate).",
+  "novelty": "No credited record treats threshold circuits, the discriminator lemma or a threshold-gate-to-protocol simulation; pr-130 bounds the correlation of single protocols only and names no circuit consequence, and no record names this gap. New here: the discriminator lemma (2), the correlation bound for arbitrary rectangle partitions (1) (not only protocol partitions), the explicit protocol for a linear threshold gate on pr-103's model (5), and their combination into the first threshold-circuit lower bound on the ledger (3), (4), (6), with a non-vacuity witness (7). Conjunct (4) is a short composition of (2) with pr-130's protocol bound; the discrepancy itself is pr-130's and is cited, not re-proved. The mathematics is classical (Hajnal, Maass, Pudlák, Szegedy and Turán 1993; Nisan 1993 for the threshold-gate simulation); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0022-0000(93)90001-D",
+      "relationship": "Hajnal, A., Maass, W., Pudlák, P., Szegedy, M. and Turán, G. (1993), Threshold circuits of bounded depth, Journal of Computer and System Sciences 46(2), 129-154: source of the discriminator lemma and the depth-2 threshold lower bound for inner product formalized in (2)-(6)."
+    },
+    {
+      "reference": "https://doi.org/10.1007/bf01200426",
+      "relationship": "Goldmann, M., Håstad, J. and Razborov, A. (1992), Majority gates vs. general weighted threshold gates, Computational Complexity 2, 277-300: the large-weight case, not covered here."
+    },
+    {
+      "reference": "https://doi.org/10.1017/cbo9780511574948",
+      "relationship": "Kushilevitz, E. and Nisan, N. (1997), Communication Complexity, Cambridge University Press: standard treatment of discrepancy and of simulating threshold gates by protocols."
+    },
+    {
+      "reference": "Accepted track contribution pr-130-4f782c88d5f5-2480299f9bbf (ip-discrepancy-distributional, PR #130)",
+      "relationship": "Imported formal dependency: sgn, corr, err, corr_univ, Lindsey's lemma (result.1) and the protocol error bound (result.2.1)."
+    },
+    {
+      "reference": "Accepted track contribution pr-103-5ae3b3c97a12-3f724b34f141 (communication-rank-fooling, PR #103)",
+      "relationship": "In the closure through pr-130: Prot, run, depth and IP are pr-103's."
+    }
+  ],
+  "research_direction": "Circuit consequences of discrepancy: depth-2 threshold circuit lower bounds for inner product on pr-103's and pr-130's models",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0022-0000(93)90001-D",
+        "title": "Threshold circuits of bounded depth",
+        "authors": [
+          "András Hajnal",
+          "Wolfgang Maass",
+          "Pavel Pudlák",
+          "Mario Szegedy",
+          "György Turán"
+        ],
+        "relationship": "Origin of the discriminator lemma and of the inner-product lower bound for depth-2 threshold circuits.",
+        "priority_evidence": "Journal of Computer and System Sciences 46(2), 129-154, 1993."
+      },
+      {
+        "reference": "https://doi.org/10.1017/cbo9780511574948",
+        "title": "Communication Complexity",
+        "authors": [
+          "Eyal Kushilevitz",
+          "Noam Nisan"
+        ],
+        "relationship": "Textbook treatment of discrepancy and of threshold-gate protocols.",
+        "priority_evidence": "Cambridge University Press, 1997."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/130",
+        "title": "Inner product is hard on average",
+        "authors": [
+          "filipmm (pr-130)"
+        ],
+        "relationship": "Supplies Lindsey's lemma and the protocol correlation bound used in (1), (3), (4) and (6).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #130), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 the records on the research branch of MuncleUscles/p-vs-np and all pull requests in every state were searched for threshold, majority, discriminator, Hajnal, sign representation and discrepancy; no threshold-circuit item exists. Method: Rep's integer weights give margin ≥ 1 at every input, summing over inputs and exchanging sums gives the discriminator lemma; partition correlations regroup the sum by blocks and apply Lindsey with Cauchy–Schwarz; the gate protocol sendNum recurses on the bits of Alice's shifted partial sum. No search for external proof-assistant formalizations was made."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ip-depth2-threshold-discrepancy.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ip-depth2-threshold-discrepancy.json --lean (dependency pr-130 and its dependency pr-103 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-130-4f782c88d5f5-2480299f9bbf",
+      "use": "Conjuncts (1) and (3) apply IPDisc.result.1 (Lindsey's lemma) to every block of a partition; (4) and (6) apply IPDisc.result.2.1, the bound (4ⁿ − 2·err π)² ≤ 2^depth·8ⁿ, with corr_univ to every protocol gate; sgn and IP come through pr-130 and pr-103.",
+      "importance": "Essential: every lower bound rests on pr-130's discrepancy bounds; the discriminator lemma, partition bound, gate simulation and circuit bounds are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The lower bound is Hajnal, Maass, Pudlák, Szegedy and Turán's; the model is pr-103's and the discrepancy bounds are pr-130's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed. Only depth-2 circuits whose bottom gates have small Alice-side weights (or few-block partitions, or short protocols) are covered; bottom gates with exponential weights need Goldmann–Håstad–Razborov or Forster's bound and are not treated. The top gate has integer weights and the bound is in total top weight; a gate count follows only with a top-weight bound V, and that step is stated in words, not in Lean. Protocols are not converted to partitions here: (4) uses pr-130's protocol bound instead of (1). The non-vacuity representation (7) has 4ⁿ + 1 gates; no matching upper bound is claimed, and constants are not optimized. Only inner product is treated. The artifact compiles in the pinned Lean image with the dependency closure (ThrIP.result depends only on propext, Classical.choice and Quot.sound) and passes the pinned verifier offline; the official worker check is pending."
+}
