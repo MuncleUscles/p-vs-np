@@ -1,0 +1,93 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "The Boolean Galois connection on pr-127's model: a relation is pp-definable from Γ iff every polymorphism of Γ preserves it; 1-in-3 has only projections",
+  "claim": "Galois.result generalises pr-127's XOR encodings (XorEnc.Eqn, Enc) to arbitrary constraint languages. A relation CRel has an arity and a predicate on Fin ar → Bool. A constraint over variables V is a relation with a scope Fin ar → V; repeated variables are allowed. GEnc Γ T f says that every constraint of the list T uses a relation of Γ or binary equality EqR, and that f x = true iff some u : W → Bool satisfies every constraint on Sum.elim x u. In other words, f is primitive-positive (pp) definable from Γ; pp-formulas always include equality. Pres g f says g : (Fin r → Bool) → Bool, applied column-wise to any r rows of f, gives a row of f. Pol Γ g says g preserves every relation of Γ. The theorem has eight conjuncts. (1) pr-127's minority closure in this language: every XOR encoding, with any auxiliary type, is preserved by the ternary minority. (2) For every Γ, every arity and every auxiliary type W, GEnc Γ T f implies that every polymorphism of Γ preserves f. (3) Finite Galois connection: if r rows list the true points of f, then f has an encoding with auxiliary type Fin r → Bool iff every r-ary polymorphism of Γ preserves f. The encoding is explicit: one constraint for each relation of Γ and each scope satisfied on all r rows, plus x_j = column j. (4) Every f on k variables is listed by r ≤ 2^k rows. (5) Hence, for every Γ and f, f is pp-definable from Γ (with some W) iff Pol(Γ) ⊆ Pol(f), over all arities. (6) Every polymorphism of {1-in-3}, of every arity, is a projection. (7) Every Boolean relation of every arity is pp-definable from {1-in-3}. (8) 1-in-3 has no XOR encoding with any auxiliary variables.",
+  "novelty": "pr-127 (ours) says: \"Only the minority leg is proved: the full Galois connection, the 0-valid and 1-valid classes, Schaefer's dichotomy itself and any combination with pr-75 and pr-80 are not formalized.\" pr-179 (ours) repeats: \"Schaefer's dichotomy, the full Galois connection and pr-127's other limitations are untouched.\" This record closes the full Galois connection, Inv(Pol Γ) = ⟨Γ⟩ for Boolean relations (conjuncts 3 and 5), for every language Γ and every arity. It uses the canonical r-th-power instance, which is not on the ledger. It also proves the algebraic hardness core: Pol(1-in-3) consists of the projections, so 1-in-3 pp-defines every relation (6, 7). The easy direction (2) is the language-general form of the per-operation arguments in pr-127 (minority), acastellana's pr-75 (median) and pr-80 (meet), stated once for every polymorphism; it is integration, not new mathematics. Conjunct 1 restates pr-127 and conjunct 8 is a corollary of it. All of this is classical (Geiger 1968; Bodnarchuk, Kaluzhnin, Kotov and Romov 1969; Schaefer 1978 for 1-in-3). Provenance is formalization and no priority is claimed. Still open: Schaefer's dichotomy, the 0-valid and 1-valid classes, and any combination with pr-75 and pr-80.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.2140/pjm.1968.27.95",
+      "relationship": "Geiger, D. (1968), Closed systems of functions and predicates, Pacific Journal of Mathematics 27(1), 95-100: the Galois connection between relations and polymorphisms formalized in (2)-(5)."
+    },
+    {
+      "reference": "https://doi.org/10.1007/BF01070906",
+      "relationship": "Bodnarchuk, V. G., Kaluzhnin, L. A., Kotov, V. N. and Romov, B. A. (1969), Galois theory for Post algebras I, Cybernetics 5(3), 243-252 (part II: Cybernetics 5(5), 531-539, https://doi.org/10.1007/BF01267873): the same connection, found independently."
+    },
+    {
+      "reference": "https://doi.org/10.1145/800133.804350",
+      "relationship": "Schaefer, T. J. (1978), The complexity of satisfiability problems, STOC 1978, 216-226: the dichotomy whose NP-hard side rests on 1-in-3 pp-defining every relation, (6)-(7). The dichotomy itself is not formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-127-17c639d07fb8-6f1c84f17116 (xor-affine-minority-closure, PR #127)",
+      "relationship": "Imported formal dependency: the XOR model (Eqn, Enc) and its minority closure, XorEnc.result.1, used in (1) and (8)."
+    },
+    {
+      "reference": "Accepted track contributions pr-75 (parity-width-two-median-barrier) and pr-80 (parity-renamable-horn-barrier), PRs #75 and #80 by acastellana",
+      "relationship": "The median and meet legs, proved per operation. Conjunct (2) states their 'polymorphisms survive existential projection' step for every language; they are not imported."
+    }
+  ],
+  "research_direction": "Algebra of Boolean constraint languages: the polymorphism Galois connection and the hardness core of Schaefer's dichotomy",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.2140/pjm.1968.27.95",
+        "title": "Closed systems of functions and predicates",
+        "authors": [
+          "David Geiger"
+        ],
+        "relationship": "Origin of the Galois connection formalized in (2)-(5).",
+        "priority_evidence": "Pacific Journal of Mathematics 27(1), 95-100, 1968."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF01070906",
+        "title": "Galois theory for Post algebras. I",
+        "authors": [
+          "V. G. Bodnarchuk",
+          "L. A. Kaluzhnin",
+          "V. N. Kotov",
+          "B. A. Romov"
+        ],
+        "relationship": "Independent origin of the same connection (parts I and II).",
+        "priority_evidence": "Kibernetika 1969; English translation Cybernetics 5(3), 243-252, with part II in 5(5), 531-539 (doi 10.1007/BF01267873)."
+      },
+      {
+        "reference": "https://doi.org/10.1145/800133.804350",
+        "title": "The complexity of satisfiability problems",
+        "authors": [
+          "Thomas J. Schaefer"
+        ],
+        "relationship": "1-in-3 as the hard language whose expressive power gives the NP-hard side of the dichotomy.",
+        "priority_evidence": "Proceedings of STOC 1978, pages 216-226."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/127",
+        "title": "Affine leg of Schaefer's classes: XOR systems with auxiliary variables express exactly the minority-closed functions, with at most m equations, tight",
+        "authors": [
+          "filipmm (pr-127)"
+        ],
+        "relationship": "Supplies the XOR-encoding model, its minority closure and the named gap.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #127), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 the records on the research branch of MuncleUscles/p-vs-np and all pull requests in every state were searched for Galois, polymorphism, pp-definable, primitive positive, clone, co-clone, Post lattice, Schaefer, 1-in-3, one-in-three and minority. The only related work is pr-75, pr-80 and their open duplicate #68 (median and meet legs), pr-127, pr-179 and #244 (Horn-SAT). None proves the converse of the Galois connection or the 1-in-3 result. Method for (3): build the canonical instance over the auxiliary type Fin r → Bool by enumerating scopes with list recursion. Every solution u of that instance is itself an r-ary polymorphism, so its column values form a row of f; row i0 gives the solution w ↦ w i0. Method for (6): the 1-in-3 rows give g(0) = 0, g(¬a) = ¬g(a) and g(a ∨ b) = g(a) ∨ g(b) for disjoint a and b, so g is monotone, and induction on the support finds the coordinate i0 with g = x ↦ x i0. No search for external proof-assistant formalizations was made. The proof was written against pr-127's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/boolean-galois-pp-definability.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/boolean-galois-pp-definability.json --lean (dependency pr-127 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-127-17c639d07fb8-6f1c84f17116",
+      "use": "Conjunct (1) is XorEnc.result.1 (an XOR encoding with any auxiliary type implies closure under the minority x ⊕ y ⊕ z), read as Pres mino3 f. Conjunct (8) applies it to the identity rows of 1-in-3, whose minority is the all-true tuple.",
+      "importance": "Supporting: pr-127 supplies the XOR model and the minority leg that the general Galois connection subsumes. The language-general easy direction, the canonical-instance converse, the 2^k listing and the 1-in-3 projection theorem are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The Galois connection is Geiger's and Bodnarchuk–Kaluzhnin–Kotov–Romov's; the 1-in-3 hardness core is classical (Schaefer); the XOR model is pr-127's. No third-party code was copied."
+  },
+  "limitations": "This formalizes classical results; no P-versus-NP consequence is claimed. The full Galois connection is closed. Schaefer's dichotomy is not proved: neither the tractable side nor the classification into six classes. The 0-valid and 1-valid classes and any combination with pr-75 and pr-80 stay open. No CSP reduction (CSP(Γ') ≤ CSP(Γ)) and no running time is formalized; (7) is expressibility only. Encodings always allow binary equality, as in the standard pp-definitions. The canonical encoding uses 2^r auxiliary variables and is not size-efficient, and constraint counts are not bounded. Conjunct (1) restates pr-127. Conjunct (8) follows from it in two lines, and (2) is the general form of the existential-projection step already used per operation in pr-75, pr-80 and pr-127. The proof passes the pinned isolated Lean check locally (Galois.result depends only on propext, Classical.choice and Quot.sound); the official check is pending."
+}
