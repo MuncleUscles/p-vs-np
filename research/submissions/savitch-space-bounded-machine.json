@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Space-bounded machines on pr-170: an offline NTM with s work cells has Q(n+2)s·G^s configurations, and pr-170's search runs on a stack of ≤ k+1 frames",
+  "claim": "SpaceTM.result uses pr-170's Walk, Reach and search. New definitions: an offline nondeterministic machine NTM Q G (start state q0, accepting state qa, blank b, and a transition relation δ q a g q' d e g' over Fin Q states and Fin G work symbols, reading a ∈ Option Bool from the input and g from the work tape, writing g' and moving the heads by d − 1 and e − 1 with d, e ∈ Fin 3); configurations Cfg Q G n s (state, input head i : Fin (n+2), work head j : Fin s, work tape t : Fin s → Fin G); inp x, the input x : Fin n → Bool between endmarkers at 0 and n+1 (read as none); Step M x, one move, where a move off either tape has no successor; IsStart (q0, both heads at 0, blank tape); and Accepts M x s: some start configuration has a walk of Step edges to a configuration in state qa. The evaluator tick k N e w is one small step of an explicit machine whose state is a stack of frames (u, v, m, p) (two vertices, a midpoint counter m and a half bit p) and an optional returned bit; run k N e w u v t is t steps from the single frame (u, v, 0, false), and Good k N s says the stack has at most k+1 frames and every counter is ≤ N. (1) For all Q, G, n, s, any Fintype and DecidableEq instances on Cfg Q G n s, every machine M and input x, every level k with card − 1 ≤ 2^k, every e : Cfg → Cfg → Bool with e a b = true ↔ Step M x a b and every w : ℕ → Cfg hitting each configuration at an index below card: Accepts M x s holds iff some start configuration c0 and some configuration c in state qa make run k card e w c0 c t = ([], some true) for some t. (2) For all Q, G, n, s, Cfg Q G n s is in bijection with Fin (Q·(n+2)·s·G^s), so the configuration graph has exactly that many vertices. (3) For every finite type V with decidable equality, e : V → V → Bool, N, and w : ℕ → V hitting every vertex below N, and every k, u, v: the machine halts with an empty stack and returns pr-170's search e k u v (∃ t, run k N e w u v t = ([], some (search e k u v))), and every state along the run is Good: at most k+1 frames, all counters ≤ N.",
+  "novelty": "pr-170 (QdanF) says in its limitations: \"No machine model, tape, configuration graph or space class is formalized, and no space or running-time bound is claimed: in particular this does not prove NSPACE(f) inside DSPACE(f^2) or any O(log^2 n) bound, and there is no operational stack-depth theorem - the recursion level k is a parameter of the definitions, not a measured resource.\" This item formalizes the machine model, tapes and configuration graph that sentence names (NTM, Cfg, Step, Accepts, with the exact configuration count), and gives the operational stack-depth theorem: pr-170's search, which there decides a finite existential, is run by an explicit small-step machine that scans midpoints by index, holds at most k+1 frames of two configurations, one counter ≤ card and one bit, and returns search's value; with card − 1 ≤ 2^k that value is machine acceptance. Still open from the same sentence: no space class (NSPACE/DSPACE) is defined, and the bit bound (k+1)·(2⌈log₂ card⌉ + ⌈log₂(card+1)⌉ + 1) with card = Q(n+2)s·G^s, hence O((s + log n)²), is arithmetic left to the reader, not a conjunct. Our open PR #272 (Immerman–Szelepcsényi on pr-170) quotes the opening clause of this sentence and states that it does not close it: it has no machine or configuration graph, and this item does not use or restate its counting checker. No record on the track has a Turing-machine model, tape or configuration graph. Savitch's theorem is classical (1970); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/S0022-0000(70)80006-X",
+      "relationship": "Savitch, W. J. (1970), Relationships between nondeterministic and deterministic tape complexities, Journal of Computer and System Sciences 4(2), 177-192: the configuration-graph simulation and its recursion-stack space bound, formalized here in operational form."
+    },
+    {
+      "reference": "Accepted track contribution pr-170-abd1922430a3-984de0c09564 (savitch-midpoint-reachability, PR #170)",
+      "relationship": "Imported formal dependency: Walk, Reach, search and Savitch.result.2.2.2 (search ↔ Reach, and ↔ walk reachability once card − 1 ≤ 2^k) are pr-170's."
+    }
+  ],
+  "research_direction": "Space-bounded computation on pr-170: a reusable offline NTM model and configuration graph, with Savitch's recursion as an explicit stack machine",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/S0022-0000(70)80006-X",
+        "title": "Relationships between nondeterministic and deterministic tape complexities",
+        "authors": [
+          "Walter J. Savitch"
+        ],
+        "relationship": "Origin of the configuration-graph argument and the stack of midpoint frames formalized here.",
+        "priority_evidence": "Journal of Computer and System Sciences 4(2), 177-192, 1970."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/170",
+        "title": "Savitch midpoint recursion for reachability",
+        "authors": [
+          "QdanF (pr-170)"
+        ],
+        "relationship": "Supplies Walk, Reach, search and their correctness, used in (1) and (3).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #170), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 all pull requests of MuncleUscles/p-vs-np (all states) and its research-branch records were searched for Turing machine, space-bounded, configuration graph, NSPACE, DSPACE, Savitch and nondeterministic machine; only pr-170 and our open #272 (which disclaims this gap) are related. Method: (2) is an explicit mixed-radix bijection, the tape coded by digits t 0 + G·rest and decoded by T / G^p % G. (3) is proved by recursion on the level l with an inner induction on N − m: from (u, v, 0, false) on top of a stack r with |r| + l = k the machine reaches (r, some (Sn l u v)), where Sn is search with midpoints scanned by index through w, and every intermediate state is Good; Sn agrees with pr-170's Reach because w covers V, and halted states are fixed points, so the bound holds for all t. (1) applies pr-170's result.2.2.2 to V = Cfg with Step decided by e, and halting uniqueness turns search = true into the run's output. Checked in the pinned Lean 4.36 image; external formalizations were not searched."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/savitch-space-bounded-machine.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/savitch-space-bounded-machine.json --lean (dependency pr-170 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-170-abd1922430a3-984de0c09564",
+      "use": "Conjunct (1) applies Savitch.result.2.2.2 on V = Cfg Q G n s to the edge test e that decides Step: with card − 1 ≤ 2^k, search e k c0 c = true iff c is reachable from c0. Conjunct (3) uses its first half (search ↔ Reach) to identify the stack machine's output with search; Walk, Reach and search are used unchanged and nothing of pr-170 is re-proved.",
+      "importance": "Essential: the recursion, its correctness and the 2^k walk bound are pr-170's; the machine model, configuration graph and count, the stack machine and its frame bound are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The simulation is Savitch's; the midpoint recursion is pr-170's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical result; no P-versus-NP consequence is claimed. The evaluator is a small-step machine on frames, not a deterministic Turing machine, and no space class (NSPACE, DSPACE) of languages is defined. The space claim is the frame bound (3): at most k+1 frames, each two configurations, a counter ≤ card and a bit; the bit count and the O((s + log n)²) bound follow by arithmetic that is not stated. The running time is not bounded. The cost of computing e and w in O(s + log n) space is not formalized: (1) takes any e that decides Step and any w covering the configurations below card (such w exist by (2), such e classically). Fintype and DecidableEq on Cfg are quantified instance arguments; the cardinality does not depend on the choice. Moves off a tape are blocked (no successor) instead of clamped; acceptance means reaching any configuration in state qa. Conjunct (1) is pr-170's result composed with (3) and carries little on its own. The model (NTM, Cfg, Step, IsStart, Accepts) is plain definitions with no instances fixed, meant for reuse, e.g. by a later Cook–Levin tableau. The proof passes the pinned isolated Lean check locally (SpaceTM.result depends only on propext, Classical.choice and Quot.sound); the official worker check has not yet run, including whether pr-170's record loads at registration (pnp.fun#325)."
+}
