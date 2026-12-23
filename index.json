@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Dinic on pr-222's model: a blocking phase strictly raises the residual s–t distance, so a run has ≤ n − 1 phases and ≤ (n−1)n² augmentations",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-261-34d9b8775a34-6b0fb77bda10.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51337108660",
-      "updatedAt": "2026-12-23T13:39:59.710Z",
+      "updatedAt": "2026-12-23T13:40:08.362Z",
       "commentId": 7993311547,
       "needsResume": true
     },
