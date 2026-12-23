@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Barrington width-5 branching programs: every depth-d Boolean formula is computed by a width-5 program of length at most 4^d",
+  "claim": "For every Boolean formula F over variables indexed by naturals, with connectives not, and, or and constants, of depth d (leaves depth 0), there is a width-5 branching program of length at most 4^d computing F. A width-5 branching program here is a list of instructions, each reading one variable and applying one of two permutations of five states; it computes the product of the chosen permutations. The program constructed in the artifact (Barrington.bpOf) computes the fixed 5-cycle a = (0 1 2 3 4) exactly on assignments satisfying F and the identity permutation otherwise, and Barrington.result proves both the evaluation statement for every assignment and the length bound (bpOf F).length <= 4 ^ depth F. The proof is Barrington's commutator argument: with a second 5-cycle b whose commutator [a, b] is again a 5-cycle, conjunction is the commutator of the two subprograms (the second conjugated so it computes b/identity), negation is left-multiplication by a^-1 followed by conjugation, and disjunction goes through De Morgan, so length at most quadruples per depth level.",
+  "novelty": "First branching-program ground on this track: no credited or open track work treats Barrington's theorem, width-5 branching programs or the S5 commutator construction (checked against the credited ledger, the changelog, the research tree, and all 140 open and merged research PRs; keyword scans for barrington, branching program, width-5 and commutator found no such ground, the one branching-program mention being a cut-width definition inside a Tseitin result). The contribution is the formalization of the commutator kernel: explicit 5-cycles a and b with [a, b] a 5-cycle, the three conjugators the construction needs, negation and conjunction combinators on programs with exact evaluation lemmas, and the 4^d length bound as one reusable statement that later NC1, formula-depth and branching-program work can build on. No priority for Barrington's theorem itself is claimed.",
+  "limitations": "The bound is in terms of formula depth, as in Barrington's theorem; no polynomial-in-size bound, no NC1 membership consequence, and no lower bound on width or length is claimed. Formulas, depth, branching programs and evaluation are defined in the artifact rather than imported from prior track work, so no dependency credit flows. The accepting permutation is one fixed 5-cycle; the statement does not characterize which permutations a width-5 program can compute.",
+  "research_direction": "Branching programs and formula depth: the S5 commutator construction as reusable infrastructure for NC1 and width lower-bound work",
+  "prior_art": [
+    {
+      "reference": "Barrington, Bounded-width polynomial-size branching programs recognize exactly those languages in NC1, Journal of Computer and System Sciences 38 (1989), 150-164",
+      "relationship": "States and proves the width-5 branching program theorem; classical prior art, formalized here, not claimed as discovery."
+    },
+    {
+      "reference": "Arora and Barak, Computational Complexity: A Modern Approach (2009), Theorem 5.16",
+      "relationship": "Textbook treatment of Barrington's theorem by the commutator argument; the proof route formalized here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/140",
+      "relationship": "Our open Plotkin bound stock; coding theory, no branching programs or formulas."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "Barrington, Bounded-width polynomial-size branching programs recognize exactly those languages in NC1, Journal of Computer and System Sciences 38 (1989), 150-164",
+        "title": "Bounded-width polynomial-size branching programs recognize exactly those languages in NC1",
+        "authors": [
+          "David A. Mix Barrington"
+        ],
+        "relationship": "Origin of the width-5 branching program theorem.",
+        "priority_evidence": "1989 journal publication."
+      },
+      {
+        "reference": "Arora and Barak, Computational Complexity: A Modern Approach (2009), Theorem 5.16",
+        "title": "Computational Complexity: A Modern Approach",
+        "authors": [
+          "Sanjeev Arora",
+          "Boaz Barak"
+        ],
+        "relationship": "Textbook commutator proof of Barrington's theorem.",
+        "priority_evidence": "2009 textbook publication."
+      }
+    ],
+    "discovery_basis": "We audited the credited ledger, changelog, research tree and open/merged research PRs on the p-vs-np track, found no branching-program ground, verified the explicit S5 commutator and conjugator relations and the full construction numerically on 300 random formulas over all 16 assignments of four variables with zero mismatches and the length bound holding, and formalized the commutator construction directly. No credited declarations are imported."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/barrington-width-five-branching-programs.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/barrington-width-five-branching-programs.json --lean. The selected theorem is Barrington.result."
+  },
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. Barrington's theorem is attributed above; no priority for it is claimed."
+  }
+}
