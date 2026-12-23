@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Rectangle partitions on pr-188's covers: inequality on X needs exactly |X| disjoint rectangles, x < y needs N − 1, and Graham–Pollak for K_N",
+  "claim": "RPart.result uses pr-188's Covers (k rectangles A_i × B_i inside P covering every P-pair) and adds Partitions k P: the same data with every P-pair in exactly one rectangle (∃!). Since rectangles lie inside P, they are pairwise disjoint, so this is the 1-partition number (a partition of the 1-entries into 1-monochromatic rectangles). Bicliques N k: k pairs (A_i, B_i) of disjoint subsets of Fin N such that every pair x ≠ y lies in exactly one A_i × B_i or B_i × A_i, an edge partition of K_N into k bicliques. Six conjuncts. (1) Separation, citing pr-188: if |X| = 2^n with n ≥ 1 and n + c + 1 ≤ 2^c, then Covers (n + c) (≠ on X), while every Partitions k (≠ on X) has 2^n ≤ k. c = ⌈log₂ n⌉ + 2 satisfies the hypothesis, so the off-diagonal has a cover of n + O(log n) rectangles but no partition with fewer than 2^n; n = 1, c = 2 is an instance. (2) Every k-partition is a k-cover. (3) Integer pigeonhole: for finite V, ι with |ι| < |V| and any sets S_j ⊆ V (j ∈ ι) there is z : V → ℤ, z ≠ 0, with Σ_{y ∈ S_j} z_y = 0 for every j. (4) For |X| ≥ 2: Partitions k (≠ on X) iff |X| ≤ k. (5) For every N, k: Partitions k (< on Fin N) iff N − 1 ≤ k. (6) Graham–Pollak: for every N, k, Bicliques N k iff N − 1 ≤ k. The lower bounds quantify over every partition. Proofs: (3) maps {0..M}^V to the vector of the |ι| sums with M = |V|^(|V|−1); the codomain is smaller, so two vectors collide and their difference works. A row identity holds for every partition of every relation: if z sums to 0 on every column set B_i, it sums to 0 on every row {y : P x y}. For (4) this gives z_x = Σz for all x, so z = 0; for (5) adding the all-ones constraint makes all tail sums 0; for (6) (Tverberg) z with Σz = 0 and Σ_{A_i} z = 0 gives 0 = 2 Σ_i (Σ_{A_i} z)(Σ_{B_i} z) = Σ_{x≠y} z_x z_y = −Σ z_x², so z = 0. Upper bounds: rows {x} × (X ∖ {x}), rows {i} × {j > i}, and N − 1 stars. The cover side of (1) is pr-188's iff with the new estimate 2^k ≤ (k+1)·C(k, ⌊k/2⌋).",
+  "novelty": "pr-188-b08646d140be-7682d753ec97 (QdanF, exact rectangle cover numbers) says in its limitations: \"neither are rectangle partitions, randomized covers, or communication with auxiliary inputs\". This record treats rectangle partitions on pr-188's own Covers. No record on the track has a partition number, a partition lower bound, or Graham–Pollak; pr-197 (ours, inner-product covers) also leaves partitions out. pr-105 and pr-157 use biclique covers of K_n weighted by total size (Hansel, Krichevskii), a different measure from the number of bicliques in a partition. pr-188's imports have no linear algebra, so the rank step of the textbook proofs is replaced by an integer pigeonhole lemma (3) and a row identity valid for any partition; together they give lower bounds no fooling set gives, since for inequality the partition number |X| = 2^n is exponentially above the cover number n + O(log n). New relative to pr-188: the partition notion, the pigeonhole lemma, the row identity, the central-binomial estimate for the separation, the exact partition numbers and Graham–Pollak. What is not new: (2) is a one-line weakening, and the lower half of (5) already follows from pr-188's cover number for x < y and (2); we prove it again by the pigeonhole route only because it gives the same answer. The mathematics is classical (Graham and Pollak 1971; Tverberg's proof 1982; Kushilevitz and Nisan): provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1002/j.1538-7305.1971.tb02618.x",
+      "relationship": "Graham, R. L. and Pollak, H. O. (1971), On the addressing problem for loop switching, Bell System Technical Journal 50(8), 2495-2519: the edges of K_N cannot be partitioned into fewer than N − 1 complete bipartite graphs, conjunct (6)."
+    },
+    {
+      "reference": "https://doi.org/10.1002/jgt.3190060414",
+      "relationship": "Tverberg, H. (1982), On the decomposition of K_n into complete bipartite graphs, Journal of Graph Theory 6(4), 493-494: the short proof by a nonzero vector with zero sum on every A_i, followed in (6) with the integer pigeonhole lemma in place of linear algebra."
+    },
+    {
+      "reference": "https://doi.org/10.1017/cbo9780511574948",
+      "relationship": "Kushilevitz, E. and Nisan, N. (1997), Communication Complexity, Cambridge University Press: rectangle partitions, partition numbers and their relation to deterministic protocols; the inequality and order partition numbers are textbook."
+    },
+    {
+      "reference": "Accepted track contribution pr-188-b08646d140be-7682d753ec97 (exact-rectangle-cover-numbers, PR #188)",
+      "relationship": "Imported formal dependency: Covers and the inequality cover number Covers k (≠) ↔ |X| ≤ C(k, ⌊k/2⌋) used in (1) are pr-188's."
+    }
+  ],
+  "research_direction": "Rectangle partitions versus covers on pr-188's model: exact partition numbers and biclique partitions of K_N",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1002/j.1538-7305.1971.tb02618.x",
+        "title": "On the Addressing Problem for Loop Switching",
+        "authors": [
+          "R. L. Graham",
+          "H. O. Pollak"
+        ],
+        "relationship": "Origin of the Graham–Pollak theorem formalized in (6).",
+        "priority_evidence": "Bell System Technical Journal 50(8), 2495-2519, 1971."
+      },
+      {
+        "reference": "https://doi.org/10.1002/jgt.3190060414",
+        "title": "On the decomposition of K_n into complete bipartite graphs",
+        "authors": [
+          "H. Tverberg"
+        ],
+        "relationship": "The proof of (6) follows Tverberg's argument.",
+        "priority_evidence": "Journal of Graph Theory 6(4), 493-494, 1982."
+      },
+      {
+        "reference": "https://doi.org/10.1017/cbo9780511574948",
+        "title": "Communication Complexity",
+        "authors": [
+          "Eyal Kushilevitz",
+          "Noam Nisan"
+        ],
+        "relationship": "Textbook source for rectangle partitions and the partition numbers in (4) and (5).",
+        "priority_evidence": "Cambridge University Press, 1997."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/188",
+        "title": "Exact rectangle cover numbers for inequality, equality, disjointness and order",
+        "authors": [
+          "QdanF (pr-188)"
+        ],
+        "relationship": "Supplies Covers and the inequality cover number cited in (1).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #188), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the records on the research branch of MuncleUscles/p-vs-np and all pull requests in every state were searched for rectangle partition, partition number, Graham–Pollak, biclique, Tverberg, Siegel and pigeonhole; the only mentions of partitions are the 'not treated' sentences in pr-188 and pr-197, and the biclique records (pr-105, pr-157) measure total size, not count. Method: pr-188's three imports have no matrix rank, so the textbook rank step was replaced by a counting lemma: the map from {0..M}^V to the |ι| subset sums cannot be injective when |ι| < |V| and M = |V|^(|V|−1), with |β^α| = |β|^|α| proved locally. The exactly-once condition turns each row sum of z into a sum over rectangles of column sums (the row identity), from which the three lower bounds follow; the separation uses 2^k ≤ (k+1)·C(k, ⌊k/2⌋), proved by counting subsets of Fin k by size. Small cases were checked by exhaustive search (inequality and order for N ≤ 4, K_N for N ≤ 5). No search for external proof-assistant formalizations was made. The proof was written against pr-188's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rectangle-partitions-neq-gt-graham-pollak.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rectangle-partitions-neq-gt-graham-pollak.json --lean (dependency pr-188 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-188-b08646d140be-7682d753ec97",
+      "use": "Conjunct (1) applies RectangleCovers.result.2.2.1 (n + c), the inequality cover number Covers k (≠) ↔ |X| ≤ C(k, ⌊k/2⌋), with the new estimate 2^n ≤ C(n+c, ⌊(n+c)/2⌋); Partitions is stated on the same rectangle data as pr-188's Covers, and (2) maps partitions into Covers.",
+      "importance": "Essential for the separation: the cover side is pr-188's theorem; the partition notion, the pigeonhole lemma, the row identity, the partition numbers and Graham–Pollak are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The Graham–Pollak theorem is Graham and Pollak's, the proof idea Tverberg's, the partition numbers textbook (Kushilevitz–Nisan); the cover model is pr-188's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed and no complexity class is formalized. Partitions is the 1-partition number: only the related pairs are partitioned. A deterministic protocol partitions the whole matrix, 0-entries too, and its 1-leaves form a 1-partition, so D(f) ≥ log₂ of these numbers; that link, 0-partitions and protocols are argued in text, not proved. Counts are stated, not logarithms. In (1) c is a hypothesis (n + c + 1 ≤ 2^c) because Nat.clog is not in pr-188's import closure; the minimum cover size is not stated in closed form. For x < y the partition number N − 1 equals pr-188's cover number, so the lower half of (5) is implied by pr-188 and (2); the gap between covers and partitions is shown only for inequality. (4) needs |X| ≥ 2 (for |X| = 1 the off-diagonal is empty and 0 rectangles suffice). Graham–Pollak is stated on Fin N with propositional sides; there is no general rank lower bound for partitions (rank is not in the closure), and (3) is applied only to these three relations. Randomized covers and communication with auxiliary inputs, the other items in pr-188's sentence, stay open. The proof passes the pinned isolated verifier locally (RPart.result depends only on propext, Classical.choice and Quot.sound; proof_body_uses lists pr-188); the official check is pending."
+}
