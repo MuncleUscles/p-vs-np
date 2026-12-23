@@ -3,6 +3,27 @@
   "repository": "MuncleUscles/p-vs-np",
   "entries": [
     {
+      "id": "pr-246-3a576f48654a-49a04f40baee",
+      "contract": "0x3A8Be4AA97375e4E38E1b351722aE45454DE611e",
+      "chainId": 61999,
+      "repository": "MuncleUscles/p-vs-np",
+      "pr": 246,
+      "head": "3a576f48654a825b63e4de7a0228e91e010701a8",
+      "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+      "policy": "e75a2e10e8fc196c8ea6ddaf2c2c6808f13025a0bcd9e87a9b2d13889f5e0755",
+      "protocolCommit": "b02a481112904efa570c44e0a099db135a3a183a",
+      "title": "Submission PR #246",
+      "status": "verifying",
+      "points": "0",
+      "impact": null,
+      "dependencies": [],
+      "report": "reports/pr-246-3a576f48654a-49a04f40baee.json",
+      "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51230412367",
+      "updatedAt": "2026-12-23T02:52:28.971Z",
+      "commentId": 7976743444,
+      "needsResume": true
+    },
+    {
       "id": "pr-245-4287a8a97a9f-87675d7aef81",
       "contract": "0x3A8Be4AA97375e4E38E1b351722aE45454DE611e",
       "chainId": 61999,
