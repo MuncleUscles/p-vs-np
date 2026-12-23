@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-262-bd6627148c6e-f352f1e73897",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-182-36bc17180d57-8b56cf893467",
+            "points": "52",
+            "reason": "Substantive, verified proof-body reuse beyond routine infrastructure. The downstream result CpSound.result is stated directly on pr-182's encoding (lit, toI): its semantic exactness conjunct is a theorem about pr-182's exact clause-to-inequality encoding, proved by list induction manipulating those definitions, and it upgrades pr-182's syntactic bridge into a semantic one. The main application conjunct applies the new soundness theorem to pr-182's exact refutation CP (AxI n) (contr n) (n(n+1)^2+1) and uses pr-182's bridge AxI n I <-> exists C, Ax n C and I = toI C as the essential step, turning pr-182's construction into a genuine unsatisfiability certificate and closing the gap pr-182's own limitations named. This is not citation-only or replaceable-generic use: the exact artifacts are load-bearing in the proof body (independently verified, proof_body_use true). Not band 3: the impact is real but the downstream is itself a modest formalization of classical cutting-planes soundness (Chvatal 1973; Cook-Coullard-Turan 1987), the refutation's existence and the underlying system are pr-92's (transitive, not listed eligible), and pr-182's headline size bound plays no role downstream. Self-attribution across identities is treated identically to third-party reuse and does not affect the award. One band of the three-band ceiling; remaining reserve returns to the downstream contributor."
+          }
+        ],
+        "reason": "One eligible upstream, pr-182-36bc17180d57-8b56cf893467, earns a single band-2 award. Its encoding toI/lit is the object of the downstream's semantic exactness theorem, its bridge is the indispensable link in the PHP corollary, and its explicit refutation is what gets certified as sound; all uses are concrete, in the verified proof body, and non-circular (the downstream's new content is the soundness induction and rounding lemma, which it does not re-attribute). The size bound portion of pr-182 is not used semantically and the underlying CP system is pr-92's (not listed eligible), and the downstream is a formalization of classical mathematics, so band 2 rather than band 3, and no additional bands are justified. 26 of the 80-point reserve is allocated; the remaining 54 points return to the downstream contributor. No challenge was filed, so no challenge_upheld field is required."
+      },
       "dependencies": [
         "pr-182-36bc17180d57-8b56cf893467"
       ],
       "report": "reports/pr-262-bd6627148c6e-f352f1e73897.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51348872202",
-      "updatedAt": "2026-12-23T14:44:06.877Z",
+      "updatedAt": "2026-12-23T14:44:14.284Z",
       "commentId": 7995147557,
       "needsResume": true
     },
