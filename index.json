@@ -22,13 +22,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-260-d636e543f2b9-fe11c312de54",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-213-da374c276d43-25ba752e9151",
+            "points": "40",
+            "reason": "The downstream ESM.result proof body makes substantive, non-routine use of pr-213's Dilworth infrastructure. Specifically: (1) Dilworth.result is applied once to the index order i<j ∧ a i<a j to obtain a chain partition and a same-cardinality antichain, which is then split via pigeonhole over chain blocks to yield either an increasing run of length r+1 or a decreasing run of length s+1 — this is the core engine of the Erdős–Szekeres conjunct, not a citation. (2) pr-213's IsChain, IsAntichain and IsChainPartition predicates are used throughout the Mirsky conjunct to state the attainment result (level sets of the height function form an antichain partition of size |L|) and the weak-duality result (chain_le_cover maps each chain element injectively to an antichain containing it). (3) The tight example conjunct is stated using pr-213's chain/antichain vocabulary. The Mirsky height-function argument itself is new and does not reuse Dilworth's proof route, but the integration of pr-213's poset model into both the Dilworth-based ES argument and the height-based Mirsky argument constitutes well-supported substantive reuse beyond routine infrastructure import. Known classical mathematics earns modest infrastructure credit, never discovery credit; band2 is appropriate for demonstrated substantive integration rather than band3 (no unusually strong impact) or band1 (the use is not merely replaceable known infrastructure — the Dilworth.result application is load-bearing for conjunct (1) and the IsChain/IsAntichain predicates structure both other conjuncts)."
+          }
+        ],
+        "reason": "Only pr-213-da374c276d43-25ba752e9151 appears in allowed_evidence_refs as an eligible upstream of the downstream pr-260-d636e543f2b9-fe11c312de54. The proof body of ESM.result directly invokes Dilworth.result on the index order of an injective sequence and uses pr-213's IsChain/IsAntichain predicates to state and prove the Mirsky attainment and weak-duality conjuncts; the height-function argument and the tightness example are new but are framed entirely in pr-213's relation-based poset vocabulary. This constitutes substantive, well-supported reuse beyond routine infrastructure: the Dilworth.result application is load-bearing for conjunct (1), and the IsChain/IsAntichain predicates structure the formal statements of conjuncts (2) and (3). No evidence of artificial splitting, circular attribution, or duplication: pr-213 is named as the source of the poset definitions and the Dilworth theorem, the dependency is disclosed (proof_body_use true), and the new content (Mirsky height argument, tightness sequence, Erdős–Szekeres reduction) is genuinely new work. Classical theorems (Erdős–Szekeres 1935, Mirsky 1971) earn no discovery credit; band2 reflects meaningful formalization-and-integration credit. One band allocated, within the three-band global ceiling. Remaining reserve returns to the downstream contributor per policy."
+      },
       "dependencies": [
         "pr-213-da374c276d43-25ba752e9151"
       ],
       "report": "reports/pr-260-d636e543f2b9-fe11c312de54.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51327524036",
-      "updatedAt": "2026-12-23T12:53:43.646Z",
+      "updatedAt": "2026-12-23T12:53:54.526Z",
       "commentId": 7991813487,
       "needsResume": true
     },
