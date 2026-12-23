@@ -17,8 +17,9 @@
         "method": "sync_contribution",
         "argsSha256": "6534716ac90a2db9fe08bce1e50483d7cb926694f7b46000d857807164031981",
         "independent": false
-      }
+      },
+      "hash": "0x531e309fa791f8998fb69d8eca25766a3474e666ebb5505dafb90854192f33a6"
     }
   },
-  "updatedAt": "2026-12-23T08:39:35.759Z"
+  "updatedAt": "2026-12-23T08:39:37.791Z"
 }
