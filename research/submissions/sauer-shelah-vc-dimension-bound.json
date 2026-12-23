@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Sauer-Shelah lemma: VC dimension at most d on n points bounds a family by the partial binomial sum, and the bound is exact",
+  "research_direction": "VC dimension, shattering and growth functions: learning theory and combinatorial complexity",
+  "claim": "SauerShelah.result proves the Sauer-Shelah lemma with the bound attained. A family F of subsets of an n-element set shatters S if every subset of S occurs as the trace A intersect S of some member A of F. If F shatters no set of size more than d (VC dimension at most d), then F has at most sum_{i=0}^d C(n,i) members; and this is exact, since the family of all subsets of size at most d shatters nothing above d and has exactly that many members. The proof splits F at one point a into the traces of members avoiding a and of members using a, two families on the remaining n-1 points: their union still shatters nothing above d, while their intersection, the sets present both with and without a, shatters nothing above d-1, because shattering S there would shatter S together with a in F. Pascal's rule for the partial binomial sums closes the induction. The growth-function bound is the kernel under epsilon-net, sample-complexity and uniform-convergence arguments, and under VC-based circuit and communication lower bounds.",
+  "novelty": "First VC-dimension, shattering or growth-function result on this track: no credited or open track work treats shattering, VC dimension, Sauer-Shelah, Vapnik-Chervonenkis, epsilon-nets or sample complexity (checked live against the credited ledger checked 2026-12-13, the changelog, and all 143 open and merged p-vs-np PRs; keyword and search-API scans for sauer, shelah, shatter, vapnik, chervonenkis, vc dimension, growth function, epsilon-net and sample complexity all returned zero hits on the track, in the archive and in the changelog). The contribution is the formalization of the trace-splitting kernel, with exactness, as one reusable statement that later epsilon-net, learning and lower-bound work can build on. No priority for the Sauer-Shelah lemma itself is claimed.",
+  "limitations": "Classical lemma (Sauer 1972; Shelah 1972; Vapnik and Chervonenkis 1971), formalized here for finite families over a finite ground set, with VC dimension stated as shattering nothing above d rather than as a defined dimension function. No epsilon-net, sample-complexity, uniform-convergence or learning consequence is claimed: those are cited as context, not proved. The exactness witness is the family of all subsets of size at most d.",
+  "prior_art": [
+    {
+      "reference": "N. Sauer, On the density of families of sets, Journal of Combinatorial Theory A 13 (1972), 145-147",
+      "relationship": "States and proves the bound on families shattering no large set; classical prior art, formalized here, not claimed as discovery."
+    },
+    {
+      "reference": "S. Shelah, A combinatorial problem; stability and order for models and theories in infinitary languages, Pacific Journal of Mathematics 41 (1972), 247-261",
+      "relationship": "Independent proof of the same bound; classical prior art."
+    },
+    {
+      "reference": "V. N. Vapnik and A. Ya. Chervonenkis, On the uniform convergence of relative frequencies of events to their probabilities, Theory of Probability and its Applications 16 (1971), 264-280",
+      "relationship": "VC dimension and uniform convergence built on the growth bound; significance context, not proved here."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "N. Sauer, On the density of families of sets, Journal of Combinatorial Theory A 13 (1972), 145-147",
+        "title": "On the density of families of sets",
+        "authors": [
+          "Norbert Sauer"
+        ],
+        "relationship": "Origin of the bound.",
+        "priority_evidence": "1972 journal publication."
+      },
+      {
+        "reference": "S. Shelah, A combinatorial problem; stability and order for models and theories in infinitary languages, Pacific Journal of Mathematics 41 (1972), 247-261",
+        "title": "A combinatorial problem; stability and order for models and theories in infinitary languages",
+        "authors": [
+          "Saharon Shelah"
+        ],
+        "relationship": "Independent proof of the bound.",
+        "priority_evidence": "1972 journal publication."
+      }
+    ],
+    "discovery_basis": "We audited the credited ledger, changelog and open/merged research PRs on the p-vs-np track, found no VC-dimension or shattering ground, verified the bound and its exactness by exhaustive enumeration over all 65,814 families on up to 4 points (maxima meeting the bound at every VC dimension) and the tight family up to 8 points, and formalized the trace-splitting induction directly. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sauer-shelah-vc-dimension-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sauer-shelah-vc-dimension-bound.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The Sauer-Shelah lemma is attributed above; no priority for it is claimed."
+  }
+}
