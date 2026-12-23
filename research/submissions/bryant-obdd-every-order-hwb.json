@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Hidden weighted bit on pr-248's OBDDs: under every variable order some level has ≥ 2^⌊(n+3)/6⌋ nodes, so HWB_n needs 2^Ω(n) whatever the order",
+  "claim": "HWBOBDD.result works with pr-248's levelled OBDD model (sub, nsub, HasOBDD and OBDD.result). Its one new definition is the hidden weighted bit HWB N z = decide (∃ v : Fin N, v + 1 = |z| ∧ z v = true), where |z| is the number of true bits. So HWB N z is the bit z_{|z|} with 1-indexed weight, and it is false when |z| = 0. Five conjuncts. (1) For every N, every order π : Equiv.Perm (Fin N) and every levelled OBDD w for HWB N under π, nsub π (HWB N) j ≤ w j at every level j (pr-248's conjunct (1) applied to HWB). (2) Main lemma: for all N and d with 6d ≤ N + 3, every order π has some level j ∈ Fin (N + 1) with 2^d ≤ nsub π (HWB N) j, that is, at least 2^d distinct subfunctions after the first j variables of π. (3) Hence every OBDD w for HWB N under every order π has a level with w j ≥ 2^⌊(N+3)/6⌋ and total size Σ_j w j ≥ 2^⌊(N+3)/6⌋. (4) For every π an OBDD for HWB N with exactly nsub π (HWB N) j nodes at level j exists (pr-248's conjunct (2) applied to HWB), so (3) concerns a non-empty class. (5) If |z| = v + 1 then HWB N z = z v.",
+  "novelty": "pr-248's limitations say: \"Only EQ is treated: there are no lower bounds against every order (hidden weighted bit, multiplication) and no hardness of finding a good order.\" This record closes the hidden-weighted-bit part of that gap. It is the first lower bound on the ledger that holds for every variable order. pr-248 bounds EQ only under orders that separate the x-block from the y-block, which is a single prefix/suffix split. The new content is conjunct (2), an order-independent fooling family. At level j = N − (2d − 2) the suffix has 2d − 2 variables. Two adjacent windows of 1-indexed positions, [d, 3d − 2] and [3d − 1, 5d − 3], hold 4d − 2 indices, so the prefix meets one window in at least d variables D. For each T ⊆ D, a filler from the rest of the prefix fixes the prefix weight at the window's base c. For each u ∈ D, a suffix block of u + 1 − c ones then makes HWB read u. So T ↦ sub(1_{T ∪ filler}) is injective on the 2^d subsets of D. Conjuncts (1) and (4) only specialise pr-248 and are not claimed as new. The theorem is classical (Bryant 1991), so provenance is formalization. The argument is a simpler one with a weaker constant than the classical proof.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1109/12.73590",
+      "relationship": "Bryant, R. E. (1991), On the complexity of VLSI implementations and graph representations of Boolean functions with application to integer multiplication, IEEE Transactions on Computers 40(2), 205-213: introduces the hidden weighted bit function and proves OBDDs for it are exponential under every order; this record proves an exponential bound with a smaller constant."
+    },
+    {
+      "reference": "https://doi.org/10.1137/1.9780898719789",
+      "relationship": "Wegener, I. (2000), Branching Programs and Binary Decision Diagrams: Theory and Applications, SIAM: textbook treatment of OBDD lower bounds for HWB, with the larger constant 1/5 in the exponent."
+    },
+    {
+      "reference": "Accepted track contribution pr-248-94ad34468a0c-f5d4b6baf7d5 (obdd-variable-order-exponential, PR #248)",
+      "relationship": "Imported formal dependency: the levelled OBDD model (sub, nsub, HasOBDD), the subfunction lower bound (1) and the tight construction (2) are pr-248's."
+    }
+  ],
+  "research_direction": "Every-order OBDD lower bounds on pr-248's model: the hidden weighted bit as the first order-independent exponential bound",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/12.73590",
+        "title": "On the complexity of VLSI implementations and graph representations of Boolean functions with application to integer multiplication",
+        "authors": [
+          "Randal E. Bryant"
+        ],
+        "relationship": "Origin of the hidden weighted bit function and of its exponential every-order OBDD lower bound, formalized here with a weaker constant.",
+        "priority_evidence": "IEEE Transactions on Computers 40(2), 205-213, 1991."
+      },
+      {
+        "reference": "https://doi.org/10.1137/1.9780898719789",
+        "title": "Branching Programs and Binary Decision Diagrams",
+        "authors": [
+          "Ingo Wegener"
+        ],
+        "relationship": "Monograph treatment of OBDD lower bounds, including HWB.",
+        "priority_evidence": "SIAM Monographs on Discrete Mathematics and Applications, 2000."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/248",
+        "title": "Ordered BDDs under any variable order: level j needs exactly the number of subfunctions after the first j variables; EQ_n needs 2ⁿ vs 5n+2 nodes",
+        "authors": [
+          "filipmm (pr-248)"
+        ],
+        "relationship": "Supplies the OBDD model, the subfunction lower bound used in (1) and (3) and the tight construction used in (4).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #248), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 the records on the research branch of MuncleUscles/p-vs-np and all pull requests in every state were searched for hidden weighted bit, HWB, OBDD, branching program, Bryant and read-once. The only OBDD record is our pr-248, whose limitations name the hidden weighted bit as open. Method: we did not reproduce the classical proof but designed a fixed-level argument. The level leaves 2d − 2 suffix variables, and a pigeonhole over two adjacent weight windows finds d prefix variables in one window. Weight compensation, with a prefix filler to the window base and a suffix block up to the target index, makes HWB read any chosen variable of D. That turns the 2^d subsets of D into distinct subfunctions. A Python script exhaustively computed the minimum over all orders of the maximum level width for n ≤ 7 (2, 2, 3, 4, 6, 8, 10), consistent with the proved bound. No search for external proof-assistant formalizations was made. The proof was written against pr-248's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/bryant-obdd-every-order-hwb.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/bryant-obdd-every-order-hwb.json --lean (dependency pr-248 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-248-94ad34468a0c-f5d4b6baf7d5",
+      "use": "Conjunct (1) is OBDD.result.1 applied to HWB. Conjunct (3) combines it with the new lemma (2) to bound OBDD width and size. Conjunct (4) is OBDD.result.2.1 applied to HWB. The model (sub, nsub, HasOBDD) is pr-248's throughout.",
+      "importance": "Essential: the OBDD model and the subfunction-to-node lower bound are pr-248's. The order-independent fooling family (2) and its consequence for HWB are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The hidden weighted bit and its exponential OBDD lower bound are Bryant's; the OBDD model is pr-248's. No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical result, and no P-versus-NP consequence is claimed. The constant is 1/6: the bound is 2^⌊(n+3)/6⌋ ≈ 1.12^n. That is weaker than the classical bound (exponent n/5 in the literature), and Bryant's constant is not claimed. The proof fixes a single level independent of π, and with this weight-compensation family a fixed level gives no better than 1/6. Reaching 1/5 would need an adaptive level or fooling sets of mixed prefix weight. For small n the bound is weak (2 for n = 3..8). No upper bound for a good order is given, and multiplication and the hardness of finding a good order, also named in pr-248's gap, stay open. The bound is for pr-248's levelled model, which counts every distinct subfunction at each level, including constant and non-essential ones; levelled size is at least the reduced OBDD size and at most N + 1 times it. Conjuncts (1) and (4) only specialise pr-248. The proof passes the pinned isolated Lean check locally (HWBOBDD.result depends only on propext, Classical.choice and Quot.sound), and an offline run of the pinned verifier passed with pr-248 in proof_body_uses. The official worker check has not yet run, including whether pr-248's settled record loads at registration (pnp.fun#325)."
+}
