@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-244-a97b24c3b097-59902ee45aa0",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-224-d4f49be98162-b175ec5242cc",
+            "points": "26",
+            "reason": "The downstream proof substantively reuses the earlier CNF and partial-assignment semantics: ext_update preserves extending models in propagation completeness, and unset_lt supplies strict progress in propagation soundness and pass bounds. This is useful but replaceable classical infrastructure, warranting modest impact rather than discovery credit. The solver-correctness theorem supplies only the solver-equivalence conjunct; the earlier branching algorithm and exponential node bounds do not support the new propagation or least-model proofs."
+          }
+        ],
+        "reason": "Award one band, paying 26 points from the existing 80-point reserve; return the remaining 54 points to the downstream contributor without changing the upfront payout or fixed total budget. The propagation engine, fixpoint guarantees and Horn least-model results are distinct additions, so the evidence does not indicate artificial splitting or duplication. Attribution runs from the earlier infrastructure to its demonstrated downstream use, without circular or recursive credit. Replaceability and the limited role of the earlier solver theorem do not justify a higher band."
+      },
       "dependencies": [
         "pr-224-d4f49be98162-b175ec5242cc"
       ],
       "report": "reports/pr-244-a97b24c3b097-59902ee45aa0.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51215158640",
-      "updatedAt": "2026-12-23T01:54:33.057Z",
+      "updatedAt": "2026-12-23T01:54:39.405Z",
       "commentId": 7974396389,
       "needsResume": true
     },
