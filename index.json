@@ -15,15 +15,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact 2^q subset-construction blowup on pr-187's model: a q-state ternary NFA whose minimal DFA has exactly 2^q states",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "480",
+      "awardBudget": "600",
+      "initialPaid": "480",
+      "impactReserve": "120",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-187-1f08d400a4c4-2d52340497a5"
       ],
       "report": "reports/pr-245-4287a8a97a9f-87675d7aef81.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51222006044",
-      "updatedAt": "2026-12-23T02:40:48.475Z",
+      "updatedAt": "2026-12-23T02:40:54.607Z",
       "commentId": 7975460366,
       "needsResume": true
     },
