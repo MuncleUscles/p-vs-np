@@ -22,13 +22,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-254-c36d7e23e35c-a022d1d2d773",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-171-a0a703c9d988-3efce3f66196",
+            "points": "20",
+            "reason": "Concrete reuse goes beyond importing or citing the artifact: search correctness converts an accepted budget into a hitting-set witness for downstream conjunct (1), and converts the proved greedy cover into search acceptance in conjunct (2). The earlier list-sum bound is also used to bound the harmonic potential in nat_bound. This is useful but replaceable classical infrastructure: the greedy potential argument and approximation bound are established downstream without reusing the earlier search-tree bounds or tightness results. One infrastructure band is justified, not discovery credit."
+          }
+        ],
+        "reason": "Award one band, paying 20 points from the existing 60-point reserve. The evidence supports genuine integration of an earlier correctness interface, but not substantive dependence of the central approximation argument on the earlier algorithmic analysis. No demonstrated artificial splitting, circular attribution, or duplicate allocation warrants rejection; the several uses are assessed together as one infrastructure award. The remaining 40 points return to the downstream contributor, with the upfront payout unchanged and no additional issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-171-a0a703c9d988-3efce3f66196"
       ],
       "report": "reports/pr-254-c36d7e23e35c-a022d1d2d773.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51281814106",
-      "updatedAt": "2026-12-23T08:27:33.446Z",
+      "updatedAt": "2026-12-23T08:27:41.786Z",
       "commentId": 7984723820,
       "needsResume": true
     },
