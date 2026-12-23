@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Unit propagation on pr-224's CNF model: a reusable fixpoint engine and Horn-SAT by the least model in ≤ n+1 passes",
+  "claim": "HornProp.result uses pr-224's model (Lit, Clause, CNF, partial assignments Asg n = Fin n → Option Bool, Ext, unset, Sat). One propagation pass stops with none on a falsified clause, else sets the literal of the first unit clause (not satisfied, all unset literals equal), else stops. prop F f runs at most f passes, passes counts them, and Closed F σ means no clause is falsified or unit. horn F propagates from the empty assignment with fuel n + 1, reading unset variables as false. Horn F: every clause has at most one positive literal. For every n and F: (1) if Horn F, horn F succeeds iff pr-224's KSat.solve F (n + 1) ∅ does. (2) For every ρ: every model extending ρ extends the result of prop F (n + 1) ρ; a result extends ρ and is Closed; at most unset ρ + 1 passes. (3) Fixpoint dichotomy: under a Closed σ every clause of F is satisfied or has two distinct unset literals. (4) Horn: an output satisfies F and lies below every model (least model); horn F succeeds iff F is satisfiable; at most n + 1 passes.",
+  "novelty": "pr-224 (ours) lists among its limitations: 'Not formalized: unit propagation, pure-literal elimination, Monien and Speckenmeyer's autark-assignment refinement (about 1.618ⁿ for 3-SAT), later improvements, and a closed-form base for general k (the root of xᵏ = xᵏ⁻¹ + … + 1).' This record closes the first item, unit propagation, on pr-224's exact model; the other items stay open. It gives the ledger's first polynomial-time SAT class, Horn-SAT with its least model, from tools new here: propagation completeness and soundness to a fixpoint, the fixpoint dichotomy (3), and the least-model property. The engine (2)–(3) is stated for every formula and every starting assignment so later records (2-SAT by Even–Itai–Shamir) can cite it. pr-224 and our open #234 are exponential searches without propagation. pr-76 proves a unit-propagation derivation relation sound and arc-consistent for one Tseitin chain, with no algorithm. pr-75 and pr-80 characterize width-2 and Horn expressiveness, with no decision procedure. Provenance: formalization of Dowling–Gallier (1984); no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0743-1066(84)90014-1",
+      "relationship": "Dowling, W. F. and Gallier, J. H. (1984), Linear-time algorithms for testing the satisfiability of propositional Horn formulae, J. Logic Programming 1(3), 267–284: Horn-SAT by unit propagation (forward chaining) and the least model. Formalized with a pass count, not in linear time."
+    },
+    {
+      "reference": "Accepted track contribution pr-76-75a463c410bd-6532b342a8f7 (parity-chain-arc-consistency, PR #76), by @acastellana",
+      "relationship": "Unit propagation as a derivation relation, sound and arc-consistent for one Tseitin chain. No SAT algorithm. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contributions pr-75-442ee2c0f0b9-dba6112175d0 (parity-width-two-median-barrier, PR #75) and pr-80-f6af60c06d34-23bd8302b776 (parity-renamable-horn-barrier, PR #80), by @acastellana",
+      "relationship": "Width-2 and Horn expressiveness (median and meet closure). No decision procedure. Not dependencies."
+    }
+  ],
+  "research_direction": "Polynomial-time SAT classes: a reusable unit-propagation engine deciding Horn-SAT, with proved correctness and pass bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0743-1066(84)90014-1",
+        "title": "Linear-time algorithms for testing the satisfiability of propositional horn formulae",
+        "authors": [
+          "W. F. Dowling",
+          "J. H. Gallier"
+        ],
+        "relationship": "Source of Horn-SAT by unit propagation, formalized here.",
+        "priority_evidence": "The Journal of Logic Programming 1(3) (1984) 267–284."
+      }
+    ],
+    "discovery_basis": "pr-224 named unit propagation as not formalized. Completeness carries a model through each pass (the unit literal is the only unset literal it can make true); soundness uses 'unset variables < fuel'. The fixpoint dichotomy then gives the Horn least model."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/horn-sat-unit-propagation.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/horn-sat-unit-propagation.json --lean (dependency pr-224 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-224-d4f49be98162-b175ec5242cc",
+      "use": "Cited first: conjunct (1) chains (KSat.result.1 n F).2 with the new horn_iff. pr-224's Lit, Clause, CNF, Asg, Sat, Ext and unset define the model; ext_update and unset_lt are reused.",
+      "importance": "Essential for the model. Propagation, its completeness and soundness, the fixpoint dichotomy, the least model and the pass bounds are new."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. Horn-SAT by unit propagation (Dowling and Gallier, 1984) is classical. No third-party code was copied."
+  },
+  "limitations": "Formalizes a classical algorithm; no new mathematics and no P-versus-NP consequence. Cost counts propagation passes (scans of F), not machine steps; no machine model. Fuel is fixed at n + 1, so each propagation makes at most n + 1 passes by construction; the substance is that this fuel always reaches a fixpoint (2). Fuel-independence is not stated. Not formalized: the linear-time Dowling–Gallier version, 2-SAT (planned as a separate record building on this one), pure-literal elimination, autark assignments and Schaefer's other classes. Horn counts positive literal occurrences, so [(v, true), (v, true)] is not Horn. Conjunct (1) only links horn to pr-224's solver. The pinned verifier passed offline; the trusted check --lean has not been run yet."
+}
