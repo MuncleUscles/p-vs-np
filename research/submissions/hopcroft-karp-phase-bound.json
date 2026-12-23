@@ -1,0 +1,86 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Hopcroft–Karp on pr-192's bipartite model: phases of maximal disjoint shortest augmenting paths reach a maximum matching within t phases, t² ≤ 4·min(|L|,|R|)",
+  "claim": "HK.result uses pr-192's IsMatching (and IsCover, nbr in the proof) for any finite types α (left), β (right) and Boolean adjacency r. New definitions: Aug r M k a b, an M-augmenting path a0 b0 a1 … a(k−1) b(k−1) with k > 0 non-matching edges r (ai, bi), k−1 matching edges (a(i+1), bi) ∈ M, a0 and b(k−1) unmatched and no repeated vertex (k = 1 is a free edge); Phase r k M M', where k is the shortest augmenting length of M and M' is M with a nonempty, pairwise vertex-disjoint family of length-k augmenting paths applied at once, the family maximal (every length-k augmenting path shares a vertex with it), M' given by membership as M minus the paths' matching edges plus their non-matching edges. With ν the size of pr-192's maximum matching it proves eight conjuncts. (1)-(2) Some matching has size ν and none is larger (pr-192, cited first). (3) A matching with no augmenting path has size ν. (4) Deficiency bound: if every augmenting path of a matching M has at least K non-matching edges then (ν−|M|)·K ≤ |α| and ≤ |β|. (5) A phase exists whenever an augmenting path exists. (6) A phase from a matching gives a matching, strictly larger, whose augmenting paths are all strictly longer than k. (7) A run of phases from ∅ that ends with no augmenting path exists. (8) Every such run of t phases from ∅ ends at a matching of size ν with t·t ≤ 4·|α| and t·t ≤ 4·|β|, so t ≤ 2√min(|α|,|β|).",
+  "novelty": "It closes the gap named in pr-192 (pr-192-18893b82a549-521cc880a3cd, QdanF) limitations: \"not an augmenting-path or Hopcroft-Karp algorithm, and no iteration count is proved\". pr-192 proves König–Hall by Hall induction and a maximum-deficiency set, with no augmenting path, phase or count. New here: augmenting paths and Hopcroft–Karp phases on pr-192's model; a deficiency bound (4) proved without the M ⊕ M* path decomposition, by alternating search layers L0 ⊆ L1 ⊆ … whose sets (L∖Lj, nbr Lj) are vertex covers, so pr-192's weak duality and a count of matched partners give (j+1)(ν−|M|) ≤ |nbr Lj| and ≤ |Lj| for j < K; strict growth of the shortest augmenting length per phase (6) by a layer potential plus the maximality of the family; and the phase count (8) from (4) and (6) at s = ⌊t/2⌋. (1)-(2) restate pr-192's maximum. (3) is the bipartite case of the (⇐) direction of our open #257 (Berge on Mathlib simple graphs, own model, proved by a different induction); here it is a by-product of (4), used only as the termination lemma of (8), and is not claimed as a contribution. Our credited #222 (Edmonds–Karp) and open #261 (Dinic) prove distance monotonicity on the flow models of pr-191 and pr-222; the same classical layer idea is re-done here for alternating layers on pr-192's matching model, and neither has a deficiency bound or a √n phase count. Our credited #249 (crown reduction) cites pr-192's König only and has no augmenting paths. The theorem is Hopcroft and Karp's (1973); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1137/0202019",
+      "relationship": "Hopcroft, J. E. and Karp, R. M. (1973), An n^{5/2} algorithm for maximum matchings in bipartite graphs, SIAM Journal on Computing 2(4), 225-231: the phase algorithm and the O(√n) phase bound formalized in (4)-(8)."
+    },
+    {
+      "reference": "https://doi.org/10.1073/pnas.43.9.842",
+      "relationship": "Berge, C. (1957), Two theorems in graph theory, PNAS 43(9), 842-844: no augmenting path implies maximum; its bipartite case is (3)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/192",
+      "relationship": "Credited König–Hall record: imported dependency whose limitations name the gap closed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/257",
+      "relationship": "Our open Berge record for general simple graphs; (3) is its bipartite (⇐) case on another model. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/222",
+      "relationship": "Our credited Edmonds–Karp record on pr-191: BFS-distance monotonicity for flows, the same classical idea as (6) on another model. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/261",
+      "relationship": "Our open Dinic record on pr-222: blocking phases raise the s–t distance in a flow network. Not imported."
+    }
+  ],
+  "research_direction": "Polynomial-time matching algorithms on pr-192's model: augmenting paths, Hopcroft–Karp phases and an O(√n) phase count",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0202019",
+        "title": "An n^{5/2} Algorithm for Maximum Matchings in Bipartite Graphs",
+        "authors": [
+          "John E. Hopcroft",
+          "Richard M. Karp"
+        ],
+        "relationship": "Origin of the phase algorithm and the phase bound formalized in (4)-(8).",
+        "priority_evidence": "SIAM Journal on Computing 2(4), 225-231, 1973."
+      },
+      {
+        "reference": "https://doi.org/10.1073/pnas.43.9.842",
+        "title": "Two Theorems in Graph Theory",
+        "authors": [
+          "Claude Berge"
+        ],
+        "relationship": "Origin of the augmenting-path criterion whose bipartite case is (3).",
+        "priority_evidence": "Proceedings of the National Academy of Sciences 43(9), 842-844, 1957."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/192",
+        "title": "Konig and Hall: bipartite matching equals vertex cover",
+        "authors": [
+          "QdanF (pr-192)"
+        ],
+        "relationship": "Supplies the model, the maximum matching value and the weak duality used throughout.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #192), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 the records on the research branch of MuncleUscles/p-vs-np and all pull requests in every state were searched for Hopcroft, Karp, augmenting, matching, Berge and phase; the gap above is quoted verbatim from pr-192, and the only related records are our #222, #249, #257 and #261, compared above. Method: the symmetric-difference decomposition of the textbook proof is replaced by layered covers checked against pr-192's weak duality; a path through the layers is built backwards from a free right vertex. No search for external proof-assistant formalizations was made. The proof was built in the track's pinned Lean image with 0 errors; its axioms are propext, Classical.choice and Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hopcroft-karp-phase-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/hopcroft-karp-phase-bound.json --lean (dependency pr-192 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-192-18893b82a549-521cc880a3cd",
+      "use": "The proof of result opens with KonigHall.result.2.1, a maximum matching Ms with its maximality and weak duality against every cover; ν = |Ms| gives (1)-(2), and weak duality against the layer covers gives (3), (4) and through them (8).",
+      "importance": "Essential: the model, ν and weak duality are pr-192's; augmenting paths, phases, the layer covers, the deficiency bound, the length increase and the phase count are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The algorithm and its analysis are Hopcroft and Karp's; the model and König's duality are pr-192's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical result; no P-versus-NP consequence is claimed. Phases are counted, not steps: there is no running-time or RAM model, so the O(|E|) cost of a phase (BFS plus DFS) and the O(|E|√|V|) total are argued in text only. Bipartite only, on pr-192's Boolean adjacency between finite types; general-graph matching (Edmonds, Micali–Vazirani) is out of scope. The bound is t ≤ 2√min(|L|,|R|), not Hopcroft and Karp's 2⌊√ν⌋+2, and (8) is stated for runs from ∅. Paths are index functions ℕ → α, ℕ → β with length k, not lists; Aug does not list (ai, bi) ∉ M, which follows from M being a matching, and every conjunct that uses it assumes one. (1)-(2) restate pr-192 and earn nothing on their own; (3) overlaps our open #257 (see novelty); the M ⊕ M* decomposition into vertex-disjoint augmenting paths is not proved, the deficiency bound (4) replaces it. The layer-potential step in (6) is the classical BFS argument also used in our #222 and #261 on flow models. The proof passes the pinned isolated Lean check locally (HK.result depends only on propext, Classical.choice and Quot.sound; proof_body_uses lists pr-192 in the offline verifier); the official worker check has not yet run."
+}
