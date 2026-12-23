@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-250-028d5b5a859f-9989494c70ff",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-191-e74f551b7af8-8c2fd81b6c47",
+            "points": "40",
+            "reason": "The downstream proof extracts a maximum flow and its nonnegative directed representative from the earlier theorem, converts that representative into an ArcFlow, and transfers maximality back through the skew-symmetric flow construction. This supplies the maximum-value component of minimum-cost maximum-flow existence, rather than merely a citation or import. The reused mathematics is classical, replaceable infrastructure; the residual-cycle constructions and cost-optimality proofs are developed downstream, so higher-band impact is not demonstrated."
+          }
+        ],
+        "reason": "Award one band, paying 40 points from the existing 120-point reserve. The evidence supports meaningful infrastructure reuse, not discovery credit or unusually strong impact. The cost extension is mathematically distinct from the earlier cost-free theorem; no artificial splitting or circular attribution is demonstrated. The reused maximum-flow component is counted once, not separately rewarded as a downstream discovery. Return the remaining 80 reserve points to the downstream contributor; the existing 480-point upfront payout remains unchanged, and the fixed total remains 600 points. No recursive propagation occurs."
+      },
       "dependencies": [
         "pr-191-e74f551b7af8-8c2fd81b6c47"
       ],
       "report": "reports/pr-250-028d5b5a859f-9989494c70ff.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51253744973",
-      "updatedAt": "2026-12-23T05:49:53.247Z",
+      "updatedAt": "2026-12-23T05:49:59.628Z",
       "commentId": 7980356701,
       "needsResume": true
     },
