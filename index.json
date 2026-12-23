@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-261-34d9b8775a34-6b0fb77bda10",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-222-c98c71179334-c23793063119",
+            "points": "52",
+            "reason": "Well-supported substantive reuse beyond routine infrastructure. The downstream Dinic formalization (pr-261) imports and applies pr-222's machinery throughout its proof body in a load-bearing way: pr-222's distance function dist defines LevelPath, levelArcs and every phase invariant; pr-222's augment defines the Dinic step; the squeeze lemma step_ek is built specifically to convert each Dinic step into pr-222's EKStep so that pr-222's distance-monotonicity theorem (EdmondsKarp.result .2.2.1) can be applied at every step, driving the phase-distance bounds; the strict per-phase distance increase (phase_strict) relies on pr-222's reach_dist_lt and exists_path; the run bounds use pr-222's dist_le_card; and terminal optimality (conjunct 5) is pr-222's result .1 applied to EKRun.stop. Multiple public lemmas (dist_edge, dist_min, dist_spec, dist_le_card, exists_path, reach_dist_lt, pairs_mem, augment_apply) are cited, not copied, and proof-body use was independently verified. This is genuine mathematical reuse of the credited Edmonds-Karp analysis (distance labels, monotonicity, flow preservation, optimality), not mere citation, and it goes beyond replaceable generic infrastructure because the downstream phase analysis is engineered around pr-222's exact definitions and theorems. It falls short of band3: the downstream result is a single modest formalization of classical mathematics (Dinic 1970), its augmentation bound is not asymptotically better than pr-222's own, and the downstream's core new content (level paths, blocking phases, strict increase, phase count) is distinct from the reused machinery."
+          }
+        ],
+        "reason": "One band allocated. pr-222 is the sole declared and verified dependency of the downstream Dinic result, and its use is substantive and pervasive: the downstream proof is constructed so that every Dinic step is recognized as an Edmonds-Karp step, allowing pr-222's distance-monotonicity theorem to power the entire phase analysis, while pr-222's distance labels, augmentation, flow preservation and terminal optimality are imported and applied rather than re-derived or merely cited. This is well-supported substantive reuse beyond routine infrastructure (band2), but not unusually strong impact (band3), since the downstream result is a single modest formalization of classical mathematics whose bound does not improve on pr-222's own asymptotics and whose genuinely new content is separate from the reused machinery. The remaining reserve is not spent merely because it exists."
+      },
       "dependencies": [
         "pr-222-c98c71179334-c23793063119"
       ],
       "report": "reports/pr-261-34d9b8775a34-6b0fb77bda10.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51337108660",
-      "updatedAt": "2026-12-23T13:51:23.160Z",
+      "updatedAt": "2026-12-23T13:51:31.864Z",
       "commentId": 7993311547,
       "needsResume": true
     },
