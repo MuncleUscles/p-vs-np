@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Circuit size hierarchy on pr-102's model: changing a function at one input costs at most n gates, so SIZE(s) ⊊ SIZE(s + n) whenever n + (2n+5)s < 2ⁿ",
+  "claim": "CircHier.result is stated in pr-102's circuit model (Op, Circ n s with s gates over all 16 binary operations, wires read false until computed, vals and eval) and has three conjuncts, all for n ≥ 2. (1) Size hierarchy: for every s with n + (2n+5)s < 2ⁿ (exactly the hypothesis of pr-102's Shannon bound result.2.1; it holds for every s ≤ 2ⁿ/(4n) when n ≥ 8) some f : (Fin n → Bool) → Bool has a circuit with at most s + n gates and no circuit with at most s gates, so the circuit complexity of f lies in (s, s + n]. (2) One-point lemma: for every s, every circuit C : Circ n s and every point a, some C' : Circ n (s + n) computes x ↦ eval C x ⊕ [x = a]. C' keeps C's gates and wires (cast into the larger wire type) and appends n gates: [x₀ = a₀] ∧ [x₁ = a₁], then one gate per further literal of the minterm [x = a], then an XOR with C's output; the old gates evaluate exactly as before because forward references still read false. Hence changing a function at one input changes its circuit complexity by at most n. (3) Walk: for every s and every h with no circuit of at most s gates there is f ≤ h pointwise whose circuit complexity lies in (s, s + n]. The proof walks from the constant 0 to h by adding the points of h one at a time with (2); (1) is (3) applied to pr-102's hard function.",
+  "novelty": "pr-102 (MuncleUscles) proves Shannon's counting bound and says: \"The bound is non-constructive and gives no explicit hard function; proving superpolynomial circuit lower bounds for explicit (e.g. NP) functions is the open problem and is not addressed.\" This record does not address that gap; it adds the non-uniform size hierarchy that the counting bound implies but no record states. pr-102's dependents on the ledger give upper bounds (#137 24·2ⁿ/n, #145 Lupanov, #228 symmetric functions), the sharper counting bound (#150), explicit lower bounds for Th₂ (#181, #198) and depth bounds (#195, #203); none has a one-point (Lipschitz) property of circuit complexity or a hierarchy theorem, and no open or closed PR does. New here: the minterm-and-XOR gadget as a lemma about every pr-102 circuit, with its wire-cast and evaluation invariants, and the walk lemma (3), which needs no minimisation over truth tables. The hierarchy is classical folklore (a version with a multiplicative step appears in Arora and Barak's textbook); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1017/CBO9780511804090",
+      "relationship": "Arora, S. and Barak, B. (2009), Computational Complexity: A Modern Approach, Cambridge University Press: chapter 6 states a non-uniform (circuit size) hierarchy theorem with a constant-factor step, proved differently; (1) is an additive-step version."
+    },
+    {
+      "reference": "https://doi.org/10.1007/978-3-642-24508-4",
+      "relationship": "Jukna, S. (2012), Boolean Function Complexity: Advances and Frontiers, Springer: standard reference for circuit counting, minterm constructions and the Shannon–Lupanov range in which (1) is stated."
+    },
+    {
+      "reference": "Accepted track contribution pr-102-6b353c2e9a37-8d90174531b5 (shannon-circuit-counting, PR #102)",
+      "relationship": "Imported formal dependency: the circuit model, vals_succ, vals_input and the Shannon bound result.2.1 that supplies the hard function in (1)."
+    }
+  ],
+  "research_direction": "Structure of circuit complexity on pr-102's model: one-point Lipschitz bound and the size hierarchy below the Shannon bound",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1017/CBO9780511804090",
+        "title": "Computational Complexity: A Modern Approach",
+        "authors": [
+          "Sanjeev Arora",
+          "Boaz Barak"
+        ],
+        "relationship": "Textbook statement of the non-uniform size hierarchy (constant-factor step).",
+        "priority_evidence": "Cambridge University Press, 2009, chapter 6."
+      },
+      {
+        "reference": "https://doi.org/10.1007/978-3-642-24508-4",
+        "title": "Boolean Function Complexity: Advances and Frontiers",
+        "authors": [
+          "Stasys Jukna"
+        ],
+        "relationship": "Reference treatment of circuit counting and minterm circuits.",
+        "priority_evidence": "Springer, Algorithms and Combinatorics 27, 2012."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/102",
+        "title": "Boolean circuits and Shannon's counting bound",
+        "authors": [
+          "MuncleUscles (pr-102)"
+        ],
+        "relationship": "Supplies the circuit model and the Shannon bound used in (1).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #102), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 the records on the research branch of MuncleUscles/p-vs-np (tip 5305a5c4), the sources of every artifact built on pr-102, and all pull requests in every state were searched for hierarchy, size hierarchy, circuit size, one point, Lipschitz and circuit complexity; none states a size hierarchy or a one-point bound. Method: the one-point circuit appends n gates to an arbitrary pr-102 circuit, with old wires cast by Fin.castLE, and is proved by step-by-step induction on pr-102's vals; the walk is a Finset induction on 1_S ∧ h by contradiction, so no minimum circuit size is defined. Constants were checked by a brute-force script on small n before the proof. No search for external proof-assistant formalizations was made. The proof was written against pr-102's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/circuit-size-hierarchy.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/circuit-size-hierarchy.json --lean (dependency pr-102 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-102-6b353c2e9a37-8d90174531b5",
+      "use": "Conjunct (1) applies Circuits.result.2.1 n s (Shannon: if n + (2n+5)s < 2ⁿ some function has no circuit with at most s gates) and feeds that function to the walk (3). All conjuncts are stated in pr-102's Op, Circ, vals and eval, and the one-point proof steps through gates with its vals_succ and vals_input.",
+      "importance": "Essential: the circuit model and the hard function in (1) are pr-102's; the one-point gadget, its correctness and the walk are proved here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The size hierarchy is classical folklore; the circuit model and Shannon's bound are pr-102's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical result; no P-versus-NP consequence is claimed. The step is n gates, not 1: (2) costs n extra gates per changed point, and the optimal additive step of the hierarchy is not determined. The hard end is non-explicit (pr-102's counting bound), so (1) names no explicit function of complexity in (s, s + n], and pr-102's open problem of explicit lower bounds is untouched. Only pr-102's model (fan-in 2, all 16 operations) and n ≥ 2. The corollary that every function has a circuit of at most 1 + n·2ⁿ gates also follows from (2) but is not stated (#137 gives 24·2ⁿ/n). (1) is a short corollary of (3) and pr-102's Shannon bound. The proof passes the pinned isolated Lean check and the pinned verifier offline (CircHier.result depends only on propext, Classical.choice and Quot.sound; pr-102 is credited in proof_body_uses); the official worker check is pending."
+}
