@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Crown reduction for vertex cover via pr-192's König: |V| > 3k with no matching > k gives a nonempty crown; crown rule iff; 3k-vertex kernel",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-249-997df909fb6a-f01fa3ac3d63.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51247202146",
-      "updatedAt": "2026-12-23T05:01:04.369Z",
+      "updatedAt": "2026-12-23T05:01:11.455Z",
       "commentId": 7979335874,
       "needsResume": true
     },
