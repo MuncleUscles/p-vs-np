@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Vertex-disjoint Menger on pr-214 by vertex splitting: if s → t is not an arc, the most internally disjoint s–t paths equal the fewest separating vertices",
+  "claim": "VMenger.result works on a finite vertex type V with a decidable relation E (u → v is an arc iff E u v) and s ≠ t with ¬E s t. Walk E s t p: the vertex list p starts at s, ends at t and consecutive entries are arcs (List.IsChain E; vertices may repeat). IntDisj s t P: two distinct lists of P share no vertex other than s and t. Sep E s t X: every s–t walk meets X. splitCap E s t is the split digraph on V × Bool with (v, false) = v_in and (v, true) = v_out: unit arcs v_in → v_out for every v and u_out → v_in for every arc u → v with u ≠ t and v ≠ s, all other capacities 0. trace p lists the vertices entered by the crossing arcs of a split edge list p. Conjunct (1), Menger's vertex theorem: there are a finite set P of internally disjoint s–t walks without repeated vertices and a set X ∌ s, t with Sep E s t X and |P| = |X|; every set Q of internally disjoint s–t walks has |Q| ≤ |P|, and every separator Y ∌ s, t has |X| ≤ |Y|. (2) Weak duality: |P| ≤ |X| for any internally disjoint family P of s–t walks and any separator X ∌ s, t. (3) Path correspondence: for every s_out–t_in path p of pr-214's MengerDecomp.GPath on splitCap E s t, s :: trace p is an s–t walk, and the traces of two edge-disjoint split paths share no vertex but t. (4) Cut to separator: every S with s_out ∈ S, t_in ∉ S yields a separator X ∌ s, t with |X| ≤ MaxFlowMinCut.cutCap (splitCap E s t) S (pr-191's cut capacity). Method: (1) applies MengerDecomp.result to splitCap (unit capacities, source s_out, sink t_in) to get edge-disjoint split paths P and a cut S with |P| = cutCap S. Each traced vertex v ≠ t forces the arc v_in → v_out onto the split path, so edge-disjoint split paths trace internally disjoint walks; each walk is shortcut to a simple path inside it, and since ¬E s t every s–t walk has an inner vertex, so the map is injective. Each arc leaving S is charged to one vertex (v for v_in → v_out; v, or u when v = t, for u_out → v_in), giving a separator of size at most cutCap S; no minimal-cut exchange is needed because arcs into s_in and out of t_out are omitted. Weak duality (2) closes |P| = |X|, and maximality and minimality follow from it.",
+  "novelty": "pr-214 (pr-214-856ec25e5e56-122efe6dc848) says in its limitations: \"Only the directed edge version with unit capacities (cap u v ∈ {0, 1}) is proved: the vertex-disjoint version, undirected graphs and the general integral decomposition of flows with larger capacities into paths with multiplicities are not formalized.\" This closes the vertex-disjoint part of that gap for directed graphs; undirected graphs and the decomposition of flows with larger capacities stay open. pr-214's theorem is cited, not re-proved: the edge-disjoint split paths and the cut come from MengerDecomp.result part (1). New here: the vertex-splitting digraph on pr-214's unit-capacity model, the trace correspondence from edge-disjoint split paths to internally vertex-disjoint paths (shortcut to simple paths, injectivity from an inner vertex), the charging of an arbitrary split cut to a vertex separator, and vertex weak duality over arbitrary walks. No record on the ledger and no open or closed PR treats vertex-disjoint paths or vertex separators (open PR #201 is an edge-walk upper bound only). Menger's theorem (1927) and the splitting reduction are classical; provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "K. Menger, Zur allgemeinen Kurventheorie, Fundamenta Mathematicae 10 (1927) 96–115, https://doi.org/10.4064/fm-10-1-96-115",
+      "relationship": "Menger's theorem on disjoint paths and separating sets; the directed vertex version is formalized here."
+    },
+    {
+      "reference": "A. Schrijver, Combinatorial Optimization: Polyhedra and Efficiency, Springer, 2003 (Algorithms and Combinatorics 24)",
+      "relationship": "Textbook treatment of Menger's theorem in its edge and vertex forms and of the reduction between them; the splitting route followed here is the standard one."
+    },
+    {
+      "reference": "Accepted track contribution pr-214-856ec25e5e56-122efe6dc848 (menger-from-maxflow, PR #214)",
+      "relationship": "Imported formal dependency: MengerDecomp.GPath and MengerDecomp.result (edge-disjoint Menger for unit capacities); its limitations name the vertex-disjoint version as not formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-191-e74f551b7af8-8c2fd81b6c47 (max-flow-min-cut-integral, PR #191)",
+      "relationship": "In the closure through pr-214: MaxFlowMinCut.cutCap is the cut capacity in conjuncts (1) and (4)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/201",
+      "relationship": "Open PR by another contributor: edge-disjoint walks are bounded by every cut (weak direction, edge version); not used here."
+    }
+  ],
+  "research_direction": "Applications of pr-214's Menger theorem: vertex-disjoint paths and vertex separators by vertex splitting",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.4064/fm-10-1-96-115",
+        "title": "Zur allgemeinen Kurventheorie",
+        "authors": [
+          "Karl Menger"
+        ],
+        "relationship": "Source of the theorem formalized here.",
+        "priority_evidence": "Published in Fundamenta Mathematicae 10, 96–115, 1927."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/214",
+        "title": "Menger's edge theorem on pr-191 by flow decomposition",
+        "authors": [
+          "filipmm (pr-214)"
+        ],
+        "relationship": "Supplies GPath and the edge-disjoint Menger theorem applied in conjunct (1).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #214), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the records on the research branch of MuncleUscles/p-vs-np, its evidence reports and all pull requests (all states) were searched for Menger, vertex-disjoint, vertex disjoint, separator, vertex splitting and disjoint paths; pr-214's limitations name the vertex-disjoint version as not formalized and no record or PR treats it. Method: the classical vertex-splitting reduction to pr-214's unit-capacity edge theorem, with a cut-charging argument that works for every cut. A brute-force check on 400 random digraphs with at most 6 vertices (maximum internally disjoint path packing against minimum separator) agreed before the proof was written. No search for external proof-assistant formalizations was made. The proof was checked in the pinned Lean 4.36 image and with the track's pinned verifier (b02a481) locally."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vertex-disjoint-menger-by-splitting.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vertex-disjoint-menger-by-splitting.json --lean (dependency pr-214 and its dependency pr-191 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-214-856ec25e5e56-122efe6dc848",
+      "use": "Conjunct (1) first applies MengerDecomp.result part (1) to splitCap E s t (unit capacities, source s_out, sink t_in) to get pairwise edge-disjoint split paths (MengerDecomp.GPath) and a cut S with their number equal to MaxFlowMinCut.cutCap; the trace correspondence (3) and the cut charging (4) turn them into internally disjoint paths and a vertex separator of the same size.",
+      "importance": "Essential: the edge-disjoint paths and the minimum cut on the split digraph are pr-214's; the splitting, the trace correspondence, the cut-to-separator charging and vertex weak duality are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorem is Menger's; the edge version is pr-214's and the flow model pr-191's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical result; no P-versus-NP consequence is claimed. Only directed graphs, given as a decidable relation, are treated; undirected graphs and flows with larger capacities (the rest of pr-214's gap) stay open. Separators avoid s and t, and the case of an arc s → t, where no such separator exists, is excluded by hypothesis. Paths are vertex lists: the maximum family consists of paths without repeated vertices, while the maximality bound and weak duality (2) hold for arbitrary walks. Conjuncts (3) and (4) are the bridge lemmas of the reduction and carry little on their own; the split digraph keeps the irrelevant arcs s_in → s_out and t_in → t_out. No algorithm or running time is formalized. The proof passes the pinned isolated Lean check and the track's pinned verifier locally (VMenger.result depends only on propext, Classical.choice and Quot.sound); the official worker check has not yet run, and no credited record has declared pr-214 yet."
+}
