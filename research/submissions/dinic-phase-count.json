@@ -1,0 +1,86 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Dinic on pr-222's model: a blocking phase strictly raises the residual s–t distance, so a run has ≤ n − 1 phases and ≤ (n−1)n² augmentations",
+  "claim": "Dinic.result works on pr-222's Edmonds–Karp model (V finite, n = |V|, cap : V → V → ℤ with cap ≥ 0, s ≠ t; IsFlow, net and Reach from pr-191; dist, augment and EKStep from pr-222, where dist cap f s v is the residual BFS distance, n when unreachable). New definitions: LevelPath cap s t f0 f P holds when the vertex list P runs from s to t and every consecutive pair (a,b) is residual in the current flow f (f a b < cap a b) and rises one level of the phase-start distances (dist cap f0 s b = dist cap f0 s a + 1); DinicStep cap s t f0 f f' augments along such a P by its exact bottleneck δ (δ ≤ every path arc's residual capacity, equal on some arc; f' = augment P δ f); DinicPhase cap s t f0 f g k (inductive) is a chain of k DinicSteps from f to g that stops only when no LevelPath for f0 is left in g (a blocking flow); DinicRun cap s t f g p m (inductive) runs p phases with m augmentations in total, each phase starting at the current flow f with Reach cap f s t and using f as its own f0, and stops when ¬Reach; levelArcs cap s f0 f is the set of pairs (a,b) residual in f with dist_f0 b = dist_f0 a + 1. Seven conjuncts, for all f0, f, g, k, p, m. (1) A phase DinicPhase f0 f0 g k never lowers distances: dist cap f0 s v ≤ dist cap g s v for all v. (2) Key lemma: if moreover Reach cap f0 s t, then dist cap f0 s t < dist cap g s t. (3) A phase makes k ≤ |levelArcs cap s f0 f0| augmentations. (4) Every DinicRun f g p m has p ≤ n − 1 and m ≤ (n − 1)·n², for any start function f. (5) If f is a flow and DinicRun f g p m, then g is a flow and net f' s ≤ net g s for every flow f' (a maximum flow). (6) From every f0 some phase DinicPhase f0 f0 g k exists; (7) from every f some run DinicRun f g p m exists, so all hypotheses are satisfiable.",
+  "novelty": "Closes the gap our credited Edmonds–Karp record pr-222 (pr-222-c98c71179334-c23793063119) names: \"Dinic's blocking-flow algorithm is not covered.\", and the Dinic half of the gaps in pr-221 (pr-221-a6401caae841-d13b31a5422d): \"No shortest-augmenting-path (Edmonds-Karp) or Dinic bound is proved.\" and pr-191 (pr-191-e74f551b7af8-8c2fd81b6c47): \"no iteration count, capacity-scaling, shortest-augmenting-path (Edmonds-Karp) or Dinic bound is proved, and with large capacities unit steps are only pseudo-polynomial\" (pr-222 closed their Edmonds–Karp half). pr-222 proves distance monotonicity for one shortest-path step and an n²(2n+1) potential bound; it has no phases, no augmentation along a fixed level graph that is no longer the current shortest-path graph, and no strict increase. New here: a level path of the phase-start distances is a current shortest path while dist_f0 ≤ dist_f (a squeeze along the path), so every Dinic step is a pr-222 step and monotonicity carries through the phase; residual arcs stay at most one level up in f0's levels; blocking implies a strict rise of dist(s,t) (a dist_g-shortest path would rise exactly one f0-level per arc, hence be a level path, contradicting blocking); each step removes a level arc for good; and the n − 1 phase count. The invariant and arc-count lemmas reuse pr-222's observation that new residual arcs are reverses of path arcs, applied to the fixed phase-start levels. The algorithm and its analysis are classical (Dinic 1970); provenance is formalization and no priority is claimed. No other record or PR (all states) covers Dinic or blocking flows; our open #250 (min-cost flow on pr-191) is unrelated.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1007/11685654_10",
+      "relationship": "Y. Dinitz (2006), Dinitz' algorithm: the original version and Even's version, in Theoretical Computer Science: Essays in Memory of Shimon Even, LNCS 3895, 218-240: account of the 1970 blocking-flow (phase) algorithm whose phase analysis is formalized in (1)-(4)."
+    },
+    {
+      "reference": "https://doi.org/10.1137/0204043",
+      "relationship": "S. Even and R. E. Tarjan (1975), Network flow and testing graph connectivity, SIAM J. Comput. 4(4), 507-518: Dinic's algorithm with the strict increase of the s–t distance per phase and its phase count."
+    },
+    {
+      "reference": "https://doi.org/10.1145/321694.321699",
+      "relationship": "J. Edmonds and R. M. Karp (1972), Theoretical improvements in algorithmic efficiency for network flow problems, J. ACM 19(2), 248-264: shortest augmenting paths and monotone residual distances, used through pr-222."
+    },
+    {
+      "reference": "Accepted track contribution pr-222-c98c71179334-c23793063119 (edmonds-karp-shortest-augmenting-path, PR #222)",
+      "relationship": "Imported formal dependency: dist, augment, EKStep, EKRun and EdmondsKarp.result (distance monotonicity cited first, flow preservation, optimality at termination); its limitations name the Dinic gap closed here."
+    },
+    {
+      "reference": "Accepted track contribution pr-191-e74f551b7af8-8c2fd81b6c47 (max-flow-min-cut-integral, PR #191)",
+      "relationship": "Flow model (IsFlow, net, Reach) and max-flow/min-cut, in the closure through pr-222; not declared directly."
+    },
+    {
+      "reference": "Accepted track contribution pr-221-a6401caae841-d13b31a5422d (capacity-scaling-maxflow, PR #221)",
+      "relationship": "Capacity scaling on the same model; not imported. Its limitations name the Dinic bound."
+    }
+  ],
+  "research_direction": "Dinic's blocking-flow phases on pr-222's Edmonds–Karp model: strict distance increase per phase and the n − 1 phase bound",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/11685654_10",
+        "title": "Dinitz' Algorithm: The Original Version and Even's Version",
+        "authors": [
+          "Yefim Dinitz"
+        ],
+        "relationship": "The author's account of the 1970 blocking-flow algorithm and its phase analysis formalized here.",
+        "priority_evidence": "Theoretical Computer Science: Essays in Memory of Shimon Even, Lecture Notes in Computer Science 3895, 218-240, 2006."
+      },
+      {
+        "reference": "https://doi.org/10.1137/0204043",
+        "title": "Network Flow and Testing Graph Connectivity",
+        "authors": [
+          "Shimon Even",
+          "R. Endre Tarjan"
+        ],
+        "relationship": "Presentation of Dinic's algorithm with the per-phase strict increase of the s–t distance.",
+        "priority_evidence": "SIAM Journal on Computing 4(4), 507-518, 1975."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/222",
+        "title": "Edmonds–Karp on pr-191: shortest-augmenting-path runs end at a max flow after ≤ n²(2n+1) steps, independent of the capacities",
+        "authors": [
+          "filipmm (pr-222)"
+        ],
+        "relationship": "Supplies the distance labels, the augmentation and the per-step monotonicity that the phase analysis builds on.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #222), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the credited records on the research branch of MuncleUscles/p-vs-np were read; pr-222 (pr-222-c98c71179334-c23793063119) names as open \"Dinic's blocking-flow algorithm is not covered.\" and pr-221 (pr-221-a6401caae841-d13b31a5422d) \"No shortest-augmenting-path (Edmonds-Karp) or Dinic bound is proved.\". A search of all pull requests (all states) for Dinic, blocking flow, level graph, max flow, flow and augmenting found only #191, #201, #214, #220, #221, #222 and our open #250 (min-cost flow), none with phases or a blocking flow. Method: induction over DinicPhase with the invariants dist_f0 ≤ dist_f and 'every residual arc rises at most one f0-level'; a squeeze along a level path makes it a current shortest path (so pr-222's monotonicity applies); at a blocked end the gap dist_g − dist_f0 is nonnegative, never decreases along a dist_g-shortest path and is 0 at t if dist(s,t) did not rise, so that path is a level path; the level-arc set shrinks strictly per step. A Python simulation on 1500 random networks with n ≤ 8 checked the strict increase and the phase and per-phase counts. No search for external proof-assistant formalizations was made. The proof was built in the track's pinned Lean image with 0 errors; its axioms are propext, Classical.choice and Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/dinic-phase-count.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/dinic-phase-count.json --lean (dependency pr-222 and its dependency pr-191 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-222-c98c71179334-c23793063119",
+      "use": "Cited first: (EdmondsKarp.result cap s t hst hcap).2.2.1, distance monotonicity under an EKStep, is applied to every Dinic step once the squeeze lemma shows it is an EKStep; it drives conjuncts (1)-(4), (6) and (7). .2.1 (flow preservation) and .1 applied to EKRun.stop (maximality at termination) give (5). pr-222's public lemmas dist_edge, dist_min, dist_spec, dist_le_card, exists_path, reach_dist_lt, pairs_mem and augment_apply are cited, not copied.",
+      "importance": "Essential: the distance labels, augmentation, per-step monotonicity and optimality are pr-222's (and pr-191's); level paths, phases, the level-arc invariant, the strict increase, the per-phase count and the phase count are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The algorithm and its phase analysis are Dinic's; the model, distance labels and Edmonds–Karp step are pr-222's and pr-191's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical analysis; no P-versus-NP consequence is claimed. The total bound (n−1)·n² augmentations is not better than pr-222's n²(2n+1) except by a constant factor; the contribution is the phase structure and the strict distance increase. The per-phase bound is |levelArcs| of the phase-start flow (at most its number of residual arcs, ≤ n²), not the textbook |E| of a sparse input graph. DinicStep is a relation: any level path and its exact bottleneck; the blocking-flow search (DFS with pointer advance) and its O(nm) cost per phase are not modelled. dist and levelArcs are noncomputable. Conjunct (5) restates pr-222/pr-191 optimality at the end of a run and carries no new mathematics, and (1) is pr-222's monotonicity lifted to a phase. The level-arc invariant and the per-step arc count reuse the case analysis of pr-222's step_mono/step_pot ('new residual arcs are reverses of path arcs'), applied to the fixed phase-start levels. The Python simulation uses its own residual model, not pr-191's skew-symmetric flows. The proof passes the pinned verifier locally (proof_body_uses lists pr-222); the official check is pending."
+}
