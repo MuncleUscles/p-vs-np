@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-255-1841725d109b-b66cae838fe7",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-187-1f08d400a4c4-2d52340497a5",
+            "points": "26",
+            "reason": "The downstream proof applies the earlier subset-construction correctness theorem to its partial-derivative NFA and composes that equivalence with its regex-specific NFA correctness proof to establish DFA recognition. Its NFA correctness statement and induction also use the earlier Reach and asRel definitions. This is meaningful reuse, not merely an import or citation. However, the reused determinization machinery is classical, replaceable infrastructure; it does not supply the regex derivative theorem, closure argument, or linear NFA state bound. One infrastructure band is warranted, without discovery credit or separate awards for definitions and cardinality facts."
+          }
+        ],
+        "reason": "Award one band, paying 26 points from the existing 80-point reserve. The evidence supports useful infrastructure impact, not impact beyond routine infrastructure. The regex-specific development adds substantive content rather than merely repackaging the earlier theorem; no circular dependency is shown. The reused components are assessed together to avoid duplicate credit. The remaining 54 reserve points return to the downstream contributor; the 320-point upfront payout remains unchanged, preserving the fixed 400-point total. No recursive propagation occurs."
+      },
       "dependencies": [
         "pr-187-1f08d400a4c4-2d52340497a5"
       ],
       "report": "reports/pr-255-1841725d109b-b66cae838fe7.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51285926916",
-      "updatedAt": "2026-12-23T09:10:05.730Z",
+      "updatedAt": "2026-12-23T09:10:13.062Z",
       "commentId": 7985361363,
       "needsResume": true
     },
