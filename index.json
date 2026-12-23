@@ -15,15 +15,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Greedy hitting set on pr-171 (Johnson–Lovász–Chvátal): picking a vertex in the most un-hit sets uses ≤ H(D)·|C| vertices for every hitting set C",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "240",
+      "awardBudget": "300",
+      "initialPaid": "240",
+      "impactReserve": "60",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-171-a0a703c9d988-3efce3f66196"
       ],
       "report": "reports/pr-254-c36d7e23e35c-a022d1d2d773.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51281814106",
-      "updatedAt": "2026-12-23T08:22:55.664Z",
+      "updatedAt": "2026-12-23T08:23:03.519Z",
       "commentId": 7984723820,
       "needsResume": true
     },
