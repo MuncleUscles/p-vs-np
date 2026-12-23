@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Berge's theorem for all finite simple graphs: a matching is maximum iff it has no augmenting path, so ≤ ⌊n/2⌋ augmentations from ∅ reach a maximum matching",
+  "claim": "Berge.result is standalone. G is any Mathlib SimpleGraph on a finite type V with decidable equality (symmetric, loopless, odd cycles allowed; not only bipartite graphs). A matching is a finset M of unordered pairs (Sym2 V) with IsMatching G M: every e ∈ M is an edge of G, and two edges of M that share a vertex are equal. AugPath G M k p, for p : ℕ → V, says p is injective on 0, …, 2k+1, neither p 0 nor p (2k+1) lies on an edge of M, and for every i ≤ 2k, p i and p (i+1) are adjacent in G and s(p i, p (i+1)) ∈ M iff i is odd. So it is a simple path of 2k+1 edges between M-free vertices alternating non-M, M, …, non-M; k = 0 is a single edge between two free vertices. pathEdges k p is the set of those 2k+1 edges. The theorem has four conjuncts. (1) For every matching M: (∀ M', IsMatching G M' → |M'| ≤ |M|) iff there is no k, p with AugPath G M k p. (2) If M is a matching and AugPath G M k p, then M Δ pathEdges k p is a matching with |M| + 1 edges. (3) If Ms : ℕ → Finset (Sym2 V) has Ms 0 = ∅ and each Ms (i+1), for i < n, is Ms i Δ pathEdges k p for some augmenting path of Ms i, then Ms n is a matching with exactly n edges and n ≤ ⌊|V|/2⌋. (4) For every G there is such a run Ms with n ≤ ⌊|V|/2⌋ steps whose final matching Ms n is maximum and has no augmenting path.",
+  "novelty": "Provenance: a formalization of Berge's theorem (1957); no priority is claimed. The ledger has no matching result for non-bipartite graphs. pr-192 (Kőnig–Hall) says its proofs are 'not an augmenting-path or Hopcroft-Karp algorithm, and no iteration count is proved'. This record proves the augmenting-path criterion behind such algorithms, for every simple graph, together with augmentation by symmetric difference and the count of at most ⌊n/2⌋ augmentations from the empty matching. It does not find augmenting paths (no blossom search, no Hopcroft–Karp phases), and it uses its own Finset (Sym2 V) model, not pr-192's bipartite one. pr-226 says its colouring matchings come 'not from an augmenting-path or alternating-path colouring algorithm'; that gap stays open. Augmenting paths on the ledger so far concern flows (pr-191 and its follow-ups pr-221, pr-222), and matching via flows works only for bipartite graphs. The hard direction is proved by a new route: a strong induction on |C| shows that for any two families D, C of pairwise vertex-disjoint edges (D loop-free) with |C| < |D| there is a simple path with C-free ends whose edges lie alternately in D, C, …, D, starting from a C-free end found by double counting. It avoids the component decomposition of M Δ M'. Mathlib (pinned) has Tutte's theorem and alternating-cycle lemmas for perfect matchings but no augmenting path and no Berge theorem; none of it is used.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1073/pnas.43.9.842",
+      "relationship": "Berge, C. (1957), Two theorems in graph theory, PNAS 43(9), 842–844: the theorem that a matching is maximum iff it admits no augmenting path, formalized here."
+    },
+    {
+      "reference": "https://doi.org/10.4153/CJM-1965-045-4",
+      "relationship": "Edmonds, J. (1965), Paths, trees, and flowers, Canadian Journal of Mathematics 17, 449–467: the blossom algorithm that finds augmenting paths in general graphs in polynomial time. Prior art only; not formalized here."
+    },
+    {
+      "reference": "Accepted track contribution pr-192-18893b82a549-521cc880a3cd (konig-hall-bipartite-matching, PR #192), by @QdanF",
+      "relationship": "Kőnig and Hall for bipartite graphs by existence arguments; its limitations name the missing augmenting-path algorithm and iteration count. Different (bipartite) model. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-191-e74f551b7af8-8c2fd81b6c47 (max-flow-min-cut-integral, PR #191), by @QdanF",
+      "relationship": "Integral max-flow min-cut with the augmenting-path criterion for flows. The analogous criterion for flows, not matchings; flows do not model non-bipartite matching. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-226-f47682eaa748-7c6f2daf1a5f (konig-edge-colouring-regular-decomposition, PR #226), by @filipmm",
+      "relationship": "Bipartite edge colouring from pr-192's Hall argument; names the absence of an augmenting-path colouring algorithm, which this record does not supply. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-232-b2be95b38920-98ac10f19d67 (edmonds-matrix-matching-rp, PR #232), by @filipmm",
+      "relationship": "Edmonds' algebraic test for bipartite perfect matching (determinant of the Edmonds matrix). A different, algebraic method; no augmenting paths. Not a dependency."
+    }
+  ],
+  "research_direction": "Matching theory for general graphs: augmenting paths, maximum matchings and polynomial matching algorithms",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1073/pnas.43.9.842",
+        "title": "Two Theorems in Graph Theory",
+        "authors": [
+          "C. Berge"
+        ],
+        "relationship": "Source of the augmenting-path characterization of maximum matchings, formalized here.",
+        "priority_evidence": "Proceedings of the National Academy of Sciences 43(9) (1957) 842–844."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found matching results only for bipartite graphs (pr-192 and its follow-ups) and augmenting paths only for flows, with pr-192 naming the missing augmenting-path algorithm and iteration count. Berge's theorem was formalized on a fresh Finset (Sym2 V) model over Mathlib's SimpleGraph. The easy direction and augmentation count the even- and odd-indexed path edges through injectivity of the path. The hard direction uses a strong induction on |C| for two families D, C of pairwise vertex-disjoint edges with |C| < |D|: double counting gives a D-edge ab with b not C-covered; either a is also free, or the edge aa' ∈ C and ab are removed, the induction gives a path, and it is kept or extended by a', a, b. Applied to D = M' \\ M and C = M \\ M', it yields an M-augmenting path. A brute-force check over all 2,666 matchings of 400 random graphs with at most 7 vertices agreed with the statement before the proof was written."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/berge-augmenting-path-general-graphs.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/berge-augmenting-path-general-graphs.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorem is classical (Berge, 1957). No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical theorem. It claims no new mathematics and no P-versus-NP consequence. No algorithm for finding an augmenting path is formalized: not Edmonds' blossom algorithm, not Hopcroft–Karp, and no running time. The ⌊n/2⌋ bound counts augmentations only; the cost of each step is not counted. Conjunct (4) follows from (1)–(3) and finiteness (a maximum matching exists, and (1) supplies an augmenting path at every smaller step), so it adds no separate mathematics. Matchings are finsets of Sym2 V, not Mathlib's Subgraph.IsMatching and not pr-192's bipartite IsMatching, and no bridge to either is proved; the bipartite corollary via pr-192 is not included. Augmenting paths are ℕ-indexed vertex sequences whose values beyond index 2k+1 are ignored. pr-226's missing augmenting-path colouring algorithm stays open. The official verifier check has not yet been run on this bundle."
+}
