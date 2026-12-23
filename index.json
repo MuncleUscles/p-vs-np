@@ -15,15 +15,16 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Degree-3 vertex-cover branching with a cycle rule on pr-219's model: exact, at most T(k) = 1 + T(k−1) + T(k−3) ≤ 3·1.4656^k nodes",
-      "status": "verifying",
+      "status": "rejected",
+      "reason": "The finalized registration transaction failed execution.",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-264-adceac718d87-7f40ecaf6611.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51372768817",
-      "updatedAt": "2026-12-23T16:06:38.096Z",
+      "updatedAt": "2026-12-23T16:06:42.096Z",
       "commentId": 7998855430,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-263-7287492a62b3-8a10771c3e00",
