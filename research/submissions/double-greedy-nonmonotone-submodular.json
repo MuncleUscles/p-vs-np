@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Deterministic double greedy on pr-166's model: every submodular f, monotone or not, gets 3·f(X) ≥ f(O) + f(∅) + f(E) under every order, so f(X) ≥ OPT/3 if f ≥ 0",
+  "claim": "DG.result works with pr-166's SubmodularGreedy definitions (IsSubmodular in diminishing-returns form, IsMonotone, marginal, greedySet) on a finite nonempty ground set E and formalizes the deterministic double greedy of Buchbinder, Feldman, Naor and Schwartz. New definitions: dstep f u (X, Y) adds u to X if f(Y − u) − f Y ≤ f(X + u) − f X and otherwise removes u from Y; dgreedy f l folds dstep over the list l from (∅, E). Six conjuncts. (1) For monotone submodular f and 1 ≤ k ≤ |E|, pr-166's bound f O − f(greedySet f k) ≤ (1 − 1/k)^k (f O − f ∅) for |O| ≤ k (cited from SubmodularGreedy.result), and on monotone f the double greedy never removes: dgreedy f l = (set of l, E) for every list l. (2) For submodular f, X ⊆ Y, u ∈ Y \\ X: the two candidate gains satisfy marginal f X u + (f(Y − u) − f Y) ≥ 0, and with (X', Y') = dstep f u (X, Y) every O satisfies f((O ∪ X) ∩ Y) − f((O ∪ X') ∩ Y') ≤ (f X' − f X) + (f Y' − f Y). (3) For every duplicate-free list l covering E and every split l = l₁ ++ u :: l₂, the state (X, Y) after l₁ has X ⊆ Y, u ∈ Y, u ∉ X, and the next state is dstep f u (X, Y). (4) Such an order exists. (5) Main theorem, with no monotonicity hypothesis: for every submodular f and every such order, the run ends with X = Y and f O + f ∅ + f E ≤ 3 f X for every O ⊆ E; if f ≥ 0 then f O ≤ 3 f X. (6) A witness on Fin 2: the directed cut of one edge (f S = 1 iff 0 ∈ S and 1 ∉ S) is submodular, nonnegative and not monotone, pr-166's greedy run to k = 2 returns E with value 0 against f {0} = 1 (so pr-166's bound fails without monotonicity: 1 > 1/4), and the double greedy returns {0} under both orders.",
+  "novelty": "pr-166 (QdanF) treats monotone f only; its limitations say \"no statement about P versus NP, maximum-coverage inapproximability, matroid or knapsack constraints, or non-monotone maximization is proved\". This record takes the non-monotone maximization clause, for unconstrained maximization. The argument is new relative to pr-166: pr-166's gap contraction needs monotonicity, while the double greedy keeps two sets X ⊆ Y and tracks the hybrid OPT_i = (O ∪ X_i) ∩ Y_i, whose loss per step is bounded by the gains of X and Y using diminishing returns at three different pairs of sets; the bound then telescopes. Our open PR #266 also builds on pr-166 but proves the matroid and knapsack clauses for monotone f with the classical greedy and states that non-monotone maximization stays open; the two records share only pr-166's cited bound in conjunct (1) and no lemma. No record or PR on the track treats non-monotone or unconstrained submodular maximization (searched 2026-12-23). The theorem is classical (Buchbinder, Feldman, Naor and Schwartz 2012); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1137/130929205",
+      "relationship": "Buchbinder, N., Feldman, M., Naor, J. and Schwartz, R. (2015), A tight linear time (1/2)-approximation for unconstrained submodular maximization, SIAM Journal on Computing 44(5), 1384-1402 (FOCS 2012, 649-658, doi 10.1109/FOCS.2012.73): the deterministic double greedy and its 1/3 bound, formalized in (2)-(5); the randomized 1/2 version is not formalized."
+    },
+    {
+      "reference": "https://doi.org/10.1137/090779346",
+      "relationship": "Feige, U., Mirrokni, V. S. and Vondrák, J. (2011), Maximizing non-monotone submodular functions, SIAM Journal on Computing 40(4), 1133-1153 (FOCS 2007): earlier constant-factor algorithms for unconstrained non-monotone maximization and the 1/2 hardness in the value-oracle model; context only, not proved here."
+    },
+    {
+      "reference": "https://doi.org/10.1007/BF01588971",
+      "relationship": "Nemhauser, G. L., Wolsey, L. A. and Fisher, M. L. (1978), An analysis of approximations for maximizing submodular set functions—I, Mathematical Programming 14, 265-294: the monotone greedy bound that pr-166 formalizes and conjunct (1) cites."
+    },
+    {
+      "reference": "Accepted track contribution pr-166-06f323c555e1-d82f8d4935b3 (submodular-greedy-exact-factor-tightness, PR #166)",
+      "relationship": "Imported formal dependency: IsSubmodular, IsMonotone, marginal, greedySet and the cardinality bound cited in (1)."
+    }
+  ],
+  "research_direction": "Non-monotone submodular maximization on pr-166's model: the deterministic double greedy and its 1/3 guarantee",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/130929205",
+        "title": "A Tight Linear Time (1/2)-Approximation for Unconstrained Submodular Maximization",
+        "authors": [
+          "Niv Buchbinder",
+          "Moran Feldman",
+          "Joseph (Seffi) Naor",
+          "Roy Schwartz"
+        ],
+        "relationship": "Origin of the deterministic double greedy and the invariant formalized in (2)-(5).",
+        "priority_evidence": "FOCS 2012, 649-658 (doi 10.1109/FOCS.2012.73); journal version SIAM Journal on Computing 44(5), 1384-1402, 2015."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/166",
+        "title": "Submodular greedy maximization: exact factor 1-(1-1/k)^k, the 1-1/e bound, and a tight example",
+        "authors": [
+          "QdanF (pr-166)"
+        ],
+        "relationship": "Supplies the model (IsSubmodular, IsMonotone, marginal, greedySet) and the cardinality bound cited in (1).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #166), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 the records on the research branch of MuncleUscles/p-vs-np and all pull requests (all states) were searched for submodular, non-monotone, nonmonotone, double greedy, Buchbinder, unconstrained and pr-166; the related work is pr-166 (monotone, cardinality) and our open PR #266 (monotone, matroid and knapsack). Method: a + b ≥ 0 from diminishing returns at X ⊆ Y − u; in the add case the hybrid gains u and loses at most b ≤ a (diminishing returns at OPT_i ⊆ Y − u), in the remove case it loses u and at most a < b (diminishing returns at X ⊆ OPT_i − u); an invariant Y = X ∪ rest shows each processed element lies in Y \\ X; summing gives f O − f X_n ≤ (f X_n − f ∅) + (f Y_n − f E). Small cases were checked first by brute force on 1200 random cut and coverage-minus-cost functions (n ≤ 7, worst ratio 0.571). No search for external proof-assistant formalizations was made. The proof was checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/double-greedy-nonmonotone-submodular.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/double-greedy-nonmonotone-submodular.json --lean (dependency pr-166 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-166-06f323c555e1-d82f8d4935b3",
+      "use": "Conjunct (1) applies SubmodularGreedy.result (its second component, the gap bound) for monotone submodular f; IsSubmodular and marginal are the hypotheses and quantities of (2) and (5), IsMonotone those of (1) and (6), and greedySet with greedySet_card gives pr-166's greedy run in (6).",
+      "importance": "Essential for the model: the set-function definitions and the monotone bound are pr-166's; the double greedy, the two-sided invariant, the 1/3 bound for non-monotone f and the Fin 2 witness are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorem is Buchbinder, Feldman, Naor and Schwartz's; the model is pr-166's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical result; no P-versus-NP consequence, hardness or running time is claimed. Only the deterministic 1/3 rule is proved: the randomized 1/2 double greedy and the tightness of 1/3 for the deterministic rule are not. Maximization is unconstrained; non-monotone maximization under a cardinality, matroid or knapsack constraint stays open. Conjunct (1) restates pr-166's bound for the citation, and its second half (on monotone f the double greedy keeps every element) is immediate. The Fin 2 witness is small: pr-166's greedy fails there only because it must take k = |E| = 2 elements, not by a bad greedy choice; it shows the monotonicity hypothesis of pr-166's bound is needed and that (5) has a non-monotone instance, not that classical greedy is arbitrarily bad in general. Ties go to adding (b ≤ a), as in the paper. Orders are duplicate-free lists covering E. The proof passes the pinned isolated Lean check locally (DG.result depends only on propext, Classical.choice and Quot.sound; proof_body_uses lists pr-166); the official check is pending."
+}
