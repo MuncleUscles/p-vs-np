@@ -22,14 +22,36 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-253-396e96a5c58a-79288c4e2559",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-129-c2166c4b1474-07cc99703dd0",
+            "points": "40",
+            "reason": "The downstream proofs construct and manipulate sensitive-block families using this artifact's Blocks, Disj, flip, BS, BSat, Sens and Dep definitions, rather than merely citing them. Its nodup_len lemma also bounds sensitive-variable lists in the parity proof. This is meaningful reuse of an established formal framework, but the substantive composition constructions are proved downstream; the earlier sensitivity/depth chain contributes only to the routine first conjunct. Useful, replaceable known infrastructure warrants one band, without discovery credit."
+          },
+          {
+            "band": 1,
+            "id": "pr-223-024b53d7a291-f028b7307f78",
+            "points": "40",
+            "reason": "The downstream sensitivity decomposition and composed-block disjointness proofs use blk_eq and divmod to identify block coordinates, while dep_par supports the parity specialization and comp supplies the shared composition operation. These are concrete proof uses beyond an import or citation. However, this infrastructure is readily replaceable, and the depth-composition theorem is used only for the routine first conjunct; its substantial adversary lower-bound argument does not drive the downstream composition bounds. One infrastructure band is justified."
+          }
+        ],
+        "reason": "Award two bands total: 80 points from the existing 120-point reserve. Return the remaining 40 points to the downstream contributor; the 480-point upfront payout and fixed 600-point total remain unchanged. The evidence supports distinct infrastructure reuse, not unusually strong impact or discovery credit. The routine first conjunct does not independently justify an additional award. The supplied dependency direction shows no circular attribution, and the two awards recognize different reused components rather than duplicating credit for the same proof step. Identity arrangements do not affect this assessment, and no recursive propagation is awarded."
+      },
       "dependencies": [
         "pr-129-c2166c4b1474-07cc99703dd0",
         "pr-223-024b53d7a291-f028b7307f78"
       ],
       "report": "reports/pr-253-396e96a5c58a-79288c4e2559.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51274545964",
-      "updatedAt": "2026-12-23T07:58:05.512Z",
+      "updatedAt": "2026-12-23T07:58:11.322Z",
       "commentId": 7983587369,
       "needsResume": true
     },
