@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Razborov–Smolensky on pr-242: depth-h AND/OR/NOT/MOD₃ circuits are F₃ polynomials of degree (2ℓ)^h off s·2ⁿ/2^ℓ inputs, so parity needs 2^Ω(n^(1/2h)) gates",
+  "claim": "RS.result uses pr-242's sgn, mono and ev (±1 points, monomials, coefficient-form polynomials over ZMod 3). New model: Circ n, unbounded fan-in circuits with inputs, NOT, AND, OR and MOD₃ gates (MOD₃ is true iff the number of true inputs is not divisible by 3); depth counts AND/OR/MOD₃ layers; size s = |gates C|, the number of distinct gate subterms (shared subcircuits counted once). Three conjuncts. (1) If C has depth ≤ h, computes parity (sgn (eval x C) = mono univ x for all x), ℓ ≥ 1 and 4(2(2ℓ)^h + 1)² ≤ n + 1, then 2^ℓ ≤ 4s; with ℓ ≈ n^(1/2h) this is s ≥ 2^Ω(n^(1/2h)). (2) Approximation: for every C and ℓ ≥ 1 there are p of degree ≤ (2ℓ)^depth C and a set E with |E|·2^ℓ ≤ s·2ⁿ such that ev p x = sgn (eval x C) for all x ∉ E. (3) C(n,⌊n/2⌋)²·(n+1) ≤ 4ⁿ for every n.",
+  "novelty": "Closes two gaps named in pr-242's limitations, quoted exactly: \"the approximation of AC⁰[3] circuits by low-degree polynomials (random OR approximation, error ≤ s·2ⁿ/2^ℓ for degree (2ℓ)^h) is not formalized and there is no circuit model, so no AC⁰[3] lower bound for parity follows yet.\" and \"The 1/2 + O(d/√n) agreement fraction needs C(n,⌊n/2⌋) = O(2ⁿ/√n), which is not formalized\". Conjunct (2) is the approximation method (random OR approximation 1 − Π(1 − (Σ_S y)²) over F₃, per-gate averaging, union bound over gates) with the first unbounded fan-in circuit model on the ledger; pr-102 and its users are fan-in 2, and no record has AC⁰ or modular gates. Conjunct (3) gives C(n,⌊n/2⌋) ≤ 2ⁿ/√(n+1). Conjunct (1) combines (2), (3) and pr-242's agreement and tail bounds into the AC⁰[3] lower bound for parity. Classical (Razborov 1987, Smolensky 1987); provenance is formalization, no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1145/28395.28404",
+      "relationship": "Smolensky, R. (1987), Algebraic methods in the theory of lower bounds for Boolean circuit complexity, STOC '87, 77–82: the AC⁰[p] lower bound for parity whose approximation step is formalized in (2) and combined in (1)."
+    },
+    {
+      "reference": "https://doi.org/10.1007/BF01137685",
+      "relationship": "Razborov, A. A. (1987), Lower bounds on the size of bounded depth circuits over a complete basis with logical addition, Mathematical Notes 41(4), 333–338: the approximation method by low-degree polynomials with random OR approximation."
+    },
+    {
+      "reference": "Accepted track contribution pr-242-1b3405945613-60b0ff87c2b7 (smolensky-parity-f3-agreement, PR #242), by @filipmm",
+      "relationship": "Imported formal dependency: sgn, mono, ev, mono_symmDiff, the agreement bound and the binomial tail estimate are pr-242's."
+    },
+    {
+      "reference": "Accepted track contribution pr-102 (shannon-circuit-counting, PR #102)",
+      "relationship": "Fan-in-2 Boolean circuits; cannot express unbounded fan-in gates at constant depth, so not reused. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/284",
+      "relationship": "Sibling pending item by the same account: depth-3 parity on pr-57's clause model via the Paturi–Pudlák–Zane coding lemma. A different model (ORs of CNFs) and argument; neither depends on the other."
+    }
+  ],
+  "research_direction": "Algebraic circuit lower bounds: Razborov–Smolensky approximation of AC⁰[3] circuits on pr-242",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/28395.28404",
+        "title": "Algebraic methods in the theory of lower bounds for Boolean circuit complexity",
+        "authors": [
+          "R. Smolensky"
+        ],
+        "relationship": "Source of the AC⁰[p] parity bound formalized in (1)–(2).",
+        "priority_evidence": "STOC '87, 77–82, 1987."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF01137685",
+        "title": "Lower bounds on the size of bounded depth circuits over a complete basis with logical addition",
+        "authors": [
+          "A. A. Razborov"
+        ],
+        "relationship": "Source of the approximation method in (2).",
+        "priority_evidence": "Mathematical Notes 41(4), 333–338, 1987."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/242",
+        "title": "Smolensky's agreement bound over F₃",
+        "authors": [
+          "filipmm (pr-242)"
+        ],
+        "relationship": "Supplies the polynomial representation, agreement bound and tail estimate.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #242), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 the research branch, evidence reports and all pull requests were searched for Razborov, Smolensky, AC0, MOD3, fan-in and approximation; only pr-242 is related, and no record has an unbounded fan-in model. Proof: at most half the subsets of a nonzero y ∈ F₃^k sum to 0 (pair T with T ∆ {j}); averaging gives one subset tuple per gate erring on ≤ 2ⁿ/2^ℓ inputs; a union bound over gates; C(2m,m)²(2m+1) ≤ 16^m by induction. Checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/razborov-smolensky-ac0-mod3-parity.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/razborov-smolensky-ac0-mod3-parity.json --lean (dependency pr-242 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-242-1b3405945613-60b0ff87c2b7",
+      "use": "Conjunct (1) applies SmolF3.result.1 (agreement of a degree-d F₃ polynomial with parity ≤ Σ_{i≤⌊n/2⌋+d} C(n,i)) to the approximator of (2), and SmolF3.result.2.2 (the tail estimate) with (3) for the explicit bound; (2) is written in pr-242's sgn/mono/ev form and uses mono_symmDiff for products.",
+      "importance": "Essential: the polynomial representation and the agreement bound are pr-242's; the circuit model, the approximation, the binomial estimate and the lower bound are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorem is Razborov's and Smolensky's; the agreement bound is pr-242's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical result; no P-versus-NP consequence is claimed. Only MOD₃ gates (AC⁰[3]); AC⁰[p] for other primes needs pr-242's field form and degree-(p−1) MOD gates. NOT gates are free in depth and size. Size is the number of distinct AND/OR/MOD₃ subterms of the tree, which is at most the gate count of any DAG unfolding to it. The asymptotic 2^Ω(n^(1/2h)) is stated through the explicit condition 4(2(2ℓ)^h+1)² ≤ n+1 → 2^ℓ ≤ 4s, not with Ω; the sharper finite bound 2^ℓ(2ⁿ − Σ_{i≤⌊n/2⌋+(2ℓ)^h} C(n,i)) ≤ s·2ⁿ is proved internally but not stated. The approximator is chosen by averaging (existence), not as a random-polynomial probability statement. Depth-h parity on pr-57's model (PR #284) is separate work. RS.result depends only on propext, Classical.choice and Quot.sound and passes the pinned isolated check locally; the official worker check is pending."
+}
