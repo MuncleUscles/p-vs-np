@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Min-cost flow on pr-191: a flow is cost-minimal among flows of its value iff its residual graph has no negative simple cycle",
+  "claim": "MinCostFlow.result works on pr-191's network (V finite, cap : V → V → ℤ with cap ≥ 0, s ≠ t; MaxFlowMinCut.IsFlow and MaxFlowMinCut.net from pr-191) with arbitrary signed integer arc costs c : V → V → ℤ, under the extra hypothesis cap u u = 0 (no self-loops). New definitions: ArcFlow cap s t g (0 ≤ g u v ≤ cap u v on every ordered pair and conservation Σ_v g u v = Σ_v g v u at every u ∉ {s, t}); flowValue g s = Σ_v g s v − Σ_v g v s; cost c g = Σ_u Σ_v c u v · g u v; ResArc cap c g u v w (a forward residual arc, g u v < cap u v with weight c u v, or a backward one, 0 < g v u with weight −c v u); NegCycle cap c g (an injective x : Fin (m+2) → V, so a simple cycle of length ≥ 2 closed by Fin wrap-around, with weights w i such that every x i → x (i+1) is a residual arc of weight w i and Σ w i < 0). Four conjuncts. (1) There is an arc flow g whose value is at least net f s for every pr-191 flow f (IsFlow) and at least that of every arc flow, and whose cost is at most that of every arc flow of the same value: a minimum-cost maximum flow. (2) If an arc flow f has no negative cycle, then cost c f ≤ cost c g for every arc flow g with flowValue g s = flowValue f s. (3) If an arc flow f has a negative cycle, some arc flow g has the same value and cost c g < cost c f. (4) Hence for every arc flow f: f is cost-minimal among the arc flows of its value iff ¬ NegCycle cap c f.",
+  "novelty": "The first cost object on the ledger. It closes the costs part of the gap of pr-191 (pr-191-e74f551b7af8-8c2fd81b6c47): \"real or rational capacities, lower bounds, costs, multi-commodity flow and general linear-program duality are not formalized\", and, for s–t flows without lower bounds, the costs part of the gap of our credited Hoffman record pr-220 (pr-220-7feccd15cedb-3edc5b0e0581): \"negative lower bounds, real or rational bounds, costs (minimum-cost circulation), multi-commodity flow and general LP duality are not formalized\". pr-191, pr-214 (Menger), pr-220 (Hoffman), pr-221 (capacity scaling) and pr-222 (Edmonds–Karp) are all cost-free. New here: the push of one unit around a residual cycle (conserved at every vertex, cost equal to the cycle weight); the structural lemma that the difference g − f of two arc flows of equal value is a signed circulation balanced at every vertex, s and t included, whose support always contains a simple cycle that is residual for f and whose reverse is feasible for g (an out-arc after every in-arc by mass balance, then pigeonhole on a walk of |V|+1 steps and the first repeated vertex); and cycle-cancelling optimality by strong induction on Σ|g − f|. pr-214 decomposes unit-capacity flows into s–t paths and states \"Flow cycles are not decomposed\"; the cycle extraction here is for general integer capacities and signed differences. The mathematics is classical (Klein 1967); this is a formalization, not a discovery.",
+  "prior_art": [
+    {
+      "reference": "M. Klein, A primal method for minimal cost flows with applications to the assignment and transportation problems, Management Science 14(3) (1967) 205-220, https://doi.org/10.1287/mnsc.14.3.205",
+      "relationship": "Source of the negative-cycle optimality criterion and cycle cancelling; formalized here, with cycle cancelling used only as a proof."
+    },
+    {
+      "reference": "R. K. Ahuja, T. L. Magnanti, J. B. Orlin, Network Flows: Theory, Algorithms, and Applications, Prentice Hall, 1993, ISBN 978-0-13-617549-0",
+      "relationship": "Textbook statement of the negative cycle optimality conditions for minimum-cost flow."
+    },
+    {
+      "reference": "Accepted track contribution pr-191-e74f551b7af8-8c2fd81b6c47 (max-flow-min-cut-integral, PR #191)",
+      "relationship": "Imported formal dependency: the network, IsFlow, net and MaxFlowMinCut.result, whose maximum flow and its arc form are cited first; its limitations name the costs gap closed here."
+    },
+    {
+      "reference": "Accepted track contribution pr-220-7feccd15cedb-3edc5b0e0581 (hoffman-circulation-via-maxflow, PR #220)",
+      "relationship": "Circulations with lower bounds on the same model; not imported. Its limitations name minimum-cost circulation; costs are added here for s–t flows without lower bounds."
+    }
+  ],
+  "research_direction": "Minimum-cost flow optimality (negative residual cycles) on pr-191's integral max-flow model",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1287/mnsc.14.3.205",
+        "title": "A Primal Method for Minimal Cost Flows with Applications to the Assignment and Transportation Problems",
+        "authors": [
+          "Morton Klein"
+        ],
+        "relationship": "The negative-cycle optimality criterion for minimum-cost flows formalized here.",
+        "priority_evidence": "Published in Management Science 14(3), November 1967, pages 205-220 (Crossref)."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 the credited records on the research branch of MuncleUscles/p-vs-np were read; pr-191 (pr-191-e74f551b7af8-8c2fd81b6c47) names as open \"real or rational capacities, lower bounds, costs, multi-commodity flow and general linear-program duality are not formalized\" and pr-220 (pr-220-7feccd15cedb-3edc5b0e0581) names as open \"negative lower bounds, real or rational bounds, costs (minimum-cost circulation), multi-commodity flow and general LP duality are not formalized\". A search of all 248 PR titles for cost, circulation, cycle, cancel, flow, residual, potential, assignment and transport found no minimum-cost flow or negative-cycle result; the nearest are #214 (path decomposition, no costs), #217 (Egervary weighted matching by potentials, own bipartite model) and #220-#222 (cost-free flows). No search for external proof-assistant formalizations was made. The proof was built in the track's pinned Lean image with 0 errors and passed the pinned verifier offline with proof_body_uses = [pr-191-e74f551b7af8-8c2fd81b6c47]; its axioms are propext, Classical.choice and Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/min-cost-flow-negative-cycle-optimality.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/min-cost-flow-negative-cycle-optimality.json --lean (dependency pr-191 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-191-e74f551b7af8-8c2fd81b6c47",
+      "use": "Cited first: conjunct (1) destructures (MaxFlowMinCut.result cap s t hst hcap).2.1 for a maximum IsFlow f0 and its arc form g0 (0 ≤ g0 ≤ cap, out − in = net f0), which becomes an ArcFlow; every ArcFlow g' gives the pr-191 flow g' − g'ᵀ with the same value, so maximality transfers. IsFlow and net appear in conjunct (1).",
+      "importance": "Essential for the maximum-flow part of (1): the network and max-flow theorem are pr-191's; the cost model, residual cycles, the cycle push, the circulation-to-simple-cycle lemma and the optimality criterion are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI assistance under the contributor's direction, who chose the direction: the build and this record by Claude (Anthropic). The argument follows Klein's 1967 cycle-cancelling optimality; the max-flow model and theorem are pr-191's. No third-party code was copied."
+  },
+  "limitations": "Integer capacities and signed integer costs on a complete finite vertex set; one commodity, no lower bounds (pr-220's lower bounds are not combined with costs, so minimum-cost circulation with lower bounds stays open). The hypothesis cap u u = 0 is needed for (2): with a self-loop of positive capacity and negative cost, a flow can be improved with no simple cycle of length ≥ 2; it is also assumed, though unused, in (1) and (3). Costs are stated on the new ArcFlow model (0 ≤ g ≤ cap), not on pr-191's skew-symmetric IsFlow, which cannot carry costs on antiparallel arcs; the link is the value comparison in (1). The maximum-value part of (1) restates pr-191 and the minimum cost there comes from finiteness, not an algorithm; (4) is (2) and (3) combined. Optimality is by cycles only: no node potentials, reduced costs, complementary slackness or LP duality. Cycle cancelling is used as a proof, with no termination or running-time bound, no minimum-mean-cycle or successive-shortest-path algorithm. The official pnp check --lean has not yet been run. No P-versus-NP consequence is claimed."
+}
