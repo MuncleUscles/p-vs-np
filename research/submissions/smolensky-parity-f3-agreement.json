@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Smolensky's agreement bound: a degree-d polynomial over F₃ (any finite field with 2 ≠ 0) agrees with ±1 parity on at most Σ_{i≤⌊n/2⌋+d} C(n,i) points",
+  "claim": "SmolF3.result is standalone. Points of {±1}ⁿ are x : Fin n → Bool, read through sgn b = if b then −1 else 1. A multilinear polynomial over a commutative ring F is its coefficient function p : Finset (Fin n) → F, the monomial x_S is mono S x = Π_{i∈S} sgn (x i), and the value is ev p x = Σ_S p S · mono S x. Parity in ±1 form is mono univ. The degree hypothesis is ∀ S, p S ≠ 0 → |S| ≤ d. The theorem has three conjuncts. (1) Over ZMod 3: for every n, d and p of degree ≤ d, the agreement set {x | ev p x = mono univ x} has at most Σ_{i ∈ range (⌊n/2⌋ + d + 1)} C(n,i) elements. (2) The same bound over every finite field F with (2 : F) ≠ 0, i.e. characteristic ≠ 2 (F₃, F₅, F_{3ᵏ}, …). The hypothesis is needed: in characteristic 2 the ±1 encoding collapses, parity is the constant 1 and agrees with p = 1 everywhere. (3) A binomial estimate for every n and d: 2 · Σ_{i ≤ ⌊n/2⌋+d} C(n,i) ≤ 2ⁿ + (2d + 1) · C(n,⌊n/2⌋), so the agreement fraction is at most 1/2 + (d + 1/2) · C(n,⌊n/2⌋)/2ⁿ. Example: n = 10, d = 1 gives at most 848 of 1024 points. The proof is Smolensky's dimension argument by counting: on the agreement set G, each monomial x_S with |S| > ⌊n/2⌋ equals p · x_{Sᶜ}, which after multilinear reduction x_T x_U = x_{T∆U} has degree ≤ ⌊n/2⌋ + d. With the interpolation δ_a = 2⁻ⁿ Σ_S a_S x_S, every function G → F is the restriction of a polynomial supported on sets of size ≤ ⌊n/2⌋ + d, so |F|^|G| ≤ |F|^M with M = Σ_{i ≤ ⌊n/2⌋+d} C(n,i).",
+  "novelty": "No record on the ledger names this gap. This is the first polynomial-method result over a finite field on the ledger and the first step toward AC⁰[p] lower bounds: no credited record states an approximation or agreement bound for polynomials over F_p. The nearest records use different polynomials and arguments. pr-100, #154 (Nisan–Smolensky), #174 (Nisan–Szegedy), #183 and #202 work with real Fourier degree of Boolean functions on decision trees; #154 is a degree-to-depth argument by maxonomial hitting sets and contains no agreement or counting bound over a finite field. Open PR #238 is a GF(2) polynomial-calculus upper bound for Tseitin refutations, a proof system rather than a polynomial approximating a function. What is new on the ledger is the kernel-checked statement of Smolensky's algebraic step: the multilinear reduction on the agreement set, the 2⁻ⁿ interpolation over a field with 2 ≠ 0, and the counting bound, together with the reflection estimate (3). Provenance: a formalization of Smolensky (1987), with the same step in Razborov (1987). No priority is claimed. The result is reusable: an approximation theorem for AC⁰[3] circuits could cite conjunct (1) to conclude a parity lower bound.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1145/28395.28404",
+      "relationship": "Smolensky, R. (1987), Algebraic methods in the theory of lower bounds for Boolean circuit complexity, STOC '87, 77–82: the agreement bound for parity over fields of characteristic ≠ 2 by the dimension argument formalized here, and its use with the circuit approximation to give AC⁰[p] lower bounds. Only the algebraic step is formalized."
+    },
+    {
+      "reference": "https://doi.org/10.1007/BF01137685",
+      "relationship": "Razborov, A. A. (1987), Lower bounds on the size of bounded depth circuits over a complete basis with logical addition, Mathematical Notes 41(4), 333–338: the approximation method for AC⁰[⊕] circuits that Smolensky's argument extends to other moduli. Not formalized here."
+    },
+    {
+      "reference": "Accepted track contribution pr-154-8d6e283f9826-3820b8b0d134 (nisan-smolensky-depth-bs-degree, PR #154), by @filipmm",
+      "relationship": "Nisan–Smolensky D(f) ≤ bs(f)·deg(f)² on pr-100's model: real Fourier degree and decision trees, no finite-field polynomials or agreement bound. Not a dependency."
+    }
+  ],
+  "research_direction": "Algebraic circuit lower bounds: the polynomial method for AC⁰[p] (Razborov–Smolensky)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/28395.28404",
+        "title": "Algebraic methods in the theory of lower bounds for Boolean circuit complexity",
+        "authors": [
+          "R. Smolensky"
+        ],
+        "relationship": "Source of the agreement bound for parity over fields of characteristic ≠ 2 and its dimension argument, formalized here.",
+        "priority_evidence": "Proceedings of the 19th Annual ACM Symposium on Theory of Computing (STOC '87), 1987, 77–82."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF01137685",
+        "title": "Lower bounds on the size of bounded depth circuits over a complete basis with logical addition",
+        "authors": [
+          "A. A. Razborov"
+        ],
+        "relationship": "The approximation method for bounded-depth circuits with parity gates that Smolensky's algebraic step completes for other moduli.",
+        "priority_evidence": "Mathematical Notes of the Academy of Sciences of the USSR 41(4) (1987) 333–338."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found no AC⁰[p] lower bound and no polynomial-method result over a finite field, so the algebraic half of Razborov–Smolensky was formalized on a fresh coefficient-function model of multilinear polynomials on {±1}ⁿ. The proof reindexes each high monomial by U ↦ U ∆ Sᶜ, proves the interpolation identity from Π_i 2⁻¹(1 + a_i x_i) = [a = x], and compares |F|^|G| with |F|^M through a surjective restriction map. The estimate (3) reflects the upper half of the binomial sum onto the lower half and bounds the d extra terms by the middle coefficient."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/smolensky-parity-f3-agreement.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/smolensky-parity-f3-agreement.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The agreement bound and its dimension argument are classical (Smolensky, 1987; Razborov, 1987). No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical theorem. It claims no new mathematics and no P-versus-NP consequence. Only the algebraic step is proved: the approximation of AC⁰[3] circuits by low-degree polynomials (random OR approximation, error ≤ s·2ⁿ/2^ℓ for degree (2ℓ)^h) is not formalized and there is no circuit model, so no AC⁰[3] lower bound for parity follows yet. The 1/2 + O(d/√n) agreement fraction needs C(n,⌊n/2⌋) = O(2ⁿ/√n), which is not formalized; conjunct (3) states the bound with C(n,⌊n/2⌋) explicit. Polynomials are given by coefficient functions on {±1}ⁿ, not Mathlib's MvPolynomial; the 0/1 ↔ ±1 change of basis, and with it the MOD_q function form used for AC⁰[p], is not formalized. Degree is a bound on the support, not a minimized degree. Conjunct (1) is the instance F = ZMod 3 of conjunct (2). Fields are finite and in universe Type. The official verifier check has not yet been run on this bundle."
+}
