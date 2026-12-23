@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Thresholds k ≥ 3 on pr-157's De Morgan formulas: L(Th_kⁿ) ≥ k(n−k+1) by Khrapchenko, and ≥ g(n−k+2) and g(k+1) by restriction and duality",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-256-2a93ed128004-e76cd43d21f9.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51295250245",
-      "updatedAt": "2026-12-23T09:41:43.538Z",
+      "updatedAt": "2026-12-23T09:41:50.396Z",
       "commentId": 7986816281,
       "needsResume": true
     },
