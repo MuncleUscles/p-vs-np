@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Alternating finite automata on pr-187's model: a q-state AFA has a 2^(2^q)-state DFA, and an (8n+8)-state AFA needs 2^(2^n) DFA states",
+  "claim": "AltDE.result works in pr-187's automata model (AutomataBlowup: run, Distinguished) and proves three conjuncts. New definitions: an alternating automaton has transitions δ : Q → α → List (List Q), read as a positive Boolean formula in disjunctive normal form (an OR of clauses, each an AND of states), evaluated by ev val f = f.any (all val). accepts δ F w q is defined by recursion on the word: accepts δ F [] = F and accepts δ F (a :: w) q = ev (accepts δ F w) (δ q a). The witness language is over Sym = bit b | hash | dollar: word n xs y = x₁# x₂# … x_m# $ y, each xᵢ and y an n-bit string, and the language asks y ∈ xs. (1) For every n, every deterministic automaton step : Q → Sym → Q on any finite state type Q, with any start q0 and acceptance acc, that answers y ∈ xs correctly on every well-formed word word n xs y has Fintype.card Q ≥ 2^(2^n). The hypothesis only constrains well-formed words, so the bound covers every DFA for any extension of the language. (2) For every alternating automaton δ, F, q0 over any alphabet and any finite state type Q, the deterministic automaton on the Boolean functions (Q → Bool) → Bool with step fstep δ G a = fun val => G (fun q => ev val (δ q a)), started at fun val => val q0 and accepting G iff G F, satisfies run (fstep δ) (fun val => val q0) w F = accepts δ F w q0 for every word w, and has Fintype.card ((Q → Bool) → Bool) = 2^(2^card Q) states. (3) For every n, an explicit alternating automaton afa n on a state type St n that injects into Fin (8n+8) accepts word n xs y from its start state, with no final states, iff y ∈ xs, for all xs and y. Together: L_n has an alternating automaton with at most 8n+8 states, and every deterministic automaton for it, even one correct only on well-formed words, needs 2^(2^n) states; (2) is the matching doubly exponential upper bound for any AFA.",
+  "novelty": "pr-187's limitations name the gap verbatim: \"there are no epsilon transitions, no two-way or alternating automata, no regular expressions, and no minimization algorithm\". This record closes the alternating-automata part of that clause; two-way automata stay open. No record or pull request on the track (searched 2026-12-23 for alternating, alternation, AFA, Boolean automata, double/doubly exponential, two-way) treats alternation. New here: the alternating automaton model with existential and universal branching in DNF form; its determinization on Boolean functions of the states, by the run identity run (fstep δ) G w F = G (accepts δ F w); a linear-size witness AFA that existentially picks a block and then branches universally over the block's positions, each branch remembering (position, bit) and checking it against y after the dollar; its correctness proof for every n by induction over blocks and positions; and the family of 2^(2^n) prefixes (the members of a set T of n-bit strings listed as blocks, then $) that pr-187's distinguishability engine (result.1) turns into the 2^(2^n) DFA lower bound. pr-187's mathematics is applied as a term and not re-proved. The doubly exponential gap between alternating and deterministic automata is classical (Chandra, Kozen and Stockmeyer 1981; Leiss 1981); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1145/322234.322243",
+      "relationship": "Chandra, A. K., Kozen, D. C. and Stockmeyer, L. J. (1981), Alternation, Journal of the ACM 28(1), 114-133: alternating machines, including alternating finite automata and their conversion to deterministic automata."
+    },
+    {
+      "reference": "https://doi.org/10.1016/S0304-3975(81)80005-9",
+      "relationship": "Leiss, E. (1981), Succinct representation of regular languages by Boolean automata, Theoretical Computer Science 13(3), 323-330: Boolean automata with n states and the doubly exponential cost of determinizing them."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0304-3975(80)90069-9",
+      "relationship": "Brzozowski, J. A. and Leiss, E. (1980), On equations for regular languages, finite automata, and sequential networks, Theoretical Computer Science 10(1), 19-35: Boolean automata and their deterministic simulation."
+    },
+    {
+      "reference": "Accepted track contribution pr-187-1f08d400a4c4-2d52340497a5 (subset-construction-exponential-dfa-blowup, PR #187)",
+      "relationship": "Imported formal dependency: run, Distinguished and the distinguishability engine (result.1) are pr-187's; it names the alternating-automata gap."
+    }
+  ],
+  "research_direction": "Finite automata on pr-187's model: alternating automata and doubly exponential determinization",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/322234.322243",
+        "title": "Alternation",
+        "authors": [
+          "Ashok K. Chandra",
+          "Dexter C. Kozen",
+          "Larry J. Stockmeyer"
+        ],
+        "relationship": "Origin of alternation, including alternating finite automata.",
+        "priority_evidence": "Journal of the ACM 28(1), 114-133, 1981."
+      },
+      {
+        "reference": "https://doi.org/10.1016/S0304-3975(81)80005-9",
+        "title": "Succinct representation of regular languages by boolean automata",
+        "authors": [
+          "Ernst Leiss"
+        ],
+        "relationship": "Doubly exponential succinctness of Boolean (alternating) automata over deterministic ones.",
+        "priority_evidence": "Theoretical Computer Science 13(3), 323-330, 1981."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/187",
+        "title": "Subset construction and exponential DFA blowup",
+        "authors": [
+          "QdanF (pr-187)"
+        ],
+        "relationship": "Supplies the automata model and the distinguishability engine; names the gap closed here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #187), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 the records on the research branch of MuncleUscles/p-vs-np and all pull requests in all states were searched for alternating, alternation, AFA, Boolean automata, double exponential, doubly exponential, two-way, automaton, automata, DFA and subset construction; the only related work is QdanF's pr-187 (merged, with its earlier closed version #178) and two other records of ours on pr-187 that address different clauses (#245, the exact 2^q worst case; #255, regular expressions). Method: transitions are DNF lists rather than an inductive formula type, which keeps the rendered statement small while expressing every positive Boolean formula. Determinization tracks the Boolean function G with G(acceptance vector of the remaining word) = acceptance, so one induction on the word proves the run identity. The witness uses a universal branch at each bit of the chosen block instead of a per-position guess, which brings the state count from O(n²) to 8n+8; states are encoded as four fields (two mode bits, a position in Fin (n+1), a remembered bit). Correctness is proved by one lemma per state kind (count-down, wait for dollar, skip block, start = match or skip, match a block position) and induction over the blocks. A Python simulation checked the construction on random well-formed words for n ≤ 3 before the proof was written; the proof was checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/alternating-automata-double-exponential.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/alternating-automata-double-exponential.json --lean (dependency pr-187 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-187-1f08d400a4c4-2d52340497a5",
+      "use": "Conjunct (1) applies AutomataBlowup.result.1, the distinguishability engine, to the language of the given DFA and the 2^(2^n) prefixes indexed by sets of n-bit strings, after proving those prefixes pairwise distinguished; run and Distinguished are pr-187's definitions and run is also the deterministic run in (2).",
+      "importance": "Essential: the model and the lower-bound engine are pr-187's; the alternating model, its determinization, the witness automaton and its correctness, and the distinguishing family are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The doubly exponential gap between alternating and deterministic automata is classical (Chandra, Kozen and Stockmeyer 1981; Leiss 1981); the model and the lower-bound engine are pr-187's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical fact; no P-versus-NP consequence is claimed. Only one-way alternating automata are covered: two-way automata, the other half of pr-187's clause, stay open, as do epsilon transitions and minimization. Transitions are positive Boolean formulas in DNF (no negation); this is the standard positive alternating model, and both AND and OR are used by the witness. The witness automaton is proved correct only on well-formed words, and the DFA lower bound assumes correctness on the same words, so it is a promise lower bound that also applies to every DFA for any extension of the language; behaviour on malformed words is not specified. The bounds are not tight against each other: the determinization of the (8n+8)-state witness has 2^(2^(8n+8)) states against the 2^(2^n) lower bound, and no exact worst case for q-state AFAs is proved. The cardinality equality in (2) is a counting fact and the state bound in (3) is an injection into Fin (8n+8); state counts are cardinalities of state types, including unreachable states. The general determinization assumes DecidableEq Q for the Fintype instance of the function type. The lower bound (1) quantifies over state types in one universe u, as in pr-187. The pinned isolated verifier passes locally: it reports proof_body_uses = [pr-187], and AltDE.result depends only on propext, Classical.choice and Quot.sound. The official worker check has not yet run."
+}
