@@ -22,13 +22,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-249-997df909fb6a-f01fa3ac3d63",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-192-18893b82a549-521cc880a3cd",
+            "points": "20",
+            "reason": "The verified proof applies the earlier matching–cover equality to the bipartite graph between I and N(I), transporting its matching and cover to the downstream graph model. Their equal cardinalities substantively support the added deficiency argument and crown construction, and thereby the kernel corollary. This is meaningful reuse, not merely an import or citation. However, the reused theorem is classical, replaceable infrastructure; the downstream deficiency counting and crown arguments do not establish discovery credit or justify a higher band."
+          }
+        ],
+        "reason": "Award one band, paying 20 points from the existing 60-point reserve. The crown construction provides substantive downstream use beyond the duplicated statement of bipartite duality. The evidence shows no circular dependency or artificial splitting warranting rejection, but does not justify additional bands. Return the remaining 40 points to the downstream contributor; the existing 240-point upfront payout and fixed 300-point total budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-192-18893b82a549-521cc880a3cd"
       ],
       "report": "reports/pr-249-997df909fb6a-f01fa3ac3d63.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51247202146",
-      "updatedAt": "2026-12-23T05:11:03.434Z",
+      "updatedAt": "2026-12-23T05:11:10.388Z",
       "commentId": 7979335874,
       "needsResume": true
     },
