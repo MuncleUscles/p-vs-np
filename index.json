@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Regular expressions on pr-187's automata: Antimirov partial derivatives give an NFA with letters(r)+1 states, and pr-187's subset DFA decides L(r)",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-255-1841725d109b-b66cae838fe7.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/51285926916",
-      "updatedAt": "2026-12-23T09:03:57.297Z",
+      "updatedAt": "2026-12-23T09:04:03.011Z",
       "commentId": 7985361363,
       "needsResume": true
     },
