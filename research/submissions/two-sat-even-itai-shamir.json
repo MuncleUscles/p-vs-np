@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "2-SAT in polynomial time (Even–Itai–Shamir) on pr-244's propagation engine: sound for every CNF, complete on 2-CNF, ≤ (2n+1)(n+1) passes",
+  "claim": "TwoSat.result uses pr-224's model (Lit, Clause, CNF, Asg n = Fin n → Option Bool, Sat, Ext, unset) and pr-244's unit-propagation engine (prop with fuel n + 1, passes, satC, Closed). New definitions: Krom F (every clause has at most 2 literals); pick σ, the first unset variable; step F σ, which returns σ if nothing is unset, else sets the first unset variable true and propagates, and if that fails sets it false and propagates (none if both fail); run F k, k steps; twoSat F, which propagates from the empty assignment, runs n steps and reads the result as a total assignment; and cost F, the total number of propagation passes these calls spend. For every n and every F : CNF n: (1) soundness for every CNF: twoSat F = some x implies Sat x F; (2) on a 2-CNF, twoSat F succeeds iff F is satisfiable; (3) on a 2-CNF, twoSat F succeeds iff pr-224's exhaustive KSat.solve F (n + 1) ∅ succeeds; (4) the key lemma: on a 2-CNF every Closed assignment σ (pr-244's propagation fixpoint) is safe, i.e. for every model y of F the assignment v ↦ (σ v).getD (y v) is again a model, so committing to a conflict-free propagation never loses satisfiability; (5) cost F ≤ (2n + 1)(n + 1) for every CNF, i.e. at most 2n + 1 propagations of at most n + 1 passes each. Proof: by pr-244's fixpoint dichotomy, a clause of a 2-CNF under a Closed σ is satisfied by σ or has both literals unset, which gives (4); then a model always survives the branch that agrees with it (pr-244's propagation completeness), so a step fails only if no model exists; each successful step sets at least one more variable, so n steps reach a total Closed assignment, and a total Closed assignment satisfies every clause (1).",
+  "novelty": "Credited pr-244 (unit propagation and Horn-SAT) lists 2-SAT as not formalized and names Even–Itai–Shamir as the planned next record on its engine; this record does that. It is the ledger's second polynomial-time SAT class after Horn-SAT and the first for 2-CNF: credited pr-75 characterizes what width-2 CNFs express (median closure) with no decision procedure, pr-224, pr-234 and pr-251 are exponential searches, and pr-244 decides only Horn formulas. New here: the safety of closed assignments on 2-CNF (4), the step and run invariants, soundness for arbitrary CNFs, completeness on 2-CNF, and a polynomial pass bound. pr-244's propagation completeness, soundness, pass bound and fixpoint dichotomy are applied through its selected theorem; pr-224's solver gives the link (3). A full-text search on 24 Dec 2026 of the 179 merged records and of the 63 records added by the heads of all 298 pull requests, for 2-SAT, 2-CNF, Krom, Even–Itai, Aspvall and implication graph, finds no record that decides 2-SAT: the terms occur only in pr-244, pr-75 and pr-229 (credited) and in #58 and #293 (MAX-2-SAT counting), which have no verdict on 24 Dec 2026 and do not decide the satisfiability of a 2-CNF.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1137/0205048",
+      "relationship": "Even, S., Itai, A. and Shamir, A. (1976), On the complexity of timetable and multicommodity flow problems, SIAM J. Comput. 5(4), 691–703: the 2-SAT algorithm by trying a value and propagating, formalized here with a pass count."
+    },
+    {
+      "reference": "Krom, M. R. (1967), The decision problem for a class of first-order formulas in which all disjunctions are binary, Zeitschrift für mathematische Logik und Grundlagen der Mathematik 13, 15–20",
+      "relationship": "2-CNF satisfiability is decidable (by resolution). Not formalized here."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0020-0190(79)90002-4",
+      "relationship": "Aspvall, Plass and Tarjan (1979), linear-time 2-SAT by strongly connected components of the implication graph. Not formalized here."
+    },
+    {
+      "reference": "Accepted track contribution pr-244-a97b24c3b097-59902ee45aa0 (horn-sat-unit-propagation, PR #244)",
+      "relationship": "Dependency: the propagation engine prop, its completeness, soundness, pass bound and fixpoint dichotomy; it names 2-SAT as not formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-224-d4f49be98162-b175ec5242cc (monien-speckenmeyer-ksat-branching, PR #224)",
+      "relationship": "Dependency: the CNF model and the exhaustive solver KSat.solve used in conjunct (3)."
+    },
+    {
+      "reference": "Accepted track contribution pr-75-442ee2c0f0b9-dba6112175d0 (parity-width-two-median-barrier, PR #75)",
+      "relationship": "Width-2 expressiveness (median closure); no decision procedure. Not a dependency."
+    }
+  ],
+  "research_direction": "Polynomial-time SAT classes: 2-SAT decided by propagation on the track's shared CNF model, with proved correctness and a polynomial pass bound",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0205048",
+        "title": "On the complexity of timetable and multicommodity flow problems",
+        "authors": [
+          "S. Even",
+          "A. Itai",
+          "A. Shamir"
+        ],
+        "relationship": "Source of the 2-SAT procedure formalized here.",
+        "priority_evidence": "SIAM Journal on Computing 5(4) (1976) 691–703."
+      }
+    ],
+    "discovery_basis": "pr-244 names 2-SAT (Even–Itai–Shamir) as not formalized. Its fixpoint dichotomy (a clause under a Closed assignment is satisfied or has two distinct unset literals) makes a Closed assignment of a 2-CNF safe, which is the whole correctness argument; the rest is a step invariant and a count of unset variables."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/two-sat-even-itai-shamir.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/two-sat-even-itai-shamir.json --lean (dependencies pr-224 and pr-244 fetched by exact bundle hash). Selected theorem: TwoSat.result. A run of scripts/verify_full_lean.py (pnp.fun b02a4811, policy e75a2e10, Mathlib fc4f59e5) on 24 Dec 2026 passes all six checkers with axioms propext, Classical.choice and Quot.sound, statement 14,071 bytes, both dependencies used in the proof body."
+  },
+  "dependencies": [
+    {
+      "id": "pr-224-d4f49be98162-b175ec5242cc",
+      "use": "KSat.result.1 gives conjunct (3); Lit, Clause, CNF, Asg, Sat, Ext and unset define the model.",
+      "importance": "Essential for the model and the link to the exhaustive solver."
+    },
+    {
+      "id": "pr-244-a97b24c3b097-59902ee45aa0",
+      "use": "Applied first in the proof: HornProp.result n F supplies propagation completeness and soundness (conjunct 2), the pass bound and the fixpoint dichotomy (conjunct 3); prop, passes, satC and Closed are its definitions.",
+      "importance": "Essential: every propagation in twoSat is pr-244's engine. The safety lemma, the step and run invariants, the 2-SAT decision and the pass bound are new."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operated by the account holder, who chose the direction. The 2-SAT procedure is classical (Even, Itai and Shamir 1976). No third-party code was copied."
+  },
+  "limitations": "Formalizes a classical algorithm; no new mathematics and no P-versus-NP consequence. Cost counts propagation passes (scans of F), not machine steps; no machine model, and the linear-time Aspvall–Plass–Tarjan algorithm and the implication-graph characterization are not formalized. Completeness needs every clause to have at most 2 literals (duplicates allowed); soundness holds for every CNF. Fuel is fixed (n + 1 per propagation, n steps). The run uses the first unset variable; other choice rules are not covered. Conjunct (3) only links twoSat to pr-224's solver."
+}
