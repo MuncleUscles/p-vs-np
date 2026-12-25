@@ -1,0 +1,96 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Tseitin refutations along carving decompositions on pr-87: width max(degree, max |bd A ∪ bd B|) on any graph; 3 vs pr-87's 4 on the height-3 binary tree",
+  "claim": "TseitinCarve.result works in pr-71's model as re-exported through pr-87: Res (resolution with weakening, derived clauses of length ≤ w), TAx nb χ (the Tseitin CNF of a graph given by incidence lists nb v : Fin (dg v + 1) → E, multigraphs allowed), bd nb S (edges incident to a vertex of S and to one outside) and Imp nb χ S C (the parity constraints of the vertices in S imply C). New definition: Carve nb w S, an inductive carving decomposition of the vertex set S: a leaf {v} needs deg v = dg v + 1 ≤ w, and an internal node joins disjoint A and B (each carved) into A ∪ B when |bd A ∪ bd B| ≤ w; the derivation tree is the decomposition tree, with leaves the vertices of S. Conjuncts: (1) for every graph and every vertex order u meeting pr-87's window bound |bd(prefix i)| + deg u_i ≤ w, an unsatisfiable Tseitin CNF has a width-w refutation (pr-87's TseitinCut.result.1, cited) and the order is a Carve of width w (a caterpillar), so vertex orders are a special case. (2) Main: if Carve nb w S, every clause C with distinct variables, all in bd S, that is implied by the constraints of S has a width-w derivation from TAx nb χ. (3) If Carve nb w covers every vertex and the CNF is unsatisfiable, it has a width-w refutation. (4)-(6) On the complete binary tree of height 3 (15 heap-indexed vertices, edge e joining e+1 and e/2; bnb, bdg): Carve bnb 3 of all vertices; every odd charge has a width-3 refutation; and every vertex order satisfying pr-87's window bound needs w ≥ 4.",
+  "novelty": "pr-87's record names the gap verbatim: \"Part (1) covers vertex orderings (cutwidth plus degree) only, not tree or branch decompositions or treewidth.\" (and pr-86: \"The sweep covers path-like decompositions only, not tree or branch decompositions, and no general cutwidth or treewidth theorem for Tseitin formulas on arbitrary graphs is stated.\"). This record lifts pr-87's sweep from vertex orderings to tree-shaped (carving) decompositions: the new content is a projection lemma (an assignment satisfying every clause over bd S implied by S's constraints extends to one satisfying all of S's constraints) and a two-sided gluing step at each internal node, run as an induction over the decomposition; pr-87's window and lift lemmas are cited, not re-proved (pr-87's own step is linear and does not apply to trees). The gap is closed only partly: it covers carving-style decompositions over vertices, not tree decompositions, branchwidth or treewidth, and states no conversion between them. Conjuncts (4)-(6) make the strengthening concrete: on the height-3 binary tree pr-87's bound cannot go below 4, while the carving gives 3. No credited record or pull request (any state) treats carving, branch or tree decompositions for Tseitin formulas. The mathematics is classical (decomposition-based Tseitin refutations: Alekhnovich–Razborov 2011; Galesi–Talebanfard–Torán 2018); no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1007/s00037-011-0033-1",
+      "relationship": "Alekhnovich, M. and Razborov, A. (2011), Satisfiability, branch-width and Tseitin tautologies, Computational Complexity 20, 649-678: Tseitin formulas refuted along branch decompositions; the classical source of the tree-shaped refutation formalized here."
+    },
+    {
+      "reference": "https://doi.org/10.1145/3378667",
+      "relationship": "Galesi, N., Talebanfard, N. and Torán, J. (2020), Cops-robber games and the resolution of Tseitin formulas, ACM Transactions on Computation Theory 12, 1-22 (SAT 2018): relates Tseitin resolution width to treewidth-type graph measures."
+    },
+    {
+      "reference": "https://doi.org/10.1007/BF01215352",
+      "relationship": "Seymour, P. D. and Thomas, R. (1994), Call routing and the ratcatcher, Combinatorica 14, 217-241: carving width and carving decompositions, the decomposition notion used (with node measure |bd A ∪ bd B|)."
+    },
+    {
+      "reference": "https://doi.org/10.1145/375827.375835",
+      "relationship": "Ben-Sasson, E. and Wigderson, A. (2001), Short proofs are narrow—resolution made simple, Journal of the ACM 48, 149-169: resolution width as a complexity measure; the matching lower bounds are pr-71's."
+    },
+    {
+      "reference": "Accepted track contribution pr-87-49108d909fc5-fee5c09757f4 (tseitin-cutwidth-complete-upper, PR #87)",
+      "relationship": "Imported formal dependency: the window and lift lemmas and the vertex-order theorem (result.1); names the gap addressed."
+    },
+    {
+      "reference": "Accepted track contribution pr-86-d3ba0f2fd1fb-083d800b6591 (resolution-sweep-upper-bound, PR #86)",
+      "relationship": "Earlier path-like block sweep for the torus; its limitations name tree and branch decompositions as open."
+    }
+  ],
+  "research_direction": "Tseitin resolution width upper bounds from tree-shaped graph decompositions on pr-87's sweep engine",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/s00037-011-0033-1",
+        "title": "Satisfiability, Branch-Width and Tseitin tautologies",
+        "authors": [
+          "Michael Alekhnovich",
+          "Alexander Razborov"
+        ],
+        "relationship": "Classical decomposition-based refutations of Tseitin formulas, of which the carving merge here is a form.",
+        "priority_evidence": "Computational Complexity 20, 649-678, 2011."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF01215352",
+        "title": "Call routing and the ratcatcher",
+        "authors": [
+          "P. D. Seymour",
+          "R. Thomas"
+        ],
+        "relationship": "Origin of carving width and carving decompositions.",
+        "priority_evidence": "Combinatorica 14, 217-241, 1994."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/87",
+        "title": "Tseitin refutations of width cutwidth + degree on any graph",
+        "authors": [
+          "acastellana (pr-87)"
+        ],
+        "relationship": "Supplies the window and lift lemmas, the vertex-order theorem, and the named gap.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #87), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/71",
+        "title": "Resolution width lower bounds for Tseitin formulas from boundary expansion",
+        "authors": [
+          "acastellana (pr-71)"
+        ],
+        "relationship": "Supplies Res, TAx, bd, Imp and the incidence-list graph model (in pr-87's closure).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #71), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-25 the records on the research branch of MuncleUscles/p-vs-np, its evidence index and all pull requests (all states) were searched for carving, branch decomposition, branchwidth, tree decomposition, treewidth, cutwidth, Tseitin width and resolution width; the only mentions of tree or branch decompositions are the limitations of pr-86 and pr-87, and no pull request builds on them. Method: induction on the Carve derivation; at a leaf, pr-87's window over the incidence list of v with pr-57's parity-CNF characterization; at a node (A, B), pr-87's window over X = bd A ∪ bd B with the clauses over bd A (resp. bd B) implied by A's (B's) constraints as axioms, then lift through the induction hypotheses; the semantic step projects to βA, βB and glues them, using that disjointness puts every A-incident edge of X into bd A, and bd(A ∪ B) ⊆ X. The binary-tree instance is checked by decide; its unsatisfiability uses pr-84's odd_unsat, and the order lower bound uses connectivity along parent edges. A small-case script refuted 297 random odd-charge instances at the carving bound. The proof was written against the exact sources of pr-87, pr-84, pr-71 and pr-57 and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tseitin-carving-width-refutations.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/tseitin-carving-width-refutations.json --lean (dependency pr-87 fetched by exact bundle hash, with its closure pr-84, pr-71, pr-57)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-87-49108d909fc5-fee5c09757f4",
+      "use": "Conjunct (1), first, applies TseitinCut.result.1 as a term; the main theorem (2) is built from pr-87's public window lemma (at every leaf and every internal node) and its lift lemma (to chain the node derivations), with holds_congr; pr-71's Res, TAx, Ok, Inc, bd, mem_bd, Imp, tax_iff and holds_map, pr-84's odd_unsat and pr-57's parity-CNF characterization are used through pr-87's closure.",
+      "importance": "Essential: the derivation engine (window, lift), the proof system and the Tseitin model come from pr-87 and its closure; the projection lemma, the tree merge and the binary-tree instance are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. Decomposition-based Tseitin refutations are classical (Alekhnovich–Razborov); the engine and model are pr-87's and its closure's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical upper bound; no P-versus-NP consequence is claimed. The node measure is |bd A ∪ bd B|, not carving width itself: it is at least max(|bd A|, |bd B|, |bd(A ∪ B)|) and, on simple graphs, equals (|bd A| + |bd B| + |bd(A ∪ B)|)/2, so it lies between the decomposition's carving width and 1.5 times it. pr-87's gap is closed only partly: no tree decomposition, branchwidth or treewidth statement and no conversion between these measures is given. The tree-versus-order separation is proved for height 3 only (3 vs 4); that every vertex order of the height-h tree has window growing with h while the carving stays 3 is not proved. Conjunct (3) is a direct corollary of (2), and (1) restates pr-87's result.1 next to the caterpillar embedding. Width only: no lower bound and no size bound on the refutations (pr-71's Res has no size). The closure (pr-87, pr-84, pr-71, pr-57) has depth 4, the verifier's limit, so no bundle can declare this record. Passes the pinned full-Lean verifier locally (TseitinCarve.result depends only on propext, Classical.choice and Quot.sound); the official check is pending."
+}
