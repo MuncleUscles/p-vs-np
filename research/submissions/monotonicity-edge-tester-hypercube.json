@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Monotonicity testing on {0,1}ⁿ (GGLRS sorting operators): dist(f, monotone) ≤ 2·#violated edges, so the edge tester rejects with probability ≥ dist/(n·2ⁿ)",
+  "claim": "MonoTest.result is standalone and holds for every n and every f : (Fin n → Bool) → Bool. flip i x toggles coordinate i. viol f i counts the violated i-edges, the x with x i = false, f x = true and f (flip i x) = false; V f = Σᵢ viol f i. sortOp i f sorts f along every i-edge: the bottom gets f x && f (flip i x), the top gets f x || f (flip i x). sortAll f applies sortOp 0, …, sortOp (n−1) in turn (a foldl over List.finRange n). ham f g = #{x | f x ≠ g x}. distMono f is sInf {d | ∃ g monotone, ham f g = d}, where Monotone is Mathlib's for the pointwise product order on Fin n → Bool with false < true, i.e. the hypercube order. edges n is the set of pairs (x, i) with x i = false (the n·2ⁿ⁻¹ hypercube edges, x the bottom end), and rejects f is the subset with f x = true and f (flip i x) = false. The conjuncts are: (1) square lemma: for j ≠ i, viol (sortOp i f) j ≤ viol f j; (2) viol (sortOp i f) i = 0 and ham f (sortOp i f) = 2·viol f i; (3) Monotone f ↔ V f = 0; (4) sortAll f is monotone and ham f (sortAll f) ≤ 2·V f; (5) some monotone g has ham f g = distMono f (the infimum is attained, the set being nonempty since constants are monotone); (6) distMono f ≤ ham f g for every monotone g; (7) distMono f ≤ 2·V f; (8) 2·|edges n| = n·2ⁿ and |rejects f| = V f; (9) tester form: distMono f · |edges n| ≤ |rejects f| · (n·2ⁿ), i.e. the edge tester's rejection probability |rejects f|/|edges n| = V/(n·2ⁿ⁻¹) is at least distMono f/(n·2ⁿ). (9) is (7) rewritten with (8). Proof: (1) splits the sum over x into pairs {x, flip i x}; each pair and its j-neighbours form an i–j square, and a 32-case check shows sorting along i does not raise the square's j-violations. (4) is an induction over the nodup list of directions using (1) and (2) with the Hamming triangle inequality; the backward direction of (3) walks up one coordinate at a time.",
+  "novelty": "No record on the ledger names this gap. This is the first property-testing result on the ledger: no credited record has a tester, a distance-to-property, or the sorting (switch) operator. The nearest records are different statements: pr-164 (Harper's edge-isoperimetric inequality) counts hypercube edges leaving a set, not violated directed edges; pr-193 studies sensitivity and certificates of monotone functions, not distance to monotonicity; the open PR #147 (BLR) tests linearity, a different property with a Fourier proof. Provenance: a formalization of the edge-tester analysis of Goldreich, Goldwasser, Lehman, Ron and Samorodnitsky (2000), with their constant 2 (an ε-far f has at least ε·2ⁿ⁻¹ violated edges, i.e. rejection probability ≥ ε/n). No priority is claimed. What is new is the kernel-checked statement: the square lemma for the sorting operator, the explicit repair map sortAll with ham ≤ 2V, the characterization Monotone ↔ V = 0, the attained minimum distance, and the tester inequality as an exact count.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1007/s004930070011",
+      "relationship": "Goldreich, O., Goldwasser, S., Lehman, E., Ron, D. and Samorodnitsky, A. (2000), Testing Monotonicity, Combinatorica 20(3), 301–337: introduced the edge tester and analysed it with the per-direction sorting (switch) operator, giving distance ≤ 2·(violated edges) and O(n/ε) queries. That analysis is formalized here for the Boolean hypercube."
+    },
+    {
+      "reference": "Accepted track contribution pr-164-1a0f4365fede-0a95d06a6d3e (harper-edge-isoperimetry, PR #164), by @filipmm",
+      "relationship": "Harper's edge-isoperimetric inequality on the hypercube. Undirected edge boundary of a set, not violated directed edges or distance to monotonicity. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-193-3f55f7205f97-2ccd9dc4a2f6 (monotone-sensitivity-equals-certificate, PR #193), by @filipmm",
+      "relationship": "Monotone Boolean functions (same pointwise order) on pr-129's model: sensitivity equals certificate complexity. A complexity-measure result about monotone functions, not a test of monotonicity. Not a dependency."
+    }
+  ],
+  "research_direction": "Property testing: local edge testers for monotonicity on the Boolean hypercube",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/s004930070011",
+        "title": "Testing Monotonicity",
+        "authors": [
+          "O. Goldreich",
+          "S. Goldwasser",
+          "E. Lehman",
+          "D. Ron",
+          "A. Samorodnitsky"
+        ],
+        "relationship": "Source of the edge tester and its sorting-operator analysis with distance ≤ 2·(violated edges), formalized here.",
+        "priority_evidence": "Combinatorica 20(3) (2000) 301–337."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found no property-testing record, so the classical GGLRS edge-tester analysis was formalized on a fresh Fin n → Bool model with Mathlib's order. The square lemma is proved by pairing each x with flip i x and a finite case check on each i–j square; the repair bound by folding sortOp over the directions; the tester form by counting edges as pairs (x, i)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/monotonicity-edge-tester-hypercube.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/monotonicity-edge-tester-hypercube.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The edge tester and its sorting-operator analysis are classical (Goldreich, Goldwasser, Lehman, Ron and Samorodnitsky, 2000). No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical analysis. It claims no new mathematics and no P-versus-NP consequence. The constant is 2, as in GGLRS: distMono f ≤ 2·V f. The sharper bound distMono f ≤ V f was checked exhaustively for n ≤ 4 but is neither proved nor claimed. Conjunct (9) is (7) rewritten with the edge count (8); conjuncts (5) and (6) only say distMono is an attained minimum. Probabilities are stated as exact integer counts, and there is no query or randomness model: the tester's repetition count O(n/ε) and its one-sided error are described in words, not formalized. Only the Boolean hypercube and the edge tester are covered: not hypergrids [m]ⁿ or other posets, not non-Boolean ranges, not path or pair testers, not the directed isoperimetric improvements (Chakrabarty–Seshadhri, Khot–Minzer–Safra √n), and no query lower bound. The official verifier check has not yet been run on this bundle."
+}
