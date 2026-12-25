@@ -1,0 +1,102 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Polynomial method on pr-100's Fourier model: t-query amplitudes have degree ≤ t, so exact t-query algorithms give DegLE f (2t) and, by pr-174, D(f) ≤ 64t⁴",
+  "claim": "QPoly.result uses pr-100's sg (±1 sign of a bit) and integer Fourier coefficients coefZ, and #154's decision trees DT ι and degree bound DegLE f d (coefZ f S ≠ 0 ⇒ |S| ≤ d). New definitions: a real-amplitude query model with workspace. Q : Type is any basis set, q : Q → Option ι says which input bit (if any) a basis state queries, ψ0 : Q → ℝ is the start vector and U k : (Q → ℝ) →ₗ[ℝ] (Q → ℝ) are arbitrary linear steps (unitarity is not assumed). The phase oracle multiplies the amplitude at s by sg (x i) when q s = some i and leaves it unchanged when q s = none. run q ψ0 U x t applies oracle then U k for k = 0, …, t−1; acc q ψ0 U A t x = Σ_{s∈A} (run … x t s)². For every finite linearly ordered ι: (1) if acc A t x = [f x] for all x (an exact t-query algorithm for f), some decision tree computes f with depth ≤ 64·t⁴; (2) for every s and every S with |S| > t, Σ_x run … x t s · ∏_{i∈S} sg (x i) = 0 (each amplitude has Fourier degree ≤ t), and for every A and |S| > 2t the same holds for acc (acceptance has degree ≤ 2t); (3) exactness gives DegLE f (2t); (4) an exact algorithm for OR_N or PARITY_N has N ≤ 2t; (5) Deutsch's algorithm (Q = Bool, q = some, start (1, 1)/√2, U = Hadamard) has a unit start vector and a norm-preserving step and computes x₀ ⊕ x₁ exactly with one query, so the hypotheses of (1), (3) and (4) are satisfiable and (4) is tight for PARITY_2.",
+  "novelty": "No credited record contains a quantum lower bound by polynomials or a relation between quantum and classical query complexity. pr-230 (Grover, ours) is search-specific: its oracle reflects one marked index of Fin N and its steps need not be linear, so it cannot express an algorithm for a general f : (ι → Bool) → Bool; this record defines a general model instead. pr-230's limitation sentences (\"run admits arbitrary oracle-independent steps U k, which need not be unitary, and no conjunct quantifies over run in general\" and the BBBV / Ω(√N) optimality of Grover) are about pr-230's own model and stay open here; the BBBV hybrid bound for bounded-error search is our open PR #286, a different theorem and technique. New here: the degree-propagation lemma (2) by spans of characters (linear steps preserve degree, the oracle raises it by at most one, products add degrees), and its consequences (3) and (4). Conjunct (1) only composes (3) with pr-174's credited bound DegLE f d ⇒ D ≤ 4d⁴; that bound is cited, not re-proved. Approximate degree and bounded-error algorithms are deliberately not treated. The mathematics is Beals, Buhrman, Cleve, Mosca and de Wolf's (2001); provenance is formalization and no priority is claimed. Distinct from pr-129's use of the same paper (D ≤ C₁·bs₀, a classical lemma).",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1145/502090.502097",
+      "relationship": "Beals, R., Buhrman, H., Cleve, R., Mosca, M. and de Wolf, R. (2001), Quantum lower bounds by polynomials, Journal of the ACM 48(4), 778-797: source of the amplitude degree lemma (2), deg f ≤ 2·Q_E(f) (3), the OR/PARITY bounds (4) and D(f) = O(Q_E(f)⁴) (1)."
+    },
+    {
+      "reference": "https://doi.org/10.1007/BF01263419",
+      "relationship": "Nisan, N. and Szegedy, M. (1994), On the degree of Boolean functions as real polynomials, Computational Complexity 4(4), 301-313: degree versus decision-tree depth, the bound formalized in pr-174 and cited in (1)."
+    },
+    {
+      "reference": "https://doi.org/10.1098/rspa.1998.0164",
+      "relationship": "Cleve, R., Ekert, A., Macchiavello, C. and Mosca, M. (1998), Quantum algorithms revisited, Proc. R. Soc. Lond. A 454, 339-354: the exact one-query form of Deutsch's algorithm used in (5)."
+    },
+    {
+      "reference": "https://doi.org/10.1098/rspa.1985.0070",
+      "relationship": "Deutsch, D. (1985), Quantum theory, the Church–Turing principle and the universal quantum computer, Proc. R. Soc. Lond. A 400, 97-117: origin of Deutsch's problem (parity of two bits)."
+    },
+    {
+      "reference": "https://doi.org/10.1137/S0097539796300933",
+      "relationship": "Bennett, C. H., Bernstein, E., Brassard, G. and Vazirani, U. (1997), Strengths and weaknesses of quantum computing, SIAM J. Comput. 26(5), 1510-1523: the hybrid method (our open PR #286), a different lower-bound technique; not used here."
+    },
+    {
+      "reference": "Accepted track contribution pr-174-f9008388b389-1fbcf93a7bb9 (nisan-szegedy-bs-deg, PR #174)",
+      "relationship": "Imported formal dependency: NisanSzeg.result.2.1 (DegLE f d ⇒ a decision tree of depth ≤ 4·d⁴) gives (1); sg, coefZ, coef_eq and flip come from pr-100 and DT, DegLE from pr-154 in its closure."
+    }
+  ],
+  "research_direction": "Quantum query lower bounds by polynomials on pr-100's Fourier model: amplitude degree, deg f ≤ 2·Q_E(f) and D ≤ 64·Q_E⁴",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/502090.502097",
+        "title": "Quantum lower bounds by polynomials",
+        "authors": [
+          "Robert Beals",
+          "Harry Buhrman",
+          "Richard Cleve",
+          "Michele Mosca",
+          "Ronald de Wolf"
+        ],
+        "relationship": "Origin of the theorems formalized in (1)-(4).",
+        "priority_evidence": "Journal of the ACM 48(4), 778-797, 2001 (FOCS 1998)."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF01263419",
+        "title": "On the degree of boolean functions as real polynomials",
+        "authors": [
+          "Noam Nisan",
+          "Mario Szegedy"
+        ],
+        "relationship": "Degree versus decision-tree depth, used through pr-174 in (1).",
+        "priority_evidence": "Computational Complexity 4(4), 301-313, 1994."
+      },
+      {
+        "reference": "https://doi.org/10.1098/rspa.1998.0164",
+        "title": "Quantum algorithms revisited",
+        "authors": [
+          "Richard Cleve",
+          "Artur Ekert",
+          "Chiara Macchiavello",
+          "Michele Mosca"
+        ],
+        "relationship": "Exact one-query Deutsch algorithm in (5); the problem is from Deutsch, Proc. R. Soc. Lond. A 400, 97-117 (1985).",
+        "priority_evidence": "Proceedings of the Royal Society of London A 454, 339-354, 1998."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/174",
+        "title": "Nisan–Szegedy bs ≤ 4·deg² on pr-100's model",
+        "authors": [
+          "filipmm (pr-174)"
+        ],
+        "relationship": "Supplies DegLE f d ⇒ D ≤ 4·d⁴, cited in (1).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #174), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-25 the records on the research branch of MuncleUscles/p-vs-np, its evidence reports and all 301 pull requests (every state and author) were searched for quantum, query complexity, polynomial method, Beals, exact quantum, Deutsch, approximate degree, amplitude and oracle; the only quantum records are our pr-230 (Grover) and open PR #286 (BBBV hybrid bound), and pr-129 cites Beals et al. only for a classical lemma. Method: characters χ_S(x) = ∏_{i∈S} sg (x i) multiply by symmetric difference and sum to 0 for S ≠ ∅ (flip involution). Degree ≤ d means membership in the span of χ_S, |S| ≤ d (scalar), or of x ↦ χ_S(x)•v (vector-valued); linear steps map generators to generators, the oracle multiplies by χ_{(q s).toFinset}, evaluation lands in the scalar span, and Submodule.span_mul_span adds degrees. sg (f x) = 1 − 2·acc gives coefZ f S = 0 for |S| > 2t; OR and PARITY have nonzero top coefficient (2 and 2^N). No search for external proof-assistant formalizations was made. The proof was checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quantum-polynomial-method-exact-query.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/quantum-polynomial-method-exact-query.json --lean (dependency pr-174 and its closure pr-100, pr-154 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-174-f9008388b389-1fbcf93a7bb9",
+      "use": "Conjunct (1), first in the statement, applies NisanSzeg.result.2.1 to DegLE f (2t) from conjunct (3), giving a decision tree of depth ≤ 4·(2t)⁴ = 64·t⁴. pr-100's sg, coefZ, coef_eq and flip lemmas and pr-154's DT and DegLE (in pr-174's closure) are used as definitions throughout.",
+      "importance": "Essential for (1): the degree-to-depth bound is pr-174's; the query model, the amplitude degree lemma, deg f ≤ 2t and the OR/PARITY bounds are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorems are Beals, Buhrman, Cleve, Mosca and de Wolf's; the Fourier model is pr-100's and the degree-to-depth bound pr-174's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed. Only exact (zero-error) algorithms: bounded-error algorithms, approximate degree and Q_2(f) are not treated. Amplitudes are real; complex amplitudes reduce to real ones with one extra qubit, which is not formalized. Unitarity is not assumed in (1)-(4), so they hold for every linear query algorithm; only (5) exhibits a unitary one. (4) gives N ≤ 2t for OR_N, not the tight Q_E(OR_N) = N. The depth bound 64·t⁴ is Beals et al.'s route; Midrijanis's D ≤ 4·deg³ (pr-202) would give 32·t³ but is not declared, and D = O(Q_E³) is not stated. Conjunct (1) only composes (3) with pr-174. The model is new and is not pr-230's; pr-230's sentences on general run and BBBV stay open (BBBV is open PR #286). The pinned verifier b02a481 passed offline (QPoly.result depends only on propext, Classical.choice and Quot.sound); the official check is pending."
+}
