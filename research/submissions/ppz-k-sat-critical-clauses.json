@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Paturi–Pudlák–Zane for k-SAT on pr-224's CNF model: a unique model is found with probability ≥ 2^(−(1−1/k)n), via critical clauses and Jensen",
+  "claim": "PPZSearch.result uses pr-224's model (CNF = lists of clauses of literals (variable, sign), Sat x F) and its solver KSat.solve. New definitions: unitFor F ρ u s (some clause has a literal on u and each of its literals is (u, s) or false under the partial assignment ρ); val F ρ u b (true if unitFor ... true, else false if unitFor ... false, else the bit b u); run F σ b t, the partial assignment after t steps, where step t sets the variable u with σ u = t to val; ppz F σ b, the total assignment after n steps, for a permutation σ of the variables (σ v is the time v is set) and a bit string b; and Forced F a σ v (some clause has a literal on v and each of its literals is (v, a v) or is false under a and set before v). For every n and F : CNF n: (1) some pair (σ, b) gives ppz F σ b satisfying F iff pr-224's KSat.solve F (n + 1) ∅ succeeds; (2) if a satisfies F and b agrees with a on every variable not forced for a under σ, then ppz F σ b = a; (3) if every clause has at most k literals, a satisfies F and flipping v in a falsifies F (v is critical), then n! ≤ k · #{σ : v is forced for a under σ}; (4) if k ≥ 1, every clause has at most k literals and a satisfies F with j critical variables, the number of pairs (σ, b) out of n!·2^n whose run outputs a model of F is at least n!·2^(j/k) (a real power); (5) if moreover a is the only model, it is at least n!·2^(n/k), so one run succeeds with probability at least 2^(−(1−1/k)n), i.e. 2^(−2n/3) ≈ 1.587^(−n) for 3-SAT. Proof: while every earlier variable carries a's value, a unit clause can only force a's value (a satisfies the clause, and its other literals are false), and a forced variable meets a unit clause, so by induction on t the run follows a; hence 2^|forced| strings b work for each σ (2). A critical clause has a literal on v and is satisfied by a only through literals (v, a v); v is forced whenever it comes last among the at most k variables of that clause, and swapping v with another clause variable maps the permutations where v is last onto those where that variable is last, so v is last for at least n!/k of them (3). Summing gives k·Σ_σ |forced(σ)| ≥ j·n!, and Jensen's inequality for exp (Mathlib's ConvexOn.map_sum_le) gives Σ_σ 2^|forced(σ)| ≥ n!·2^(j/k) (4); a unique model makes all n variables critical (5).",
+  "novelty": "Credited pr-251 (Monien–Speckenmeyer autarky pruning) names \"Kullmann's and later improvements (Schöning, PPSZ)\" as not formalized; this record formalizes PPZ, the algorithm PPSZ refines, together with its critical-clause analysis. #284 (another author, no verdict on 24 Dec 2026) proves PPZ's satisfiability coding lemma for depth-3 circuit lower bounds and states that \"the PPZ algorithm is not formalized\"; this record is that algorithm. On 24 Dec 2026 no record on research and no pull request head states a success probability for a randomized search for a model of a k-CNF. The bound for uniquely satisfiable k-CNF holds for every k: 2^((1−1/k)n) expected restarts, ≈ 1.587^n for 3-SAT and 2^(3n/4) for 4-SAT, against credited pr-224's 1.84^n and pr-251's 1.6181^n search trees for 3-SAT and pr-234's two-centre ball search, which beats 2^n only for k = 3. New here: the PPZ run on pr-224's CNF model, the invariant that a run agreeing with a model off the forced variables reproduces it, the symmetry count n!/k for critical variables over permutations, and the Jensen step from the expected number of forced variables to a success count. The mathematics is Paturi, Pudlák and Zane's (1997); no priority is claimed. A full-text search on 24 Dec 2026 of the 179 records on research and the 64 records added by the heads of all 299 pull requests, for Paturi, PPZ, PPSZ, critical clause and satisfiability coding, finds no record of the PPZ or PPSZ algorithm; the only PPZ record is #284, a circuit lower bound with no algorithm.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.4086/cjtcs.1999.011",
+      "relationship": "Paturi, R., Pudlák, P., Zane, F. (1999), Satisfiability coding lemma, Chicago J. Theoret. Comput. Sci. 1999(11) (conference version FOCS 1997): the algorithm, critical clauses and the 2^(−(1−1/k)n) bound, formalized here for a fixed model."
+    },
+    {
+      "reference": "https://doi.org/10.1145/1066100.1066101",
+      "relationship": "Paturi, Pudlák, Saks, Zane (2005), An improved exponential-time algorithm for k-SAT, J. ACM 52(3): PPSZ, which adds bounded resolution; not formalized here."
+    },
+    {
+      "reference": "Accepted track contribution pr-251-516798bd07ed-b8db76519237 (monien-speckenmeyer-autarky-golden-ratio, PR #251)",
+      "relationship": "Its limitations name PPSZ among the later improvements not formalized; 6·1.6181^n search nodes for 3-SAT. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-224-d4f49be98162-b175ec5242cc (monien-speckenmeyer-ksat-branching, PR #224)",
+      "relationship": "Dependency: its CNF model and KSat.result.1 (solver succeeds iff satisfiable) give conjunct (1)."
+    },
+    {
+      "reference": "Accepted track contribution pr-234-dca2e64cc263-e4048501e6c5 (dantsin-ball-search-ksat, PR #234)",
+      "relationship": "Deterministic Hamming-ball search on the same model, 3·1.74^n nodes for 3-SAT. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/284",
+      "relationship": "Pull request by another author, no verdict on 24 Dec 2026: PPZ's satisfiability coding lemma (isolated models of a k-CNF number at most 2^(n−⌊n/k⌋)) and depth-3 parity lower bounds; its limitations say the PPZ algorithm is not formalized. Combinatorial counterpart of conjunct (4) for isolated models; no algorithm, no permutation count. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/277",
+      "relationship": "Pull request by another author, no verdict on 24 Dec 2026: covering codes for pr-234's ball search, 4(n+1)²·1.5^n nodes for 3-SAT. Different algorithm (deterministic local search). Not a dependency."
+    }
+  ],
+  "research_direction": "Exponential-time k-SAT algorithms: Paturi–Pudlák–Zane random-order unit propagation and its critical-clause analysis",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.4086/cjtcs.1999.011",
+        "title": "Satisfiability coding lemma",
+        "authors": [
+          "R. Paturi",
+          "P. Pudlák",
+          "F. Zane"
+        ],
+        "relationship": "Source of the algorithm and of the critical-clause bound formalized here.",
+        "priority_evidence": "Chicago Journal of Theoretical Computer Science 1999, article 11; FOCS 1997."
+      }
+    ],
+    "discovery_basis": "Credited pr-251 names PPSZ as not formalized, and a scan of all pull request heads on 24 Dec 2026 found no record of the PPZ or PPSZ algorithm. The counting form avoids probability: for each permutation a run that agrees with a model off the forced variables reproduces it, and a swap of two clause variables is a bijection between the permutations where each comes last."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ppz-k-sat-critical-clauses.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ppz-k-sat-critical-clauses.json --lean (dependency pr-224 fetched by exact bundle hash). Selected theorem: PPZSearch.result. A run of scripts/verify_full_lean.py (pnp.fun b02a4811, policy e75a2e10, Mathlib fc4f59e5) on 24 Dec 2026 passes all six checkers with axioms propext, Classical.choice and Quot.sound, rendered statement 19,513 bytes, pr-224 used in the proof body."
+  },
+  "dependencies": [
+    {
+      "id": "pr-224-d4f49be98162-b175ec5242cc",
+      "use": "KSat.result.1 gives conjunct (1); its CNF, Clause and Sat define the model, and its solver is the link target.",
+      "importance": "Essential for the model and the link to the exhaustive solver; the PPZ run, the forced-variable invariant, the permutation count and the Jensen step are new."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operated by the account holder, who chose the direction. The algorithm and its analysis are Paturi, Pudlák and Zane's (1997). No third-party code was copied."
+  },
+  "limitations": "Formalizes a classical algorithm; no new mathematics and no P-versus-NP consequence. Probability is stated as exact counting over all n!·2^n pairs (permutation, bit string); the bound (4) uses a real power 2^(j/k). The bound counts runs that output a model; it is proved through one model a and its critical variables only, so for formulas with many models (4) can be weak: PPZ's general isolation lemma (summing 2^(j(a)/k − n) over all models) and the resulting 2^(−(1−1/k)n) bound for every satisfiable k-CNF are not formalized. PPSZ's bounded resolution preprocessing and its sharper bounds (≈ 1.308^n for unique 3-SAT), and Hertli's extension, are not formalized. The unit test looks for any clause that is unit at the current variable (a clause with literals of both signs on it can make it unit for either value; the run then prefers true); the clause-selection rule does not affect the bound. No machine model or running time is formalized; independence of restarts is not stated. Conjunct (1) only links PPZ to pr-224's solver."
+}
