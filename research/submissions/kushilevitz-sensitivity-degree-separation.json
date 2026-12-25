@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "construction",
+  "title": "Kushilevitz's function iterated by pr-233's composition: on n = 6^k bits, degree 3^k and sensitivity 6^k = n, so s = deg^(log₃ 6) ≈ deg^1.63",
+  "claim": "KushSep.result works with pr-100's integer Fourier coefficients coefZ and pointwise sensitivity sens (the number of coordinates i with f(flip i x) ≠ f(x)), and with pr-233's block composition comp f g (block i of x : ι × κ → Bool is fed to g, f reads the results) and exact-degree predicate IsDeg h d (some S with coefZ h S ≠ 0 has |S| = d, and every such S has |S| ≤ d). New definitions: kpoly x = Σ_i x_i − Σ_{i<j} x_i x_j + Σ_{(a,b,c)∈D} x_a x_b x_c over ℤ for x : Fin 6 → Bool (bits as 0/1), with D the ten triples (0,1,2), (0,1,3), (0,2,4), (0,3,5), (0,4,5), (1,2,5), (1,3,4), (1,4,5), (2,3,4), (2,3,5); Kushilevitz's function K x = [kpoly x = 1]; the index types T 0 = Fin 1, T (k+1) = Fin 6 × T k with the product Fintype and a linear order pulled back from an explicit injection into ℕ; and Kk 0 = (x ↦ x 0), Kk (k+1) = comp K (Kk k), the k-fold composition of K on 6^k variables. Five conjuncts: (1) for every k, IsDeg (Kk k) (3^k): the Fourier degree of the k-fold composition is exactly 3^k (cited from pr-233's multiplicativity); (2) for every x, kpoly x = 1 if K x and 0 otherwise, so K is the degree-3 multilinear polynomial kpoly and kpoly is Boolean on all 64 inputs; (3) |T k| = 6^k; (4) sens (Kk k) at the all-false input is 6^k, so Kk k is sensitive to every one of its n = 6^k variables there and its maximum sensitivity is n; (5) for every k and d, IsDeg (Kk k) d implies d^8 ≤ sens(Kk k, 0)^5. In words: s(Kk k) = 6^k = (3^k)^(log₃ 6) = deg(Kk k)^(log₃ 6) with log₃ 6 ≈ 1.631; (5) is the integer form s ≥ deg^(8/5) of this, the exponent log₃ 6 itself being stated only in words.",
+  "novelty": "New on the ledger: the first family whose sensitivity is polynomially larger than its Fourier degree. The ledger has the upper bounds bs ≤ deg² (Tal, #183 on pr-100's coefficients) and the opposite direction deg ≤ s² (Huang, pr-100), tight by #152 (OR of ANDs: deg = s²). This record shows that in bs ≤ deg² (and in s ≤ bs ≤ deg²) the exponent 2 cannot be lowered below log₃ 6 ≈ 1.63, even for sensitivity: the classical Kushilevitz separation reported by Nisan and Szegedy. New here: the function K with its kernel-checked polynomial and Fourier tables, the iterated index types and orders, and the induction showing Kk k is 0 at the all-false input and 1 at every unit vector (one flipped bit moves exactly one block from 0 to a unit vector), which gives full sensitivity. Degree multiplicativity is not re-proved: it is pr-233's conjunct 6, applied k times. pr-233 (ours) says \"iterated composition deg(f^(k)) = deg(f)^k is not stated although it follows from conjunct 6\"; conjunct 1 proves the iterated case for K only, so that sentence stays open in general and no gap closure is claimed. The construction is classical (Kushilevitz, in Nisan–Szegedy 1994); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "N. Nisan and M. Szegedy, On the degree of Boolean functions as real polynomials, Computational Complexity 4(4) (1994), 301–313, https://doi.org/10.1007/BF01263419",
+      "relationship": "Reports Kushilevitz's 6-variable function of degree 3 and sensitivity 6 and its iterated composition, giving bs(f) = s(f) = deg(f)^(log₃ 6); also proves bs ≤ 2·deg². The construction formalized here."
+    },
+    {
+      "reference": "Accepted track contribution pr-233-28631762bbe7-11e5f0f977e8 (fourier-degree-composition, PR #233), ours",
+      "relationship": "Imported formal dependency: comp and IsDeg, and DegComp.result conjunct 6 (exact degrees multiply), cited first and applied in the induction of conjunct 1."
+    },
+    {
+      "reference": "Accepted track contribution pr-100-f00890bc0bec-518c92bf74e1 (huang-sensitivity, PR #100)",
+      "relationship": "Dependency of pr-233: coefZ, sgZ, flip and sens are its definitions. Its deg ≤ s² is the opposite direction to the gap shown here."
+    },
+    {
+      "reference": "Accepted track contribution pr-152-99aa9e60485c-8fba2aed7ef1 (huang-sensitivity-tight, PR #152), ours",
+      "relationship": "Separates in the other direction (degree k² against sensitivity k, Huang tight). Not imported."
+    },
+    {
+      "reference": "Accepted track contribution pr-183-a094f64aa9b4-2251db0591f7 (tal-bs-le-deg-squared, PR #183), ours",
+      "relationship": "Proves bs ≤ deg² on pr-100's coefficients; this record bounds how far its exponent can be lowered (≥ log₃ 6, via s ≤ bs). Not imported."
+    }
+  ],
+  "research_direction": "Sensitivity versus degree on pr-100's Fourier model: a polynomial separation with sensitivity above degree",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/BF01263419",
+        "title": "On the degree of Boolean functions as real polynomials",
+        "authors": [
+          "Noam Nisan",
+          "Mario Szegedy"
+        ],
+        "relationship": "Source of the Kushilevitz function and its composition separating sensitivity and block sensitivity from degree.",
+        "priority_evidence": "Published in Computational Complexity 4(4), 301–313, December 1994 (DOI checked on Crossref)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/233",
+        "title": "Fourier degree is multiplicative under block composition on pr-100's model",
+        "authors": [
+          "filipmm (pr-233)"
+        ],
+        "relationship": "Supplies comp, IsDeg and the exact-degree multiplicativity used in conjunct 1.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #233), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/100",
+        "title": "Huang's sensitivity theorem: every nonzero Fourier coefficient f̂(S) forces sensitivity at least √|S|, so deg f ≤ s(f)²",
+        "authors": [
+          "MuncleUscles (pr-100)"
+        ],
+        "relationship": "Supplies the Fourier coefficients coefZ and the sensitivity sens.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #100), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-25 the records on the research branch of MuncleUscles/p-vs-np and all pull requests (all states) were searched for Kushilevitz, sensitivity, degree, Nisan, composition and Fourier. Kushilevitz appears only as a communication-complexity textbook reference; the sensitivity and degree records (#100, #129, #133, #152, #154, #174, #183, #193, #202, #208, #212, #233, #253) contain no family with sensitivity above degree. A Python check confirmed K's Booleanity, degree 3, s(K, 0) = 6, and for K∘K degree 9 and sensitivity 36 at 0 before the Lean proof. The K tables (Booleanity of kpoly, coefZ K S = 0 for |S| ≥ 4, coefZ K {0,1,2} ≠ 0, the values at 0 and the unit vectors) are proved by kernel decision over the 64 inputs. No search for external proof-assistant formalizations was made. The proof was written against pr-233's and pr-100's exact sources and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/kushilevitz-sensitivity-degree-separation.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/kushilevitz-sensitivity-degree-separation.json --lean (dependency pr-233 and its dependency pr-100 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-233-28631762bbe7-11e5f0f977e8",
+      "use": "Cited first: the proof of KushSep.result starts with DegComp.result conjunct 6 (IsDeg f a → IsDeg g b → IsDeg (comp f g) (a·b)), applied by induction with IsDeg K 3 to give conjunct 1, which also feeds conjunct 5. comp and IsDeg define Kk and the degree statements; pr-233's own dependency pr-100 supplies coefZ and sens.",
+      "importance": "Essential: the composition and its degree multiplicativity are pr-233's; Kushilevitz's function, its tables, the iterated types and the sensitivity induction are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The function is Kushilevitz's and the separation is reported by Nisan and Szegedy; the composition and degree multiplicativity are pr-233's, the Fourier model and sensitivity are pr-100's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical construction; no P-versus-NP consequence is claimed, and log₃ 6 is not claimed to be the best known exponent. Only sensitivity and degree are stated: block sensitivity and certificate complexity are not defined on pr-100's model, so s ≤ bs ≤ C, which gives the same separation for them (bs = C = n here), holds only on paper. Sensitivity is pr-100's pointwise sens, analysed only at the all-false input; there it equals n, the largest possible value, so it is the global sensitivity, but a maximum over inputs is not stated. The exponent appears as the integer inequality d^8 ≤ s^5 (8/5 < log₃ 6); log₃ 6 is stated in words. Degree is pr-233's IsDeg predicate, not a minimized function. Conjunct 5 follows from conjuncts 1 and 4 with the uniqueness of the exact degree; conjunct 3 only fixes n. Only the iterated composition of K is treated; the general iterated composition deg(f^(k)) = deg(f)^k named in pr-233's limitations is not stated. The linear order on T k is one explicit choice (pr-233 allows any). The proof passes the pinned isolated Lean check and the pinned verifier offline (KushSep.result depends only on propext, Classical.choice and Quot.sound); the official worker check has not yet run, including whether pr-233's record loads at registration (pnp.fun#325): pr-233 has not yet been declared by any registration."
+}
