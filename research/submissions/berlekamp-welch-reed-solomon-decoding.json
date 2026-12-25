@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "algorithm",
+  "title": "Berlekamp–Welch decoding of Reed–Solomon codes over any field: every nonzero key-equation solution gives P = Q/E for up to e errors, 2e + k ≤ n",
+  "claim": "BerlekampWelch.result is standalone. Let F be any field with decidable equality, n, k, e natural numbers, a : Fin n → F injective (distinct evaluation points), P : F[X] a message with P.degree < k, and r : Fin n → F a received word with #{i | r i ≠ P.eval (a i)} ≤ e, where 2e + k ≤ n. The theorem proves four conjuncts. (1) Solvability of the Berlekamp–Welch key equation: there exist E, Q : F[X] with E monic, E.natDegree = e, Q.degree < e + k and Q.eval (a i) = r i · E.eval (a i) for every i. (2) Decoder correctness: for all E, Q : F[X] with E ≠ 0, E.natDegree ≤ e, Q.degree < e + k and Q.eval (a i) = r i · E.eval (a i) for every i, Q = P · E and Q / E = P. So any nonzero solution of the linear system the decoder solves returns the message, and E need not be monic or of exact degree e. (3) Reed–Solomon distance: every P' ≠ P with P'.degree < k agrees with P on fewer than k of the points, so distinct codewords differ in at least n − k + 1 places. (4) Unique decoding: every P' with P'.degree < k and at most e positions where r i ≠ P'.eval (a i) equals P. Conjuncts (3) and (4) are short corollaries, of Mathlib's root count and of (3) respectively. They are kept as the distance and uniqueness facts the decoder relies on. Proof: (1) takes E₀ = ∏_{i ∈ err}(X − aᵢ) · X^{e − |err|} and Q₀ = P·E₀. (2) is the two-solution cross-multiplication lemma. Q·E₀ − P·E₀·E has degree < 2e + k ≤ n and vanishes at every aᵢ, because both terms equal rᵢE(aᵢ)E₀(aᵢ). So it is zero, and cancelling E₀ ≠ 0 in F[X] gives Q = P·E.",
+  "novelty": "No record on the ledger names this gap, and none is quoted. This is the first algebraic error-correcting code and the first decoding algorithm on the ledger. pr-169 (binary Gilbert–Varshamov, Hamming and Singleton bounds), pr-206 (binary Hamming and Varshamov linear codes) and pr-215 (entropy-form Hamming balls) prove bounds and constructions for binary codes, with no decoder. pr-189 uses Lagrange interpolation over a field for exact k-wise uniformity, not for error correction. Here the code is Reed–Solomon over an arbitrary field, and the decoder is Berlekamp–Welch's key equation. Solvability is proved, and decoding correctness is proved for every nonzero solution, not only the monic degree-e one. The proof rests on the two-solution cross-multiplication lemma. Mathlib at the pin has no Reed–Solomon code or Berlekamp–Welch decoder; its root-count lemma is imported, not re-proved. Provenance: a formalization of the classical algorithm (Welch and Berlekamp, 1986 patent; Reed and Solomon, 1960). No priority is claimed. Reed–Solomon decoding underlies the low-degree testing and self-correction machinery of PCPs and of worst-case to average-case reductions (Gemmell–Sudan).",
+  "prior_art": [
+    {
+      "reference": "https://patents.google.com/patent/US4633470A",
+      "relationship": "Welch, L. R. and Berlekamp, E. R., Error correction for algebraic block codes, US Patent 4,633,470 (granted 30 December 1986): the key-equation decoder Q(aᵢ) = rᵢE(aᵢ) formalized here."
+    },
+    {
+      "reference": "https://doi.org/10.1137/0108018",
+      "relationship": "Reed, I. S. and Solomon, G. (1960), Polynomial codes over certain finite fields, J. SIAM 8(2), 300–304: the evaluation code of polynomials of degree < k used here, and its distance n − k + 1 (conjunct 3)."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0020-0190(92)90195-2",
+      "relationship": "Gemmell, P. and Sudan, M. (1992), Highly resilient correctors for polynomials, Information Processing Letters 43(4), 169–174: the standard published presentation of Berlekamp–Welch decoding, used here for self-correction of low-degree polynomials."
+    },
+    {
+      "reference": "Accepted track contribution pr-169-a4d76492e6a8-4496b627be94 (binary-coding-bounds-gilbert-varshamov-hamming-singleton, PR #169)",
+      "relationship": "Binary coding bounds, including a combinatorial Singleton bound for binary codes. There, codes are sets of binary words with no algebraic structure and no decoder. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-206-3311d7cf963e-c2500e1f9368 (hamming-perfect-varshamov-linear, PR #206)",
+      "relationship": "Binary linear codes on pr-169's model (perfect Hamming codes, Varshamov parity-check codes), with no decoding algorithm. A different code family over F₂. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-189-22d97eddfe13-51be650c3b60 (kwise-polynomial-sample-spaces, PR #189)",
+      "relationship": "Polynomials over a finite field evaluated at distinct points, used with Lagrange interpolation for k-wise independence. Not error correction. Not a dependency."
+    }
+  ],
+  "research_direction": "Algebraic coding for PCPs and derandomization: Reed–Solomon codes with a proved unique decoder",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://patents.google.com/patent/US4633470A",
+        "title": "Error correction for algebraic block codes",
+        "authors": [
+          "L. R. Welch",
+          "E. R. Berlekamp"
+        ],
+        "relationship": "Source of the key-equation decoding algorithm formalized here.",
+        "priority_evidence": "US Patent 4,633,470, granted 30 December 1986 (filed 1983)."
+      },
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial Codes Over Certain Finite Fields",
+        "authors": [
+          "I. S. Reed",
+          "G. Solomon"
+        ],
+        "relationship": "Defines the Reed–Solomon code and its distance.",
+        "priority_evidence": "Journal of the Society for Industrial and Applied Mathematics 8(2) (1960) 300–304."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0020-0190(92)90195-2",
+        "title": "Highly resilient correctors for polynomials",
+        "authors": [
+          "P. Gemmell",
+          "M. Sudan"
+        ],
+        "relationship": "Published presentation of the Berlekamp–Welch decoder and the two-solution argument.",
+        "priority_evidence": "Information Processing Letters 43(4) (1992) 169–174."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found binary coding bounds (pr-169, pr-206, pr-215) but no algebraic code and no decoding algorithm, so the classical Berlekamp–Welch decoder was formalized over an arbitrary field. The error-locator E₀ = ∏_{err}(X − aᵢ)·X^{e−|err|} gives solvability. A degree count against Mathlib's root bound (a nonzero polynomial of natDegree < n has fewer than n roots among distinct points) gives that any two solutions cross-multiply to the same polynomial, and hence Q = P·E."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/berlekamp-welch-reed-solomon-decoding.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/berlekamp-welch-reed-solomon-decoding.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The decoding algorithm is classical (Welch and Berlekamp, 1986; Reed and Solomon, 1960). No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical algorithm. It claims no new mathematics and no P-versus-NP consequence. The linear-algebra step is not formalized: the n × (2e + k + 1) linear system for the coefficients of E and Q is not set up or solved, and its O(n³) field-operation cost is not stated. The theorem states that the system has a solution with E monic of degree e, and that every nonzero solution decodes, which is what the algorithm's correctness needs. There is no running-time bound or machine model. Decoding beyond (n − k)/2 errors is not covered: no Sudan or Guruswami–Sudan list decoding. Error locations are not output. DecidableEq F is assumed only to form the error set as a Finset. Conjuncts (3) and (4) are short corollaries and carry no separate weight. The official verifier check has not yet been run on this bundle; the pinned verifier passed offline."
+}
