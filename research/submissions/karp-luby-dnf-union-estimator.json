@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Karp–Luby–Madras estimator for #DNF: mean |U|/|Ω| ≥ 1/m, relative variance ≤ m − 1, so 4m/ε² samples give a (1 ± ε)-count with probability ≥ 3/4",
+  "claim": "KarpLuby.result is standalone and has three parts. The only new definition is est S x = 1/#{j | x ∈ S j}, the inverse coverage of x by a family S : Fin m → Finset α. (1) Exact variance of a k-sample sum over a product space. For a finite set Ω, any f : Ω → ℚ with Σ_Ω f = 0, and every k: Σ over ω ∈ Ω^k (Fintype.piFinset) of (Σ_j f(ω_j))² equals k·|Ω|^(k−1)·Σ_Ω f². (2) Union estimation, for every finite α, m and S. Let Ω = univ.sigma S = {(i, x) : x ∈ S_i} and U = ⋃_i S_i. (a) Σ over (i, x) ∈ Ω of est S x = |U|. (b) |U| ≤ |Ω|. (c) |Ω| ≤ m·|U|, so the mean |U|/|Ω| is at least 1/m. (d) Σ over Ω of (|Ω|·est S x − |U|)² ≤ (m − 1)·|U|²·|Ω|: the relative variance of the estimator is at most m − 1. (e) Counting Chebyshev, for every k ≥ 1 and ε > 0. Let B be the number of k-tuples ω ∈ Ω^k on which the estimate |Ω|/k·Σ_j est S (ω_j).2 differs from |U| by at least ε·|U|. Then B·kε² ≤ (m − 1)·|Ω|^k. If moreover 4m ≤ kε², then 4B ≤ |Ω|^k: k = ⌈4m/ε²⌉ uniform samples give a (1 ± ε)-approximation of |U| with probability at least 3/4. (3) DNF instance. A term over n variables is T_i : Fin n → Option Bool, where none means the variable is absent and some b means the literal x_v = b. Its model set is S_i = piFinset (fun v => (T_i v).elim univ {·}). (a) x ∈ ⋃_i S_i iff some term i has x v = b whenever T_i v = some b, so U is exactly the set of satisfying assignments of the DNF ⋁_i T_i. (b) |S_i| = 2^#{v | T_i v = none}. Taking S_i to be these model sets in (2) gives the #DNF FPRAS of Karp, Luby and Madras. The sample space has the computable size |Ω| = Σ_i 2^(free variables of T_i) and is sampled by picking i with weight |S_i| and then a uniform model of T_i. Then ⌈4m/ε²⌉ samples estimate the number of satisfying assignments within a factor 1 ± ε with probability ≥ 3/4.",
+  "novelty": "No record on the ledger names this gap. This is the first approximate-counting result (FPRAS) on the ledger; counting complexity has been absent so far. pr-57 (subcube fooling sets) bounds the size of DNF formulas, not the number of their models. Our pr-243 (majority-vote amplification) also counts over k-tuples Fin k → Ω, but it bounds the binomial tail of a fixed bad set. Here the argument is a second-moment identity for a real-valued estimator on a product space. pr-243 is not used, and none of its statements or code is reused. Provenance: a formalization of the Karp–Luby–Madras coverage estimator (1983/1989); no priority is claimed. What is new is the kernel-checked form: the exact product-space variance identity (1), proved by expanding the square and evaluating each pair of coordinates with Finset.prod_univ_sum; the exact mean, the 1/m bound and the relative-variance bound; and Chebyshev's inequality as an exact count of bad sample tuples, with the explicit 4m/ε² sample count, all instantiated at DNF term models.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0196-6774(89)90038-2",
+      "relationship": "Karp, R. M., Luby, M. and Madras, N. (1989), Monte-Carlo approximation algorithms for enumeration problems, Journal of Algorithms 10(3), 429–448: the coverage estimator for the size of a union of sets and its application to #DNF, formalized here (Chebyshev version only)."
+    },
+    {
+      "reference": "https://doi.org/10.1109/sfcs.1983.35",
+      "relationship": "Karp, R. M. and Luby, M. (1983), Monte-Carlo algorithms for enumeration and reliability problems, 24th FOCS, 56–64: first appearance of the DNF counting estimator."
+    },
+    {
+      "reference": "Accepted track contribution pr-243-10bd498fc3cb-1cb1fd144c1d (majority-error-amplification, PR #243), by @filipmm",
+      "relationship": "Majority-vote amplification as an exact count over k-tuples of seeds. It uses the same uniform product space Fin k → Ω, but a binomial-tail argument for a fixed bad set, not a second moment. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-57-05a2520b66c9-e4ebd77f6bef (subcube-fooling-cnf-bounds, PR #57), by @instasamer",
+      "relationship": "Lower bounds on the size of CNF and DNF formulas (terms as subcubes). Here terms are subcubes too, but the question is how many models a DNF has, not how large it must be. Not a dependency."
+    }
+  ],
+  "research_direction": "Counting complexity: randomized approximation schemes for #P problems, starting with #DNF",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0196-6774(89)90038-2",
+        "title": "Monte-Carlo approximation algorithms for enumeration problems",
+        "authors": [
+          "R. M. Karp",
+          "M. Luby",
+          "N. Madras"
+        ],
+        "relationship": "Source of the coverage estimator for the size of a union of sets, its mean and relative-variance bounds, and the #DNF FPRAS, formalized here.",
+        "priority_evidence": "Journal of Algorithms 10(3) (1989) 429–448; earlier version: Karp and Luby, FOCS 1983, 56–64, doi:10.1109/sfcs.1983.35."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found no approximate-counting result, so the classical Karp–Luby–Madras estimator was formalized on a fresh model: a union of finite sets, specialised to DNF terms written as Fin n → Option Bool. The mean comes from double counting, Σ_Ω h(x) = Σ_{x∈U} c(x)·h(x). The variance bound uses est² ≤ est and |Ω| ≤ m|U|. For the k-sample step, an exact variance identity over Ω^k replaces probabilistic independence, and Chebyshev becomes a count of bad tuples. A Python check (exact rationals, 500 random set systems and DNFs) confirmed the mean and variance bounds before the proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/karp-luby-dnf-union-estimator.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/karp-luby-dnf-union-estimator.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The estimator and its analysis are classical (Karp, Luby and Madras, 1989). No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical algorithm. It claims no new mathematics and no P-versus-NP consequence. Probability is expressed as exact counts over the uniform product space Ω^k. The sampler (pick i with weight |S_i|, then a uniform model of T_i) is justified by the fact that it induces the uniform distribution on Ω, but no randomized machine model, running time or bit complexity is formalized. Only Chebyshev is used, giving success probability 3/4 at 4m/ε² samples. Median-of-means amplification to 1 − δ with O(m·log(1/δ)/ε²) samples is not stated. The DNF instantiation is given through part 3: U is the DNF model set and |S_i| = 2^(free variables). Part 2 is stated for an arbitrary family S, and the substitution S_i := models of T_i is one step that is not restated as a separate conjunct (to keep the statement small). #DNF being #P-complete (Valiant 1979) is background only and is not formalized. Not covered: the Karp–Luby–Madras self-adjusting coverage algorithm, network reliability, other FPRAS (permanent, knapsack counting). The official verifier check has not yet been run on this record; an offline run of the pinned verifier passed."
+}
