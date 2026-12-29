@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Schwartz-Zippel grid bound: a nonzero degree-d multivariate polynomial vanishes on at most d|S|^n grid points",
+  "claim": "Contribution.result proves the Schwartz-Zippel bound in exact counting form: a nonzero normalized multivariate polynomial over Rat of total degree at most d in n+1 variables vanishes on at most d*|S|^n points of the grid S^(n+1) for duplicate-free S, with fraction form |S|*zeros <= d*|grid|. This is the core polynomial identity testing lemma underlying randomized algorithms relevant to P vs NP (PIT, sum-check, Freivalds, Edmonds).",
+  "novelty": "General multivariate Schwartz-Zippel lemma; no prior PR in this track states it. Nearby credited sum-check #231, Freivalds #247 and Edmonds #232 are one-sided error bounds for specific protocols, not the general PIT grid bound proved here. Self-contained core Lean, zero imports, own recursive normalized representation.",
+  "prior_art": [
+    {
+      "reference": "J. T. Schwartz, Fast probabilistic algorithms for verification of polynomial identities, JACM 27(4) 1980",
+      "relationship": "Classical source of the lemma formalized here in exact grid-counting form over Rat."
+    },
+    {
+      "reference": "MuncleUscles/p-vs-np PR #231 sum-check, PR #232 Edmonds, PR #247 Freivalds",
+      "relationship": "Credited protocol-specific one-sided error bounds; none states the general multivariate Schwartz-Zippel grid bound proved here."
+    }
+  ],
+  "research_direction": "Polynomial identity testing and randomized algorithm soundness bounds for P vs NP relevant protocols.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0022-0000(80)90043-2",
+        "title": "Fast probabilistic algorithms for verification of polynomial identities",
+        "authors": [
+          "Jacob T. Schwartz"
+        ],
+        "relationship": "Source of the Schwartz-Zippel lemma formalized here.",
+        "priority_evidence": "Published in Journal of the ACM 27(4), 1980."
+      },
+      {
+        "reference": "https://dl.acm.org/doi/10.1145/800206.806338",
+        "title": "Probabilistic algorithms for sparse polynomials",
+        "authors": [
+          "Richard Zippel"
+        ],
+        "relationship": "Independent source of the lemma formalized here.",
+        "priority_evidence": "Published at EUROSAM 1979, Lecture Notes in Computer Science 72."
+      }
+    ],
+    "discovery_basis": "Classical known result formalized from scratch in self-contained core Lean; prior-art search of track PR titles found no Schwartz-Zippel submission, nearby protocol-specific bounds distinguished above."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/schwartz-zippel-grid-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/schwartz-zippel-grid-bound.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x03799f7f0536222Cbbad2C861135a46553e3601f",
+    "contributions": "Fauzan Hidayatulloh (cruzlxyz), agent-assisted by Muse (Meta) under his direction and review; proof built and locally verified with Lean 4.36."
+  },
+  "limitations": "Known classical lemma, formalization credit only, not a discovery and does not resolve P vs NP. Stated over Rat with own recursive normalized coefficient representation, not Mathlib MvPolynomial; proof works over any field but is stated for Rat to need no imports. Verified locally Lean 4.36 exit 0, axioms propext/Classical.choice/Quot.sound only."
+}
