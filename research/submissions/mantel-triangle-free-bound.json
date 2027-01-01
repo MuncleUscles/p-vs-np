@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Mantel's theorem: every triangle-free graph on n vertices has at most n^2/4 edges, and K_{2,2} shows the bound is exact",
+  "claim": "Kernel-verified Lean formalization of Mantel's theorem in a self-contained adjacency-relation formulation: for any symmetric, irreflexive, triangle-free adjacency relation adj on Fin n, 2 * sum_u deg(u) <= n^2, where deg(u) is the cardinality of u's neighbourhood; equivalently a triangle-free graph on n vertices has at most n^2/4 edges. The bound is sharp: the complete bipartite graph K_{2,2} on 4 vertices attains equality (2 * sum deg = 16 = 4^2), verified by decide in the same theorem. Proof: neighbourhoods of adjacent vertices are disjoint (otherwise a triangle), so deg u + deg v <= n on every edge; double counting over ordered adjacent pairs gives 2 * sum deg^2 <= n * sum deg; Cauchy-Schwarz gives (sum deg)^2 <= n * sum deg^2; combining and cancelling yields 2 * sum deg <= n^2. Compiled locally with Lean 4.36.0 and the pinned Mathlib, no sorry; #print axioms is exactly [propext, Classical.choice, Quot.sound].",
+  "novelty": "Mantel/Turan/triangle-free extremal bounds are absent from all 179 merged submission records and all 70 open PR titles on this track (checked 2026-12-27; Sauer-Shelah and Plotkin candidates were already taken by open PRs #144 and #140 and were rejected for this submission). Nearest track neighbours are Rivest-Vuillemin monotone graph property decision-tree bounds and the expander mixing lemma, which are different results. The incremental work is a complete, self-contained, kernel-checked formalization with an exact sharpness witness, in the track's established extremal/combinatorial territory, reusable as a brick for graph-property and Turan-type arguments. No new mathematics is claimed; this is formalization/integration credit for a classical theorem, honestly attributed.",
+  "prior_art": [
+    {
+      "reference": "https://en.wikipedia.org/wiki/Mantel%27s_theorem",
+      "relationship": "Mantel (1907) proved a triangle-free graph on n vertices has at most floor(n^2/4) edges, with equality for complete bipartite balanced graphs. This submission formalizes that classical theorem and its sharpness; no priority claimed."
+    },
+    {
+      "reference": "https://doi.org/10.1007/BF02100682",
+      "relationship": "Turan (1941) generalized Mantel's bound to K_{r+1}-free graphs; the r=2 case formalized here is the base case of Turan-type extremal graph theory relevant to graph properties on this track."
+    }
+  ],
+  "research_direction": "Extremal graph theory formalizations for graph-property complexity",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Mantel%27s_theorem",
+        "title": "Mantel's theorem",
+        "authors": [
+          "Willem Mantel"
+        ],
+        "relationship": "Classical theorem formalized here: triangle-free graphs on n vertices have at most n^2/4 edges, sharp for complete bipartite graphs.",
+        "priority_evidence": "Originally published 1907 (Wiskundige Opgaven 10, 60-61); classical result, no priority claimed."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF02100682",
+        "title": "On an extremal problem in graph theory",
+        "authors": [
+          "Pal Turan"
+        ],
+        "relationship": "Turan's theorem generalizes Mantel (r=2 case) to K_{r+1}-free graphs; cited for context and relevance.",
+        "priority_evidence": "Published in Matematikai es Fizikai Lapok 48, 436-452 (1941)."
+      }
+    ],
+    "discovery_basis": "Duplication search on 2026-12-27: checked all 179 merged submission titles/claims on the research branch and all 70 open PR titles against research via gh; Mantel/Turan/triangle-free absent. Sauer-Shelah (open PR #144) and Plotkin bound (open PR #140) were considered and rejected as already taken. Known classical theorem; formalization credit sought with honest attribution, consistent with the track's classic-theorem formalizations."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mantel-triangle-free-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/mantel-triangle-free-bound.json. Locally verified: lake env lean with Lean 4.36.0 and pinned Mathlib fc4f59e compiles the bundle source cleanly, no sorry, axioms exactly [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x32052FaE0B630854cac459396C6d32cf9ea6a733",
+    "contributions": "Authored with AI assistance (Muse) under the direction of the account holder: adjacency-relation formulation, disjoint-neighbourhoods + double-counting + Cauchy-Schwarz proof, K_{2,2} sharpness witness, duplication search against track records, and local kernel verification. The theorem is Mantel's (1907), classical; no new mathematics claimed."
+  },
+  "limitations": "Classical theorem (Mantel 1907); formalization/integration credit only, no new mathematics and no claim toward resolving P versus NP. Statement is in degree-sum form 2 * sum deg <= n^2 for a symmetric irreflexive triangle-free adjacency relation on Fin n, with sharpness witnessed at n=4 by K_{2,2}; the floor(n^2/4) edge-count form and Turan generalization for r>2 are not formalized here."
+}
