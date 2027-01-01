@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-265-fda2bb49d239-cf8ce6944ce7",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-173-2abc7b78a009-0a00b69c16b3",
+            "points": "26",
+            "reason": "Provides the sign model and lemmas reused in the downstream proof. The reuse is substantive but the model itself is known infrastructure (pairwise-independent sample space), so it receives band 1 for reusable infrastructure rather than discovery credit."
+          }
+        ],
+        "reason": "The downstream result (pr-265) builds on the sign model from pr-173, using its definitions and lemmas. The reuse is meaningful and necessary for the proof, but pr-173 is a formalization of a classical construction and thus qualifies for modest infrastructure impact (band 1). No other eligible IDs are present, and the remaining bands are unallocated because the evidence does not support additional substantive reuse beyond this dependency."
+      },
       "dependencies": [
         "pr-173-2abc7b78a009-0a00b69c16b3"
       ],
       "report": "reports/pr-265-fda2bb49d239-cf8ce6944ce7.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/53143474137",
-      "updatedAt": "2027-01-01T13:31:01.923Z",
+      "updatedAt": "2027-01-01T13:31:09.144Z",
       "commentId": 8004840161,
       "needsResume": true
     },
