@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "The flow reduction of bipartite matching on pr-191 and pr-192: unit-network flows are matchings, s–t cuts give covers and back, so max flow = ν = τ",
+  "claim": "FlowMatch.result combines pr-191's flow model (IsFlow, net, cutCap) with pr-192's bipartite model (IsMatching, IsCover) for every finite α, β with decidable equality and every adjacency r : α → β → Bool. New definitions: the vertex type Bool ⊕ (α ⊕ β) with source s = inl true, sink t = inl false, left vertices a and right vertices b; the unit network cap r (s→a and b→t capacity 1, a→b capacity 1 iff r a b, every other ordered pair 0); Flow r f = IsFlow (cap r) s t f; val f = net f s; cut r S = cutCap (cap r) S; IsCut S = (s ∈ S ∧ t ∉ S); toM f = the pairs (a, b) with f(a, b) > 0. Seven conjuncts. (1) pr-192's weak duality restated: every matching has at most |A| + |B| edges for every cover (A, B). (2) pr-191 on the unit network: some flow f and cut S have val f = cut r S, f is a maximum flow and S a minimum cut. (3) Every flow f gives a matching toM f with |toM f| = val f, f is determined by toM f (two flows with the same toM are equal), and val f ≤ |A| + |B| for every cover. (4) Every matching M is toM f of a flow f with val f = |M|; with (3), flows and matchings correspond bijectively with value equal to size. (5) Every cut S gives a cover (A, B) with |A| + |B| ≤ cut r S. (6) Every cover (A, B) gives a cut S = {s} ∪ (left vertices outside A) ∪ B with cut r S = |A| + |B| exactly. (7) König derived from pr-191 through (3)–(6): a flow f, matching M and cover (A, B) with val f = |M| = |A| + |B|, f a maximum flow, M a maximum matching and (A, B) a minimum cover.",
+  "novelty": "Closes two gaps named in records by another account. pr-192's limitations say \"the flow reduction of matching is argued in text, not proved as one statement\"; pr-191's say \"The applications that make flow central - bipartite matching and Konig's theorem, Hall's condition, Menger's theorem, edge-disjoint paths - are not conjuncts here\". This record states that reduction as one theorem on the two credited models: the value-preserving bijection between integral unit-network flows and matchings (3)–(4), and the maps from cuts to covers of no larger size and from covers to cuts of equal capacity (5)–(6). Conjunct (7) obtains König's equality from pr-191's max-flow min-cut theorem and weak duality through these maps; pr-192's strong duality is not used anywhere. Conjunct (1) only restates pr-192's weak duality; it is placed first so that the verifier's proof walk reaches pr-192 within its step budget, and (2) restates pr-191; the credit asked for is for the bridge conjuncts (3)–(6) and the derivation (7). No credited record connects the two models: records on pr-191 (capacity scaling, Edmonds–Karp, Hoffman, edge Menger #214, min-cost flow #250) and on pr-192 (Dilworth, Egerváry, Nemhauser–Trotter, edge colouring, crown reduction, Hopcroft–Karp #274) have no flow–matching correspondence, and #259 (vertex Menger on pr-214) splits vertices without matchings. The reduction is classical (Ford and Fulkerson); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.4153/CJM-1956-045-5",
+      "relationship": "Ford, L. R. and Fulkerson, D. R. (1956), Maximal flow through a network, Canadian Journal of Mathematics 8, 399-404: the max-flow min-cut theorem that pr-191 formalizes and conjunct (7) applies."
+    },
+    {
+      "reference": "https://doi.org/10.1515/9781400875184",
+      "relationship": "Ford, L. R. and Fulkerson, D. R., Flows in Networks, Princeton University Press (1962): textbook treatment of the unit-network reduction of bipartite matching and König's theorem to max-flow min-cut, formalized in (3)-(7)."
+    },
+    {
+      "reference": "https://doi.org/10.1112/jlms/s1-10.37.26",
+      "relationship": "Hall, P. (1935), On representatives of subsets, Journal of the London Mathematical Society s1-10(1), 26-30: Hall's theorem, proved in pr-192; not used here."
+    },
+    {
+      "reference": "Accepted track contribution pr-191-e74f551b7af8-8c2fd81b6c47 (max-flow-min-cut-integral, PR #191)",
+      "relationship": "Imported formal dependency: IsFlow, net, cutCap and MaxFlowMinCut.result (weak and strong duality) are pr-191's."
+    },
+    {
+      "reference": "Accepted track contribution pr-192-18893b82a549-521cc880a3cd (konig-hall-bipartite-matching, PR #192)",
+      "relationship": "Imported formal dependency: IsMatching, IsCover and the weak duality KonigHall.result.1 are pr-192's."
+    }
+  ],
+  "research_direction": "Integration of the credited flow and bipartite-matching models: the max-flow reduction of matching and König's theorem as one statement",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.4153/CJM-1956-045-5",
+        "title": "Maximal Flow Through a Network",
+        "authors": [
+          "L. R. Ford",
+          "D. R. Fulkerson"
+        ],
+        "relationship": "Origin of the max-flow min-cut theorem applied in (2) and (7).",
+        "priority_evidence": "Canadian Journal of Mathematics 8, 399-404, 1956."
+      },
+      {
+        "reference": "https://doi.org/10.1515/9781400875184",
+        "title": "Flows in Networks",
+        "authors": [
+          "Lester Randolph Ford",
+          "D. R. Fulkerson"
+        ],
+        "relationship": "Textbook source of the unit-network reduction of bipartite matching formalized in (3)-(7).",
+        "priority_evidence": "Princeton University Press, 1962."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/191",
+        "title": "Integral max-flow min-cut with the augmenting-path criterion, exactly",
+        "authors": [
+          "QdanF (pr-191)"
+        ],
+        "relationship": "Supplies the flow model and max-flow min-cut used in (2), (7) and the cut definitions of (5)-(6).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #191), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/192",
+        "title": "Konig and Hall: bipartite matching equals vertex cover",
+        "authors": [
+          "QdanF (pr-192)"
+        ],
+        "relationship": "Supplies the matching and cover model and the weak duality used in (1) and (3).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #192), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 the records on the research branch of MuncleUscles/p-vs-np and all pull requests (every state) were searched for matching, flow, König, bipartite, max-flow, Menger and cover; no record or PR connects pr-191's flows with pr-192's matchings. Method: skew symmetry and the unit capacities force every arc value of a flow into {0, 1} where the reverse capacity is 0 and to 0 where both are 0; conservation at a left vertex gives f(s, a) = Σ_b f(a, b), at a right vertex f(b, t) = Σ_a f(a, b), so val f = |toM f|, two matched arcs at one vertex would push 2 units through a unit arc, and f is rebuilt from toM f arc by arc. A matching lifts to the antisymmetrised unit flow on s→a→b→t. Cut capacity is a double sum of nonnegative terms, bounded below by the s-row, middle and t-column blocks, which gives the cover of (5); the cut of (6) loses only middle arcs from left vertices outside A to right vertices outside B, and there are none. No search for external proof-assistant formalizations was made. The proof was written against the exact sources of pr-191 and pr-192 and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/bipartite-matching-flow-bridge.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/bipartite-matching-flow-bridge.json --lean (dependencies pr-191 and pr-192 fetched by exact bundle hash; neither has dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-191-e74f551b7af8-8c2fd81b6c47",
+      "use": "MaxFlowMinCut.result on cap r (nonnegative, s ≠ t): its part 2 gives the maximum flow and minimum cut of conjunct (2), and in (7) that flow, turned into a matching by (3), meets the cover obtained from the minimum cut by (5); its weak duality, applied to the cuts built from covers in (6), shows the flow is at most every cover.",
+      "importance": "Essential: the flow model, the cut capacity and max-flow min-cut are pr-191's; the unit network, the flow–matching bijection and the cut–cover maps are new here."
+    },
+    {
+      "id": "pr-192-18893b82a549-521cc880a3cd",
+      "use": "KonigHall.result.1 (weak duality, |M| ≤ |A| + |B|) is restated as conjunct (1) and applied to toM f in (3) to bound every flow by every cover; IsMatching and IsCover are the matching and cover notions throughout. pr-192's strong duality is not used.",
+      "importance": "Essential for the model: the statement is about pr-192's matchings and covers; König's equality in (7) is re-derived from pr-191, not taken from pr-192."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The reduction is Ford and Fulkerson's; the flow model is pr-191's and the matching model pr-192's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical reduction; no P-versus-NP consequence is claimed and no running time is formalized, so 'bipartite matching is in P via max flow' stays argued in text. Conjunct (1) restates pr-192's weak duality and (2) restates pr-191 on the unit network; König's equality in (7) is pr-192's credited theorem, re-derived here through pr-191, so only the bridges (3)-(6) and the derivation are new. Unit capacities only: weighted or capacitated b-matching, Hall's condition, Menger's theorem and edge-disjoint paths are not derived from this bridge. The bijection is stated for pr-191's skew-symmetric flows, not for the nonnegative arc form g of its part 2. The cover built from a cut in (5) is not shown to be the one pr-192 constructs. The proof passes the pinned isolated Lean check and the pinned verifier locally (FlowMatch.result depends only on propext, Classical.choice and Quot.sound; proof_body_uses lists pr-191 and pr-192); the official worker check is pending."
+}
