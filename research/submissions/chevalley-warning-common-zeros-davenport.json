@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Chevalley-Warning: total degree below the number of variables forces the common-zero count over ZMod p to be divisible by p, with the Davenport zero-sum bound and sharpness",
+  "research_direction": "Polynomial method over finite fields: common zeros, zero-sum combinatorics, and the algebraic kernels behind circuit and communication lower bounds",
+  "claim": "ChevalleyWarning.result proves the Chevalley-Warning theorem for systems of multivariate polynomials over ZMod p (p prime), in three parts. Counting form: if the total degrees of the polynomials sum to less than the number of variables, the number of common zeros is divisible by p, so it is either zero or at least p, and if the origin is a common zero then a nonzero common zero exists. Zero-sum form (the Davenport bound for (ZMod p)^n): any sequence of more than n(p-1) vectors in (ZMod p)^n has a nonempty subsequence summing to zero, proved by applying the counting form to the coordinate equations sum_i a_i x_i^(p-1) = 0. Sharpness: the coordinate system X_i has total degree exactly n and exactly one common zero, so the strict degree bound cannot be relaxed. The mechanism is the classical indicator product prod_j (1 - f_j^(p-1)), whose grid sum vanishes monomial by monomial because a monomial of total degree below n(p-1) has a coordinate exponent that is not a positive multiple of p-1. This is the polynomial-method kernel that zero-sum theory, the Erdos-Ginzburg-Ziv and Olson results, and Alon-style combinatorial Nullstellenssatz arguments stand on.",
+  "novelty": "First Chevalley-Warning, common-zero counting, Davenport or zero-sum subsequence result on this track (checked live 2026-12-13 against the credited ledger checked 2026-12-13T03:57Z with 59 p-vs-np rows, the 49-entry changelog, all 147 open and merged p-vs-np PRs, and the research tree of 194 paths; keyword scans for chevalley, warning theorem, erdos-ginzburg, ginzburg, zero-sum, davenport, olson, combinatorial nullstellenssatz, nullstellenssatz, alon-furedi, polynomial method, common zero and nontrivial zero returned no hits on the track, in the credited archive or in the changelog, and search-API checks for chevalley, chevalley warning, davenport, nullstellenssatz and polynomial method returned zero). Two keyword adjacencies were read and distinguished: credited pr-119 mentions a signed count of independent sets (the phrase zero sum in its body is about graph collision query cost, with no finite-field polynomial system), and our parked pr-146 is the Lovasz Local Lemma (Erdos-Lovasz), a probabilistic-method result with no polynomial counting. Chevalley-Warning is also absent from the pinned Mathlib (only Chevalley algebra and Jordan-Chevalley decomposition appear), so this is not a routine import. The contribution is the formalization of the complete package, counting form, zero-sum consequence and sharpness, as one reusable statement. No priority for the Chevalley-Warning theorem itself is claimed.",
+  "limitations": "Classical theorem (Chevalley and Warning 1935), formalized over the prime field ZMod p for finite variable and equation index types, with total degree as the degree measure. The zero-sum consequence is the Davenport bound for elementary abelian p-groups only; the Erdos-Ginzburg-Ziv theorem, Olson's theorem, Warning's second theorem (the p^(n-d) lower bound), Alon-Furedi and the combinatorial Nullstellenssatz are cited as context, not proved. No algorithmic or running-time statement is made.",
+  "prior_art": [
+    {
+      "reference": "C. Chevalley, Demonstration d'une hypothese de M. Artin, Abhandlungen aus dem Mathematischen Seminar der Universitaet Hamburg 11 (1935), 73-75",
+      "relationship": "Origin of the common-zero counting theorem; classical prior art, formalized here, not claimed as discovery."
+    },
+    {
+      "reference": "E. Warning, Bemerkung zur vorstehenden Arbeit von Herrn Chevalley, Abhandlungen aus dem Mathematischen Seminar der Universitaet Hamburg 11 (1935), 76-83",
+      "relationship": "Warning's refinement of Chevalley's result; the divisibility form proved here."
+    },
+    {
+      "reference": "J. E. Olson, A combinatorial problem on finite Abelian groups, I, Journal of Number Theory 1 (1969), 8-10",
+      "relationship": "Zero-sum theory context for the Davenport bound consequence."
+    },
+    {
+      "reference": "N. Alon, Combinatorial Nullstellenssatz, Combinatorics, Probability and Computing 8 (1999), 7-29",
+      "relationship": "Polynomial-method significance context; not proved here."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "C. Chevalley, Demonstration d'une hypothese de M. Artin, Abhandlungen aus dem Mathematischen Seminar der Universitaet Hamburg 11 (1935), 73-75",
+        "title": "Demonstration d'une hypothese de M. Artin",
+        "authors": [
+          "Claude Chevalley"
+        ],
+        "relationship": "Origin of the theorem formalized here.",
+        "priority_evidence": "1935 journal publication."
+      },
+      {
+        "reference": "E. Warning, Bemerkung zur vorstehenden Arbeit von Herrn Chevalley, Abhandlungen aus dem Mathematischen Seminar der Universitaet Hamburg 11 (1935), 76-83",
+        "title": "Bemerkung zur vorstehenden Arbeit von Herrn Chevalley",
+        "authors": [
+          "Ewald Warning"
+        ],
+        "relationship": "Divisibility refinement formalized here.",
+        "priority_evidence": "1935 journal publication."
+      }
+    ],
+    "discovery_basis": "We audited the credited ledger, changelog, research tree and all open and merged p-vs-np PRs, found polynomial-method common-zero ground untouched (pr-119 is graph collision query cost, pr-146 is the Lovasz Local Lemma), verified the counting form by exhaustive enumeration over systems of up to two polynomials for (p, n) in {(2,1), (2,2), (2,3), (3,2), (5,2)} (6,884 systems) and the Davenport zero-sum bound over every sequence of length n(p-1)+1 for (p, n) in {(2,1), (2,2), (2,3), (3,1), (3,2)} (63,240 sequences), exact integer arithmetic, zero mismatches, and formalized the indicator-product grid sum, the counting form, the zero-sum consequence and sharpness directly. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/chevalley-warning-common-zeros-davenport.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/chevalley-warning-common-zeros-davenport.json --lean. The selected theorem is ChevalleyWarning.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The Chevalley-Warning theorem is attributed above; no priority for it is claimed."
+  }
+}
