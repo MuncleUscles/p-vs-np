@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "The isolation lemma: at least half of all weight assignments in {1, ..., 2n} give a family a unique minimum-weight member",
+  "research_direction": "Randomized algorithms and derandomization: isolation, unique witnesses and matching",
+  "claim": "Isolation.result proves the Mulmuley-Vazirani-Vazirani isolation lemma in counting form. For every nonempty family F of subsets of an n-element set with n at least 1, twice the number of weight assignments w with each coordinate weight in {1, ..., 2n} that fail to isolate F is at most the total number of assignments (2n)^n; equivalently at least half of all assignments give F a unique minimum-weight member, where the weight of a set is the sum of its coordinate weights. The proof is the critical-coordinate argument: a non-isolating assignment has two distinct minimum-weight members, which differ at some coordinate i; for fixed weights off i, at most one value at i can have minimum-weight members on both sides of i, because if w and w' agree off i with w_i below w'_i and both are ambiguous at i, a minimum member containing i at w' strictly beats a minimum member avoiding i at w, forcing a member below the minimum at w'. So each coordinate accounts for at most (2n)^(n-1) bad assignments, and the union bound over n coordinates gives the half.",
+  "novelty": "First isolation or unique-witness result on this track: no credited or open track work treats the isolation lemma, random weights or unique minimum-weight members (checked live against the credited ledger checked 2026-12-13, the changelog, and all 142 open and merged p-vs-np PRs; keyword scans for isolation, valiant, vazirani, mulmuley, unique minimum, unique witness and random weight found only unrelated hits, a CI isolation mention in PR 23 and unique minimum-literal CNF in PR 61). The contribution is the formalization of the critical-coordinate kernel: the at-most-one ambiguous value per coordinate, as one reusable statement that later unique-witness, matching and derandomization work can build on. No priority for the isolation lemma itself is claimed.",
+  "limitations": "Classical lemma (Mulmuley, Vazirani and Vazirani 1987), formalized here in counting form over abstract subset families. No algorithm is formalized and no NP, RP or matching consequence is claimed: the Valiant-Vazirani unique-solutions theorem and the isolation-based matching algorithms are cited as context, not proved. Weights are uniform over {1, ..., 2n} per coordinate, as in the classical statement.",
+  "prior_art": [
+    {
+      "reference": "K. Mulmuley, U. V. Vazirani and V. V. Vazirani, Matching is as easy as matrix inversion, Combinatorica 7 (1987), 105-113",
+      "relationship": "States and proves the isolation lemma for random weights; classical prior art, formalized here, not claimed as discovery."
+    },
+    {
+      "reference": "L. G. Valiant and V. V. Vazirani, NP is as easy as detecting unique solutions, Theoretical Computer Science 47 (1986), 85-93",
+      "relationship": "Uses isolation to reduce NP to unique-solution detection; significance context, not proved here."
+    },
+    {
+      "reference": "K. Reinhardt and E. Allender, Making nondeterminism unambiguous, SIAM Journal on Computing 29 (2000), 1118-1131",
+      "relationship": "Derandomized isolation and unambiguous computation built on the lemma; downstream use, not formalized here."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "K. Mulmuley, U. V. Vazirani and V. V. Vazirani, Matching is as easy as matrix inversion, Combinatorica 7 (1987), 105-113",
+        "title": "Matching is as easy as matrix inversion",
+        "authors": [
+          "Ketan Mulmuley",
+          "Umesh V. Vazirani",
+          "Vijay V. Vazirani"
+        ],
+        "relationship": "Origin of the isolation lemma.",
+        "priority_evidence": "1987 journal publication."
+      },
+      {
+        "reference": "L. G. Valiant and V. V. Vazirani, NP is as easy as detecting unique solutions, Theoretical Computer Science 47 (1986), 85-93",
+        "title": "NP is as easy as detecting unique solutions",
+        "authors": [
+          "Leslie G. Valiant",
+          "Vijay V. Vazirani"
+        ],
+        "relationship": "Unique-solutions significance context.",
+        "priority_evidence": "1986 journal publication."
+      }
+    ],
+    "discovery_basis": "We audited the credited ledger, changelog and open/merged research PRs on the p-vs-np track, found no isolation or unique-witness ground, verified the bound by exhaustive enumeration over all families for n up to 3 and random families for n 4 and 5 with weights in {1, ..., 2n}, and formalized the critical-coordinate argument directly. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/isolation-lemma-unique-minimum-weight.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/isolation-lemma-unique-minimum-weight.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The isolation lemma is attributed above; no priority for it is claimed."
+  }
+}
