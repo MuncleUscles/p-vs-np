@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Leftover hash lemma: collision-bounded hashing extracts near-uniform output, with matching support-size necessity threshold",
+  "claim": "Theorem LeftoverHash.result, with companion LeftoverHash.instance_128 in the same source. Let S be a finite seed space, Y a finite output space, A a nonempty finite source set (uniform source, so |A| is the min-entropy count), and h : S -> X -> Y a hash family meeting the collision condition: for distinct x, x' in A, at most |S|/|Y| seeds collide, i.e. #{s : h s x = h s x'} * |Y| <= |S|. Write cnt s y for the number of source elements hashed to y under seed s, prob for the output distribution of (seed, hash), and tv for its total variation distance from uniform on S x Y. Then: (1) collision energy bound, sum over (s,y) of cnt^2 is at most |A|^2 |S|/|Y| + |A| |S|; (2) prob is a distribution, total mass exactly 1; (3) L2 bound, sum of squared deviations from uniform is at most 1/(|S| |A|); (4) leftover hash bound, tv <= sqrt(|Y|/|A|)/2, so output length below the source min-entropy extracts near-uniform bits even with the seed published; (5) necessity, 1 - |A|/|Y| <= tv for every hash family, by support size, so extraction beyond the min-entropy count is impossible; (6) epsilon form, |Y| <= |A| eps^2 forces tv <= eps/2. Instance: a source uniform on 2^128 values hashed to 2^64 outputs has tv at most 1/8589934592. This is the seeded-extractor and privacy-amplification kernel underneath derandomisation and randomness extraction: pairwise collision control alone, with no other structure on the family, is exactly what buys uniformity, and the support bound shows the threshold is the right one.",
+  "novelty": "Checked live 2026-12-13 against all 162 open and merged p-vs-np PRs (titles and bodies), the credited bricks ledger (1,970 bricks; the federation tracks carry no bricks, and the only leftover/min-entropy hits are unrelated post-quantum-signatures #1075 and pq-evm-blueprints #832, extractor hits are forgery/leanVM extraction on sibling tracks), the 49-entry changelog, the contribution archive and the research tree (216 paths). Searches for leftover hash, extractor, min-entropy, privacy amplification, pairwise independent, seeded extractor, two-source, derandomisation and total variation hash return nothing on this track. Adjacent work read and distinguished: open #143 isolation lemma (random weights give a unique minimum, no uniformity of hashed output), open #146 Lovasz Local Lemma (avoiding bad events, no extraction), open #147 BLR linearity test (Parseval on the Fourier cube, no hash family), merged #156 randomized communication fingerprinting (equality testing, no near-uniform extraction or necessity threshold). Figure searches: comma form 8,589,934,592 and plain form 8589934592 return nothing; spaced form returns only #8, an unrelated CNF locality witness. No priority for the leftover hash lemma itself is claimed; the contribution is the exact finite package (collision energy, L2 bound, total variation extraction bound, support-size necessity, epsilon form, 2^128 to 2^64 instance) formalised as one reusable statement.",
+  "limitations": "Finite uniform-source statement: the source is uniform on a set A, so min-entropy enters only through |A|, and the family is assumed to meet the stated collision bound rather than being constructed (affine families over a field meet it with equality). It does not formalise non-uniform sources with side information, quantum side information, two-source or deterministic extraction, or seed-length optimisation; those layers must supply a family meeting the collision condition. The necessity bound is the support-size bound, sharp in threshold but not a converse for a fixed family.",
+  "prior_art": [
+    {
+      "reference": "Leftover hash lemma (Impagliazzo, Levin, Luby): universal hashing extracts near-uniform output from a weak source, seed included",
+      "relationship": "Classical extractor theorem formalised here in exact finite form with necessity threshold; no priority claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/143",
+      "relationship": "Isolation lemma; random weights and unique minima, no hashed-output uniformity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/156",
+      "relationship": "Randomized communication fingerprinting; equality testing, no extraction bound."
+    }
+  ],
+  "research_direction": "Seeded extraction and privacy amplification: leftover hash lemma, exact total variation bound and matching necessity threshold",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/143",
+        "title": "The isolation lemma: at least half of all weight assignments in {1, ..., 2n} give a family a unique minimum-weight member",
+        "authors": [
+          "PASdeco"
+        ],
+        "relationship": "Adjacent randomisation result read and distinguished; no extraction statement reused.",
+        "priority_evidence": "Open pull request on this track."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/147",
+        "title": "BLR linearity test: acceptance on a (1 - eps) fraction of pairs forces agreement with a parity on a (1 - eps) fraction of inputs, via Parseval and the Fourier cube identity",
+        "authors": [
+          "PASdeco"
+        ],
+        "relationship": "Adjacent Parseval argument read and distinguished; no hash family or total variation extraction.",
+        "priority_evidence": "Open pull request on this track."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/156",
+        "title": "Public-coin randomized communication: Yao's easy direction gives R_{1/4}(IP) >= n - 2; a depth-3 fingerprint protocol does EQ against D(EQ) = n + 1",
+        "authors": [
+          "filipmm"
+        ],
+        "relationship": "Adjacent fingerprinting result read and distinguished; no near-uniform extraction statement.",
+        "priority_evidence": "Merged pull request on this track."
+      }
+    ],
+    "discovery_basis": "We audited the credited bricks ledger, changelog, archive, research tree and all open and merged p-vs-np PRs, found leftover hash, extractor, min-entropy and privacy amplification ground untouched (adjacent work is isolation, Lovasz Local Lemma, BLR and fingerprinting, none stating hashed-output uniformity), verified the collision energy identity, total variation bound and support necessity exhaustively for affine families over fields of size 2, 3, 5, 7, 11 at every source size and on 618 random families meeting the collision hypothesis (1,371 checks, zero mismatches), and formalised the collision counting, L2 bound, Cauchy-Schwarz step, support-size necessity and epsilon form directly. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leftover-hash-lemma-extraction-threshold.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leftover-hash-lemma-extraction-threshold.json --lean. The selected theorem is LeftoverHash.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof prepared with AI assistance under the contributor's direction: exact leftover hash extraction bound with collision energy, L2 form, necessity threshold and concrete instance. The classical lemma is attributed above; no priority for it is claimed."
+  }
+}
