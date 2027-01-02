@@ -1,0 +1,95 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "XOR functions on pr-103's model: rank M_{F∘⊕}(b) equals the Fourier sparsity of [F = b], and a parity decision tree of depth d gives a protocol of depth 2d",
+  "claim": "XorRk.result works with pr-103's CommCC definitions (Prot, run, depth, the 0/1 indicator matrix M f b over ℚ, IP, and the Sylvester–Hadamard matrix H n with entries (−1)^|S∩z|) and adds: xr x y, the coordinatewise xor of x, y : Fin n → Bool; fc n F b S = Σ_z H(S, z)·[F z = b], the unnormalised Fourier coefficient over ℚ of the 0/1 indicator of F = b (not of the ±1 form of F); spars n F b, the number of S with fc n F b S ≠ 0; PDT n, parity decision trees (a leaf outputs a bit, a node queries the parity IP S z of a set S and goes right on 1), with eval and depth (longest path); and bent m z = IP(first m bits of z, last m bits of z) on 2m bits. It proves six conjuncts. (1) For every n, F and protocol π computing F(x ⊕ y): spars n F true + spars n F false ≤ 2^depth π (pr-103's log-rank bound, rewritten by (2)). (2) For every n, F and b: rank M_{(x,y) ↦ F(x⊕y)}(b) = spars n F b exactly. (3) Every PDT T has a protocol π with depth π = 2·depth T computing T.eval(x ⊕ y). (4) If T computes F then spars n F true + spars n F false ≤ 4^depth T. (5) For F z = [z = 0] (so F(x⊕y) is EQ): spars n F true = 2^n. (6) For every m: spars (2m) (bent m) false = 4^m, so every PDT computing bent m has depth ≥ m.",
+  "novelty": "pr-103's limitations say \"Randomized and nondeterministic complexity, discrepancy, and the log-rank conjecture are not addressed\". This item does not address the log-rank conjecture either: it proves the exact identity behind its XOR-function form, rank of the matrix of F(x⊕y) = Fourier sparsity, for every F, the direction that is a theorem, and the parity-decision-tree simulation that bounds sparsity by 4^depth. New relative to credited records: pr-103 has no XOR functions, Fourier coefficients or parity decision trees; ip-exact-n-plus-one (pr-205) and pr-130 compute ranks and discrepancy of IP's own matrix, not of composed functions F∘⊕; the Fourier records (pr-100, pr-233 and others) work with degree and sensitivity, not sparsity. The method is new on the ledger: H diagonalises every XOR matrix, H·M = diag(fc)·H, by reindexing x ↦ x⊕y, and rank is preserved because H is invertible (H·H = 2^n·I, pr-103). Distinct from our open PRs #281 (rigidity of H under sparse changes), #283 (depth-2 threshold circuits for IP) and from the closed #72 (XOR-lifting for pebbling CNFs in proof complexity). The mathematics is classical (Bernasconi and Codenotti 1999; standard in the XOR-function literature); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1109/12.755000",
+      "relationship": "Bernasconi, A. and Codenotti, B. (1999), Spectral analysis of Boolean functions as a graph eigenvalue problem, IEEE Transactions on Computers 48(3): the eigenvalues of the matrix of F(x⊕y) are the Fourier coefficients of F, the identity behind (2)."
+    },
+    {
+      "reference": "https://doi.org/10.1109/focs.2013.76",
+      "relationship": "Tsang, H. Y., Wong, C. H., Xie, N. and Zhang, S. (2013), Fourier sparsity, spectral norm, and the log-rank conjecture, FOCS 2013: the log-rank conjecture for XOR functions, rank = sparsity and parity decision tree simulation as in (2)-(4); their upper bounds are not formalized here."
+    },
+    {
+      "reference": "https://doi.org/10.26421/qic9.3-4-5",
+      "relationship": "Zhang, Z. and Shi, Y. (2009), Communication complexities of symmetric XOR functions, Quantum Information and Computation 9(3-4): XOR functions and the rank = Fourier sparsity relation in communication complexity."
+    },
+    {
+      "reference": "Accepted track contribution pr-103-5ae3b3c97a12-3f724b34f141 (communication-rank-fooling, PR #103)",
+      "relationship": "Imported formal dependency: the protocol model, M, IP, H, H·H = 2^n·I and the log-rank bound are pr-103's."
+    },
+    {
+      "reference": "Accepted track contribution pr-205-2a0e66cffd61-1a1cc76a9aca (ip-exact-n-plus-one, PR #205)",
+      "relationship": "Not imported. Computes the ranks of IP's own matrices; this item instead treats every F composed with xor."
+    }
+  ],
+  "research_direction": "XOR functions on pr-103's model: rank equals Fourier sparsity, and parity decision trees bound it",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/12.755000",
+        "title": "Spectral analysis of Boolean functions as a graph eigenvalue problem",
+        "authors": [
+          "Anna Bernasconi",
+          "Bruno Codenotti"
+        ],
+        "relationship": "Spectral identity behind (2): the Fourier coefficients of F are the eigenvalues of the matrix of F(x⊕y).",
+        "priority_evidence": "IEEE Transactions on Computers 48(3), 1999."
+      },
+      {
+        "reference": "https://doi.org/10.1109/focs.2013.76",
+        "title": "Fourier Sparsity, Spectral Norm, and the Log-Rank Conjecture",
+        "authors": [
+          "Hing Yin Tsang",
+          "Chung Hoi Wong",
+          "Ning Xie",
+          "Shengyu Zhang"
+        ],
+        "relationship": "XOR-function setting, rank = sparsity and the parity decision tree simulation (2)-(4).",
+        "priority_evidence": "2013 IEEE 54th Annual Symposium on Foundations of Computer Science."
+      },
+      {
+        "reference": "https://doi.org/10.26421/qic9.3-4-5",
+        "title": "Communication complexities of symmetric XOR functions",
+        "authors": [
+          "Zhiqiang Zhang",
+          "Yaoyun Shi"
+        ],
+        "relationship": "XOR functions and rank = sparsity in communication complexity.",
+        "priority_evidence": "Quantum Information and Computation 9(3-4), 2009."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/103",
+        "title": "Deterministic communication complexity: fooling-set and log-rank lower bounds, exact D(EQ)=D(DISJ)=n+1, D(IP)≥n",
+        "authors": [
+          "MuncleUscles (pr-103)"
+        ],
+        "relationship": "Supplies the model, M, IP, H, H·H = 2^n·I and the log-rank bound; names the log-rank gap.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #103), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 the records on the research branch of MuncleUscles/p-vs-np, its evidence index and all pull requests (all states) were searched for XOR function, sparsity, Fourier sparsity, parity decision tree, log-rank, Hadamard, inner product and bent; no record or PR treats XOR functions, Fourier sparsity or parity decision trees (closed #72 is XOR-lifting in proof complexity). Method: the character identity H(S, x⊕y) = H(S, x)·H(S, y) (via pr-103's sgn_prod) gives H·M_{F∘⊕}(b) = diag(fc F b)·H after reindexing the row sum by the involution x ↦ x⊕y; H is invertible by H·H = 2^n·I, so rank M = rank diag = number of nonzero coefficients (Matrix.rank_mul_eq_left/right_of_isUnit_det, Matrix.rank_diagonal). The simulation (3) is structural induction on the tree: a query to S becomes Alice sending IP S x and Bob sending IP S y, with Bob's children swapped after Alice's 1, using IP S (x⊕y) = IP S x xor IP S y. For (6), 2·[IP(u,v) = 0] = 1 + H(u,v), Σ_z H(S,z) = 2^n·[S = 0] and splitting z = (u, v) give 2·fc(s,t) = 4^m·[(s,t) = 0] + 2^m·H(s,t) ≠ 0 for every (s,t). No search for external proof-assistant formalizations was made. The proof was written against pr-103's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xor-function-rank-sparsity.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/xor-function-rank-sparsity.json --lean (dependency pr-103 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-103-5ae3b3c97a12-3f724b34f141",
+      "use": "The proof of result opens with CommCC.result.2.1 (rank(M f true) + rank(M f false) ≤ 2^depth π), applied in conjunct (1) to f(x, y) = F(x⊕y) and rewritten by (2). Conjunct (2) uses pr-103's M, H, sgn_prod and H_mul_H (H·H = 2^n·I) for the invertibility of H; (3) builds protocols in pr-103's Prot with its run and depth lemmas; (4) applies pr-103's rank_bound to the simulated protocol; (6) uses IP and H_mul_H.",
+      "importance": "Essential: the protocol model, the indicator matrices, H with H·H = 2^n·I and the log-rank bound are pr-103's; Fourier coefficients, the diagonalisation, parity decision trees, the simulation and the bent computation are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The rank = sparsity identity and the parity decision tree simulation are classical; the model and the log-rank bound are pr-103's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed, and the log-rank conjecture, for XOR functions or in general, is not addressed: no upper bound on communication or parity-decision-tree depth in terms of rank or sparsity is proved. Sparsity is that of the 0/1 indicator [F = b] with unnormalised coefficients over ℚ, as the rank identity needs; the usual sparsity of the ±1 function 1 − 2[F = true] differs from spars F true only at the empty set, so by at most 1. Only deterministic protocols are treated. (1) is pr-103's log-rank bound rewritten by (2), and (5) recovers rank M_EQ(true) = 2^n, matching pr-103's fooling-set result D(EQ) = n + 1. In (6) only the [bent = false] sparsity is stated; [bent = true] also has sparsity 4^m for m ≥ 1, which would give the exact depth m + 1, but that is not stated. Parity queries may use S = 0 (a constant query). Some helper lemmas (H_xr, IP_xr, H_det) re-derive elementary facts about pr-103's H. The proof passes the pinned isolated Lean check locally (XorRk.result depends only on propext, Classical.choice and Quot.sound); the official check is pending."
+}
