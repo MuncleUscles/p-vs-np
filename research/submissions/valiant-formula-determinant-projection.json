@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Valiant's universality of the determinant: every arithmetic formula with s leaves over a commutative ring is a projection of the s×s determinant",
+  "claim": "ValDet.result is standalone. Fm R V is the type of arithmetic formulas, a tree with leaves var v (v : V) and const c (c : R) and binary nodes add and mul. Fm.eval x evaluates a formula at x : V → R over a commutative ring R. Fm.size is the number of leaves (≥ 1). The theorem has three conjuncts. (1) Algebraic branching program: for every formula φ with s = φ.size leaves there is a matrix W : Matrix (Fin (s+1)) (Fin (s+1)) (Fm R V) with three properties. Every entry is a single leaf, a variable or a constant, with const 0 meaning no edge. W is strictly upper triangular (W i j = const 0 when j ≤ i). For every assignment x, the source-to-sink path sum Σ_{k ≤ s} (W(x)^k)_{0,s} equals φ(x). So φ is computed by a DAG on s+1 vertices with one leaf on each edge. (2) Valiant: for every φ with s leaves there is a matrix M : Matrix (Fin s) (Fin s) (Fm R V), with every entry a single variable or constant, such that φ(x) = det M(x) for every x. M does not depend on x, so φ is a projection of the s×s determinant. (3) General path-sum lemma: for every n and every A : Matrix (Fin n) (Fin n) R over any commutative ring with A i j = 0 whenever j ≤ i, adjugate (1 − A) = Σ_{k<n} A^k. Construction: a leaf is one edge 0→1. A product is series composition, with the sink of the first factor shared as the source of the second. A sum shares the source, and a constant-1 edge joins the second summand's sink to the first summand's sink. So the vertex count stays s+1 and no two leaves fall on one edge. For (2), (3) and Mathlib's adjugate_fin_succ_eq_det_submatrix give Σ_k (A^k)_{0,s} = (−1)^s det((1 − A) without row s and column 0). M is the negation of that minor: −1 on the subdiagonal i = j+1, and the leaf W_{i,j+1} elsewhere.",
+  "novelty": "No record on the ledger names this gap. It is the first arithmetic-formula model, the first algebraic branching program with a correctness theorem, and the first projection or completeness statement of algebraic complexity on the ledger. Credited records use determinants only as tools: pr-232 (Edmonds' matrix test) and pr-247 (Freivalds' check). pr-239 (Strassen) is about bilinear matrix-multiplication algorithms, not formulas. Our open PR #282 (Nisan's noncommutative ABP lower bound) is a sibling. It gives rank lower bounds for layered noncommutative ABPs and proves nothing about determinants. This item is commutative and runs from formulas through ABPs to the determinant. Open PRs #141 (Barrington, Boolean width-5 programs) and #142 (Ryser's permanent formula) are different results. Provenance: a formalization of Valiant's 1979 theorem. No priority is claimed. What is new is the kernel-checked statement. It gives an exact single-leaf-per-entry projection of det_s, with s the number of leaves, and proves the general adjugate path-sum identity (3) for any strictly upper-triangular matrix. Neither is in the pinned Mathlib, which has IsNilpotent.isUnit_one_sub and adjugate_fin_succ_eq_det_submatrix but no adjugate geometric-series form.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1145/800135.804419",
+      "relationship": "Valiant, L. G. (1979), Completeness classes in algebra, STOC '79, 249–261. Introduces the classes now called VP and VNP. Proves that every formula is a projection of a determinant of size linear in the formula size, the theorem formalized here. Its VNP-completeness of the permanent is not formalized."
+    },
+    {
+      "reference": "https://doi.org/10.1007/978-3-662-04179-6",
+      "relationship": "Bürgisser, P. (2000), Completeness and Reduction in Algebraic Complexity Theory, Springer. Textbook account of projections, the universality of the determinant via branching programs, and VP/VNP. The formula-to-ABP-to-determinant route here follows that standard account."
+    },
+    {
+      "reference": "Accepted track contribution pr-232-b2be95b38920-98ac10f19d67 (edmonds-matrix-matching-rp, PR #232), by @filipmm",
+      "relationship": "Uses determinants (the Edmonds matrix) as a randomized test for perfect matchings. No formulas or projections. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-239-847e82e7d8af-ebc6e8e07525 (strassen-matrix-multiplication, PR #239), by @filipmm",
+      "relationship": "Algebraic complexity of bilinear maps (Strassen's 2×2 schemes). A different object: no formulas, branching programs or determinants. Not a dependency."
+    },
+    {
+      "reference": "Open PR #282 (noncommutative-abp-rank-lower-bound), by @filipmm",
+      "relationship": "Sibling: Nisan's rank lower bound for layered noncommutative algebraic branching programs. That is a lower bound in a different (noncommutative) model; this item is an upper bound (formulas → ABP → determinant) for commutative formulas. Not a dependency."
+    }
+  ],
+  "research_direction": "Algebraic complexity: projections, branching programs and the universality of the determinant (VP_e ⊆ det)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/800135.804419",
+        "title": "Completeness classes in algebra",
+        "authors": [
+          "L. G. Valiant"
+        ],
+        "relationship": "Source of the theorem that formulas are projections of the determinant, formalized here.",
+        "priority_evidence": "Proceedings of the 11th Annual ACM Symposium on Theory of Computing (STOC '79), 249–261."
+      },
+      {
+        "reference": "https://doi.org/10.1007/978-3-662-04179-6",
+        "title": "Completeness and Reduction in Algebraic Complexity Theory",
+        "authors": [
+          "P. Bürgisser"
+        ],
+        "relationship": "Textbook account of the branching-program route to the universality of the determinant.",
+        "priority_evidence": "Algorithms and Computation in Mathematics, Springer (2000)."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found no arithmetic formulas, branching programs or determinant projections. So Valiant's universality theorem was formalized on a fresh Fm model. The ABP is built by structural recursion (series composition for products; a shared source plus a constant-1 edge for sums). Its path sums are tracked as forward values P with P(0) = 1 and P(v) = Σ_{u<v} P(u)·w(u,v). A vector identity q·(1 − A) = e₀ and nilpotency of A give q = e₀·Σ A^k. Since det(1 − A) = 1, Σ A^k is the adjugate, and the cofactor expansion turns its (0, s) entry into the determinant of an s×s matrix of leaves."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/valiant-formula-determinant-projection.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/valiant-formula-determinant-projection.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The universality of the determinant is classical (Valiant, 1979). No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical theorem. It claims no new mathematics and no P-versus-NP or VP-versus-VNP consequence. It covers formulas only (trees, without sharing). Not proved: the determinant's VP-completeness for circuits (quasi-polynomial blow-up), the VNP-completeness of the permanent, and any lower bound. Size is the number of leaves. The bound det_s depends on that measure: under other size measures textbooks state s+1 or s+2. The explicit minor form Σ_k (A^k)_{0,s} = (−1)^s det((1 − A) without row s and column 0) is proved in the source (path_det) but kept out of the statement for size. The statement gives only the adjugate form (3) and the projection (2). Projections here may use any ring constant from the formula plus 0, 1 and −1 as entries, as in Valiant's definition. Formulas are over a commutative ring. Noncommutative formulas and the permanent are out of scope (see open PR #282 for the noncommutative ABP lower bound). The official verifier check has not yet been run on this bundle."
+}
