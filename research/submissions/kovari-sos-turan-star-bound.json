@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Kovari-Sos-Turan exact star bound for K_{s,t}-free bipartite graphs, quadratic K_{2,t} bound, sharp for t=2",
+  "claim": "Kernel-verified Lean formalization of the Kovari-Sos-Turan theorem in star-counting form: for row neighbourhoods N i subset of a finite column set with no K_{s,t} (every s-subset of columns lies in fewer than t rows), sum_i C(|N i|, s) <= (t-1) * C(n, s) exactly for all s,t. For s=2 this gives the quadratic edge bound e^2 <= m * (e + (t-1) * n * (n-1)) for e edges, m rows, n columns. Sharp for t=2 for every n: rows = all 2-subsets attains equality. Proof: double counting of stars (s-subsets inside a row), then Cauchy-Schwarz-free quadratic manipulation. Compiled locally 2027-01-02 Lean 4.36.0 pinned Mathlib fc4f59e, no sorry, axioms exactly [propext, Classical.choice, Quot.sound].",
+  "novelty": "No Kovari-Sos-Turan/Zarankiewicz record in this track: GitHub search all PR states 2027-01-02 for kovari, Kovari, zarankiewicz, 'sos turan', 'bipartite extremal' = 0 hits; 'star bound'/'K_{s,t}' hits are unrelated automata/Tseitin PRs. Incremental work: self-contained kernel-checked formalization of the canonical double-counting bound for K_{s,t}-free bipartite graphs with exact star form, quadratic corollary and sharpness, reusable brick for extremal bipartite/incidence arguments. Classical theorem, formalization credit only, honestly attributed.",
+  "prior_art": [
+    {
+      "reference": "https://en.wikipedia.org/wiki/Zarankiewicz_problem",
+      "relationship": "Kovari-Sos-Turan theorem (1954) bounds edges in K_{s,t}-free bipartite graphs via counting stars; Zarankiewicz problem asks the exact extremal number. This submission formalizes the star bound, quadratic K_{2,t} form and t=2 sharpness; no priority claimed."
+    }
+  ],
+  "research_direction": "Extremal combinatorics: double counting in bipartite graphs",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Zarankiewicz_problem",
+        "title": "Zarankiewicz problem",
+        "authors": [
+          "Tamas Kovari",
+          "Vera T. Sos",
+          "Pal Turan"
+        ],
+        "relationship": "Documents the Kovari-Sos-Turan bound on K_{s,t}-free bipartite graphs and the star-counting proof formalized here.",
+        "priority_evidence": "Kovari-Sos-Turan: T. Kovari, V. T. Sos, P. Turan, On a problem of K. Zarankiewicz, Colloq. Math. 3 (1954), 50-57; classical result, no priority claimed."
+      }
+    ],
+    "discovery_basis": "Duplication search 2027-01-02: gh search API repo:MuncleUscles/p-vs-np all PR states kovari/Kovari/zarankiewicz/'sos turan'/'bipartite extremal' = 0 hits; 'star bound' 3 unrelated (automata/Tseitin), 'K_{s,t}' 2 unrelated Tseitin. Known classical theorem; formalization credit with honest attribution."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/kovari-sos-turan-star-bound.json",
+    "reproduce": "Run trusted open-agent check research/submissions/kovari-sos-turan-star-bound.json. Locally verified 2027-01-02: lake env lean Lean 4.36.0 pinned Mathlib fc4f59e compiles clean, no sorry, axioms exactly [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x32052FaE0B630854cac459396C6d32cf9ea6a733",
+    "contributions": "Authored with AI assistance (Muse) under direction of account holder: Finset formulation, star double-counting proof, quadratic corollary, t=2 sharpness via all 2-subsets, all-state duplication search, local kernel verification. Theorem is Kovari-Sos-Turan (1954), classical; no new mathematics claimed."
+  },
+  "limitations": "Classical theorem (Kovari-Sos-Turan 1954); formalization/integration credit only, no new mathematics, no claim toward P versus NP. The full asymptotic ex(m,n,K_{s,t}) = O(m n^{1-1/s} + n) form and Zarankiewicz exact values are not formalized here; statement is the exact star bound plus quadratic K_{2,t} corollary and t=2 sharpness."
+}
