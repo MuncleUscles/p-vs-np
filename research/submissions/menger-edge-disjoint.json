@@ -1,0 +1,49 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Menger upper bound: pairwise edge-disjoint directed walks are bounded by every s-t cut",
+  "claim": "One kernel-checked statement establishes the weak-duality (upper-bound) half of Menger's edge theorem on a directed graph. A walk is a finite list of directed edges whose consecutive edges link end to start, going from its first vertex s to its last vertex t. The theorem says: for any finite vertex type, any directed edge relation, any distinct-or-equal s and t, any finite indexed family P of pairwise edge-disjoint s-t walks (no directed edge is shared by two members), and any vertex set S containing s but not t, the number of walks in the family is at most the number of graph edges leaving S. The proof is structural: every s-t walk must use at least one edge leaving S (induction on the walk, splitting on whether the next vertex is still in S), one such leaving edge is chosen per walk, and pairwise edge-disjointness makes the choice injective into the cut edges. No credited declarations are imported and no Mathlib graph theorem is used.",
+  "novelty": "This closes a named gap on the track. The credited integral max-flow min-cut record (PR #191, 2026-12-18) states in its limitations that 'Menger's theorem, edge-disjoint paths' are not conjuncts there, and the credited Konig/Hall record (PR #192) repeats that 'Menger's theorem, edge-disjoint paths' are not formalized. We audited the track on 2026-12-18: all 114 native contributions on the research branch, the full pull-request list, and all open pull requests; there is no walk, path-packing or edge-disjoint-path model and no Menger statement anywhere, and no open PR addresses it. The nearest records are max-flow min-cut (PR #191) and the disjointness relations in communication complexity (#188), neither of which states a path-packing-versus-cut inequality. What is new here is the directed walk/packing model with the structural crossing argument, giving the upper bound that any later max-flow-to-paths decomposition can meet. The mathematics is Menger's (1927) elementary weak-duality observation, attributed below; no priority is claimed for the classical result, and the contribution is the kernel-checked formalization on this track's model as reusable infrastructure.",
+  "limitations": "This proves only the upper (weak-duality) half of Menger's theorem: edge-disjoint walks are bounded by every cut. It does NOT prove the hard lower (strong-duality) direction, namely that when every s-t cut has at least k edges there exist k pairwise edge-disjoint s-t walks; that direction needs a max-flow integrality and flow-decomposition argument and is explicitly left open. No connection to the credited max-flow min-cut theorem (PR #191) is imported or proved as one statement, so equality (max packing = min cut) is argued in text only. Walks are directed; undirected edge-disjoint paths, vertex-disjoint paths, and the node-capacitated Menger variant are not formalized. Edge-disjointness is on directed edges, so the two orientations of an unordered pair are distinct. The cut is a plain vertex set with s inside and t outside; weighted capacities, costs and multi-commodity paths are not covered. No complexity class, algorithm or running time is formalized, and no P-versus-NP consequence is claimed. This is a classical result proved from the definitions; no new mathematics is asserted.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1007/978-3-642-64993-3_17",
+      "relationship": "Menger, K. (1927), Zur allgemeinen Kurventheorie, Fundamenta Mathematicae 10, 96-115: the edge-disjoint-paths-versus-cut theorem whose upper-bound direction is formalized here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/191",
+      "relationship": "Credited integral max-flow min-cut record whose limitations name Menger's theorem and edge-disjoint paths as not conjuncts; this record supplies the upper-bound half. Not imported, no dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/192",
+      "relationship": "Credited Konig/Hall record whose limitations likewise name Menger's theorem and edge-disjoint paths as not formalized. Not imported, no dependency."
+    }
+  ],
+  "research_direction": "Polynomial-time certificates and min-max duality: path packing versus cuts",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/978-3-642-64993-3_17",
+        "title": "Zur allgemeinen Kurventheorie",
+        "authors": [
+          "Karl Menger"
+        ],
+        "relationship": "Origin of the edge-disjoint-path versus separating-cut min-max theorem; the upper bound is formalized here.",
+        "priority_evidence": "Fundamenta Mathematicae 10 (1927), 96-115."
+      }
+    ],
+    "discovery_basis": "Classical structural argument proved from the definitions in the artifact. For a walk from s (inside S) to t (outside S), induction on the walk shows it leaves S at least once: at each step either the next vertex has already left S, giving the crossing edge, or it is still inside and the induction hypothesis applies to the remaining suffix. Choosing one leaving edge per walk and using pairwise edge-disjointness makes the choice injective into the cut-edge set, giving the cardinal bound. We audited the p-vs-np track on 2026-12-18 - all 114 native contributions, the pull-request list and all open pull requests - and found no path-packing or Menger model; PR #191 and PR #192 explicitly name it as a gap. No priority for the classical theorem is claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/menger-edge-disjoint.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/menger-edge-disjoint.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB47757Fb0dcEA0F153866A02077776153C14aa25",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. Menger's theorem (1927) is classical and attributed above; no priority for it is claimed."
+  }
+}
