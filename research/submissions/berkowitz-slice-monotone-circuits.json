@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "construction",
+  "title": "Berkowitz's slice theorem on pr-102's circuits: an s-gate circuit for f gives a monotone circuit of ≤ 6s + 2(k+1)n(n+2) + 4 gates for f's k-slice",
+  "claim": "Berk.result uses pr-102's Circ, eval and parity. New definitions: wt x, the number of true inputs; Mono D, every gate operation of D is monotone in both arguments (pr-198's convention); slice k f x = [k < wt x] ∨ ([wt x = k] ∧ f x). (1) For all n, k, the k-slice of parity on n+1 inputs has a Mono circuit of ≤ 6n + 2(k+1)(n+1)(n+3) + 4 gates, obtained by applying (2) to pr-102's parity circuit. (2) For all n, s, k and every C : Circ n s (any of the 16 binary operations), there is a Mono D : Circ n t with t ≤ 6s + 2(k+1)n(n+2) + 4 and eval D x = slice k (eval C) x for every x. (3) For all n, k, there is a Mono circuit of ≤ 2kn + 2 gates computing [k ≤ wt x].",
+  "novelty": "No credited record relates monotone and general circuit complexity: the ledger has monotone bounds (#105, #198) and general bounds (#102, #181) but no transfer between them. (2) is that transfer for slice functions: if f equals its own k-slice, a superpolynomial monotone lower bound for f gives a superpolynomial lower bound on pr-102's full binary basis. It addresses no gap named verbatim; pr-102's record leaves open that \"proving superpolynomial circuit lower bounds for explicit (e.g. NP) functions is the open problem and is not addressed\", and this reduces that question for slice functions to monotone bounds, without closing it. Method: threshold blocks by the DP T[j] ← T[j] ∨ (x_i ∧ T[j−1]) give Th_k(x without x_i), which equals ¬x_i on the slice, plus Th_k and Th_{k+1}; each gate op(a,b) becomes six AND/OR gates on dual rails via op(a,b) = (a ∧ op(1,b)) ∨ (¬a ∧ op(0,b)), with op(c,·) read from op's truth table; a rail-invariant induction over pr-102's vals proves correctness on the slice. The wiring layer (mk, gate_val, Sat, WF, bridge) is reuse of our own code from credited pr-228-ed0afbd3dd7f-b556aa2bc6fc, re-included because only pr-102 is declared, not a port of credited mathematics. The theorem is classical (Berkowitz 1982; Valiant 1986); provenance is formalization.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1137/0215037",
+      "relationship": "Valiant, L. G. (1986), Negation is powerless for Boolean slice functions, SIAM J. Comput. 15(2), 531-535: the slice transfer with an O(n log² n) additive term."
+    },
+    {
+      "reference": "S. J. Berkowitz (1982), On some relationships between monotone and non-monotone circuit complexity, manuscript, Computer Science Department, University of Toronto",
+      "relationship": "Origin of the slice theorem: monotone size ≤ 2s + O(n log² n) for slice functions."
+    },
+    {
+      "reference": "I. Wegener (1987), The Complexity of Boolean Functions, Wiley-Teubner, Section 6.13",
+      "relationship": "Textbook treatment, 'Negation is powerless for slice functions'."
+    },
+    {
+      "reference": "Accepted track contribution pr-102-6b353c2e9a37-8d90174531b5 (shannon-circuit-counting, PR #102)",
+      "relationship": "Imported formal dependency: the circuit model Circ/vals/eval, parity and its circuit."
+    }
+  ],
+  "research_direction": "Monotone versus general circuit complexity on pr-102's model: slice functions transfer lower bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0215037",
+        "title": "Negation is Powerless for Boolean Slice Functions",
+        "authors": [
+          "L. G. Valiant"
+        ],
+        "relationship": "Published statement of the slice transfer formalized in (2), with a sharper additive term.",
+        "priority_evidence": "SIAM Journal on Computing 15(2), 531-535, 1986; credits Berkowitz's 1982 Toronto manuscript."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/102",
+        "title": "Shannon circuit counting",
+        "authors": [
+          "MuncleUscles (pr-102)"
+        ],
+        "relationship": "Supplies the circuit model and the parity circuit used in (1).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #102), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-25 the records on the research branch of MuncleUscles/p-vs-np and all pull requests were searched for slice, Berkowitz, monotone, threshold, negation and Valiant; no record relates monotone and general circuit size. A script checked the construction on 6686 (circuit, k) pairs with n ≤ 6 before the Lean proof was written against pr-102's exact source and checked in the pinned Lean 4.36 image. No search for external proof-assistant formalizations was made."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/berkowitz-slice-monotone-circuits.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/berkowitz-slice-monotone-circuits.json --lean (dependency pr-102 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-102-6b353c2e9a37-8d90174531b5",
+      "use": "The statement is over pr-102's Circ and eval; (1) applies Circuits.result.2.2.2 (the parity circuit) and pushes it through (2); the proof uses vals, vals_succ and vals_input.",
+      "importance": "Essential: the model is pr-102's; the threshold blocks, dual-rail translation and slice argument are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The slice theorem is Berkowitz's and Valiant's; the circuit model is pr-102's. The wiring helpers are reused from our own pr-228. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical result; no lower bound and no P-versus-NP consequence is claimed, and no superpolynomial monotone lower bound for an NP slice function is known. The size 6s + 2(k+1)n(n+2) + 4 is weaker than Berkowitz's 2s + O(n log² n): the factor 6 comes from translating all 16 operations, and the O(n²k) term from quadratic threshold blocks instead of O(n log n) sorting-based ones. Monotone means each gate operation is monotone inside pr-102's model; constant gates are allowed and an uncomputed wire reads false, a monotone constant; there is no separate monotone model. (1) is (2) applied to pr-102's parity circuit and (3) is a textbook threshold circuit. The proof passes the pinned isolated Lean check locally (Berk.result depends only on propext, Classical.choice and Quot.sound); the official check is pending."
+}
