@@ -1,0 +1,94 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Rigidity of pr-103's Sylvester–Hadamard matrix: if rank(H + E) ≤ r = 2^j < N then E has at least N²/(4r) nonzero entries (Midrijanis's block bound)",
+  "claim": "HadRig.result uses pr-103's Sylvester–Hadamard matrix H n over ℚ (rows and columns Fin n → Bool, entries (−1)^⟨x,y⟩), its indicator matrices M f b, its inner product IP and its protocol model Prot with run and depth. New definitions: nnz E is the number of nonzero entries of a finite rational matrix E; rows E is the number of rows of E with a nonzero entry; dist f g counts the input pairs where f and g differ; and blk A a c is the submatrix of A on indices Fin.append u a, Fin.append v c (u, v : Fin b → Bool, with a, c : Fin m → Bool fixed). Write N = 2^(b+m). It proves four conjuncts. (1) For all b, m, k, every f and every protocol π computing f: if dist f IP < 4^m(2^b − 2^k), then k < depth π. (2) Rigidity: for all b, m, t and every rational matrix E, if rank(H (b+m) + E) ≤ t, then 4^m(2^b − t) ≤ nnz E. With b = j+1 and t = r = 2^j < N this is nnz E ≥ 4^m·2^j = N²/(4r): changing fewer than N²/(4r) entries of H, to arbitrary rational values, leaves rank > r. With the same choice and k = j, (1) gives depth ≥ j+1 for every f within distance N²/(4r) of IP. (3) For all b, m, a, c: blk (H (b+m)) a c = H m a c • H b, that is ±H b, and this block has rank 2^b. (4) For all finite matrices A, E over ℚ: rank A ≤ rank(A + E) + rows E, and rows E ≤ nnz E. Method: H (b+m) at (append u a, append v c) equals H b u v · H m a c by pr-103's sgn_prod, which gives (3) with pr-103's rank_H. (4) comes from pr-103's rank_add_le' applied to (A + E) + (−E), with Mathlib's support bound for the rank of −E. (2) applies (4) to each of the 4^m aligned blocks: 2^b ≤ rank(block of H + E) + nnz(block of E) ≤ t + nnz(block), and the block counts sum to nnz E through Fin.appendEquiv. (1): pr-103's log-rank bound CommCC.result.2.1 gives rank(M f true) + rank(M f false) ≤ 2^depth. So S = M f false − M f true has rank ≤ 2^depth. Since H = M IP false − M IP true (pr-103's H_eq), S − H is nonzero exactly where f ≠ IP, and (2) with t = 2^depth finishes.",
+  "novelty": "No credited record or pull request on the track treats matrix rigidity: a search of all PRs for rigidity, Hadamard, Sylvester and Midrijanis finds only #59–#61 (selector-literal CNF bounds, unrelated) and the inner-product communication records. This is the first rigidity theorem on the ledger. Rigidity is Valiant's measure for lower bounds on linear circuits, and here it is proved for pr-103's Hadamard matrix with Midrijanis's constant N²/(4r) for r a power of two. New relative to pr-103: the block factorization (3) of H into ±H_b blocks, the row-support rank perturbation bound (4), and the block double count (2). pr-103's mathematics is cited, not re-proved: H·H = 2ⁿI through rank_H, sgn_prod, H_eq, rank_add_le', and the log-rank theorem in (1). No named gap is closed. pr-103's limitations say \"Randomized and nondeterministic complexity, discrepancy, and the log-rank conjecture are not addressed\"; none of these is addressed here either. Conjunct (1) is not a new fact about inner product: our credited pr-130 (Lindsey's lemma, (4ⁿ − 2e)² ≤ 2^d·8ⁿ) implies it for every k. It is included to show that rigidity plus pr-103's rank method alone already yields a robust IP bound. The result is classical (Midrijanis 2005), so provenance is formalization.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1007/3-540-08353-7_135",
+      "relationship": "Valiant, L. G. (1977), Graph-theoretic arguments in low-level complexity, MFCS 1977, LNCS 53, 162–176: introduces matrix rigidity as a route to linear-circuit lower bounds."
+    },
+    {
+      "reference": "https://arxiv.org/abs/cs/0506081",
+      "relationship": "Midrijanis, G. (2005), Three lines proof of the lower bound for the matrix rigidity: the block argument and the N²/(4r) bound for Sylvester matrices formalized in (2)–(4)."
+    },
+    {
+      "reference": "https://doi.org/10.1007/11786986_7",
+      "relationship": "de Wolf, R. (2006), Lower bounds on matrix rigidity via a quantum argument, ICALP 2006, LNCS 4051, 62–71: the same N²/(4r)-order bound for Hadamard matrices by a quantum argument; not used."
+    },
+    {
+      "reference": "https://doi.org/10.1007/BF02311250",
+      "relationship": "Kashin, B. S. and Razborov, A. A. (1998), Improved lower bounds on the rigidity of Hadamard matrices, Mathematical Notes 63, 471–475: earlier Ω(N²/r) bound by a spectral argument; not used."
+    },
+    {
+      "reference": "Accepted track contribution pr-103-5ae3b3c97a12-3f724b34f141 (communication-rank-fooling, https://github.com/MuncleUscles/p-vs-np/pull/103)",
+      "relationship": "Imported formal dependency: H, M, IP, Prot, sgn_prod, rank_H, H_eq, rank_add_le' and the log-rank bound CommCC.result.2.1."
+    },
+    {
+      "reference": "Accepted track contribution pr-130-4f782c88d5f5-2480299f9bbf (ip-discrepancy-distributional, https://github.com/MuncleUscles/p-vs-np/pull/130)",
+      "relationship": "Lindsey's-lemma bound (4ⁿ − 2·errors)² ≤ 2^depth·8ⁿ on pr-103's model, which implies conjunct (1); not used in the proof."
+    }
+  ],
+  "research_direction": "Matrix rigidity on pr-103's model: Hadamard rigidity lower bounds (Valiant's route to linear-circuit lower bounds)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/cs/0506081",
+        "title": "Three lines proof of the lower bound for the matrix rigidity",
+        "authors": [
+          "Gatis Midrijanis"
+        ],
+        "relationship": "Source of the block-counting proof and the N²/(4r) constant formalized in (2)–(4).",
+        "priority_evidence": "arXiv:cs/0506081, June 2005."
+      },
+      {
+        "reference": "https://doi.org/10.1007/3-540-08353-7_135",
+        "title": "Graph-theoretic arguments in low-level complexity",
+        "authors": [
+          "Leslie G. Valiant"
+        ],
+        "relationship": "Origin of the matrix rigidity notion.",
+        "priority_evidence": "Mathematical Foundations of Computer Science 1977, LNCS 53, 162–176."
+      },
+      {
+        "reference": "https://doi.org/10.1007/11786986_7",
+        "title": "Lower Bounds on Matrix Rigidity Via a Quantum Argument",
+        "authors": [
+          "Ronald de Wolf"
+        ],
+        "relationship": "Earlier proof of the same-order bound for Hadamard matrices.",
+        "priority_evidence": "ICALP 2006, LNCS 4051, 62–71."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/103",
+        "title": "Deterministic communication complexity: fooling-set and log-rank lower bounds",
+        "authors": [
+          "MuncleUscles (pr-103)"
+        ],
+        "relationship": "Supplies the Hadamard matrix, its rank, the protocol model and the log-rank bound used in (1)–(3).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #103), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 the records on the research branch of MuncleUscles/p-vs-np and all pull requests in every state were searched for rigidity, Hadamard, Sylvester, Midrijanis, Valiant and matrix rank. No rigidity record exists; the inner-product records (pr-130, pr-197, pr-205) bound communication, not rank under perturbation. Method: the bit-vector index Fin (b+m) → Bool splits by Fin.append into a low part and a high part, so H factors into 4^m blocks ±H_b, each of full rank 2^b by pr-103's rank_H. A perturbation E lowers a block's rank by at most the number of its nonzero rows (rank subadditivity applied to (A + E) − E), and summing over the blocks through Fin.appendEquiv gives the count. No search for external proof-assistant formalizations was made. The proof was written against pr-103's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hadamard-rigidity-blocks.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/hadamard-rigidity-blocks.json --lean (dependency pr-103 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-103-5ae3b3c97a12-3f724b34f141",
+      "use": "Conjunct (1) applies the log-rank bound CommCC.result.2.1 to f's protocol and then feeds the resulting rank bound into rigidity (2). The Hadamard matrix H, its rank rank_H (from H·H = 2ⁿI), sgn_prod, H_eq and rank_add_le' are pr-103's and carry the block factorization (3) and the perturbation bound (4).",
+      "importance": "Essential: the matrix, its full rank and the protocol model are pr-103's; the block factorization, the perturbation bound and the rigidity count are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The rigidity bound is Midrijanis's and the rigidity notion Valiant's; the model, the Hadamard matrix and the log-rank bound are pr-103's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical result; no P-versus-NP consequence is claimed, and no linear-circuit lower bound follows: Valiant's programme needs rigidity of order N^(1+ε) at rank εN, far beyond N²/(4r) there. Only a lower bound is proved. Matching upper bounds on the rigidity of H are not formalized, the constant is not shown optimal, and r that are not powers of two are covered only through the general t in (2). Ranks and perturbations are over ℚ only; other fields are not treated. Only the Sylvester matrices H n of pr-103 are treated, not general Hadamard matrices. Conjunct (1) is implied by pr-130's discrepancy bound and adds no new inner-product fact. Conjunct (4) is a general linear-algebra lemma. The r = 2^j corollary is stated in words, not as a separate conjunct. The proof passes the pinned isolated Lean check and an offline run of the pinned verifier (pass, pr-103 in proof_body_uses; HadRig.result depends only on propext, Classical.choice and Quot.sound); the official worker check has not yet run."
+}
