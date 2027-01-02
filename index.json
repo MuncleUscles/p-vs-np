@@ -15,15 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Mantel's theorem: every triangle-free graph on n vertices has at most n^2/4 edges, and K_{2,2} shows the bound is exact",
-      "status": "submitted",
+      "status": "expired",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-315-b079dfd47fce-10794dccb7e2.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/53223056401",
-      "updatedAt": "2027-01-02T00:33:36.335Z",
+      "updatedAt": "2027-01-02T00:33:42.668Z",
       "commentId": 8116436505,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-274-079b0d41bd2f-b45868a52743",
