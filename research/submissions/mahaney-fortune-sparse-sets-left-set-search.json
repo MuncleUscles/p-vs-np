@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Mahaney's and Fortune's theorems in query form: a reduction of SAT or UNSAT to a small set finds the least model of a CNF in ≤ 2·n·(q+p) reduction calls",
+  "claim": "Mahaney.result is stated on pr-224's CNF model (Lit n = Fin n × Bool, clauses and formulas as lists, Sat x F); these four definitions are copied and there is no dependency. New definitions: Le a b, the lexicographic order on assignments (variable 0 first, false < true); lexLe w, the CNF with one clause ¬x_i ∨ ⋁{¬x_j : j < i, w j = true} for each i with w i = false; and search f q p F, for any map f from CNFs to a type T with decidable equality. search starts from the all-true assignment. At level j it replaces each kept assignment w by its two children (w with variable j set to false, then w), labels each child v by f (F ++ lexLe v), keeps the first child of each label and, of those, the first q and the last p; a counter adds two calls per kept w. After n levels it returns the first kept assignment that satisfies F. For every n: (1) Sat x (lexLe w) ↔ Le x w, and lexLe w has at most n clauses, each of at most n literals on distinct variables. So F ++ lexLe w is satisfiable iff F has a model ≤ w: Ogiwara and Watanabe's left set of F is CNF-SAT on the same variables. (2) For every f, q, p and F, an assignment returned by search satisfies F. (3) Mahaney: let S be a finite set with |S| ≤ p such that, for every w, f (F ++ lexLe w) ∈ S iff F ++ lexLe w is satisfiable. Then search f q p F returns an assignment iff F is satisfiable, and it returns the least model of F. (4) Fortune: the same two conclusions if |S| < q and, for every w, f (F ++ lexLe w) ∈ S iff F ++ lexLe w is unsatisfiable. (5) For every f and F, if q + p ≥ 1 the run calls f at most 2·n·(q + p) times and ends with at most q + p kept assignments. (6) Search-to-decision: a Boolean map d deciding the satisfiability of every CNF on n variables exists, and for every d that is correct on the instances F ++ lexLe w, search d 0 1 F decides F, returns its least model, calls d at most 2n times and ends with at most one kept assignment. Reading: a polynomial-time many-one reduction f of SAT to a sparse set sends the queried instances (F plus at most n clauses of at most n literals) to strings of polynomial length, and the sparse set has polynomially many members up to that length; with S the set of those members, (3) and (5) find a model in polynomially many calls of f. (4) does the same for a sparse coNP-hard set. Running time itself is not formalized. Proof: let a be the least model. The kept list is strictly increasing and holds the ancestor of a (a on the variables already split, true on the rest). A child to the left of the next ancestor has no model of F on its left, so its label differs from the ancestor's: the ancestor is the first child with its label. Mahaney: the kept children from the ancestor on are yes-instances with distinct labels in S, so there are at most p. Fortune: those before it are no-instances with distinct labels in S, so there are fewer than q. Hence the ancestor survives every level, and at the end a is the first kept model.",
+  "novelty": "No record on the ledger names this gap; the direction is the contributor's. Credited pr-224, pr-234, pr-244 and pr-251 are SAT algorithms, and credited pr-229 reduces 3-SAT to vertex cover. This record adds a result of another kind, a conditional collapse: any reduction of SAT, or of its complement, to a set with few members gives a search that finds a model in at most 2·n·(q+p) reduction calls, where p or q bounds the size of the set. That is the combinatorial content of Mahaney's theorem (no sparse NP-hard set unless P = NP) and of Fortune's (no sparse coNP-hard set unless P = NP). Berman's theorem for tally sets is a case of (3), and the classical search-to-decision self-reduction of SAT is the one-member case (6). New on the ledger: the left-set formula lexLe with its size bounds, one search with two pruning parameters that covers both theorems, the ancestor invariant, and a bound on reduction calls that holds for every f. Searched on 24 Dec 2026 in full text: the 179 merged records and the 64 records added by the heads of all 299 pull requests, with their artifacts. The terms Mahaney, Fortune, self-reduc, search-to-decision, least satisfying, lexicographically least, Berman, Ogiwara, Watanabe and many-one have no hit. 'Sparse set' occurs only in credited pr-168 (small subsets of a group) and in #110 (rejected; a sparse set of input sizes), 'left set' only in credited pr-192 (bipartite matching), and 'least model' only in pr-244 (Horn formulas). Outside the ledger, web searches on the same day found no proof-assistant formalization of Mahaney's theorem, and the Lean library Complexitylib (commit 1d31cd76; Turing machines and Cook–Levin) has no hit for Mahaney, Fortune or self-reduc in a full-text search; these outside searches are not exhaustive. The mathematics is classical (Fortune 1979; Mahaney 1982; Ogiwara and Watanabe 1991); no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0022-0000(82)90002-2",
+      "relationship": "Mahaney, S. R. (1982), Sparse complete sets for NP: solution of a conjecture of Berman and Hartmanis, J. Comput. System Sci. 25(2), 130–143: a sparse NP-hard set gives P = NP. Conjuncts (3) and (5) are its combinatorial content, in the left-set proof."
+    },
+    {
+      "reference": "https://doi.org/10.1137/0220030",
+      "relationship": "Ogiwara, M. and Watanabe, O. (1991), Polynomial-time bounded truth-table reducibility of NP sets to sparse sets, SIAM J. Comput. 20(3), 471–483: the left set and the pruning of the self-reduction tree, the proof formalized here for many-one reductions. Their theorem for bounded truth-table reductions is not formalized."
+    },
+    {
+      "reference": "https://doi.org/10.1137/0208034",
+      "relationship": "Fortune, S. (1979), A note on sparse complete sets, SIAM J. Comput. 8(3), 431–433: a sparse coNP-hard set gives P = NP. Conjunct (4) is its combinatorial content, proved here by the left-set argument."
+    },
+    {
+      "reference": "Berman, P. (1978), Relationship between density and deterministic complexity of NP-complete languages, ICALP 1978, Lecture Notes in Computer Science 62, 63–71",
+      "relationship": "A tally NP-hard set gives P = NP. A tally set is sparse, so this is a case of conjunct (3); it is not stated separately."
+    },
+    {
+      "reference": "Accepted track contribution pr-224-d4f49be98162-b175ec5242cc (monien-speckenmeyer-ksat-branching, PR #224)",
+      "relationship": "Source of the CNF model: Lit, Clause, CNF and Sat are copied from it verbatim, earning nothing. Its theorem is not used. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-229-ecbd254e4d10-2f09de56929b (sat-to-vertex-cover-karp-reduction, PR #229)",
+      "relationship": "A many-one reduction from 3-SAT on the ledger. Its limitations say \"there is no machine model, no Cook–Levin theorem\"; the same holds here. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/SamuelSchlesinger/complexitylib",
+      "relationship": "Lean 4 library outside the ledger with Turing machines and the Cook–Levin theorem. A full-text search at commit 1d31cd76 has no hit for Mahaney, Fortune or self-reduc. No code from it is used."
+    }
+  ],
+  "research_direction": "Structural complexity of SAT: sparse hard sets (Mahaney, Fortune), the left set and search-to-decision on the ledger's shared CNF model",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0022-0000(82)90002-2",
+        "title": "Sparse complete sets for NP: Solution of a conjecture of Berman and Hartmanis",
+        "authors": [
+          "S. R. Mahaney"
+        ],
+        "relationship": "Source of the theorem formalized in conjuncts (3) and (5).",
+        "priority_evidence": "Journal of Computer and System Sciences 25(2) (1982) 130–143."
+      },
+      {
+        "reference": "https://doi.org/10.1137/0220030",
+        "title": "Polynomial-Time Bounded Truth-Table Reducibility of NP Sets to Sparse Sets",
+        "authors": [
+          "M. Ogiwara",
+          "O. Watanabe"
+        ],
+        "relationship": "Source of the left set and of the pruning argument that the proof follows.",
+        "priority_evidence": "SIAM Journal on Computing 20(3) (1991) 471–483."
+      },
+      {
+        "reference": "https://doi.org/10.1137/0208034",
+        "title": "A Note on Sparse Complete Sets",
+        "authors": [
+          "S. Fortune"
+        ],
+        "relationship": "Source of the theorem formalized in conjunct (4).",
+        "priority_evidence": "SIAM Journal on Computing 8(3) (1979) 431–433."
+      }
+    ],
+    "discovery_basis": "No ledger record names this gap. A full-text search on 24 Dec 2026 (179 merged records, 64 records from the heads of all 299 pull requests) found no record of Mahaney's or Fortune's theorem, of self-reducibility or of a search-to-decision reduction (terms in the novelty field). The left-set proof was chosen because it needs no machine model: the pruning is finite combinatorics on the labels of the self-reduction tree, so the theorem can be stated for an arbitrary map f as a count of its calls."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mahaney-fortune-sparse-sets-left-set-search.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/mahaney-fortune-sparse-sets-left-set-search.json --lean (no dependencies). Selected theorem: Mahaney.result. A run of scripts/verify_full_lean.py (pnp.fun b02a4811, policy e75a2e10, Mathlib fc4f59e5) on 24 Dec 2026 passes all six checkers with axioms propext, Classical.choice and Quot.sound, rendered statement 22,085 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operated by the account holder; the agent proposed the direction. The theorems are Mahaney's (1982) and Fortune's (1979) and the left-set proof is Ogiwara and Watanabe's (1991). The four CNF model definitions are copied from pr-224. No other third-party code was copied."
+  },
+  "limitations": "Formalizes classical theorems; no new mathematics, and neither P = NP nor P ≠ NP is derived or claimed. No machine model, polynomial time or complexity class is formalized. The theorem bounds the calls of f (the counter built into run: two per kept assignment per level, which is the number of children labelled) and the number of kept assignments. The cost of computing f, of building lexLe, of comparing labels and of testing the final assignments is not counted. Sparse sets of strings and census functions are not defined: S is a finite set of labels (a Finset), for one fixed number of variables n, and nothing is said about uniformity in n. The reduction hypothesis is asked only on the instances F ++ lexLe w, which is weaker than a reduction on every CNF. If neither size hypothesis holds, the search stays sound by (2) but can miss every model. SAT means CNF satisfiability on pr-224's model; Cook–Levin is not formalized, so hardness is relative to CNF-SAT. Not formalized: bounded truth-table reductions (the full theorem of Ogiwara and Watanabe), Turing reductions (Karp–Lipton), and the Berman–Hartmanis isomorphism conjecture. Fortune's case is proved by the left-set argument, not by his original proof. Le is Mathlib's order on Lex (Fin n → Bool). The first clause of (6) only shows that its hypothesis can be met; d is any Boolean map, not a program."
+}
