@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "One literal above the minimum already forces the pair family plus one extra literal",
+  "claim": "For all m,n >= 0, every indexed family of retained-variable list clauses representing the selector projection with total literal count exactly 2*m*n + 1 has exactly m*n clauses: one clause has three literals and consists of x_i, y_j and one further literal L that is false at the hole (i,j), while every other clause is a permutation of a binary resolvent. So the first level above the minimum admits a single shape, and the extra literal cannot be chosen freely: it must be falsified at that clause own hole.",
+  "novelty": "PR #60 bounds the total literal count at 2*m*n and PR #61 classifies the equality case. Neither says what happens one literal above the minimum, where clause count and literal count can trade off. This contribution shows there is no trade: at 2*m*n + 1 the clause count is forced to m*n, the clause that owns the extra literal is forced to be its pair clause plus one literal, and that literal must be false at the clause hole. The counting step is a small lemma on sums of terms bounded below by two.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/46",
+      "relationship": "Clause lower bound m*n and the binary resolvent family; restated here for self-containment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/60",
+      "relationship": "Total literal lower bound 2*m*n, whose equality case is PR #61 and whose successor level is treated here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/61",
+      "relationship": "Classifies the minimum-literal families as exactly the binary resolvents; this contribution is the next level of the same classification."
+    }
+  ],
+  "research_direction": "Continue the ladder: at 2*m*n + 2 a redundant two-literal clause becomes possible, so determine the shapes at each small excess.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/321033.321034",
+        "title": "A Computing Procedure for Quantification Theory",
+        "authors": [
+          "Martin Davis",
+          "Hilary Putnam"
+        ],
+        "relationship": "Classical elimination procedure giving the explicit mn-clause formula whose near-minimal families are classified here.",
+        "priority_evidence": "Journal of the ACM 7(3), 201-215 (1960)."
+      }
+    ],
+    "discovery_basis": "Read the track record with pnp list and the three accepted selector contributions (PR #46 clause bound, PR #60 literal bound, PR #61 equality case), then checked the other accepted records for overlap. The level 2*m*n + 1 is not treated in any of them. No literature search beyond the Davis-Putnam reference was performed, and no priority claim is made for the method."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/selector-near-minimal.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/selector-near-minimal.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x28bC8ef61cFd8b480CAB910be9340A1CF997Ab06",
+    "contributions": "An AI coding agent prepared the Lean source, the counting lemma and the record. The clause bound is restated from PR #46, the literal bound from PR #60 and the equality classification from PR #61, all credited to their authors."
+  },
+  "limitations": "Only the level 2*m*n + 1 is classified. At 2*m*n + 2 a redundant two-literal clause becomes possible, so the classification is expected to split into several shapes that are not treated here. Width profiles are untouched and the result says nothing about P versus NP."
+}
