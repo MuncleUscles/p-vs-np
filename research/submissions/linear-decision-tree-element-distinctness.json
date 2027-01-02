@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Linear decision trees over ℚ (Dobkin–Lipton): deciding element distinctness needs n! accepting leaves, so depth ≥ ⌈log₂ n!⌉ (⌈log₃ n!⌉ with three-way tests)",
+  "claim": "LinDT.result is standalone. LTree n has leaves labelled by a Bool and nodes (a : Fin n → ℚ, c : ℚ, l, r); eval x goes to l iff lin a x ≤ c, where lin a x = Σᵢ aᵢ·xᵢ. path x is the list of test answers, depth the height, tleaves the number of leaves labelled true. TTree n has three-way nodes (a, c, l, e, g) that go to l, e or g as lin a x < c, = c or > c, with eval, depth and tleaves. seg x y t = (1 − t)·x + t·y coordinatewise. The theorem has five conjuncts. (1) Convexity: for every LTree T, inputs x, y ∈ ℚⁿ and 0 ≤ t ≤ 1, if T.path x = T.path y then T.path (seg x y t) = T.path x and T.eval (seg x y t) = T.eval x. (2) Tie lemma: if x i < x j and y j < y i, some t with 0 < t < 1 gives seg x y t i = seg x y t j. (3) For every LTree T with T.eval x = true ↔ Function.Injective x for all x ∈ ℚⁿ (ties included): n! ≤ T.tleaves ≤ 2^T.depth and Nat.clog 2 (n!) ≤ T.depth. (4) The same for every TTree: n! ≤ T.tleaves ≤ 3^T.depth and Nat.clog 3 (n!) ≤ T.depth. (5) For every n some LTree decides element distinctness (eval x = true ↔ Injective x for all x) with depth ≤ 2n², by testing xᵢ − xⱼ ≤ 0 and xⱼ − xᵢ ≤ 0 for each ordered pair i ≠ j; this shows the hypothesis of (3) is satisfiable. The proof of (3) and (4) is a counting lemma: if every point of a finite set S is accepted and every two distinct points of S have a rejected point on their segment, then |S| ≤ tleaves, by induction splitting S at the root test, where convexity keeps the rejected point in the same branch. It is applied to the n! points i ↦ σ(i): two distinct permutations order some pair oppositely, and the tie point from (2) is not injective, hence rejected.",
+  "novelty": "No record on the ledger has linear (algebraic-style) decision trees or a decision-tree lower bound that survives arbitrary linear tests. The nearest record is our pr-240-dec0f5f0f8ba-87c0d4b4dce4 (comparison model on ℕ keys), whose limitations say: \"Correctness is required, and the lower bounds hold, only for injective inputs (distinct keys). Ties are not modelled.\" Element distinctness is exactly the problem of detecting ties, and linear tests strictly contain pr-240's comparisons. This record is related to that sentence; it does not close it for pr-240's model, and pr-240's sorting bound is not re-proved. pr-240 maps permutations to output leaves of a sorting tree; here correctness is required on all of ℚⁿ, and the new ingredient is the Dobkin–Lipton convexity argument: each test region is a halfspace, so two inputs on one path keep their whole segment on it, and two differently ordered inputs have a tie on their segment, so they cannot share an accepting leaf. Only the routine bound leaves ≤ 2^depth has the same shape. Provenance: a formalization of Dobkin and Lipton (1979). No priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0022-0000(79)90054-0",
+      "relationship": "Dobkin, D. P. and Lipton, R. J. (1979), On the complexity of computations under varying sets of primitives, Journal of Computer and System Sciences 18(1), 86–91: linear search programs for element uniqueness need Ω(n log n) depth by counting the n! components of the accepted set. This record formalizes that argument over ℚ for binary and three-way linear tests."
+    },
+    {
+      "reference": "https://doi.org/10.1145/800061.808735",
+      "relationship": "Ben-Or, M. (1983), Lower bounds for algebraic computation trees, STOC '83, 80–86: extends the component-counting bound to polynomial tests and algebraic computation trees via Milnor–Thom. Not formalized here."
+    },
+    {
+      "reference": "Accepted track contribution pr-240-dec0f5f0f8ba-87c0d4b4dce4 (pohl-min-max-comparisons, PR #240), by @filipmm",
+      "relationship": "Comparison trees on ℕ keys with the ⌈log₂ n!⌉ sorting bound for injective inputs only. Here tests are arbitrary rational linear forms, inputs include ties, and the problem is a decision problem; no lemma of pr-240 is used or re-proved. Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-104-07c26b86390f-ff3b5f9d29b4 (nechiporuk-element-distinctness, PR #104), by @MuncleUscles",
+      "relationship": "Element distinctness as a Boolean function in pr-101's formula model (Nechiporuk). A different model (formula size over bit encodings); not a dependency."
+    }
+  ],
+  "research_direction": "Algebraic decision-tree lower bounds: linear decision trees for element distinctness by convexity of test regions",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0022-0000(79)90054-0",
+        "title": "On the complexity of computations under varying sets of primitives",
+        "authors": [
+          "D. P. Dobkin",
+          "R. J. Lipton"
+        ],
+        "relationship": "Source of the convexity / component-counting lower bound for element uniqueness in the linear decision tree model, formalized here.",
+        "priority_evidence": "Journal of Computer and System Sciences 18(1) (1979) 86–91."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found only the comparison model (pr-240, injective inputs, no ties) and no algebraic decision trees, so the classical Dobkin–Lipton bound was formalized on a fresh linear-test tree over ℚ. The proof is a counting lemma on finite point sets whose pairs are separated by a rejected segment point, induction on the tree with halfspace convexity at each node, and the tie lemma applied to the n! permutation points."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/linear-decision-tree-element-distinctness.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/linear-decision-tree-element-distinctness.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The convexity lower bound for element distinctness is classical (Dobkin and Lipton, 1979). No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical theorem. It claims no new mathematics and no P-versus-NP consequence. Inputs, coefficients and thresholds are rational: a rational-coefficient tree correct on ℝⁿ is correct on ℚⁿ, so the bound applies to it, but trees with real coefficients are not covered. Only linear tests are treated; Ben-Or's extension to polynomial tests and algebraic computation trees is not formalized. Depth is worst-case. The lower bound counts only leaves labelled true; nothing is said about rejecting leaves. The matching O(n log n) upper bound (sorting by binary insertion, then adjacent equality tests) is not proved: conjunct (5) gives only the all-pairs tree of depth ≤ 2n², as a non-vacuity witness. No three-way tree deciding element distinctness is exhibited, though the analogous all-pairs tree exists. Sorting and other problems (set disjointness, convex hull) are not derived. The official verifier check has not yet been run on this bundle."
+}
