@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Vizing's theorem by Misra–Gries fans: every finite simple graph of maximum degree Δ has a proper edge colouring with Δ + 1 colours, and K_{2k+1} needs them",
+  "claim": "Vizing.result is stated on a finite type V with a Boolean adjacency r : V → V → Bool. An edge colouring is c : V → V → ℕ with c x y = c y x; it uses colours below K if c x y < K on every edge; it is proper if r x y, r x z and c x y = c x z force y = z, so two edges at a vertex with the same colour are the same edge. Values on non-edges are unconstrained. Three conjuncts. (1) Bipartite case on one vertex type: if r is symmetric, a side function separates the two ends of every edge and every vertex has at most Δ neighbours, there is a proper symmetric colouring with colours below Δ. This is pr-226's conjunct (5) applied to the two side subtypes and glued by c x y = d x y + d y x. (2) Vizing: if r is symmetric and irreflexive (a finite simple graph) and every vertex has at most Δ neighbours, there is a proper symmetric colouring with colours below Δ + 1. (3) Tightness: for every k > 0 the complete graph on Fin (2k+1), of degree 2k, has no proper symmetric colouring with colours below 2k on the pairs x ≠ y. Proof of (2): induction on the number of edges; remove one edge uv, colour the rest, and extend by the Misra–Gries step. A fan at u is a sequence f_0 = v, …, f_w of distinct neighbours of u with c(u f_{i+1}) free at f_i. Rotating a fan whose end f_w and the centre u share a free colour shifts each colour one step down the fan and colours the missing edge (rot). A maximal fan is built by downward induction on |V| − w. With α free at u and β free at f_w: if β is free at u, rotate. Otherwise β = c(u f_{j+1}) with β free at f_j; swap α and β on the α/β Kempe set S of u. S is the set of vertices of a deterministic alternating walk from u that stays put when stuck; it is closed under α and β edges, so the swap keeps the colouring proper, and a vertex other than u that misses β is a permanent stuck state, so f_j and f_w are not both in S. If f_j ∉ S rotate the prefix f_0, …, f_j; otherwise f_w ∉ S and the whole fan survives the swap; in both cases β is then free at u and at the fan end. (3): every vertex sees all 2k colours, so colour 0 defines a fixed-point-free involution of Fin (2k+1), which forces an even number of vertices.",
+  "novelty": "pr-226 (ours) names this gap in its limitations: \"Only bipartite graphs are treated: Vizing's theorem (Δ+1 colours for general simple graphs), Shannon's bound for multigraphs and the real doubly stochastic Birkhoff–von Neumann theorem are not formalized.\" This record closes the Vizing part; Shannon's multigraph bound and the real Birkhoff–von Neumann theorem stay open. pr-226 colours bipartite graphs by regular decomposition through pr-192's Hall theorem; that argument fails on odd cycles and nothing here re-proves it. The new steps are the fan rotation, the Kempe swap on the α/β component of the centre described as the vertex set of a deterministic alternating walk with its closure invariant, the two-ends lemma, the prefix-fan case analysis of Misra and Gries, and the odd-complete-graph lower bound by a fixed-point-free involution. It is the first edge colouring of non-bipartite graphs and the first Kempe-chain argument on the ledger; Berge's augmenting paths (#257) take a symmetric difference with a matching, not a colour swap on a component. The pinned Mathlib has vertex colourings only and no Vizing theorem. The theorem is Vizing's (1964); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "V. G. Vizing, On an estimate of the chromatic class of a p-graph, Diskretnyi Analiz 3 (1964) 25-30",
+      "relationship": "Source of the theorem: a simple graph of maximum degree Δ has a proper edge colouring with Δ + 1 colours; formalized in (2)."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0020-0190(92)90041-S",
+      "relationship": "Misra, J. and Gries, D. (1992), A constructive proof of Vizing's theorem, Information Processing Letters 41(3), 131-133: the fan and cd-path argument followed in (2)."
+    },
+    {
+      "reference": "https://doi.org/10.1137/0210055",
+      "relationship": "Holyer, I. (1981), The NP-completeness of edge-coloring, SIAM Journal on Computing 10(4), 718-720: deciding Δ versus Δ + 1 colours is NP-complete. Cited for context; not formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-226-f47682eaa748-7c6f2daf1a5f (konig-edge-colouring-regular-decomposition, PR #226)",
+      "relationship": "Imported formal dependency: its simple bipartite Δ-colouring conjunct gives (1); its limitations name the Vizing gap closed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/257",
+      "relationship": "Credited Berge augmenting-path record on general graphs; alternating paths against a matching, not edge colouring. Not imported."
+    }
+  ],
+  "research_direction": "Edge colouring of general simple graphs: Vizing's Δ + 1 bound by fan rotation and Kempe swaps, beyond pr-226's bipartite case",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0020-0190(92)90041-S",
+        "title": "A constructive proof of Vizing's theorem",
+        "authors": [
+          "Jayadev Misra",
+          "David Gries"
+        ],
+        "relationship": "The fan rotation and cd-path inversion argument formalized in (2).",
+        "priority_evidence": "Information Processing Letters 41(3), 131-133, 1992. The theorem itself is V. G. Vizing, Diskretnyi Analiz 3 (1964) 25-30."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/226",
+        "title": "König's edge-colouring theorem on pr-192's model",
+        "authors": [
+          "filipmm (pr-226)"
+        ],
+        "relationship": "Supplies the bipartite Δ-colouring that conjunct (1) applies and names the gap.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #226), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 the records on the research branch of MuncleUscles/p-vs-np and all pull requests in every state were searched for Vizing, edge colouring, edge coloring, Kempe, Misra, chromatic index and Shannon; the only edge-colouring record is pr-226 (bipartite). The Kempe set is formalized without paths as lists: it is the set of states visited by an iterated step map on V × Bool that follows the unique edge of the next colour and stays put when there is none, so closure under α/β edges and the two-ends property follow from one invariant. The rotation is an induction on the fan length, each step being the one-edge extension lemma on the graph with the next fan edge removed. No search for external proof-assistant formalizations was made. The proof was checked in the pinned Lean 4.36 image with axioms propext, Classical.choice and Quot.sound only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vizing-edge-colouring-fans.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vizing-edge-colouring-fans.json --lean (dependency pr-226 fetched by exact bundle hash, with its dependency pr-192)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-226-f47682eaa748-7c6f2daf1a5f",
+      "use": "Conjunct (1) applies KonigColour.result's simple-graph conjunct (5) to the subtypes of the two sides with the adjacency r restricted to them, and glues the two orientations into one symmetric colouring of V.",
+      "importance": "Supporting: (1) restates pr-226's bipartite case on a single vertex type as the comparison point for (2); Vizing's theorem (2) and the tightness (3) are proved here without it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorem is Vizing's and the fan argument is Misra and Gries's; the bipartite colouring is pr-226's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical theorem; no P-versus-NP consequence is claimed. Only existence is proved: no colouring algorithm or running time is formalized, and Holyer's NP-completeness of deciding Δ versus Δ + 1 is cited, not proved. Simple graphs only: Shannon's bound (⌊3Δ/2⌋ colours for multigraphs) and the real doubly stochastic Birkhoff–von Neumann theorem named in pr-226's limitations remain unformalized, as do Vizing's multigraph bound Δ + μ and the classification of class-one and class-two graphs. Colours are natural numbers below Δ + 1 on a symmetric c : V → V → ℕ, with values on non-edges unconstrained; Δ is an upper bound on every degree, not necessarily attained. Conjunct (1) only restates pr-226's bipartite case on one vertex type and carries nothing new. Tightness (3) is shown only for the odd complete graphs K_{2k+1}. The proof passes the pinned isolated Lean check and the pinned verifier offline (Vizing.result depends only on propext, Classical.choice and Quot.sound); the official check is pending, including whether pr-226's record loads at registration (pnp.fun#325)."
+}
