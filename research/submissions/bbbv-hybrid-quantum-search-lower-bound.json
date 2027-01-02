@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "BBBV hybrid bound on pr-230's query model: an orthogonal t-query search with success ≥ 1/2 for every marked item needs N ≤ 16t² + 4",
+  "claim": "BBBV.result works with pr-230's Grover definitions (State N = Fin N → ℝ, oracle w, run, normSq, diffuse, start, grover) and adds two: free U ψ0 t, the same step sequence with every oracle call removed (free 0 = ψ0, free (t+1) = U t (free t)), and Orthogonal U, which holds when every step U k is ℝ-linear (U k (a•ψ + φ) = a•U k ψ + U k φ) and preserves normSq. These steps are exactly the real orthogonal maps. run U ψ0 w t is pr-230's t-query algorithm ψ0 → oracle w → U 0 → oracle w → U 1 → …; its steps do not depend on w. Four conjuncts. (1) For N ≥ 2 and every w, Grover's T = ⌊π/(4·arcsin(1/√N))⌋ satisfies T ≤ ⌊(π/4)√N⌋ and grover w T w² ≥ 1 − 1/N (pr-230's success clause, restated). New in (1): N − 1 ≤ 8T² + 2, obtained by applying (3) to diffuse and start, so Grover's query count is optimal up to a constant factor. (2) Hybrid lemma: for every N, every Orthogonal U, every ψ0 with normSq ψ0 = 1 and every t, Σ_w normSq (run U ψ0 w t − free U ψ0 t) ≤ 4t². (3) Worst-case lower bound: under the same hypotheses, if run U ψ0 w t w² ≥ ε for every w : Fin N, then ε·N ≤ 8t² + 2. (4) In ℕ: if run U ψ0 w t w² ≥ 1/2 for every w, then N ≤ 16t² + 4, so t = Ω(√N).",
+  "novelty": "pr-230 (grover-quantum-search, PR #230) says: \"In particular there is no quantum lower bound (the BBBV / Ω(√N) optimality of Grover).\" and \"no conjunct quantifies over run in general\". This record closes that gap on pr-230's model. Conjuncts (2)–(4) quantify over every orthogonal query algorithm and every unit start state, not only Grover's diffuse. The new mathematics on the ledger is the hybrid lemma (2). It bounds ‖run_t − free_t‖² by (Σ_(s<t) 2|free_s(w)|)² by induction, without square roots, using that the oracle moves φ by 2|φ(w)| and that orthogonal steps preserve distances. Cauchy–Schwarz over the t steps and the identity Σ_w free_s(w)² = 1 give 4t². The pointwise bound (a − b)² ≥ a²/2 − b², summed over w, gives (3). No ledger record has a quantum lower bound or a hybrid argument. pr-230 is the only quantum model and is used as cited (its linearity, norm preservation and success); it is not re-proved. Conjunct (1) restates pr-230 except its last clause. The theorem is Bennett, Bernstein, Brassard and Vazirani's (1997); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1137/S0097539796300933",
+      "relationship": "Bennett, C. H., Bernstein, E., Brassard, G. and Vazirani, U. (1997), Strengths and weaknesses of quantum computing, SIAM Journal on Computing 26(5), 1510–1523: the hybrid argument and the Ω(√N) search lower bound formalized in (2)–(4)."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevA.60.2746",
+      "relationship": "Zalka, C. (1999), Grover's quantum searching algorithm is optimal, Physical Review A 60, 2746–2751: the exact optimality of Grover's iteration count. It is not proved here; the constant 16 is BBBV's."
+    },
+    {
+      "reference": "https://doi.org/10.1145/237814.237866",
+      "relationship": "Grover, L. K. (1996), A fast quantum mechanical algorithm for database search, STOC '96, 212–219: the upper bound that (1) matches up to a constant."
+    },
+    {
+      "reference": "Accepted track contribution pr-230-15a4c209dd45-561ea794203d (grover-quantum-search, PR #230)",
+      "relationship": "Imported formal dependency: State, oracle, run, normSq, diffuse, start and grover, and the success, linearity and norm-preservation conjuncts of Grover.result."
+    }
+  ],
+  "research_direction": "Quantum query lower bounds on pr-230's model: the BBBV hybrid argument and Ω(√N) optimality of Grover search",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/S0097539796300933",
+        "title": "Strengths and Weaknesses of Quantum Computing",
+        "authors": [
+          "Charles H. Bennett",
+          "Ethan Bernstein",
+          "Gilles Brassard",
+          "Umesh Vazirani"
+        ],
+        "relationship": "Origin of the hybrid argument and the Ω(√N) lower bound formalized in (2)–(4).",
+        "priority_evidence": "SIAM Journal on Computing 26(5), 1510–1523, 1997."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/230",
+        "title": "Grover search on an explicit real-amplitude query model",
+        "authors": [
+          "filipmm (pr-230)"
+        ],
+        "relationship": "Supplies the query model (State, oracle, run, normSq) and Grover's algorithm, with its success and the linearity and norm preservation of its steps.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #230), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-23 the records on the research branch of MuncleUscles/p-vs-np, its evidence reports and all pull requests in every state were searched for BBBV, quantum lower bound, hybrid, Grover, quantum, query lower bound and Bennett. The only quantum work is our merged PR #230, whose limitations name this gap. Method: D_t = run_t − free_t satisfies D_(t+1) = U_t(oracle_w run_t − free_t) by definition. Linearity with a = −1 turns this into U_t of a difference, and normSq(oracle_w ψ − φ) = normSq(ψ − φ) + 4ψ(w)φ(w) is checked coordinatewise. Together with D_t(w)² ≤ normSq D_t, induction gives normSq D_t ≤ S_t² for S_t = Σ_(s<t) 2|free_s(w)|. Finset.sum_mul_sq_le_sq_mul_sq gives S_t² ≤ 4t·Σ_s free_s(w)², and summing over w gives 4t². No search for external proof-assistant formalizations was made. The proof was written against pr-230's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/bbbv-hybrid-quantum-search-lower-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/bbbv-hybrid-quantum-search-lower-bound.json --lean (dependency pr-230 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-230-15a4c209dd45-561ea794203d",
+      "use": "Conjunct (1) cites Grover.result.2.1, the success bound at T = ⌊π/(4θ)⌋. Grover.result.2.2.1 (normSq start = 1) and Grover.result.2.2.2.1 (linearity and norm preservation of diffuse) show that Grover is an Orthogonal algorithm with a unit start, so (3) applies to it. The model (State, oracle, run, normSq) is pr-230's throughout.",
+      "importance": "Essential: the query model and Grover's algorithm are pr-230's. free, Orthogonal, the hybrid lemma and the lower bounds over all algorithms are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The hybrid argument and the lower bound are Bennett, Bernstein, Brassard and Vazirani's; the model is pr-230's. No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical result. The relativized reading (search, and hence NP relative to an oracle, is not solved by o(√N)-query algorithms) is stated in words, not formalized. The model is pr-230's. Amplitudes are real and the state space has exactly N coordinates: there is no workspace or ancilla register, and success means the squared amplitude of the marked index itself, the probability of measuring w (measurement is not modelled). Complex unitaries and algorithms with extra registers are not covered. There is one marked item, the phase oracle, and steps U k that do not depend on w. Success is required for every marked item w (worst case); there is no average-case or randomized-oracle version, and no bounded-error output decoding. The constant is not optimal: N ≤ 16t² + 4 at success 1/2 is BBBV's hybrid constant, and Zalka's exact optimality of ⌊(π/4)√N⌋ is not proved. Conjunct (1) restates pr-230's success clause; only its last clause is new. The proof passes the pinned isolated Lean check locally (BBBV.result depends only on propext, Classical.choice and Quot.sound). The official worker check has not yet run, including whether pr-230's record loads at registration (pnp.fun#325)."
+}
