@@ -1,0 +1,45 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "algorithm",
+  "title": "Wigderson's algorithm: an explicit BFS-and-greedy procedure colours every 3-colourable graph on n vertices properly with at most 3⌈√n⌉ colours",
+  "claim": "Wig.result is standalone. A graph is a Bool adjacency matrix A : Fin n → Fin n → Bool with the hypothesis ∀ u v, A u v = A v u; 3-colourability is ∃ c : Fin n → Fin 3 with c u ≠ c v on every edge. No definition takes a colouring as input. reach A S a runs 2n rounds of parity-layered BFS from a inside the vertex set S (S : Fin n → Bool), storing each layer as a Vector; two A S u takes the least-index a that reaches u and returns the parity bit of reach. phase1 r A runs n rounds: each round picks the first vertex v with at least r uncoloured neighbours (pick), gives its uncoloured neighbours N the fresh colours 2k+1, 2k+2 according to two A N, and increments the round count k; with no such v the state is unchanged. greedy then gives each still-uncoloured vertex, in index order, the least colour above 2K (K the final round count) not used by a neighbour (Nat.find over a decidable free test), and wig r A u is that colour minus 1. The theorem has three conjuncts. (1) For every symmetric A and every S whose induced subgraph has some proper 2-colouring, two A S properly 2-colours S. (2) For every r ≥ 1 and every symmetric 3-colourable A: wig r A is a proper colouring, every colour is < 2⌊n/r⌋ + r, and K·r ≤ n. (3) With r = Nat.sqrt (n − 1) + 1 (that is ⌈√n⌉ for n ≥ 1), every colour is < 3r, so at most 3⌈√n⌉ colours are used (Wigderson 1983). The proof shows BFS soundness against any proper 2-colouring, the fixpoint of the layers within 2n rounds by counting, that the uncoloured neighbourhood of any vertex is 2-coloured by χ x := (c x = c v + 1), that each round removes at least r uncoloured vertices, and that after phase 1 every vertex has fewer than r uncoloured neighbours, so greedy needs at most r colours above 2K.",
+  "novelty": "No record on the ledger names this gap. This is the first approximation algorithm for graph colouring on the ledger. The credited approximation records (pr-236 knapsack FPTAS, pr-254 greedy hitting set, the submodular greedy records) treat other problems, and pr-241 (Björklund–Husfeldt–Koivisto) decides k-colourability exactly in exponential time, and the open #298 reduces 3-SAT to 3-colouring, which is why an exact polynomial colouring of 3-colourable graphs is not expected. No credited record has a BFS 2-colouring or bipartiteness procedure. Provenance: a formalization of Wigderson's 1983 algorithm. No priority is claimed. What is new is the kernel-checked explicit procedure: the algorithm is a computable definition that never reads the hidden 3-colouring, with properness, the general threshold bound 2⌊n/r⌋ + r and the 3⌈√n⌉ corollary, plus a reusable, proved BFS 2-colouring of any 2-colourable vertex set.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1145/2157.2158",
+      "relationship": "Wigderson, A. (1983), Improving the performance guarantee for approximate graph coloring, Journal of the ACM 30(4), 729–735: the algorithm formalized here (2-colour the neighbourhood of a high-degree vertex, then colour the low-degree rest greedily), giving 3⌈√n⌉ colours on 3-colourable graphs. Only the 3-colourable case is formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-241-7e7bb70ff401-67be9082a11e (bhk-inclusion-exclusion-colouring, PR #241), by @filipmm",
+      "relationship": "Exact k-colourability by inclusion–exclusion in 2ⁿ·poly(n) terms. Exact and exponential; here the algorithm is polynomial and approximate. Not a dependency."
+    }
+  ],
+  "research_direction": "Approximation algorithms for NP-hard problems: explicit graph colouring with proved performance guarantees",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/2157.2158",
+        "title": "Improving the performance guarantee for approximate graph coloring",
+        "authors": [
+          "Avi Wigderson"
+        ],
+        "relationship": "Source of the algorithm and the 3⌈√n⌉ bound formalized here.",
+        "priority_evidence": "Journal of the ACM 30(4) (1983) 729–735."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found no approximation algorithm with a performance guarantee and no BFS 2-colouring, so Wigderson's algorithm was formalized as explicit computable definitions on a Bool adjacency matrix. BFS soundness is proved by induction against any proper 2-colouring and the layer fixpoint by a counting argument on Fin n × Bool. Phase 1 carries the invariant 'colours ≤ 2k, proper on coloured vertices, k·r + #uncoloured ≤ n', and greedy carries 'proper, colours ≤ 2K + r' by pigeonhole on the interval (2K, 2K + r]."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wigderson-sqrt-n-colouring.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/wigderson-sqrt-n-colouring.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The algorithm and its bound are classical (Wigderson, 1983). No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical algorithm. It claims no new mathematics and no P-versus-NP consequence. Running time is not formalized: there is no machine model, though the definitions are visibly polynomial (BFS layers, the phase-1 state and the greedy colouring are materialized Vectors; naive cost about n^6, and wig r A u recomputes phase 1 for each vertex). Graphs are Bool matrices with a symmetry hypothesis; loops are not excluded by hypothesis but make the 3-colouring hypothesis false. Phase 1 may pick a vertex that is already coloured, provided it has at least r uncoloured neighbours; this is a harmless variant of the classical rule (the neighbourhood is still 2-colourable and each round still colours at least r vertices). Only Wigderson's O(√n) bound for 3-colourable graphs is covered: his k-colourable generalisation, Blum's and Karger–Motwani–Sudan's improvements and hardness of approximation are not formalized. Conjunct (3) is an arithmetic consequence of (2). The official verifier check has not yet been run on this bundle."
+}
