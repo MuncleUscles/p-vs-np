@@ -1,0 +1,87 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Multiplicative weights (weighted majority / Hedge): exact regret bound (1 - exp (-eta)) * Alg <= eta * L + log n against every expert, with the perfect-expert and weighted-majority mistake bounds",
+  "claim": "For a finite nonempty set of n experts, adversarial losses l t i in [0, 1] with no assumption on the loss sequence, and any learning rate eta > 0, run multiplicative weights: every expert starts with weight 1, after each round expert i's weight is multiplied by exp (-eta * l t i), and the distribution played in round t is proportional to the current weights. The theorem MultiplicativeWeights.result proves five things as one bundle. (1) The played distribution is a probability distribution in every round. (2) Regret: writing c = 1 - exp (-eta), Alg for the algorithm's total expected loss over any horizon T and L_i for expert i's total loss, c * Alg <= eta * L_i + log n for every expert i. (3) The same bound exponentiated: exp (c * Alg - eta * L_i) <= n. (4) Against a perfect expert with L_i = 0, c * Alg <= log n, the halving-algorithm bound in exact form. (5) Weighted majority: the number of rounds in which the played distribution has expected loss at least 1/2, which for binary losses is the number of rounds where a weighted majority of experts is wrong, satisfies (c / 2) * mistakes <= eta * L_i + log n for every expert i. The proof is the potential argument: the total weight drops by a factor 1 - c * q in a round of expected loss q, because exp (-eta * x) lies below its chord 1 - c * x on [0, 1] by convexity, while expert i's final weight is exactly exp (-eta * L_i) and lower-bounds the final potential.",
+  "novelty": "First online-learning, experts, regret, boosting or multiplicative-weights ground on this track. Checked live 2026-12-13 against the credited ledger checked 2026-12-13T03:57:29Z (59 p-vs-np rows), the 49-entry changelog, all 148 open and merged p-vs-np PRs (newest our #148, with filipmm #145 the Lupanov circuit bound on circuit-size ground) and the research tree of 194 paths: keyword scans for multiplicative weights, weighted majority, hedge algorithm, boosting, adaboost, freund, schapire, regret, experts, halving algorithm, online learning, littlestone, warmuth and vovk all return zero hits in PR titles and bodies, the credited archive, the changelog and tree paths, and search-API checks return zero for every one of those phrases except multiplicative weights, whose single hit #115 is a word-level match (the words multiplicative and weights separately, in a Tseitin profile result) with no online learning content, read and distinguished. The method is also absent from the pinned Mathlib (no multiplicative weights, weighted majority or boosting), so this is not a routine import. Adjacent credited and parked work read and distinguished: pr-100 is Huang sensitivity via Fourier coefficients, pr-122 simulates adaptive linear tests nonadaptively for query cost, pr-121 uses the word minimax for a graph-collision cost characterisation, and our parked #143 (isolation lemma) and #144 (Sauer-Shelah VC bound) are probabilistic-method and learning-theory-adjacent statements with no online algorithm, no weights and no regret bound. The distinguishing feature is the potential-function obstacle itself: a single chord bound on exp turns adversarial per-round losses into a total-loss guarantee against every expert at once, and that kernel is what boosting, approximate zero-sum equilibrium, fractional packing and covering, and hard-core and discrepancy algorithms are built from. No priority for multiplicative weights, weighted majority or the regret bound is claimed.",
+  "prior_art": [
+    {
+      "reference": "N. Littlestone and M. K. Warmuth, The weighted majority algorithm, Information and Computation 108 (1994), 212-261",
+      "relationship": "Origin of the weighted majority algorithm and its mistake bound; classical prior art, formalized here, not claimed as discovery."
+    },
+    {
+      "reference": "Y. Freund and R. E. Schapire, A decision-theoretic generalization of on-line learning and an application to boosting, Journal of Computer and System Sciences 55 (1997), 119-139",
+      "relationship": "Hedge, the randomized multiplicative-weights algorithm, its regret bound, and the boosting application."
+    },
+    {
+      "reference": "V. G. Vovk, Aggregating strategies, Proceedings of the Third Annual Workshop on Computational Learning Theory (1990), 371-383",
+      "relationship": "Aggregating algorithm, an early form of the same weight update."
+    },
+    {
+      "reference": "S. Arora, E. Hazan and S. Kale, The multiplicative weights update method: a meta-algorithm and applications, Theory of Computing 8 (2012), 121-164",
+      "relationship": "Survey of the method as a kernel for games, packing and covering, and discrepancy."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/100",
+      "relationship": "Credited Huang sensitivity theorem; Fourier ground, no online algorithm or regret bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/122",
+      "relationship": "Credited nonadaptive simulation of linear tests; query cost, no weights or regret."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/144",
+      "relationship": "Parked Sauer-Shelah VC bound; learning theory by counting, no online algorithm."
+    }
+  ],
+  "research_direction": "Online learning and the multiplicative-weights kernel: regret bounds as the engine for boosting weak learners, approximate zero-sum equilibrium, fractional packing and covering, and discrepancy and derandomization arguments on this track",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "N. Littlestone and M. K. Warmuth, The weighted majority algorithm, Information and Computation 108 (1994), 212-261",
+        "title": "The weighted majority algorithm",
+        "authors": [
+          "Nick Littlestone",
+          "Manfred K. Warmuth"
+        ],
+        "relationship": "Weighted majority mistake bound formalized here in part (5).",
+        "priority_evidence": "1994 journal publication."
+      },
+      {
+        "reference": "Y. Freund and R. E. Schapire, A decision-theoretic generalization of on-line learning and an application to boosting, Journal of Computer and System Sciences 55 (1997), 119-139",
+        "title": "A decision-theoretic generalization of on-line learning and an application to boosting",
+        "authors": [
+          "Yoav Freund",
+          "Robert E. Schapire"
+        ],
+        "relationship": "Hedge regret bound formalized here in parts (2) and (3).",
+        "priority_evidence": "1997 journal publication."
+      },
+      {
+        "reference": "S. Arora, E. Hazan and S. Kale, The multiplicative weights update method: a meta-algorithm and applications, Theory of Computing 8 (2012), 121-164",
+        "title": "The multiplicative weights update method: a meta-algorithm and applications",
+        "authors": [
+          "Sanjeev Arora",
+          "Elad Hazan",
+          "Satyen Kale"
+        ],
+        "relationship": "The potential-function analysis and the applications that make the bound reusable.",
+        "priority_evidence": "2012 journal publication."
+      }
+    ],
+    "discovery_basis": "We audited the credited ledger, changelog, research tree and all open and merged p-vs-np PRs, found online-learning and regret ground completely untouched (zero hits for multiplicative weights as a phrase, weighted majority, boosting, regret, experts and online learning; the one search-API hit is a word-level match in a Tseitin result), verified the bound before proving it (exact rational arithmetic in beta = exp (-eta) form over every binary loss matrix for (n, T) in {(1,4), (2,6), (3,5), (4,4)} at four rational beta values, checking the potential step, expert weights, regret, perfect-expert and weighted-majority bounds, plus 4,000 random real-loss cases checking the chord bound and regret numerically; 7,977,216 counted checks, zero mismatches), and proved the Lean statement by the potential argument with the chord bound from convexity of exp. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/multiplicative-weights-regret-bound.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/multiplicative-weights-regret-bound.json --lean. The selected theorem is MultiplicativeWeights.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. Multiplicative weights, weighted majority and the regret bound are attributed above; no priority for them is claimed."
+  },
+  "limitations": "The bound is the exact chord form (1 - exp (-eta)) * Alg <= eta * L_i + log n for every eta > 0 and every horizon; the Hoeffding form Alg <= L_i + eta * T / 8 + log n / eta and the optimised O(sqrt (T log n)) regret are not stated, since they need the sharper quadratic bound on the potential drop. Losses must lie in [0, 1]; gains and unbounded losses are not treated. The algorithm's loss is expected loss under the played distribution; randomized rounding to a single expert per round is not formalized. Part (5) counts rounds of expected loss at least 1/2, which is the weighted-majority mistake count for binary losses; a deterministic majority-vote prediction rule is not separately defined. Boosting, approximate equilibrium and packing applications are named as the reuse direction and are not proved here. The number of experts is finite and nonempty."
+}
