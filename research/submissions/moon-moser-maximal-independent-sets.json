@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Moon–Moser: a simple graph on n vertices has at most g(n) maximal independent sets (3^(n/3), 4·3^((n−4)/3), 2·3^((n−2)/3)), attained for every n",
+  "claim": "MoonMoser.result is standalone and uses Mathlib's SimpleGraph, its IsIndepSet and Mathlib's Maximal. g n = 1 if n = 1, 3^(n/3) if n ≡ 0, 4·3^((n−4)/3) if n ≡ 1 and 2·3^((n−2)/3) if n ≡ 2 (mod 3), so g 0, …, g 7 = 1, 1, 2, 3, 4, 6, 9, 12. For a vertex set S : Finset V, MIS G S is the set of I ⊆ S that are independent in G and dominate S (every x ∈ S ∖ I has a neighbour in I): the maximal independent sets of G induced on S. The theorem proves seven conjuncts. (1) For every finite type V and every G : SimpleGraph V, the set {s : Set V | Maximal G.IsIndepSet s} has ncard ≤ g (card V). V is finite, so this set is finite and ncard is its true size. (2) Tightness: for every n there are a finite V with card V = n and a graph G on V with exactly g n maximal independent sets (disjoint triangles, plus one K4 when n ≡ 1 with n ≥ 4, or one K2 when n ≡ 2; K1 for n = 1; the empty graph for n = 0). (3) For a surjective block map p : V → ι with ι finite, the graph fromRel (p a = p b), a disjoint union of cliques, has exactly ∏ᵢ Nat.card (p⁻¹(i)) maximal independent sets. (4) For every G with decidable adjacency and every S : Finset V, (MIS G S).ncard ≤ g |S|. (5) Branching recursion: for every u ∈ S, with N_S[v] = insert v (S.filter (G.Adj v)), (MIS G S).ncard ≤ Σ_{v ∈ N_S[u]} (MIS G (S ∖ N_S[v])).ncard. (6) For finite V, the Mathlib count in (1) equals (MIS G univ).ncard. (7) For all d, m: (d + 1)·g m ≤ g (m + d + 1); with d = 0, g is monotone.",
+  "novelty": "No record on the ledger names this gap, and none counts maximal independent sets or maximal cliques. Mathlib has only the predicate Maximal IsIndepSet. The nearest credited record, pr-241-7e7bb70ff401-67be9082a11e (Björklund–Husfeldt–Koivisto colouring), counts all independent sets i(X) and splits them by whether they contain one vertex v. Here the objects are maximal independent sets, which need domination, and the recursion branches over every v in a closed neighbourhood N_S[u], because every maximal independent set meets N_S[u]. Its limitation 'the counts of partitions into k independent sets, the chromatic polynomial and the general set-partition and set-cover versions are not formalized' stays open: this record does not close it. Provenance: a formalization of the theorem of Miller and Muller (1960) and Moon and Moser (1965). No priority is claimed. New on the ledger: the extremal count with tightness for every n, the exact count for disjoint unions of cliques, and the vertex-set branching recursion (5). That recursion is the step that bounds Lawler's chromatic-number algorithm and the Tomita–Tanaka–Takahashi enumeration of maximal cliques.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1007/BF02760024",
+      "relationship": "Moon, J. W. and Moser, L. (1965), On cliques in graphs, Israel Journal of Mathematics 3(1), 23–28: the maximum number of maximal cliques in an n-vertex graph (maximal independent sets of the complement) and its extremal graphs. The bound and tightness are formalized; the uniqueness of the extremal graphs is not."
+    },
+    {
+      "reference": "https://dominoweb.draco.res.ibm.com/reports/RC240.pdf",
+      "relationship": "Miller, R. E. and Muller, D. E. (1960), A problem of maximum consistent subsets, IBM Research Report RC-240: an earlier independent proof of the same bound, with g depending on n mod 3."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0020-0190(76)90065-X",
+      "relationship": "Lawler, E. L. (1976), A note on the complexity of the chromatic number problem, Information Processing Letters 5(3), 66–67: uses the Moon–Moser bound on maximal independent sets of every induced subgraph to bound the colouring DP. The algorithm itself is not formalized here."
+    },
+    {
+      "reference": "https://doi.org/10.1016/j.tcs.2006.06.015",
+      "relationship": "Tomita, E., Tanaka, A. and Takahashi, H. (2006), The worst-case time complexity for generating all maximal cliques and computational experiments, Theoretical Computer Science 363(1), 28–42: a pivoting enumeration in O(3^(n/3)) time, analysed with the same branching over a closed neighbourhood. The enumeration and its running time are not formalized here."
+    },
+    {
+      "reference": "Accepted track contribution pr-241-7e7bb70ff401-67be9082a11e (bhk-inclusion-exclusion-colouring, PR #241), by @filipmm",
+      "relationship": "Counts all independent sets i(X) with the recurrence over one vertex; here only maximal ones are counted, with a different recursion over a closed neighbourhood. Not a dependency."
+    }
+  ],
+  "research_direction": "Exact exponential algorithms: extremal counts of solution spaces (maximal independent sets) that bound branching and enumeration",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/BF02760024",
+        "title": "On cliques in graphs",
+        "authors": [
+          "J. W. Moon",
+          "L. Moser"
+        ],
+        "relationship": "Source of the bound g(n) on the number of maximal cliques (equivalently, maximal independent sets) and of the extremal graphs, formalized here.",
+        "priority_evidence": "Israel Journal of Mathematics 3(1) (1965) 23–28; the same bound appears earlier in Miller and Muller, IBM Research Report RC-240 (1960)."
+      }
+    ],
+    "discovery_basis": "A scout of the p-vs-np ledger found no count of maximal independent sets, though exact exponential algorithms (Lawler, Tomita et al.) rest on it, so the classical Moon–Moser bound was formalized on Mathlib's SimpleGraph. The recursion maps each I ∈ MIS(S) to (v, I ∖ {v}) for some v ∈ I ∩ N_S[u], with I ∖ {v} ∈ MIS(S ∖ N_S[v]), and takes the union bound. The bound is strong induction on |S| with u of minimum degree d in S, so each branch removes at least d + 1 vertices and the count is ≤ (d + 1)·g(|S| − d − 1) ≤ g(|S|). The arithmetic uses g(n + 3) = 3·g(n) for n ≥ 2, finite base cases by decide and a reduction d ↦ d − 3. Tightness maps the sections of a block map injectively onto the maximal independent sets and uses Nat.card_pi."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/moon-moser-maximal-independent-sets.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/moon-moser-maximal-independent-sets.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The bound and its extremal graphs are classical (Miller and Muller, 1960; Moon and Moser, 1965). No third-party code was copied."
+  },
+  "limitations": "This formalizes a classical theorem. It claims no new mathematics and no P-versus-NP consequence. Conjunct (3) also allows an infinite V; then some block is infinite and both sides are 0 (Nat.card and ncard of infinite sets), so it is meaningful for finite V, which is how (2) uses it. The recursion (5) and the induced bound (4) are stated for vertex-set restrictions MIS G S, not for G.induce S on a subtype; the two coincide, but that equivalence is not proved here. Conjunct (6) is a bridge between the two formulations and (7) is arithmetic used by the proof. Not formalized: uniqueness of the extremal graphs, Lawler's chromatic-number algorithm, any enumeration algorithm (Bron–Kerbosch, Tomita et al.) or running time, and bounds for restricted graph classes (triangle-free, connected). There is no machine model. The official verifier check has not yet been run on this bundle."
+}
