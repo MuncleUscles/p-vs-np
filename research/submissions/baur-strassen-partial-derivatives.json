@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "construction",
+  "title": "Baur–Strassen over any commutative semiring: a program with s add/mul gates for f extends to one with ≤ 5s gates also computing every ∂f/∂x_i (pderiv)",
+  "claim": "BS.result is standalone. A program is a List (G R) with gates c r (constant), a i j (wire i + wire j), m i j (wire i · wire j); wires 0..n−1 are X 0..X (n−1), gate k is wire n+k, a reference to a wire not yet computed reads 0, and val n P k is the value of wire k (0 past the end) in MvPolynomial (Fin n) R. ops P counts add and mul gates; constants are free. bs n P o is the explicit reverse-mode program: P, then constants 0 and 1, then the adjoint gates emitted from the last gate back to the first, with a map from each input i to a wire. For every commutative semiring R, n, P and output wire o, with Q = (bs n P o).1: (1) P <+: Q, so Q computes f = val n P o; (2) ops Q ≤ 5 · ops P (all gates of Q counted); (3) ∀ i : Fin n, val n Q ((bs n P o).2 i) = pderiv i f.",
+  "novelty": "No record on the ledger has arithmetic straight-line programs or partial derivatives; nearest are pr-239 (Strassen's bilinear 2×2 scheme) and our open #291 (formulas) and #282 (ABPs), none with derivatives. The proof adds a general multivariate chain rule absent from the pinned Mathlib (which has only pderiv_rename for injective renamings and aeval_sumElim_pderiv_inl): pderiv i (bind₁ φ p) = Σ_{l ∈ vars p} bind₁ φ (pderiv l p) · pderiv i (φ l). Provenance: a formalization of Baur–Strassen (1983); no priority is claimed. What is new is the kernel-checked transfer with an explicit construction and op count, the tool behind Ω(n log n) arithmetic lower bounds.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0304-3975(83)90110-X",
+      "relationship": "Baur and Strassen (1983), The complexity of partial derivatives, Theoretical Computer Science 22(3) 317–330: the theorem formalized here, in its total-operation form with factor 5; their factor 3 for nonscalar multiplications is not formalized."
+    },
+    {
+      "reference": "https://doi.org/10.1145/382242.382836",
+      "relationship": "Morgenstern (1985), How to compute fast a function and all its derivatives, SIGACT News 16(4) 60–62: the reverse-pass (adjoint) proof followed here."
+    },
+    {
+      "reference": "Accepted track contribution pr-239-847e82e7d8af-ebc6e8e07525 (PR #239), by @filipmm",
+      "relationship": "Strassen's 2×2 scheme: bilinear algorithms, a different model; it notes 'No lower bound is proved'. Not a dependency."
+    }
+  ],
+  "research_direction": "Algebraic complexity: arithmetic circuits and the derivative transfer behind arithmetic lower bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0304-3975(83)90110-X",
+        "title": "The complexity of partial derivatives",
+        "authors": [
+          "W. Baur",
+          "V. Strassen"
+        ],
+        "relationship": "Source of the theorem formalized here.",
+        "priority_evidence": "Theoretical Computer Science 22(3) (1983) 317–330."
+      }
+    ],
+    "discovery_basis": "A scout found no arithmetic-circuit model or derivative result on the ledger. The proof defines adjoint polynomials h_k over wire variables (h_k = bind₁ (update X (n+k) E_k) h_{k+1}), shows ∂_m h_k = 0 for m ≥ n+k via the chain rule, and carries an invariant along the reverse pass: prefix, valid pointers, ops ≤ ops P + 4·ops(suffix), adjoint wire of m = aeval V (∂_m h_k)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/baur-strassen-partial-derivatives.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/baur-strassen-partial-derivatives.json --lean (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorem is classical (Baur and Strassen, 1983). No third-party code was copied."
+  },
+  "limitations": "Formalizes a classical theorem; no new complexity result and no P-versus-NP consequence. The bound counts every + and · gate with factor 5, not Baur–Strassen's factor 3 for nonscalar multiplications. Constants are free. Gates have fan-in 2 over a commutative semiring: no subtraction or division. That each derivative pointer is a wire of Q is proved but not stated. No lower bound (Strauss's Ω(n log n), the degree bound) is proved. The official verifier check has not yet been run on this bundle."
+}
