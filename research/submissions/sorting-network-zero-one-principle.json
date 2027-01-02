@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "The 0-1 principle for comparator networks: sorting every Boolean input is equivalent to sorting every integer input",
+  "claim": "For a comparator network on n wires, given as a list of comparator pairs where each comparator sends the minimum to its first wire and the maximum to its second, the network sorts every Boolean input (output nondecreasing in wire index) if and only if it sorts every integer input. The hard direction thresholds a supposed integer inversion at the smaller output value to obtain a Boolean inversion, using that thresholding commutes with each comparator; the converse embeds Boolean inputs as 0/1 integer inputs, which also commutes with each comparator.",
+  "novelty": "First sorting-network result on this track: no credited or open track work treats comparator networks or the 0-1 principle (checked against the credited ledger and all open and merged research PRs). The contribution is the formalization: a self-contained comparator semantics for both wire types, the threshold and embedding commutation lemmas, and the equivalence as one reusable statement that later sorting-network, majority-circuit or threshold-circuit work can build on. No mathematical priority for the 0-1 principle itself is claimed.",
+  "limitations": "Comparator networks only: each comparator is a min/max pair on two wires, with no data-dependent routing, so this does not cover general circuits, adaptive sorting algorithms, or depth/size lower bounds for sorting networks. Integer wires stand in for an arbitrary total order; the proof is the threshold argument, which is order-theoretic, but the certified statement is for Int. No consequence for P versus NP is claimed beyond reusable sorting-network infrastructure.",
+  "research_direction": "Sorting networks and threshold/majority circuits: the 0-1 principle as reusable infrastructure",
+  "prior_art": [
+    {
+      "reference": "Knuth, The Art of Computer Programming, Vol. 3, Section 5.3.4",
+      "relationship": "States and proves the 0-1 principle for comparator networks; classical prior art, formalized here, not claimed as discovery."
+    },
+    {
+      "reference": "Batcher, Sorting networks and their applications, AFIPS 1968",
+      "relationship": "Introduces comparator (sorting) networks; the model formalized here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/73",
+      "relationship": "Credited track work on symmetric functions and threshold layers in CNF form; no comparator networks or 0-1 principle."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/75",
+      "relationship": "Credited width-2 median-closure result; nearby threshold/median ground, different model and statement."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "Knuth, The Art of Computer Programming, Vol. 3, Section 5.3.4",
+        "title": "Sorting networks and the 0-1 principle",
+        "authors": [
+          "Donald E. Knuth"
+        ],
+        "relationship": "Classical statement and threshold proof of the 0-1 principle; formalized here with honest attribution.",
+        "priority_evidence": "Published textbook treatment, Section 5.3.4."
+      },
+      {
+        "reference": "Batcher, Sorting networks and their applications, AFIPS Spring Joint Computer Conference, 1968",
+        "title": "Sorting networks and their applications",
+        "authors": [
+          "Kenneth E. Batcher"
+        ],
+        "relationship": "Origin of the comparator-network model.",
+        "priority_evidence": "1968 conference publication."
+      }
+    ],
+    "discovery_basis": "We audited the credited ledger and open/merged research PRs on this track, found no sorting-network or 0-1-principle ground, and formalized the classical threshold argument directly: comparator semantics on Boolean and integer wires, threshold and 0/1-embedding commutation by induction on the network, then the equivalence. No credited declarations are imported."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sorting-network-zero-one-principle.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/sorting-network-zero-one-principle.json --lean. The selected theorem is SortingNet.zero_one_principle."
+  },
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The classical 0-1 principle and comparator-network model are attributed above; no priority for them is claimed."
+  }
+}
