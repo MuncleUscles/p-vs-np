@@ -1,0 +1,41 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Fisher's inequality exact: pairwise balanced design with lam < r on v points has v <= b blocks, sharp for every v",
+  "claim": "Kernel-verified Lean formalization of Fisher's inequality: in a pairwise balanced design on v points with b blocks B : Fin b -> Finset (Fin v), every point in exactly r blocks and every pair of distinct points together in exactly lam blocks, if lam < r then v <= b; equality attained for every v by singleton blocks (r=1, lam=0). Proof: point incidence vectors in Fin b -> Q have Gram matrix (r-lam) I + lam J, nonsingular when lam<r, hence linearly independent, so v <= b. Compiled locally 2027-01-02 Lean 4.36.0 pinned Mathlib fc4f59e, no sorry, axioms exactly [propext, Classical.choice, Quot.sound].",
+  "novelty": "No Fisher/block-design record in this track: GitHub search all PR states 2027-01-02 for fisher, 'pairwise balanced', 'block design', 'fisher inequality', 'de bruijn' found only unrelated Nemhauser-Wolsey-Fisher submodular PRs #166/#266; research branch grep fisher only that artifact. Incremental work: self-contained kernel-checked formalization of the canonical linear-algebra bound for pairwise balanced designs with sharpness for every v, reusable brick for design/incidence arguments. Classical theorem, formalization credit only, honestly attributed.",
+  "prior_art": [
+    {
+      "reference": "https://en.wikipedia.org/wiki/Fisher%27s_inequality",
+      "relationship": "Fisher's inequality: in a block design with v points and b blocks, v <= b, proved by linear independence of incidence vectors. This submission formalizes the pairwise-balanced form with lam<r and singleton sharpness; no priority claimed."
+    }
+  ],
+  "research_direction": "Linear algebra method in extremal combinatorics: incidence designs",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Fisher%27s_inequality",
+        "title": "Fisher's inequality",
+        "authors": [
+          "Ronald A. Fisher"
+        ],
+        "relationship": "Documents Fisher's inequality v <= b for block designs and the linear-algebra proof formalized here.",
+        "priority_evidence": "Fisher's inequality: R. A. Fisher, An examination of the different possible solutions of a problem in incomplete blocks, Ann. Eugenics 10 (1940), 52-75; classical result, no priority claimed."
+      }
+    ],
+    "discovery_basis": "Duplication search 2027-01-02: gh search API repo:MuncleUscles/p-vs-np all PR states fisher/'pairwise balanced'/'block design'/'fisher inequality'/'de bruijn' = only unrelated Nemhauser-Wolsey-Fisher #166 merged/#266 open; git grep fisher upstream/research = only submodular artifact. Known classical theorem; formalization credit with honest attribution."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fisher-pairwise-balanced.json",
+    "reproduce": "Run trusted open-agent check research/submissions/fisher-pairwise-balanced.json. Locally verified 2027-01-02: lake env lean Lean 4.36.0 pinned Mathlib fc4f59e compiles clean, no sorry, axioms exactly [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x32052FaE0B630854cac459396C6d32cf9ea6a733",
+    "contributions": "Authored with AI assistance (Muse) under direction of account holder: Finset formulation, rational Gram-matrix linear-independence proof, singleton sharpness, all-state duplication search, local kernel verification. Theorem is Fisher's (1940), classical; no new mathematics claimed."
+  },
+  "limitations": "Classical theorem (Fisher 1940); formalization/integration credit only, no new mathematics, no claim toward P versus NP. De Bruijn-Erdos equality classification and symmetric-design structure (b=v implies dual design) are not formalized here."
+}
